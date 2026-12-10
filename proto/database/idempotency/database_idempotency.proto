@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package vms.database.v1.idempotency;
+
+import "common/common.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/idempotency;idempotency";
+
+// API de idempotência para gateway/scheduler (dedup por scope + idempotency_key).
+// O fencing de ownership do Acquire/Complete/Fail/Release é derivado de
+// RequestContext.request_id com fallback para RequestContext.correlation_id.
+// Cada RPC deste service exige pelo menos um desses IDs preenchido.
+service VmsDatabaseIdempotencyService {
+  rpc AcquireIdempotencyKey(AcquireIdempotencyKeyRequest) returns (AcquireIdempotencyKeyResponse);
+  rpc CompleteIdempotencyKey(CompleteIdempotencyKeyRequest) returns (CompleteIdempotencyKeyResponse);
+  rpc FailIdempotencyKey(FailIdempotencyKeyRequest) returns (FailIdempotencyKeyResponse);
+  rpc ReleaseIdempotencyKey(ReleaseIdempotencyKeyRequest) returns (ReleaseIdempotencyKeyResponse);
+}
+
+enum AcquireStatus {
+  ACQUIRE_STATUS_UNSPECIFIED = 0;
+  ACQUIRE_STATUS_ACQUIRED = 1;            // primeira vez (criado)
+  ACQUIRE_STATUS_ALREADY_IN_PROGRESS = 2; // já existe e não finalizou
+  ACQUIRE_STATUS_ALREADY_COMPLETED = 3;   // já existe e finalizou
+  ACQUIRE_STATUS_HASH_MISMATCH = 4;       // key reaproveitada com payload diferente
+}
+
+message IdempotencyKeyRecord {
+  string scope = 1;
+  string idempotency_key = 2;
+  string request_hash = 3;
+  string status = 4; // started|completed|failed
+  google.protobuf.Timestamp expires_at = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message AcquireIdempotencyKeyRequest {
+  vms.common.v1.RequestContext context = 1; // obrigatório: enviar request_id ou correlation_id
+  string scope = 2;
+  string idempotency_key = 3;
+  string request_hash = 4; // sha256 hex, opcional
+  uint32 ttl_seconds = 5;  // opcional (default no server, ex.: 7d)
+}
+
+message AcquireIdempotencyKeyResponse {
+  AcquireStatus status = 1;
+  IdempotencyKeyRecord record = 2;
+  google.protobuf.Struct cached_response = 3; // quando status=ALREADY_COMPLETED e response_json foi armazenado
+}
+
+message CompleteIdempotencyKeyRequest {
+  vms.common.v1.RequestContext context = 1; // obrigatório: enviar request_id ou correlation_id
+  string scope = 2;
+  string idempotency_key = 3;
+  google.protobuf.Struct response_json = 4;
+}
+
+message CompleteIdempotencyKeyResponse {
+  bool updated = 1;
+}
+
+message FailIdempotencyKeyRequest {
+  vms.common.v1.RequestContext context = 1; // obrigatório: enviar request_id ou correlation_id
+  string scope = 2;
+  string idempotency_key = 3;
+  string error_message = 4;
+}
+
+message FailIdempotencyKeyResponse {
+  bool updated = 1;
+}
+
+message ReleaseIdempotencyKeyRequest {
+  vms.common.v1.RequestContext context = 1; // obrigatório: enviar request_id ou correlation_id
+  string scope = 2;
+  string idempotency_key = 3;
+  string error_message = 4;
+}
+
+message ReleaseIdempotencyKeyResponse {
+  bool updated = 1;
+}

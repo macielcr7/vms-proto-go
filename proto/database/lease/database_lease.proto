@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package vms.database.v1.lease;
+
+import "common/common.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/lease;lease";
+
+service VmsDatabaseLeaseService {
+  rpc AcquireOrRenewDvrLease(AcquireOrRenewDvrLeaseRequest) returns (AcquireOrRenewDvrLeaseResponse);
+  rpc ReleaseDvrLease(ReleaseDvrLeaseRequest) returns (ReleaseDvrLeaseResponse);
+  rpc GetDvrLease(GetDvrLeaseRequest) returns (GetDvrLeaseResponse);
+  rpc CountActiveDvrLeasesByOwner(CountActiveDvrLeasesByOwnerRequest) returns (CountActiveDvrLeasesByOwnerResponse);
+}
+
+enum AcquireOrRenewDvrLeaseStatus {
+  ACQUIRE_OR_RENEW_DVR_LEASE_STATUS_UNSPECIFIED = 0;
+  ACQUIRE_OR_RENEW_DVR_LEASE_STATUS_ACQUIRED = 1;
+  ACQUIRE_OR_RENEW_DVR_LEASE_STATUS_RENEWED = 2;
+  ACQUIRE_OR_RENEW_DVR_LEASE_STATUS_OWNED_BY_OTHER = 3;
+  ACQUIRE_OR_RENEW_DVR_LEASE_STATUS_FENCED = 4;
+}
+
+enum ReleaseDvrLeaseStatus {
+  RELEASE_DVR_LEASE_STATUS_UNSPECIFIED = 0;
+  RELEASE_DVR_LEASE_STATUS_RELEASED = 1;
+  RELEASE_DVR_LEASE_STATUS_NOT_FOUND = 2;
+  RELEASE_DVR_LEASE_STATUS_NOT_OWNER = 3;
+  RELEASE_DVR_LEASE_STATUS_FENCED = 4;
+}
+
+message DvrEngineLease {
+  uint64 dvr_id = 1;
+  string owner_engine_id = 2;
+  string owner_addr = 3;
+  google.protobuf.Timestamp lease_expires_at = 4;
+  uint64 fencing_token = 5;
+  google.protobuf.Timestamp last_renewed_at = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+  uint32 remaining_ttl_seconds = 9;
+  bool expired = 10;
+  string owner_instance_id = 11;
+}
+
+message AcquireOrRenewDvrLeaseRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  string engine_id = 3;
+  string owner_addr = 4;
+  uint32 ttl_seconds = 5;
+  optional uint64 expected_fencing_token = 6;
+  string instance_id = 7;
+}
+
+message AcquireOrRenewDvrLeaseResponse {
+  AcquireOrRenewDvrLeaseStatus status = 1;
+  DvrEngineLease lease = 2;
+}
+
+message ReleaseDvrLeaseRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  string engine_id = 3;
+  uint64 fencing_token = 4;
+  string instance_id = 5;
+}
+
+message ReleaseDvrLeaseResponse {
+  ReleaseDvrLeaseStatus status = 1;
+  DvrEngineLease lease = 2;
+}
+
+message GetDvrLeaseRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+}
+
+message GetDvrLeaseResponse {
+  DvrEngineLease lease = 1;
+}
+
+message DvrEngineLeaseOwnerCount {
+  string owner_engine_id = 1;
+  string owner_addr = 2;
+  uint32 active_dvr_count = 3;
+}
+
+message CountActiveDvrLeasesByOwnerRequest {
+  vms.common.v1.RequestContext context = 1;
+}
+
+message CountActiveDvrLeasesByOwnerResponse {
+  repeated DvrEngineLeaseOwnerCount counts = 1;
+}

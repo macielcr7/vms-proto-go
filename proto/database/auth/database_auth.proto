@@ -1,0 +1,247 @@
+syntax = "proto3";
+
+package vms.database.v1.auth;
+
+import "common/common.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/auth;auth";
+
+// Auth/session RPCs usadas pelo vms-gateway para login/refresh/logout sem acessar o MySQL diretamente.
+service VmsDatabaseAuthService {
+  // Verifica credenciais e retorna o usuário + role (sem expor password_hash).
+  rpc AuthenticateUser(AuthenticateUserRequest) returns (AuthenticateUserResponse);
+  // Verifica credenciais de service account para fluxo client_credentials.
+  rpc AuthenticateServiceAccount(AuthenticateServiceAccountRequest) returns (AuthenticateServiceAccountResponse);
+
+  // Retorna o estado atual de lockout para um par username/email + IP.
+  rpc GetLoginLockoutState(GetLoginLockoutStateRequest) returns (GetLoginLockoutStateResponse);
+
+  // Registra falha de login e aplica a política de lockout definida pelo gateway.
+  rpc RegisterLoginFailure(RegisterLoginFailureRequest) returns (RegisterLoginFailureResponse);
+
+  // Limpa o estado de lockout após autenticação bem-sucedida.
+  rpc ClearLoginLockoutState(ClearLoginLockoutStateRequest) returns (ClearLoginLockoutStateResponse);
+
+  // Cria uma sessão associada a um refresh_token_hash (token opaco).
+  rpc CreateSession(CreateSessionRequest) returns (CreateSessionResponse);
+
+  // Resolve uma sessão ativa pelo refresh_token_hash (para refresh/rotação).
+  rpc GetSessionByRefreshTokenHash(GetSessionByRefreshTokenHashRequest) returns (GetSessionByRefreshTokenHashResponse);
+
+  // Resolve uma sessão por ID para validar access tokens já emitidos.
+  rpc GetSessionById(GetSessionByIdRequest) returns (GetSessionByIdResponse);
+
+  // Rotaciona o refresh_token_hash (invalidate old) e atualiza o expires_at.
+  rpc RotateSessionRefreshToken(RotateSessionRefreshTokenRequest) returns (RotateSessionRefreshTokenResponse);
+
+  // Invalida uma sessão específica (logout da sessão atual).
+  rpc LogoutSession(LogoutSessionRequest) returns (LogoutSessionResponse);
+
+  // Logout MVP: invalida todas as sessões ativas do usuário.
+  rpc LogoutUserSessions(LogoutUserSessionsRequest) returns (LogoutUserSessionsResponse);
+
+  // Persiste trilha mínima de auditoria de autenticação.
+  rpc CreateUserActivityLog(CreateUserActivityLogRequest) returns (CreateUserActivityLogResponse);
+
+  // Lista trilha de auditoria de autenticação.
+  rpc ListUserActivityLogs(ListUserActivityLogsRequest) returns (ListUserActivityLogsResponse);
+  // Conta trilha de auditoria de autenticação sem materializar registros.
+  rpc CountUserActivityLogs(CountUserActivityLogsRequest) returns (CountUserActivityLogsResponse);
+}
+
+message AuthenticateUserRequest {
+  vms.common.v1.RequestContext context = 1;
+  string username_or_email = 2;
+  string password = 3;
+}
+
+message AuthenticateUserResponse {
+  uint64 user_id = 1;
+  uint64 role_id = 2;
+  bool force_password_change = 3;
+  uint64 condominium_id = 4;
+}
+
+message AuthenticateServiceAccountRequest {
+  vms.common.v1.RequestContext context = 1;
+  string client_id = 2;
+  string client_secret = 3;
+}
+
+message AuthenticateServiceAccountResponse {
+  uint64 service_account_id = 1;
+  string client_id = 2;
+  uint64 role_id = 3;
+}
+
+message LoginLockoutPolicy {
+  uint32 threshold = 1;
+  uint32 window_seconds = 2;
+  uint32 base_lockout_seconds = 3;
+  uint32 max_lockout_seconds = 4;
+}
+
+message LoginLockoutState {
+  bool active = 1;
+  uint32 failures_in_window = 2;
+  uint32 lockout_level = 3;
+  google.protobuf.Timestamp locked_until = 4;
+  uint32 retry_after_seconds = 5;
+}
+
+message GetLoginLockoutStateRequest {
+  vms.common.v1.RequestContext context = 1;
+  string username_or_email = 2;
+  string ip_address = 3;
+  google.protobuf.Timestamp now = 4;
+}
+
+message GetLoginLockoutStateResponse {
+  LoginLockoutState state = 1;
+}
+
+message RegisterLoginFailureRequest {
+  vms.common.v1.RequestContext context = 1;
+  string username_or_email = 2;
+  string ip_address = 3;
+  google.protobuf.Timestamp now = 4;
+  LoginLockoutPolicy policy = 5;
+}
+
+message RegisterLoginFailureResponse {
+  LoginLockoutState state = 1;
+  bool lockout_triggered = 2;
+}
+
+message ClearLoginLockoutStateRequest {
+  vms.common.v1.RequestContext context = 1;
+  string username_or_email = 2;
+  string ip_address = 3;
+}
+
+message ClearLoginLockoutStateResponse {
+  bool cleared = 1;
+}
+
+message CreateSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+  string refresh_token_hash = 3; // SHA-256 hex
+  google.protobuf.Timestamp expires_at = 4;
+  string ip_address = 5;
+  string user_agent = 6;
+}
+
+message CreateSessionResponse {
+  uint64 session_id = 1;
+}
+
+message GetSessionByRefreshTokenHashRequest {
+  vms.common.v1.RequestContext context = 1;
+  string refresh_token_hash = 2; // SHA-256 hex
+}
+
+message GetSessionByRefreshTokenHashResponse {
+  uint64 session_id = 1;
+  uint64 user_id = 2;
+  uint64 role_id = 3;
+  bool is_active = 4;
+  google.protobuf.Timestamp expires_at = 5;
+  uint64 condominium_id = 6;
+}
+
+message GetSessionByIdRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+}
+
+message GetSessionByIdResponse {
+  uint64 session_id = 1;
+  uint64 user_id = 2;
+  uint64 role_id = 3;
+  bool is_active = 4;
+  google.protobuf.Timestamp expires_at = 5;
+  uint64 condominium_id = 6;
+}
+
+message RotateSessionRefreshTokenRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+  string refresh_token_hash = 3; // SHA-256 hex (new)
+  google.protobuf.Timestamp expires_at = 4; // new
+}
+
+message RotateSessionRefreshTokenResponse {
+  bool updated = 1;
+}
+
+message LogoutSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+}
+
+message LogoutSessionResponse {
+  bool logged_out = 1;
+}
+
+message LogoutUserSessionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+}
+
+message LogoutUserSessionsResponse {
+  uint64 affected = 1;
+}
+
+message CreateUserActivityLogRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+  string action = 3;
+  string resource_type = 4;
+  uint64 resource_id = 5;
+  string details_json = 6;
+  string ip_address = 7;
+  string user_agent = 8;
+  string session_id = 9;
+}
+
+message CreateUserActivityLogResponse {
+  uint64 log_id = 1;
+}
+
+message ListUserActivityLogsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+  string action = 3;
+  uint32 page = 4;
+  uint32 per_page = 5;
+}
+
+message UserActivityLog {
+  uint64 id = 1;
+  uint64 user_id = 2;
+  string action = 3;
+  string resource_type = 4;
+  uint64 resource_id = 5;
+  string details_json = 6;
+  string ip_address = 7;
+  string user_agent = 8;
+  string session_id = 9;
+  google.protobuf.Timestamp created_at = 10;
+}
+
+message ListUserActivityLogsResponse {
+  repeated UserActivityLog items = 1;
+  uint64 total = 2;
+}
+
+message CountUserActivityLogsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+  string action = 3;
+}
+
+message CountUserActivityLogsResponse {
+  uint64 total = 1;
+}

@@ -1,0 +1,598 @@
+syntax = "proto3";
+
+package vms.database.v1.iam;
+
+import "common/common.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/iam;iam";
+
+// CRUD de IAM (users/roles/permissions/role_permissions) usado pelo gateway.
+service VmsDatabaseIamService {
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+
+  rpc ListServiceAccounts(ListServiceAccountsRequest) returns (ListServiceAccountsResponse);
+  rpc GetServiceAccount(GetServiceAccountRequest) returns (GetServiceAccountResponse);
+  rpc CreateServiceAccount(CreateServiceAccountRequest) returns (CreateServiceAccountResponse);
+  rpc UpdateServiceAccount(UpdateServiceAccountRequest) returns (UpdateServiceAccountResponse);
+  rpc DeleteServiceAccount(DeleteServiceAccountRequest) returns (DeleteServiceAccountResponse);
+  rpc RotateServiceAccountSecret(RotateServiceAccountSecretRequest) returns (RotateServiceAccountSecretResponse);
+
+  rpc GetIdentityProviderByProviderKey(GetIdentityProviderByProviderKeyRequest) returns (GetIdentityProviderResponse);
+  rpc ListIdentityProviders(ListIdentityProvidersRequest) returns (ListIdentityProvidersResponse);
+  rpc UpsertIdentityProvider(UpsertIdentityProviderRequest) returns (UpsertIdentityProviderResponse);
+  rpc ListExternalIdentities(ListExternalIdentitiesRequest) returns (ListExternalIdentitiesResponse);
+  rpc GetExternalIdentity(GetExternalIdentityRequest) returns (GetExternalIdentityResponse);
+  rpc GetExternalIdentityByProviderSubject(GetExternalIdentityByProviderSubjectRequest) returns (GetExternalIdentityResponse);
+  rpc GetExternalIdentityByProviderUser(GetExternalIdentityByProviderUserRequest) returns (GetExternalIdentityResponse);
+  rpc RebindExternalIdentity(RebindExternalIdentityRequest) returns (RebindExternalIdentityResponse);
+  rpc DeleteExternalIdentity(DeleteExternalIdentityRequest) returns (DeleteExternalIdentityResponse);
+  rpc UpsertExternalIdentity(UpsertExternalIdentityRequest) returns (UpsertExternalIdentityResponse);
+
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse);
+  rpc GetRole(GetRoleRequest) returns (GetRoleResponse);
+  rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse);
+  rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleResponse);
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse);
+
+  rpc ListPermissions(ListPermissionsRequest) returns (ListPermissionsResponse);
+  rpc GetPermission(GetPermissionRequest) returns (GetPermissionResponse);
+  rpc CreatePermission(CreatePermissionRequest) returns (CreatePermissionResponse);
+  rpc UpdatePermission(UpdatePermissionRequest) returns (UpdatePermissionResponse);
+  rpc DeletePermission(DeletePermissionRequest) returns (DeletePermissionResponse);
+
+  rpc ListRolePermissions(ListRolePermissionsRequest) returns (ListRolePermissionsResponse);
+  rpc GetRolePermission(GetRolePermissionRequest) returns (GetRolePermissionResponse);
+  rpc CreateRolePermission(CreateRolePermissionRequest) returns (CreateRolePermissionResponse);
+  rpc UpdateRolePermission(UpdateRolePermissionRequest) returns (UpdateRolePermissionResponse);
+  rpc DeleteRolePermission(DeleteRolePermissionRequest) returns (DeleteRolePermissionResponse);
+}
+
+message PaginationRequest {
+  uint32 page = 1;
+  uint32 per_page = 2;
+  string sort = 3;
+  string order = 4; // asc|desc
+  string query = 5;
+}
+
+message PaginationMeta {
+  uint32 page = 1;
+  uint32 per_page = 2;
+  uint64 total = 3;
+}
+
+enum EntityStatus {
+  ENTITY_STATUS_UNSPECIFIED = 0;
+  ENTITY_STATUS_ACTIVE = 1;
+  ENTITY_STATUS_INACTIVE = 2;
+}
+
+message User {
+  uint64 id = 1;
+  string username = 2;
+  string email = 3;
+  string full_name = 4;
+  uint64 role_id = 5;
+  string department = 6;
+  string phone = 7;
+  string avatar_url = 8;
+  EntityStatus status = 9;
+  google.protobuf.Timestamp last_login = 10;
+  google.protobuf.Timestamp password_changed_at = 11;
+  bool force_password_change = 12;
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp updated_at = 14;
+  uint64 condominium_id = 15;
+}
+
+message IdentityProvider {
+  uint64 id = 1;
+  string provider_key = 2;
+  string name = 3;
+  string provider_type = 4;
+  string issuer_url = 5;
+  string client_id = 6;
+  string client_secret = 7;
+  string redirect_url = 8;
+  repeated string scopes = 9;
+  bool has_client_secret = 10;
+  EntityStatus status = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  string role_claim_key = 14;
+  uint64 default_role_id = 15;
+  repeated IdentityProviderRoleMapping role_mappings = 16;
+  bool allow_email_linking = 17;
+  repeated string allowed_email_domains = 18;
+  repeated IdentityProviderRequiredClaim required_claims = 19;
+  bool sync_email = 20;
+  bool sync_full_name = 21;
+  bool sync_role = 22;
+  string department_claim_key = 23;
+}
+
+message IdentityProviderRoleMapping {
+  string claim_value = 1;
+  uint64 role_id = 2;
+}
+
+message IdentityProviderRequiredClaim {
+  string claim_key = 1;
+  repeated string allowed_values = 2;
+}
+
+message ExternalIdentity {
+  uint64 id = 1;
+  uint64 identity_provider_id = 2;
+  uint64 user_id = 3;
+  string external_subject = 4;
+  string external_email = 5;
+  string external_name = 6;
+  google.protobuf.Timestamp last_login_at = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+  string provider_key = 10;
+  string provider_name = 11;
+  string user_email = 12;
+  string user_full_name = 13;
+  EntityStatus user_status = 14;
+}
+
+message ServiceAccount {
+  uint64 id = 1;
+  string client_id = 2;
+  string name = 3;
+  string description = 4;
+  uint64 role_id = 5;
+  EntityStatus status = 6;
+  google.protobuf.Timestamp last_used_at = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+  bool has_client_secret = 10;
+}
+
+message Role {
+  uint64 id = 1;
+  string name = 2;
+  string description = 3;
+  EntityStatus status = 4;
+  bool delegated_assignable = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message Permission {
+  uint64 id = 1;
+  string permission = 2;
+  string description = 3;
+  EntityStatus status = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message RolePermission {
+  uint64 id = 1;
+  uint64 role_id = 2;
+  uint64 permission_id = 3;
+  uint64 granted_by = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message ListUsersRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  uint64 role_id = 3;
+  EntityStatus status = 4;
+  bool delegated_assignable_only = 5;
+  uint64 condominium_id = 6;
+}
+
+message GetUserRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message ListUsersResponse {
+  repeated User items = 1;
+  PaginationMeta meta = 2;
+}
+
+message CreateUserRequest {
+  vms.common.v1.RequestContext context = 1;
+  string username = 2;
+  string email = 3;
+  string password = 4;
+  string full_name = 5;
+  uint64 role_id = 6;
+  string department = 7;
+  string phone = 8;
+  string avatar_url = 9;
+  EntityStatus status = 10;
+  bool force_password_change = 11;
+  uint64 condominium_id = 12;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+  optional string username = 3;
+  optional string email = 4;
+  optional string password = 5;
+  optional string full_name = 6;
+  optional uint64 role_id = 7;
+  optional string department = 8;
+  optional string phone = 9;
+  optional string avatar_url = 10;
+  optional EntityStatus status = 11;
+  optional bool force_password_change = 12;
+  optional uint64 condominium_id = 13;
+}
+
+message UpdateUserResponse {
+  User user = 1;
+}
+
+message DeleteUserRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+}
+
+message DeleteUserResponse {
+  bool deleted = 1;
+}
+
+message ListServiceAccountsRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  uint64 role_id = 3;
+  EntityStatus status = 4;
+  bool delegated_assignable_only = 5;
+}
+
+message ListServiceAccountsResponse {
+  repeated ServiceAccount items = 1;
+  PaginationMeta meta = 2;
+}
+
+message GetServiceAccountRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 service_account_id = 2;
+}
+
+message GetServiceAccountResponse {
+  ServiceAccount service_account = 1;
+}
+
+message CreateServiceAccountRequest {
+  vms.common.v1.RequestContext context = 1;
+  string client_id = 2;
+  string client_secret = 3;
+  string name = 4;
+  string description = 5;
+  uint64 role_id = 6;
+  EntityStatus status = 7;
+}
+
+message CreateServiceAccountResponse {
+  ServiceAccount service_account = 1;
+}
+
+message UpdateServiceAccountRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 service_account_id = 2;
+  optional string client_secret = 3;
+  optional string name = 4;
+  optional string description = 5;
+  optional uint64 role_id = 6;
+  optional EntityStatus status = 7;
+}
+
+message UpdateServiceAccountResponse {
+  ServiceAccount service_account = 1;
+}
+
+message DeleteServiceAccountRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 service_account_id = 2;
+}
+
+message DeleteServiceAccountResponse {
+  bool deleted = 1;
+}
+
+message RotateServiceAccountSecretRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 service_account_id = 2;
+  string client_secret = 3;
+}
+
+message RotateServiceAccountSecretResponse {
+  ServiceAccount service_account = 1;
+}
+
+message GetIdentityProviderByProviderKeyRequest {
+  vms.common.v1.RequestContext context = 1;
+  string provider_key = 2;
+}
+
+message GetIdentityProviderResponse {
+  IdentityProvider identity_provider = 1;
+}
+
+message ListIdentityProvidersRequest {
+  vms.common.v1.RequestContext context = 1;
+  EntityStatus status = 2;
+}
+
+message ListIdentityProvidersResponse {
+  repeated IdentityProvider items = 1;
+}
+
+message UpsertIdentityProviderRequest {
+  vms.common.v1.RequestContext context = 1;
+  string provider_key = 2;
+  string name = 3;
+  string provider_type = 4;
+  string issuer_url = 5;
+  string client_id = 6;
+  optional string client_secret = 7;
+  string redirect_url = 8;
+  repeated string scopes = 9;
+  EntityStatus status = 10;
+  string role_claim_key = 11;
+  uint64 default_role_id = 12;
+  repeated IdentityProviderRoleMapping role_mappings = 13;
+  bool apply_role_mapping_config = 14;
+  bool allow_email_linking = 15;
+  bool apply_email_linking_policy = 16;
+  repeated string allowed_email_domains = 17;
+  bool apply_allowed_email_domain_policy = 18;
+  repeated IdentityProviderRequiredClaim required_claims = 19;
+  bool apply_required_claims_policy = 20;
+  bool sync_email = 21;
+  bool sync_full_name = 22;
+  bool sync_role = 23;
+  string department_claim_key = 24;
+  bool apply_profile_sync_policy = 25;
+}
+
+message UpsertIdentityProviderResponse {
+  IdentityProvider identity_provider = 1;
+}
+
+message ListExternalIdentitiesRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  uint64 identity_provider_id = 3;
+  bool delegated_assignable_only = 4;
+}
+
+message ListExternalIdentitiesResponse {
+  repeated ExternalIdentity items = 1;
+  PaginationMeta meta = 2;
+}
+
+message GetExternalIdentityRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 external_identity_id = 2;
+}
+
+message GetExternalIdentityByProviderSubjectRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 identity_provider_id = 2;
+  string external_subject = 3;
+}
+
+message GetExternalIdentityByProviderUserRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 identity_provider_id = 2;
+  uint64 user_id = 3;
+}
+
+message GetExternalIdentityResponse {
+  ExternalIdentity external_identity = 1;
+}
+
+message RebindExternalIdentityRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 external_identity_id = 2;
+  uint64 user_id = 3;
+}
+
+message RebindExternalIdentityResponse {
+  ExternalIdentity external_identity = 1;
+}
+
+message DeleteExternalIdentityRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 external_identity_id = 2;
+}
+
+message DeleteExternalIdentityResponse {
+  bool deleted = 1;
+}
+
+message UpsertExternalIdentityRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 identity_provider_id = 2;
+  uint64 user_id = 3;
+  string external_subject = 4;
+  string external_email = 5;
+  string external_name = 6;
+  google.protobuf.Timestamp last_login_at = 7;
+}
+
+message UpsertExternalIdentityResponse {
+  ExternalIdentity external_identity = 1;
+}
+
+message ListRolesRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  EntityStatus status = 3;
+  bool delegated_assignable_only = 4;
+}
+
+message GetRoleRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_id = 2;
+}
+
+message GetRoleResponse {
+  Role role = 1;
+}
+
+message ListRolesResponse {
+  repeated Role items = 1;
+  PaginationMeta meta = 2;
+}
+
+message CreateRoleRequest {
+  vms.common.v1.RequestContext context = 1;
+  string name = 2;
+  string description = 3;
+  EntityStatus status = 4;
+  bool delegated_assignable = 5;
+}
+
+message CreateRoleResponse {
+  Role role = 1;
+}
+
+message UpdateRoleRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_id = 2;
+  optional string name = 3;
+  optional string description = 4;
+  optional EntityStatus status = 5;
+  optional bool delegated_assignable = 6;
+}
+
+message UpdateRoleResponse {
+  Role role = 1;
+}
+
+message DeleteRoleRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_id = 2;
+}
+
+message DeleteRoleResponse {
+  bool deleted = 1;
+}
+
+message ListPermissionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  EntityStatus status = 3;
+}
+
+message GetPermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 permission_id = 2;
+}
+
+message GetPermissionResponse {
+  Permission permission = 1;
+}
+
+message ListPermissionsResponse {
+  repeated Permission items = 1;
+  PaginationMeta meta = 2;
+}
+
+message CreatePermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  string permission = 2;
+  string description = 3;
+  EntityStatus status = 4;
+}
+
+message CreatePermissionResponse {
+  Permission permission = 1;
+}
+
+message UpdatePermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 permission_id = 2;
+  optional string permission = 3;
+  optional string description = 4;
+  optional EntityStatus status = 5;
+}
+
+message UpdatePermissionResponse {
+  Permission permission = 1;
+}
+
+message DeletePermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 permission_id = 2;
+}
+
+message DeletePermissionResponse {
+  bool deleted = 1;
+}
+
+message ListRolePermissionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  uint64 role_id = 3;
+  uint64 permission_id = 4;
+}
+
+message GetRolePermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_permission_id = 2;
+}
+
+message GetRolePermissionResponse {
+  RolePermission role_permission = 1;
+}
+
+message ListRolePermissionsResponse {
+  repeated RolePermission items = 1;
+  PaginationMeta meta = 2;
+}
+
+message CreateRolePermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_id = 2;
+  uint64 permission_id = 3;
+  uint64 granted_by = 4;
+}
+
+message CreateRolePermissionResponse {
+  RolePermission role_permission = 1;
+}
+
+message UpdateRolePermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_permission_id = 2;
+  optional uint64 role_id = 3;
+  optional uint64 permission_id = 4;
+  optional uint64 granted_by = 5;
+}
+
+message UpdateRolePermissionResponse {
+  RolePermission role_permission = 1;
+}
+
+message DeleteRolePermissionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_permission_id = 2;
+}
+
+message DeleteRolePermissionResponse {
+  bool deleted = 1;
+}

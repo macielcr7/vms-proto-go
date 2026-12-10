@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package vms.common.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/common;common";
+
+message RequestContext {
+  string correlation_id = 1;
+  string request_id = 2;
+  string idempotency_key = 3;
+  string source_service = 4;
+  uint64 user_id = 5;
+  uint64 role_id = 6;
+  uint64 condominium_id = 7;
+}
+
+enum StreamType {
+  STREAM_TYPE_UNSPECIFIED = 0;
+  STREAM_TYPE_MAIN = 1;
+  STREAM_TYPE_SUB = 2;
+}
+
+enum RecordingType {
+  RECORDING_TYPE_UNSPECIFIED = 0;
+  RECORDING_TYPE_MANUAL = 1;
+  RECORDING_TYPE_MOTION = 2;
+  RECORDING_TYPE_SCHEDULED = 3;
+}
+
+enum RecordingStatus {
+  RECORDING_STATUS_UNSPECIFIED = 0;
+  RECORDING_STATUS_PENDING = 1;
+  RECORDING_STATUS_PROCESSING = 2;
+  RECORDING_STATUS_COMPLETED = 3;
+  RECORDING_STATUS_FAILED = 4;
+}
+
+enum ReplayStatus {
+  REPLAY_STATUS_UNSPECIFIED = 0;
+  REPLAY_STATUS_PENDING = 1;
+  REPLAY_STATUS_DOWNLOADING = 2;
+  REPLAY_STATUS_COMPLETED = 3;
+  REPLAY_STATUS_FAILED = 4;
+}
+
+enum ConversionStatus {
+  CONVERSION_STATUS_UNSPECIFIED = 0;
+  CONVERSION_STATUS_PENDING = 1;
+  CONVERSION_STATUS_QUEUED = 2;
+  CONVERSION_STATUS_CONVERTING = 3;
+  CONVERSION_STATUS_COMPLETED = 4;
+  CONVERSION_STATUS_FAILED = 5;
+  CONVERSION_STATUS_SKIPPED = 6;
+}
+
+enum DvrStatus {
+  DVR_STATUS_UNSPECIFIED = 0;
+  DVR_STATUS_ACTIVE = 1;
+  DVR_STATUS_INACTIVE = 2;
+  DVR_STATUS_ERROR = 3;
+  DVR_STATUS_OFFLINE = 4;
+}
+
+enum CameraStatus {
+  CAMERA_STATUS_UNSPECIFIED = 0;
+  CAMERA_STATUS_ACTIVE = 1;
+  CAMERA_STATUS_INACTIVE = 2;
+  CAMERA_STATUS_ERROR = 3;
+  CAMERA_STATUS_OFFLINE = 4;
+}
+
+message TimeRange {
+  google.protobuf.Timestamp start_time = 1;
+  google.protobuf.Timestamp end_time = 2;
+}
+
+message DvrEndpoint {
+  string ip_address = 1;
+  uint32 port = 2;
+}
+
+message FileLocation {
+  string file_name = 1;
+  string file_path = 2;
+}
+
+message CameraRef {
+  uint64 camera_id = 1;
+  uint64 dvr_id = 2;
+}

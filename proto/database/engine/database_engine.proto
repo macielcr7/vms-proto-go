@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package vms.database.v1.engine;
+
+import "database/core/database_core.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/engine;engine";
+
+// Fornece métodos RPC para gerenciar DVRs e câmeras no banco de dados VMS.
+service VmsDatabaseEngineService {
+  // Recupera una lista de DVRs ativos
+  rpc ListActiveDvrs(vms.database.v1.core.ListActiveDvrsRequest) returns (vms.database.v1.core.ListActiveDvrsResponse);
+  // Recupera detalhes de um DVR específico
+  rpc GetDvr(vms.database.v1.core.GetDvrRequest) returns (vms.database.v1.core.GetDvrResponse);
+  // Recupera detalhes de uma câmera específica
+  rpc GetCamera(vms.database.v1.core.GetCameraRequest) returns (vms.database.v1.core.GetCameraResponse);
+  // Lista câmeras associadas a um DVR específico
+  rpc ListCamerasByDvr(vms.database.v1.core.ListCamerasByDvrRequest) returns (vms.database.v1.core.ListCamerasByDvrResponse);
+}

@@ -1,0 +1,547 @@
+syntax = "proto3";
+
+package vms.database.v1.system;
+
+import "common/common.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/system;system";
+
+// Serviços para leitura de configs do sistema (system_config).
+service VmsDatabaseSystemService {
+  // Retorna o valor de uma key do system_config (MVP).
+  // Observação: o server pode aplicar allowlist para evitar exposição de configs sensíveis.
+  rpc GetSystemConfigValue(GetSystemConfigValueRequest) returns (GetSystemConfigValueResponse);
+  // Atualiza uma key allowlisted do system_config.
+  rpc SetSystemConfigValue(SetSystemConfigValueRequest) returns (SetSystemConfigValueResponse);
+  // Cria ou atualiza (dedup) um alerta operacional aberto.
+  rpc UpsertSystemAlert(UpsertSystemAlertRequest) returns (UpsertSystemAlertResponse);
+  // Lista alertas operacionais.
+  rpc ListSystemAlerts(ListSystemAlertsRequest) returns (ListSystemAlertsResponse);
+  // Conta alertas operacionais sem carregar a lista.
+  rpc CountSystemAlerts(CountSystemAlertsRequest) returns (CountSystemAlertsResponse);
+  // Marca um alerta como acknowledged.
+  rpc AcknowledgeSystemAlert(AcknowledgeSystemAlertRequest) returns (AcknowledgeSystemAlertResponse);
+  // Marca um alerta como resolved.
+  rpc ResolveSystemAlert(ResolveSystemAlertRequest) returns (ResolveSystemAlertResponse);
+  // Persiste a ingestao de um evento externo relacionado a um alerta operacional.
+  rpc RecordSystemExternalEvent(RecordSystemExternalEventRequest) returns (RecordSystemExternalEventResponse);
+  // Lista eventos operacionais persistidos.
+  rpc ListSystemEvents(ListSystemEventsRequest) returns (ListSystemEventsResponse);
+  // Lista o historico de acknowledgements de um evento operacional.
+  rpc ListSystemEventAcknowledgements(ListSystemEventAcknowledgementsRequest) returns (ListSystemEventAcknowledgementsResponse);
+  // Marca um evento operacional como acknowledged.
+  rpc AcknowledgeSystemEvent(AcknowledgeSystemEventRequest) returns (AcknowledgeSystemEventResponse);
+  // Marca um evento operacional como resolved.
+  rpc ResolveSystemEvent(ResolveSystemEventRequest) returns (ResolveSystemEventResponse);
+  // Lista a timeline de health persistida por dispositivo.
+  rpc ListSystemDeviceHealthEvents(ListSystemDeviceHealthEventsRequest) returns (ListSystemDeviceHealthEventsResponse);
+  // Retorna os ultimos snapshots tecnicos persistidos para um conjunto de recursos.
+  rpc GetSystemDeviceHealthSnapshots(GetSystemDeviceHealthSnapshotsRequest) returns (GetSystemDeviceHealthSnapshotsResponse);
+  // Atualiza os ultimos snapshots tecnicos conhecidos por dispositivo.
+  rpc UpsertSystemDeviceHealthSnapshots(UpsertSystemDeviceHealthSnapshotsRequest) returns (UpsertSystemDeviceHealthSnapshotsResponse);
+  // Lista endpoints de webhook gerenciados pelo produto.
+  rpc ListSystemWebhookEndpoints(ListSystemWebhookEndpointsRequest) returns (ListSystemWebhookEndpointsResponse);
+  // Cria um endpoint de webhook gerenciado.
+  rpc CreateSystemWebhookEndpoint(CreateSystemWebhookEndpointRequest) returns (CreateSystemWebhookEndpointResponse);
+  // Atualiza um endpoint de webhook gerenciado.
+  rpc UpdateSystemWebhookEndpoint(UpdateSystemWebhookEndpointRequest) returns (UpdateSystemWebhookEndpointResponse);
+  // Remove um endpoint de webhook gerenciado.
+  rpc DeleteSystemWebhookEndpoint(DeleteSystemWebhookEndpointRequest) returns (DeleteSystemWebhookEndpointResponse);
+  // Lista o histórico de entregas de webhooks.
+  rpc ListSystemWebhookDeliveries(ListSystemWebhookDeliveriesRequest) returns (ListSystemWebhookDeliveriesResponse);
+  // Dispara um teste manual para um endpoint gerenciado.
+  rpc TestSystemWebhookEndpoint(TestSystemWebhookEndpointRequest) returns (TestSystemWebhookEndpointResponse);
+  // Reenvia manualmente uma entrega gerenciada com falha.
+  rpc RetrySystemWebhookDelivery(RetrySystemWebhookDeliveryRequest) returns (RetrySystemWebhookDeliveryResponse);
+}
+
+message GetSystemConfigValueRequest {
+  vms.common.v1.RequestContext context = 1;
+  string key = 2;
+}
+
+message GetSystemConfigValueResponse {
+  string key = 1;
+  string value = 2;
+}
+
+message SetSystemConfigValueRequest {
+  vms.common.v1.RequestContext context = 1;
+  string key = 2;
+  string value = 3;
+}
+
+message SetSystemConfigValueResponse {
+  string key = 1;
+  string value = 2;
+}
+
+enum SystemAlertSeverity {
+  SYSTEM_ALERT_SEVERITY_UNSPECIFIED = 0;
+  SYSTEM_ALERT_SEVERITY_LOW = 1;
+  SYSTEM_ALERT_SEVERITY_MEDIUM = 2;
+  SYSTEM_ALERT_SEVERITY_HIGH = 3;
+  SYSTEM_ALERT_SEVERITY_CRITICAL = 4;
+}
+
+message SystemAlert {
+  uint64 id = 1;
+  string alert_type = 2;
+  SystemAlertSeverity severity = 3;
+  string title = 4;
+  string message = 5;
+  string source = 6;
+  optional string resource_type = 7;
+  optional uint64 resource_id = 8;
+  bool acknowledged = 9;
+  optional uint64 acknowledged_by = 10;
+  google.protobuf.Timestamp acknowledged_at = 11;
+  bool resolved = 12;
+  google.protobuf.Timestamp resolved_at = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message UpsertSystemAlertRequest {
+  vms.common.v1.RequestContext context = 1;
+  string alert_type = 2;
+  SystemAlertSeverity severity = 3;
+  string title = 4;
+  string message = 5;
+  string source = 6;
+  optional string resource_type = 7;
+  optional uint64 resource_id = 8;
+}
+
+message UpsertSystemAlertResponse {
+  SystemAlert alert = 1;
+  bool deduplicated = 2;
+}
+
+message ListSystemAlertsRequest {
+  vms.common.v1.RequestContext context = 1;
+  optional bool resolved = 2;
+  optional bool acknowledged = 3;
+  optional string resource_type = 4;
+  optional uint64 resource_id = 5;
+  uint32 limit = 6;
+  uint32 offset = 7;
+  optional SystemAlertSeverity severity = 8;
+  optional string source = 9;
+  optional string alert_type = 10;
+}
+
+message ListSystemAlertsResponse {
+  repeated SystemAlert items = 1;
+}
+
+message CountSystemAlertsRequest {
+  vms.common.v1.RequestContext context = 1;
+  optional bool resolved = 2;
+  optional bool acknowledged = 3;
+  optional string resource_type = 4;
+  optional uint64 resource_id = 5;
+  optional SystemAlertSeverity severity = 6;
+  optional string source = 7;
+  optional string alert_type = 8;
+}
+
+message CountSystemAlertsResponse {
+  uint64 total = 1;
+}
+
+message AcknowledgeSystemAlertRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 alert_id = 2;
+  optional uint64 acknowledged_by = 3;
+}
+
+message AcknowledgeSystemAlertResponse {
+  SystemAlert alert = 1;
+  bool updated = 2;
+}
+
+message ResolveSystemAlertRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 alert_id = 2;
+}
+
+message ResolveSystemAlertResponse {
+  SystemAlert alert = 1;
+  bool updated = 2;
+}
+
+message SystemExternalEvent {
+  uint64 id = 1;
+  uint64 alert_id = 2;
+  string event_type = 3;
+  SystemAlertSeverity severity = 4;
+  string title = 5;
+  string message = 6;
+  string source = 7;
+  optional string resource_type = 8;
+  optional uint64 resource_id = 9;
+  bool deduplicated = 10;
+  optional string correlation_id = 11;
+  optional string request_id = 12;
+  optional string idempotency_key = 13;
+  optional string source_service = 14;
+  string raw_payload_json = 15;
+  google.protobuf.Timestamp created_at = 16;
+}
+
+message RecordSystemExternalEventRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 alert_id = 2;
+  string event_type = 3;
+  SystemAlertSeverity severity = 4;
+  string title = 5;
+  string message = 6;
+  string source = 7;
+  optional string resource_type = 8;
+  optional uint64 resource_id = 9;
+  bool deduplicated = 10;
+  string raw_payload_json = 11;
+}
+
+message RecordSystemExternalEventResponse {
+  SystemExternalEvent event = 1;
+}
+
+enum SystemEventState {
+  SYSTEM_EVENT_STATE_UNSPECIFIED = 0;
+  SYSTEM_EVENT_STATE_NEW = 1;
+  SYSTEM_EVENT_STATE_ACKNOWLEDGED = 2;
+  SYSTEM_EVENT_STATE_RESOLVED = 3;
+}
+
+message SystemEvent {
+  uint64 id = 1;
+  uint64 alert_id = 2;
+  string event_type = 3;
+  SystemAlertSeverity severity = 4;
+  string title = 5;
+  string message = 6;
+  string source = 7;
+  optional string resource_type = 8;
+  optional uint64 resource_id = 9;
+  SystemEventState state = 10;
+  optional uint64 acknowledged_by = 11;
+  google.protobuf.Timestamp acknowledged_at = 12;
+  google.protobuf.Timestamp resolved_at = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message ListSystemEventsRequest {
+  vms.common.v1.RequestContext context = 1;
+  optional SystemEventState state = 2;
+  optional bool resolved = 3;
+  optional bool acknowledged = 4;
+  optional SystemAlertSeverity severity = 5;
+  optional string source = 6;
+  optional string event_type = 7;
+  optional string resource_type = 8;
+  optional uint64 resource_id = 9;
+  uint32 limit = 10;
+  uint32 offset = 11;
+}
+
+message ListSystemEventsResponse {
+  repeated SystemEvent items = 1;
+}
+
+message SystemEventAcknowledgement {
+  uint64 id = 1;
+  uint64 event_id = 2;
+  uint64 alert_id = 3;
+  optional uint64 acknowledged_by = 4;
+  optional string acknowledged_username = 5;
+  optional string acknowledged_full_name = 6;
+  google.protobuf.Timestamp acknowledged_at = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+message ListSystemEventAcknowledgementsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 event_id = 2;
+}
+
+message ListSystemEventAcknowledgementsResponse {
+  repeated SystemEventAcknowledgement items = 1;
+}
+
+message AcknowledgeSystemEventRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 event_id = 2;
+  optional uint64 acknowledged_by = 3;
+}
+
+message AcknowledgeSystemEventResponse {
+  SystemEvent event = 1;
+  bool updated = 2;
+}
+
+message ResolveSystemEventRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 event_id = 2;
+}
+
+message ResolveSystemEventResponse {
+  SystemEvent event = 1;
+  bool updated = 2;
+}
+
+message SystemDeviceHealthEvent {
+  uint64 id = 1;
+  uint64 alert_id = 2;
+  string alert_type = 3;
+  string event_type = 4;
+  string state = 5;
+  SystemAlertSeverity severity = 6;
+  string title = 7;
+  string message = 8;
+  string source = 9;
+  string resource_type = 10;
+  uint64 resource_id = 11;
+  optional uint64 acknowledged_by = 12;
+  bool alert_acknowledged = 13;
+  bool alert_resolved = 14;
+  google.protobuf.Timestamp occurred_at = 15;
+}
+
+message ListSystemDeviceHealthEventsRequest {
+  vms.common.v1.RequestContext context = 1;
+  string resource_type = 2;
+  uint64 resource_id = 3;
+  optional SystemAlertSeverity severity = 4;
+  optional string state = 5;
+  google.protobuf.Timestamp start_at = 6;
+  google.protobuf.Timestamp end_at = 7;
+  uint32 limit = 8;
+  uint32 offset = 9;
+  optional string event_type = 10;
+}
+
+message ListSystemDeviceHealthEventsResponse {
+  repeated SystemDeviceHealthEvent items = 1;
+}
+
+message SystemDeviceHealthSnapshot {
+  uint64 id = 1;
+  string resource_type = 2;
+  uint64 resource_id = 3;
+  string name = 4;
+  string status = 5;
+  string source = 6;
+  optional string manufacturer = 7;
+  optional string model = 8;
+  optional string serial_number = 9;
+  optional string firmware_version = 10;
+  optional uint64 dvr_id = 11;
+  optional uint32 channel = 12;
+  optional bool recording_enabled = 13;
+  optional bool streaming_enabled = 14;
+  optional bool continuous_stream_enabled = 15;
+  google.protobuf.Timestamp captured_at = 16;
+}
+
+message SystemDeviceHealthSnapshotInput {
+  string resource_type = 1;
+  uint64 resource_id = 2;
+  string name = 3;
+  string status = 4;
+  string source = 5;
+  optional string manufacturer = 6;
+  optional string model = 7;
+  optional string serial_number = 8;
+  optional string firmware_version = 9;
+  optional uint64 dvr_id = 10;
+  optional uint32 channel = 11;
+  optional bool recording_enabled = 12;
+  optional bool streaming_enabled = 13;
+  optional bool continuous_stream_enabled = 14;
+}
+
+message SystemDeviceHealthSnapshotRef {
+  string resource_type = 1;
+  uint64 resource_id = 2;
+}
+
+message GetSystemDeviceHealthSnapshotsRequest {
+  vms.common.v1.RequestContext context = 1;
+  repeated SystemDeviceHealthSnapshotRef refs = 2;
+}
+
+message GetSystemDeviceHealthSnapshotsResponse {
+  repeated SystemDeviceHealthSnapshot items = 1;
+}
+
+message UpsertSystemDeviceHealthSnapshotsRequest {
+  vms.common.v1.RequestContext context = 1;
+  repeated SystemDeviceHealthSnapshotInput items = 2;
+}
+
+message UpsertSystemDeviceHealthSnapshotsResponse {
+  repeated SystemDeviceHealthSnapshot items = 1;
+}
+
+enum SystemWebhookEndpointStatus {
+  SYSTEM_WEBHOOK_ENDPOINT_STATUS_UNSPECIFIED = 0;
+  SYSTEM_WEBHOOK_ENDPOINT_STATUS_ACTIVE = 1;
+  SYSTEM_WEBHOOK_ENDPOINT_STATUS_INACTIVE = 2;
+}
+
+enum SystemWebhookDeliveryScope {
+  SYSTEM_WEBHOOK_DELIVERY_SCOPE_UNSPECIFIED = 0;
+  SYSTEM_WEBHOOK_DELIVERY_SCOPE_MANAGED = 1;
+  SYSTEM_WEBHOOK_DELIVERY_SCOPE_ENVIRONMENT = 2;
+}
+
+enum SystemWebhookDeliveryStatus {
+  SYSTEM_WEBHOOK_DELIVERY_STATUS_UNSPECIFIED = 0;
+  SYSTEM_WEBHOOK_DELIVERY_STATUS_SUCCESS = 1;
+  SYSTEM_WEBHOOK_DELIVERY_STATUS_FAILED = 2;
+}
+
+enum SystemWebhookTestMode {
+  SYSTEM_WEBHOOK_TEST_MODE_UNSPECIFIED = 0;
+  SYSTEM_WEBHOOK_TEST_MODE_MANUAL = 1;
+  SYSTEM_WEBHOOK_TEST_MODE_ALERT_OPENED = 2;
+}
+
+message SystemWebhookEndpoint {
+  uint64 id = 1;
+  string name = 2;
+  optional string description = 3;
+  string url = 4;
+  SystemWebhookEndpointStatus status = 5;
+  SystemAlertSeverity min_severity = 6;
+  uint32 timeout_seconds = 7;
+  bool has_bearer_token = 8;
+  bool has_secret = 9;
+  optional SystemWebhookDeliveryStatus last_delivery_status = 10;
+  google.protobuf.Timestamp last_delivery_attempted_at = 11;
+  optional string last_error_message = 12;
+  uint32 success_count_24h = 13;
+  uint32 failed_count_24h = 14;
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp updated_at = 16;
+  uint32 retry_max_attempts = 17;
+  uint32 retry_backoff_seconds = 18;
+}
+
+message ListSystemWebhookEndpointsRequest {
+  vms.common.v1.RequestContext context = 1;
+  optional SystemWebhookEndpointStatus status = 2;
+}
+
+message ListSystemWebhookEndpointsResponse {
+  repeated SystemWebhookEndpoint items = 1;
+}
+
+message CreateSystemWebhookEndpointRequest {
+  vms.common.v1.RequestContext context = 1;
+  string name = 2;
+  optional string description = 3;
+  string url = 4;
+  SystemWebhookEndpointStatus status = 5;
+  SystemAlertSeverity min_severity = 6;
+  uint32 timeout_seconds = 7;
+  optional string bearer_token = 8;
+  optional string secret = 9;
+  uint32 retry_max_attempts = 10;
+  uint32 retry_backoff_seconds = 11;
+}
+
+message CreateSystemWebhookEndpointResponse {
+  SystemWebhookEndpoint endpoint = 1;
+}
+
+message UpdateSystemWebhookEndpointRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 endpoint_id = 2;
+  string name = 3;
+  optional string description = 4;
+  string url = 5;
+  SystemWebhookEndpointStatus status = 6;
+  SystemAlertSeverity min_severity = 7;
+  uint32 timeout_seconds = 8;
+  optional string bearer_token = 9;
+  bool clear_bearer_token = 10;
+  optional string secret = 11;
+  bool clear_secret = 12;
+  uint32 retry_max_attempts = 13;
+  uint32 retry_backoff_seconds = 14;
+}
+
+message UpdateSystemWebhookEndpointResponse {
+  SystemWebhookEndpoint endpoint = 1;
+}
+
+message DeleteSystemWebhookEndpointRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 endpoint_id = 2;
+}
+
+message DeleteSystemWebhookEndpointResponse {
+  bool deleted = 1;
+}
+
+message SystemWebhookDelivery {
+  uint64 id = 1;
+  optional uint64 endpoint_id = 2;
+  string endpoint_name = 3;
+  string endpoint_url = 4;
+  SystemWebhookDeliveryScope endpoint_scope = 5;
+  uint64 alert_id = 6;
+  string webhook_event = 7;
+  SystemWebhookDeliveryStatus status = 8;
+  optional uint32 http_status = 9;
+  uint32 duration_ms = 10;
+  optional string error_message = 11;
+  google.protobuf.Timestamp attempted_at = 12;
+  google.protobuf.Timestamp created_at = 13;
+  optional uint64 retry_of_delivery_id = 14;
+  uint32 attempt_number = 15;
+  uint32 max_attempts = 16;
+  uint32 retry_backoff_seconds = 17;
+  google.protobuf.Timestamp next_attempt_at = 18;
+}
+
+message ListSystemWebhookDeliveriesRequest {
+  vms.common.v1.RequestContext context = 1;
+  optional uint64 endpoint_id = 2;
+  optional SystemWebhookDeliveryStatus status = 3;
+  optional string webhook_event = 4;
+  uint32 limit = 5;
+  uint32 offset = 6;
+}
+
+message ListSystemWebhookDeliveriesResponse {
+  repeated SystemWebhookDelivery items = 1;
+}
+
+message TestSystemWebhookEndpointRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 endpoint_id = 2;
+  SystemWebhookTestMode mode = 3;
+  SystemAlertSeverity severity = 4;
+  string title = 5;
+  string message = 6;
+  string source = 7;
+}
+
+message TestSystemWebhookEndpointResponse {
+  SystemWebhookDelivery delivery = 1;
+}
+
+message RetrySystemWebhookDeliveryRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 delivery_id = 2;
+}
+
+message RetrySystemWebhookDeliveryResponse {
+  SystemWebhookDelivery delivery = 1;
+}

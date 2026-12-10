@@ -1,0 +1,224 @@
+syntax = "proto3";
+
+package vms.engine.v1;
+
+import "google/protobuf/timestamp.proto";
+import "common/common.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/engine;engine";
+
+// VmsEngineService define o serviço gRPC para gerenciar transmissões ao vivo,
+// gravações e downloads de replays no mecanismo VMS.
+service VmsEngineService {
+  // Garante que o engine consegue manter uma sessão autenticada com o DVR especificado.
+  rpc EnsureDvrSession(EnsureDvrSessionRequest) returns (EnsureDvrSessionResponse);
+  // Inicia uma transmissão ao vivo a partir de uma câmera DVR especificada.
+  rpc StartLive(StartLiveRequest) returns (StartLiveResponse);
+  // Starts or joins only while the referenced live session remains active.
+  rpc StartLiveForSession(StartLiveForSessionRequest) returns (StartLiveForSessionResponse);
+  // Encerra uma transmissão ao vivo em andamento para uma câmera especificada.
+  rpc StopLive(StopLiveRequest) returns (StopLiveResponse);
+  // Stops a live stream only while the engine transition is reserved and no active sessions exist.
+  rpc StopLiveIfIdle(StopLiveIfIdleRequest) returns (StopLiveIfIdleResponse);
+  // Descobre metadados do DVR e canais nomeados disponíveis para sincronização de catálogo.
+  rpc DiscoverDvrCatalog(DiscoverDvrCatalogRequest) returns (DiscoverDvrCatalogResponse);
+  // Inicia a gravação de uma transmissão ao vivo de uma câmera DVR especificada.
+  rpc StartRecord(StartRecordRequest) returns (StartRecordResponse);
+  // Encerra a gravação em andamento de uma transmissão ao vivo para uma câmera especificada.
+  rpc StopRecord(StopRecordRequest) returns (StopRecordResponse);
+  // Inicia o download de uma sessão de replay para uma câmera especificada.
+  rpc DownloadReplay(DownloadReplayRequest) returns (DownloadReplayResponse);
+  // Atualiza a configuração global de conversão automática de mídia recebida do gateway.
+  rpc UpdateMediaConversionConfig(UpdateMediaConversionConfigRequest) returns (UpdateMediaConversionConfigResponse);
+}
+
+message DvrRuntime {
+  uint64 dvr_id = 1;
+  string ip_address = 2;
+  uint32 port = 3;
+  string username = 4;
+  string password = 5;
+  string manufacturer = 6;
+  string model = 7;
+}
+
+message DesiredLiveCamera {
+  uint64 camera_id = 1;
+  uint32 channel = 2;
+  uint32 stream_type = 3;
+  bool continuous_stream_enabled = 4;
+  uint32 active_live_session_count = 5;
+}
+
+message DesiredLiveDvr {
+  DvrRuntime dvr = 1;
+  repeated DesiredLiveCamera cameras = 2;
+}
+
+message ListDesiredLiveDvrsResponse {
+  repeated DesiredLiveDvr dvrs = 1;
+}
+
+message EngineRoutingDrainConfigResponse {
+  repeated string draining_engine_ids = 1;
+  repeated string draining_pod_names = 2;
+}
+
+message UpdateMediaConversionConfigRequest {
+  vms.common.v1.RequestContext context = 1;
+  bool auto_conversion_enabled = 2;
+}
+
+message UpdateMediaConversionConfigResponse {
+  bool applied = 1;
+  string message = 2;
+}
+
+message StartLiveRequest {
+  vms.common.v1.RequestContext context = 1;
+  string dvr_ip = 2 [deprecated = true];
+  uint64 camera_id = 3;
+  uint32 channel = 4;
+  vms.common.v1.StreamType stream_type = 5;
+  DvrRuntime dvr = 6;
+}
+
+message EnsureDvrSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  DvrRuntime dvr = 2;
+}
+
+message EnsureDvrSessionResponse {
+  bool ok = 1;
+  string message = 2;
+  uint32 sdk_error = 3;
+  string error_detail = 4;
+  OwnershipConflict ownership_conflict = 5;
+}
+
+message StartLiveResponse {
+  bool accepted = 1;
+  string message = 2;
+  string stream_id = 3;
+  OwnershipConflict ownership_conflict = 4;
+}
+
+message StartLiveForSessionRequest {
+  StartLiveRequest start = 1;
+  uint64 session_id = 2;
+}
+
+message StartLiveForSessionResponse {
+  bool accepted = 1;
+  string message = 2;
+  string stream_id = 3;
+  OwnershipConflict ownership_conflict = 4;
+}
+
+message StopLiveRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 camera_id = 2;
+}
+
+message StopLiveResponse {
+  bool stopped = 1;
+  string message = 2;
+}
+
+message StopLiveIfIdleRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 camera_id = 2;
+}
+
+message StopLiveIfIdleResponse {
+  bool stopped = 1;
+  string message = 2;
+}
+
+message DiscoverDvrCatalogRequest {
+  vms.common.v1.RequestContext context = 1;
+  DvrRuntime dvr = 2;
+}
+
+message DiscoverDvrCatalogResponse {
+  bool ok = 1;
+  string message = 2;
+  DvrCatalogSnapshot snapshot = 3;
+  OwnershipConflict ownership_conflict = 4;
+}
+
+message DvrCatalogSnapshot {
+  uint32 reported_channels = 1;
+  uint32 named_channels = 2;
+  string machine_name = 3;
+  string device_type_sdk = 4;
+  string device_type_sdk_ex = 5;
+  string software_version = 6;
+  string serial_number = 7;
+  string vendor = 8;
+  repeated DiscoveredCamera cameras = 9;
+}
+
+message DiscoveredCamera {
+  uint32 channel = 1;
+  string name = 2;
+  bool read_ok = 3;
+  uint32 sdk_error = 4;
+}
+
+message StartRecordRequest {
+  vms.common.v1.RequestContext context = 1;
+  string dvr_ip = 2 [deprecated = true];
+  uint64 camera_id = 3;
+  uint32 channel = 4;
+  vms.common.v1.StreamType stream_type = 5;
+  uint32 duration_seconds = 6;
+  string file_path = 7;
+  DvrRuntime dvr = 8;
+  uint64 recording_id = 9;
+}
+
+message StartRecordResponse {
+  bool accepted = 1;
+  string message = 2;
+  uint64 recording_id = 3;
+  OwnershipConflict ownership_conflict = 4;
+}
+
+message StopRecordRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 recording_id = 2;
+}
+
+message StopRecordResponse {
+  bool stopped = 1;
+  string message = 2;
+  uint64 recording_id = 3;
+}
+
+message DownloadReplayRequest {
+  vms.common.v1.RequestContext context = 1;
+  string dvr_ip = 2 [deprecated = true];
+  uint64 camera_id = 3;
+  uint32 channel = 4;
+  vms.common.v1.StreamType stream_type = 5;
+  google.protobuf.Timestamp start_time = 6;
+  google.protobuf.Timestamp end_time = 7;
+  string file_path = 8;
+  DvrRuntime dvr = 9;
+  uint64 replay_session_id = 10;
+}
+
+message DownloadReplayResponse {
+  bool accepted = 1;
+  string message = 2;
+  uint64 replay_session_id = 3;
+  OwnershipConflict ownership_conflict = 4;
+}
+
+message OwnershipConflict {
+  uint64 dvr_id = 1;
+  string owner_engine_id = 2;
+  string owner_addr = 3;
+  uint64 fencing_token = 4;
+}

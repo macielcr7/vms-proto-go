@@ -1,0 +1,1112 @@
+syntax = "proto3";
+
+package vms.database.v1.media;
+
+import "google/protobuf/timestamp.proto";
+import "common/common.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/media;media";
+
+// VmsDatabaseMediaService provides RPC methods for managing media recordings and replay sessions.
+service VmsDatabaseMediaService {
+  // CreateRecording creates a new recording entry in the database.
+  rpc CreateRecording(CreateRecordingRequest) returns (CreateRecordingResponse);
+  // ListRecordings returns recordings using admin-facing pagination and filters.
+  rpc ListRecordings(ListRecordingsRequest) returns (ListRecordingsResponse);
+  // GetRecording gets a recording entry by id.
+  rpc GetRecording(GetRecordingRequest) returns (GetRecordingResponse);
+  // UpdateRecording updates an existing recording entry in the database.
+  rpc UpdateRecording(UpdateRecordingRequest) returns (UpdateRecordingResponse);
+  // DeleteRecording deletes a recording entry by id.
+  rpc DeleteRecording(DeleteRecordingRequest) returns (DeleteRecordingResponse);
+  // CreateReplaySession creates a new replay session entry in the database.
+  rpc CreateReplaySession(CreateReplaySessionRequest) returns (CreateReplaySessionResponse);
+  // ListReplaySessions returns replay sessions using admin-facing pagination and filters.
+  rpc ListReplaySessions(ListReplaySessionsRequest) returns (ListReplaySessionsResponse);
+  // GetReplaySession gets a replay session entry by id.
+  rpc GetReplaySession(GetReplaySessionRequest) returns (GetReplaySessionResponse);
+  // UpdateReplaySession updates an existing replay session entry in the database.
+  rpc UpdateReplaySession(UpdateReplaySessionRequest) returns (UpdateReplaySessionResponse);
+  // DeleteReplaySession deletes a replay session entry by id.
+  rpc DeleteReplaySession(DeleteReplaySessionRequest) returns (DeleteReplaySessionResponse);
+  // CreatePeriodRecording creates a delayed period recording request entry in the database.
+  rpc CreatePeriodRecording(CreatePeriodRecordingRequest) returns (CreatePeriodRecordingResponse);
+  // ListPeriodRecordings returns delayed period recording requests using admin-facing pagination and filters.
+  rpc ListPeriodRecordings(ListPeriodRecordingsRequest) returns (ListPeriodRecordingsResponse);
+  // GetPeriodRecording gets a delayed period recording request entry by id.
+  rpc GetPeriodRecording(GetPeriodRecordingRequest) returns (GetPeriodRecordingResponse);
+  // UpdatePeriodRecordingStatus updates the workflow status of a delayed period recording request.
+  rpc UpdatePeriodRecordingStatus(UpdatePeriodRecordingStatusRequest) returns (UpdatePeriodRecordingStatusResponse);
+  // CreateLiveStreamSession creates a new live session entry used by the gateway control plane.
+  rpc CreateLiveStreamSession(CreateLiveStreamSessionRequest) returns (CreateLiveStreamSessionResponse);
+  // ListLiveStreamSessions returns live sessions using lightweight pagination and filters for operational lookup.
+  rpc ListLiveStreamSessions(ListLiveStreamSessionsRequest) returns (ListLiveStreamSessionsResponse);
+  // GetLiveStreamSession gets a live stream session entry by id.
+  rpc GetLiveStreamSession(GetLiveStreamSessionRequest) returns (GetLiveStreamSessionResponse);
+  // RenewLiveStreamSession extends the TTL of a live session if it is still active.
+  rpc RenewLiveStreamSession(RenewLiveStreamSessionRequest) returns (RenewLiveStreamSessionResponse);
+  // UpdateLiveStreamSessionStreamState persists the requested/effective stream for an active live session.
+  rpc UpdateLiveStreamSessionStreamState(UpdateLiveStreamSessionStreamStateRequest) returns (UpdateLiveStreamSessionStreamStateResponse);
+  // DeleteLiveStreamSession deletes a live session entry by id.
+  rpc DeleteLiveStreamSession(DeleteLiveStreamSessionRequest) returns (DeleteLiveStreamSessionResponse);
+  // ExpireLiveStreamSession ends a viewer while retaining a durable cleanup marker.
+  rpc ExpireLiveStreamSession(ExpireLiveStreamSessionRequest) returns (ExpireLiveStreamSessionResponse);
+  // DeleteExpiredLiveStreamSession deletes a session only if it is still expired.
+  rpc DeleteExpiredLiveStreamSession(DeleteExpiredLiveStreamSessionRequest) returns (DeleteExpiredLiveStreamSessionResponse);
+  // DeferExpiredLiveStreamSession rotates a retained expired session to the back of the cleanup queue.
+  rpc DeferExpiredLiveStreamSession(DeferExpiredLiveStreamSessionRequest) returns (DeferExpiredLiveStreamSessionResponse);
+  // CheckLiveStreamSessionActive checks a session and camera against the database clock.
+  rpc CheckLiveStreamSessionActive(CheckLiveStreamSessionActiveRequest) returns (CheckLiveStreamSessionActiveResponse);
+  // CountActiveLiveStreamSessionsByCamera counts non-expired live sessions for a camera.
+  rpc CountActiveLiveStreamSessionsByCamera(CountActiveLiveStreamSessionsByCameraRequest) returns (CountActiveLiveStreamSessionsByCameraResponse);
+  // ListExpiredLiveStreamSessions returns expired live sessions eligible for cleanup.
+  rpc ListExpiredLiveStreamSessions(ListExpiredLiveStreamSessionsRequest) returns (ListExpiredLiveStreamSessionsResponse);
+  // ListLiveWallLayouts returns layouts visible to the requesting user.
+  rpc ListLiveWallLayouts(ListLiveWallLayoutsRequest) returns (ListLiveWallLayoutsResponse);
+  // CreateLiveWallLayout creates a saved live wall layout.
+  rpc CreateLiveWallLayout(CreateLiveWallLayoutRequest) returns (CreateLiveWallLayoutResponse);
+  // UpdateLiveWallLayout updates a saved live wall layout owned by the requesting user.
+  rpc UpdateLiveWallLayout(UpdateLiveWallLayoutRequest) returns (UpdateLiveWallLayoutResponse);
+  // DeleteLiveWallLayout deletes a saved live wall layout owned by the requesting user.
+  rpc DeleteLiveWallLayout(DeleteLiveWallLayoutRequest) returns (DeleteLiveWallLayoutResponse);
+  // ListCameraGroups returns camera groups visible to the requesting user.
+  rpc ListCameraGroups(ListCameraGroupsRequest) returns (ListCameraGroupsResponse);
+  // CreateCameraGroup creates a saved camera group.
+  rpc CreateCameraGroup(CreateCameraGroupRequest) returns (CreateCameraGroupResponse);
+  // UpdateCameraGroup updates a saved camera group owned by the requesting user.
+  rpc UpdateCameraGroup(UpdateCameraGroupRequest) returns (UpdateCameraGroupResponse);
+  // DeleteCameraGroup deletes a saved camera group owned by the requesting user.
+  rpc DeleteCameraGroup(DeleteCameraGroupRequest) returns (DeleteCameraGroupResponse);
+  // ListRecordingPolicies returns reusable persisted recording policies.
+  rpc ListRecordingPolicies(ListRecordingPoliciesRequest) returns (ListRecordingPoliciesResponse);
+  // ReplaceRecordingPolicies replaces the persisted policy set, preserving explicit ids when provided.
+  rpc ReplaceRecordingPolicies(ReplaceRecordingPoliciesRequest) returns (ReplaceRecordingPoliciesResponse);
+  // ListRecordingPolicyBindings returns explicit policy bindings for the requested scope ids.
+  rpc ListRecordingPolicyBindings(ListRecordingPolicyBindingsRequest) returns (ListRecordingPolicyBindingsResponse);
+  // UpsertRecordingPolicyBinding creates or updates an explicit policy binding for a scope.
+  rpc UpsertRecordingPolicyBinding(UpsertRecordingPolicyBindingRequest) returns (UpsertRecordingPolicyBindingResponse);
+  // DeleteRecordingPolicyBinding removes an explicit policy binding for a scope.
+  rpc DeleteRecordingPolicyBinding(DeleteRecordingPolicyBindingRequest) returns (DeleteRecordingPolicyBindingResponse);
+  // ListRecordingSchedules returns admin-facing recording schedules.
+  rpc ListRecordingSchedules(ListRecordingSchedulesRequest) returns (ListRecordingSchedulesResponse);
+  // CreateRecordingSchedule creates a weekly recording schedule.
+  rpc CreateRecordingSchedule(CreateRecordingScheduleRequest) returns (CreateRecordingScheduleResponse);
+  // UpdateRecordingSchedule updates a weekly recording schedule.
+  rpc UpdateRecordingSchedule(UpdateRecordingScheduleRequest) returns (UpdateRecordingScheduleResponse);
+  // DeleteRecordingSchedule deletes a weekly recording schedule.
+  rpc DeleteRecordingSchedule(DeleteRecordingScheduleRequest) returns (DeleteRecordingScheduleResponse);
+  // ListDueRecordingSchedules returns active/enabled schedules that are due or uninitialized.
+  rpc ListDueRecordingSchedules(ListDueRecordingSchedulesRequest) returns (ListDueRecordingSchedulesResponse);
+  // UpdateRecordingScheduleRun updates the last and next run timestamps of a schedule.
+  rpc UpdateRecordingScheduleRun(UpdateRecordingScheduleRunRequest) returns (UpdateRecordingScheduleRunResponse);
+  // CreateBulkOperationJob persists a bulk operation job with its initial item set.
+  rpc CreateBulkOperationJob(CreateBulkOperationJobRequest) returns (CreateBulkOperationJobResponse);
+  // GetBulkOperationJob returns a persisted bulk operation job with item details.
+  rpc GetBulkOperationJob(GetBulkOperationJobRequest) returns (GetBulkOperationJobResponse);
+  // ListBulkOperationJobs returns persisted bulk operation jobs using admin-facing pagination and filters.
+  rpc ListBulkOperationJobs(ListBulkOperationJobsRequest) returns (ListBulkOperationJobsResponse);
+  // UpdateBulkOperationJob updates aggregate job status and counters.
+  rpc UpdateBulkOperationJob(UpdateBulkOperationJobRequest) returns (UpdateBulkOperationJobResponse);
+  // UpdateBulkOperationJobItem updates the execution result of a single job item.
+  rpc UpdateBulkOperationJobItem(UpdateBulkOperationJobItemRequest) returns (UpdateBulkOperationJobItemResponse);
+  // CreateEvidenceArtifact persists a generated evidence artifact metadata record.
+  rpc CreateEvidenceArtifact(CreateEvidenceArtifactRequest) returns (CreateEvidenceArtifactResponse);
+  // GetEvidenceArtifact returns a single persisted evidence artifact by kind and id.
+  rpc GetEvidenceArtifact(GetEvidenceArtifactRequest) returns (GetEvidenceArtifactResponse);
+  // ListEvidenceArtifacts returns persisted evidence artifacts using admin-facing pagination and filters.
+  rpc ListEvidenceArtifacts(ListEvidenceArtifactsRequest) returns (ListEvidenceArtifactsResponse);
+  // ListPendingConversionRecordings returns recordings eligible for conversion reconciliation.
+  rpc ListPendingConversionRecordings(ListPendingConversionRecordingsRequest) returns (ListPendingConversionRecordingsResponse);
+  // ListPendingConversionReplaySessions returns replay sessions eligible for conversion reconciliation.
+  rpc ListPendingConversionReplaySessions(ListPendingConversionReplaySessionsRequest) returns (ListPendingConversionReplaySessionsResponse);
+  // ListExpiredRecordings returns expired recordings eligible for retention cleanup.
+  rpc ListExpiredRecordings(ListExpiredRecordingsRequest) returns (ListExpiredRecordingsResponse);
+  // ListExpiredReplaySessions returns expired replay sessions eligible for retention cleanup.
+  rpc ListExpiredReplaySessions(ListExpiredReplaySessionsRequest) returns (ListExpiredReplaySessionsResponse);
+}
+
+message Recording {
+  uint64 id = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  string file_name = 5;
+  string file_path = 6;
+  uint64 file_size = 7;
+  uint32 duration_seconds = 8;
+  google.protobuf.Timestamp start_time = 9;
+  google.protobuf.Timestamp end_time = 10;
+  vms.common.v1.RecordingType recording_type = 11;
+  vms.common.v1.RecordingStatus status = 12;
+  string status_message = 13;
+  vms.common.v1.ConversionStatus conversion_status = 14;
+  string mp4_file_name = 15;
+  string mp4_file_path = 16;
+  uint64 mp4_file_size = 17;
+  float mp4_duration_seconds = 18;
+  uint64 replacement_recording_id = 19;
+  uint64 root_recording_id = 20;
+  google.protobuf.Timestamp conversion_started_at = 21;
+  bool original_deleted = 22;
+  uint32 retention_days = 23;
+  uint64 conversion_generation = 24;
+}
+
+message RecordingSchedule {
+  uint64 id = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  string schedule_name = 5;
+  reserved 6, 7;
+  bool enabled = 8;
+  string start_time = 9;
+  string end_time = 10;
+  repeated uint32 days_of_week = 11;
+  string status = 12;
+  google.protobuf.Timestamp last_run_time = 13;
+  google.protobuf.Timestamp next_run_time = 14;
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp updated_at = 16;
+  optional uint64 effective_profile_id = 17;
+  optional uint32 effective_retention_days = 18;
+}
+
+message RecordingPolicy {
+  uint64 id = 1;
+  string name = 2;
+  string description = 3;
+  bool enabled = 4;
+  string status = 5;
+  uint32 retention_days = 6;
+  string start_time = 7;
+  string end_time = 8;
+  repeated uint32 days_of_week = 9;
+  uint64 created_by_user_id = 10;
+  uint64 updated_by_user_id = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+message RecordingPolicyBinding {
+  uint64 id = 1;
+  string scope_kind = 2;
+  uint64 scope_id = 3;
+  uint64 recording_policy_id = 4;
+  uint32 retention_days = 5;
+  uint64 created_by_user_id = 6;
+  uint64 updated_by_user_id = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message ReplaySession {
+  uint64 id = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  google.protobuf.Timestamp start_time = 5;
+  google.protobuf.Timestamp end_time = 6;
+  vms.common.v1.ReplayStatus status = 7;
+  string file_name = 8;
+  string file_path = 9;
+  uint64 file_size = 10;
+  vms.common.v1.ConversionStatus conversion_status = 11;
+  string mp4_file_name = 12;
+  string mp4_file_path = 13;
+  uint64 mp4_file_size = 14;
+  float mp4_duration_seconds = 15;
+  google.protobuf.Timestamp conversion_started_at = 16;
+  bool original_deleted = 17;
+  uint64 conversion_generation = 18;
+}
+
+enum PeriodRecordingStatus {
+  PERIOD_RECORDING_STATUS_UNSPECIFIED = 0;
+  PERIOD_RECORDING_STATUS_PENDING = 1;
+  PERIOD_RECORDING_STATUS_PROCESSING = 2;
+  PERIOD_RECORDING_STATUS_COMPLETED = 3;
+  PERIOD_RECORDING_STATUS_FAILED = 4;
+  PERIOD_RECORDING_STATUS_CANCELED = 5;
+  PERIOD_RECORDING_STATUS_SCHEDULED = 6;
+}
+
+message PeriodRecording {
+  uint64 id = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  google.protobuf.Timestamp start_time = 5;
+  google.protobuf.Timestamp end_time = 6;
+  google.protobuf.Timestamp release_at = 7;
+  PeriodRecordingStatus status = 8;
+  string status_message = 9;
+  uint64 replay_session_id = 10;
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+}
+
+message LiveStreamSession {
+  uint64 session_id = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  string stream_id = 5;
+  google.protobuf.Timestamp expires_at = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+  vms.common.v1.StreamType requested_stream_type = 9;
+  vms.common.v1.StreamType effective_stream_type = 10;
+  string stream_switch_reason = 11;
+  google.protobuf.Timestamp stream_switched_at = 12;
+}
+
+message LiveWallLayout {
+  uint64 id = 1;
+  string name = 2;
+  uint64 owner_user_id = 3;
+  uint64 dvr_id = 4;
+  string grid_preset = 5;
+  repeated uint64 camera_ids = 6;
+  bool shared_with_role = 7;
+  optional uint64 shared_role_id = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+}
+
+message CameraGroup {
+  uint64 id = 1;
+  string name = 2;
+  uint64 owner_user_id = 3;
+  uint64 dvr_id = 4;
+  repeated uint64 camera_ids = 5;
+  bool shared_with_role = 6;
+  optional uint64 shared_role_id = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+  uint64 recording_profile_id = 10;
+  optional uint32 recording_retention_days = 11;
+}
+
+message BulkOperationJob {
+  uint64 id = 1;
+  string operation_kind = 2;
+  string scope_kind = 3;
+  uint64 scope_id = 4;
+  uint64 created_by_user_id = 5;
+  string status = 6;
+  string status_message = 7;
+  string request_payload_json = 8;
+  uint32 total_items = 9;
+  uint32 processed_items = 10;
+  uint32 succeeded_items = 11;
+  uint32 failed_items = 12;
+  google.protobuf.Timestamp started_at = 13;
+  google.protobuf.Timestamp completed_at = 14;
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp updated_at = 16;
+  repeated BulkOperationJobItem items = 17;
+}
+
+message BulkOperationJobItem {
+  uint64 id = 1;
+  uint64 job_id = 2;
+  string resource_kind = 3;
+  uint64 resource_id = 4;
+  string status = 5;
+  string result_message = 6;
+  google.protobuf.Timestamp processed_at = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message EvidenceArtifact {
+  uint64 id = 1;
+  string kind = 2;
+  string asset_kind = 3;
+  uint64 asset_id = 4;
+  uint64 dvr_id = 5;
+  uint64 camera_id = 6;
+  uint64 user_id = 7;
+  string status = 8;
+  string status_message = 9;
+  string file_name = 10;
+  string file_path = 11;
+  string content_type = 12;
+  uint64 file_size = 13;
+  double snapshot_at_seconds = 14;
+  double clip_start_seconds = 15;
+  double clip_end_seconds = 16;
+  google.protobuf.Timestamp created_at = 17;
+  google.protobuf.Timestamp updated_at = 18;
+}
+
+message CreateRecordingRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  vms.common.v1.RecordingType recording_type = 5;
+  google.protobuf.Timestamp start_time = 6;
+  google.protobuf.Timestamp end_time = 7;
+  uint32 duration_seconds = 8;
+  string file_name = 9;
+  string file_path = 10;
+  optional uint64 schedule_id = 11;
+  optional uint32 retention_days = 12;
+}
+
+message CreateRecordingResponse {
+  Recording recording = 1;
+}
+
+message ListRecordingsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  string sort = 4;
+  string order = 5;
+  string query = 6;
+  uint64 dvr_id = 7;
+  uint64 camera_id = 8;
+  vms.common.v1.RecordingStatus status = 9;
+}
+
+message ListRecordingsResponse {
+  repeated Recording items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message GetRecordingRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 recording_id = 2;
+}
+
+message GetRecordingResponse {
+  Recording recording = 1;
+}
+
+message UpdateRecordingRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 recording_id = 2;
+  optional uint64 file_size = 3;
+  optional uint32 duration_seconds = 4;
+  optional vms.common.v1.RecordingStatus status = 5;
+  optional string status_message = 6;
+  optional vms.common.v1.ConversionStatus conversion_status = 7;
+  optional string mp4_file_name = 8;
+  optional string mp4_file_path = 9;
+  optional uint64 mp4_file_size = 10;
+  optional float mp4_duration_seconds = 11;
+  optional google.protobuf.Timestamp conversion_started_at = 12;
+  optional google.protobuf.Timestamp conversion_completed_at = 13;
+  optional string conversion_error = 14;
+  optional bool original_deleted = 15;
+  optional uint64 replacement_recording_id = 16;
+  optional uint64 root_recording_id = 17;
+  optional vms.common.v1.ConversionStatus expected_conversion_status = 18;
+  optional google.protobuf.Timestamp expected_conversion_started_at = 19;
+  optional uint64 expected_conversion_generation = 20;
+}
+
+message UpdateRecordingResponse {
+  bool updated = 1;
+  string message = 2;
+}
+
+message DeleteRecordingRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 recording_id = 2;
+}
+
+message DeleteRecordingResponse {
+  bool deleted = 1;
+  string message = 2;
+}
+
+message CreateReplaySessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  google.protobuf.Timestamp start_time = 5;
+  google.protobuf.Timestamp end_time = 6;
+  string file_name = 7;
+  string file_path = 8;
+}
+
+message CreateReplaySessionResponse {
+  ReplaySession replay_session = 1;
+}
+
+message ListReplaySessionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  string sort = 4;
+  string order = 5;
+  string query = 6;
+  uint64 dvr_id = 7;
+  uint64 camera_id = 8;
+  vms.common.v1.ReplayStatus status = 9;
+}
+
+message ListReplaySessionsResponse {
+  repeated ReplaySession items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message GetReplaySessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 replay_session_id = 2;
+}
+
+message GetReplaySessionResponse {
+  ReplaySession replay_session = 1;
+}
+
+message UpdateReplaySessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 replay_session_id = 2;
+  optional uint64 file_size = 3;
+  optional vms.common.v1.ReplayStatus status = 4;
+  optional vms.common.v1.ConversionStatus conversion_status = 5;
+  optional string mp4_file_name = 6;
+  optional string mp4_file_path = 7;
+  optional uint64 mp4_file_size = 8;
+  optional float mp4_duration_seconds = 9;
+  optional google.protobuf.Timestamp conversion_started_at = 10;
+  optional google.protobuf.Timestamp conversion_completed_at = 11;
+  optional string conversion_error = 12;
+  optional bool original_deleted = 13;
+  optional vms.common.v1.ConversionStatus expected_conversion_status = 14;
+  optional google.protobuf.Timestamp expected_conversion_started_at = 15;
+  optional uint64 expected_conversion_generation = 16;
+}
+
+message UpdateReplaySessionResponse {
+  bool updated = 1;
+  string message = 2;
+}
+
+message DeleteReplaySessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 replay_session_id = 2;
+}
+
+message DeleteReplaySessionResponse {
+  bool deleted = 1;
+  string message = 2;
+}
+
+message CreatePeriodRecordingRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  google.protobuf.Timestamp start_time = 5;
+  google.protobuf.Timestamp end_time = 6;
+  google.protobuf.Timestamp release_at = 7;
+}
+
+message CreatePeriodRecordingResponse {
+  PeriodRecording period_recording = 1;
+}
+
+message ListPeriodRecordingsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  string sort = 4;
+  string order = 5;
+  string query = 6;
+  uint64 dvr_id = 7;
+  uint64 camera_id = 8;
+  uint64 user_id = 9;
+  PeriodRecordingStatus status = 10;
+}
+
+message ListPeriodRecordingsResponse {
+  repeated PeriodRecording items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message GetPeriodRecordingRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 period_recording_id = 2;
+}
+
+message GetPeriodRecordingResponse {
+  PeriodRecording period_recording = 1;
+}
+
+message UpdatePeriodRecordingStatusRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 period_recording_id = 2;
+  optional PeriodRecordingStatus status = 3;
+  optional string status_message = 4;
+  optional uint64 replay_session_id = 5;
+}
+
+message UpdatePeriodRecordingStatusResponse {
+  bool updated = 1;
+  string message = 2;
+}
+
+message CreateLiveStreamSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  optional string stream_id = 5;
+  uint32 ttl_seconds = 6;
+}
+
+message CreateLiveStreamSessionResponse {
+  LiveStreamSession live_stream_session = 1;
+}
+
+message ListLiveStreamSessionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 dvr_id = 4;
+  uint64 camera_id = 5;
+  bool only_active = 6;
+}
+
+message ListLiveStreamSessionsResponse {
+  repeated LiveStreamSession items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message GetLiveStreamSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+}
+
+message GetLiveStreamSessionResponse {
+  LiveStreamSession live_stream_session = 1;
+}
+
+message RenewLiveStreamSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+  optional string stream_id = 3;
+  uint32 ttl_seconds = 4;
+}
+
+message RenewLiveStreamSessionResponse {
+  LiveStreamSession live_stream_session = 1;
+}
+
+message UpdateLiveStreamSessionStreamStateRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+  vms.common.v1.StreamType requested_stream_type = 3;
+  vms.common.v1.StreamType effective_stream_type = 4;
+  string reason = 5;
+  google.protobuf.Timestamp switched_at = 6;
+}
+
+message UpdateLiveStreamSessionStreamStateResponse {
+  LiveStreamSession live_stream_session = 1;
+}
+
+message DeleteLiveStreamSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+}
+
+message DeleteLiveStreamSessionResponse {
+  bool deleted = 1;
+  string message = 2;
+  LiveStreamSession live_stream_session = 3;
+}
+
+message ExpireLiveStreamSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+}
+
+message ExpireLiveStreamSessionResponse {
+  bool expired = 1;
+  LiveStreamSession live_stream_session = 2;
+}
+
+message DeleteExpiredLiveStreamSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+}
+
+message DeleteExpiredLiveStreamSessionResponse {
+  bool deleted = 1;
+  LiveStreamSession live_stream_session = 2;
+}
+
+message DeferExpiredLiveStreamSessionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+}
+
+message DeferExpiredLiveStreamSessionResponse {
+  bool deferred = 1;
+  uint32 pruned = 2;
+}
+
+message CheckLiveStreamSessionActiveRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+  uint64 camera_id = 3;
+}
+
+message CheckLiveStreamSessionActiveResponse {
+  bool active = 1;
+}
+
+message CountActiveLiveStreamSessionsByCameraRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 camera_id = 2;
+}
+
+message CountActiveLiveStreamSessionsByCameraResponse {
+  uint32 active_sessions = 1;
+}
+
+message ListExpiredLiveStreamSessionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 limit = 2;
+}
+
+message ListExpiredLiveStreamSessionsResponse {
+  repeated LiveStreamSession items = 1;
+}
+
+message ListLiveWallLayoutsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+  uint64 role_id = 3;
+}
+
+message ListLiveWallLayoutsResponse {
+  repeated LiveWallLayout items = 1;
+}
+
+message CreateLiveWallLayoutRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 owner_user_id = 2;
+  uint64 shared_role_id = 3;
+  string name = 4;
+  uint64 dvr_id = 5;
+  string grid_preset = 6;
+  repeated uint64 camera_ids = 7;
+  bool shared_with_role = 8;
+}
+
+message CreateLiveWallLayoutResponse {
+  LiveWallLayout layout = 1;
+}
+
+message UpdateLiveWallLayoutRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 layout_id = 2;
+  uint64 owner_user_id = 3;
+  uint64 shared_role_id = 4;
+  string name = 5;
+  uint64 dvr_id = 6;
+  string grid_preset = 7;
+  repeated uint64 camera_ids = 8;
+  bool shared_with_role = 9;
+}
+
+message UpdateLiveWallLayoutResponse {
+  LiveWallLayout layout = 1;
+}
+
+message DeleteLiveWallLayoutRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 layout_id = 2;
+  uint64 owner_user_id = 3;
+}
+
+message DeleteLiveWallLayoutResponse {
+  bool deleted = 1;
+}
+
+message ListCameraGroupsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 user_id = 2;
+  uint64 role_id = 3;
+}
+
+message ListCameraGroupsResponse {
+  repeated CameraGroup items = 1;
+}
+
+message CreateCameraGroupRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 owner_user_id = 2;
+  uint64 shared_role_id = 3;
+  string name = 4;
+  uint64 dvr_id = 5;
+  repeated uint64 camera_ids = 6;
+  bool shared_with_role = 7;
+}
+
+message CreateCameraGroupResponse {
+  CameraGroup group = 1;
+}
+
+message UpdateCameraGroupRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 group_id = 2;
+  uint64 owner_user_id = 3;
+  uint64 shared_role_id = 4;
+  string name = 5;
+  uint64 dvr_id = 6;
+  repeated uint64 camera_ids = 7;
+  bool shared_with_role = 8;
+}
+
+message UpdateCameraGroupResponse {
+  CameraGroup group = 1;
+}
+
+message DeleteCameraGroupRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 group_id = 2;
+  uint64 owner_user_id = 3;
+}
+
+message DeleteCameraGroupResponse {
+  bool deleted = 1;
+}
+
+message ListRecordingPoliciesRequest {
+  vms.common.v1.RequestContext context = 1;
+}
+
+message ListRecordingPoliciesResponse {
+  repeated RecordingPolicy items = 1;
+}
+
+message ReplaceRecordingPoliciesRequest {
+  vms.common.v1.RequestContext context = 1;
+  repeated RecordingPolicy items = 2;
+}
+
+message ReplaceRecordingPoliciesResponse {
+  repeated RecordingPolicy items = 1;
+}
+
+message ListRecordingPolicyBindingsRequest {
+  vms.common.v1.RequestContext context = 1;
+  string scope_kind = 2;
+  repeated uint64 scope_ids = 3;
+}
+
+message ListRecordingPolicyBindingsResponse {
+  repeated RecordingPolicyBinding items = 1;
+}
+
+message UpsertRecordingPolicyBindingRequest {
+  vms.common.v1.RequestContext context = 1;
+  string scope_kind = 2;
+  uint64 scope_id = 3;
+  uint64 recording_policy_id = 4;
+  optional uint32 retention_days = 5;
+  uint64 created_by_user_id = 6;
+  uint64 updated_by_user_id = 7;
+}
+
+message UpsertRecordingPolicyBindingResponse {
+  RecordingPolicyBinding binding = 1;
+}
+
+message DeleteRecordingPolicyBindingRequest {
+  vms.common.v1.RequestContext context = 1;
+  string scope_kind = 2;
+  uint64 scope_id = 3;
+}
+
+message DeleteRecordingPolicyBindingResponse {
+  bool deleted = 1;
+}
+
+message ListRecordingSchedulesRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  string sort = 4;
+  string order = 5;
+  string query = 6;
+  uint64 dvr_id = 7;
+  uint64 camera_id = 8;
+  optional bool enabled = 9;
+  string status = 10;
+  uint64 schedule_id = 11;
+}
+
+message ListRecordingSchedulesResponse {
+  repeated RecordingSchedule items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message CreateRecordingScheduleRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  string schedule_name = 5;
+  reserved 6, 7;
+  bool enabled = 8;
+  string start_time = 9;
+  string end_time = 10;
+  repeated uint32 days_of_week = 11;
+  string status = 12;
+}
+
+message CreateRecordingScheduleResponse {
+  RecordingSchedule recording_schedule = 1;
+}
+
+message UpdateRecordingScheduleRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 schedule_id = 2;
+  uint64 dvr_id = 3;
+  uint64 camera_id = 4;
+  uint64 user_id = 5;
+  string schedule_name = 6;
+  reserved 7, 8;
+  bool enabled = 9;
+  string start_time = 10;
+  string end_time = 11;
+  repeated uint32 days_of_week = 12;
+  string status = 13;
+}
+
+message UpdateRecordingScheduleResponse {
+  RecordingSchedule recording_schedule = 1;
+}
+
+message DeleteRecordingScheduleRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 schedule_id = 2;
+}
+
+message DeleteRecordingScheduleResponse {
+  bool deleted = 1;
+}
+
+message ListDueRecordingSchedulesRequest {
+  vms.common.v1.RequestContext context = 1;
+  google.protobuf.Timestamp now = 2;
+  uint32 limit = 3;
+}
+
+message ListDueRecordingSchedulesResponse {
+  repeated RecordingSchedule items = 1;
+}
+
+message UpdateRecordingScheduleRunRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 schedule_id = 2;
+  google.protobuf.Timestamp last_run_time = 3;
+  google.protobuf.Timestamp next_run_time = 4;
+}
+
+message UpdateRecordingScheduleRunResponse {
+  bool updated = 1;
+  string message = 2;
+}
+
+message CreateBulkOperationJobItem {
+  string resource_kind = 1;
+  uint64 resource_id = 2;
+}
+
+message CreateBulkOperationJobRequest {
+  vms.common.v1.RequestContext context = 1;
+  string operation_kind = 2;
+  string scope_kind = 3;
+  uint64 scope_id = 4;
+  string request_payload_json = 5;
+  repeated CreateBulkOperationJobItem items = 6;
+  uint64 created_by_user_id = 7;
+}
+
+message CreateBulkOperationJobResponse {
+  BulkOperationJob job = 1;
+}
+
+message GetBulkOperationJobRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 job_id = 2;
+}
+
+message GetBulkOperationJobResponse {
+  BulkOperationJob job = 1;
+}
+
+message ListBulkOperationJobsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  string sort = 4;
+  string order = 5;
+  string query = 6;
+  string operation_kind = 7;
+  string scope_kind = 8;
+  uint64 scope_id = 9;
+  string status = 10;
+  uint64 created_by_user_id = 11;
+}
+
+message ListBulkOperationJobsResponse {
+  repeated BulkOperationJob items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message UpdateBulkOperationJobRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 job_id = 2;
+  optional string status = 3;
+  optional string status_message = 4;
+  optional uint32 total_items = 5;
+  optional uint32 processed_items = 6;
+  optional uint32 succeeded_items = 7;
+  optional uint32 failed_items = 8;
+  optional google.protobuf.Timestamp started_at = 9;
+  optional google.protobuf.Timestamp completed_at = 10;
+}
+
+message UpdateBulkOperationJobResponse {
+  BulkOperationJob job = 1;
+}
+
+message UpdateBulkOperationJobItemRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 job_id = 2;
+  string resource_kind = 3;
+  uint64 resource_id = 4;
+  string status = 5;
+  string result_message = 6;
+  optional google.protobuf.Timestamp processed_at = 7;
+}
+
+message UpdateBulkOperationJobItemResponse {
+  BulkOperationJobItem item = 1;
+}
+
+message CreateEvidenceArtifactRequest {
+  vms.common.v1.RequestContext context = 1;
+  string kind = 2;
+  string asset_kind = 3;
+  uint64 asset_id = 4;
+  uint64 dvr_id = 5;
+  uint64 camera_id = 6;
+  uint64 user_id = 7;
+  string status = 8;
+  string status_message = 9;
+  string file_name = 10;
+  string file_path = 11;
+  string content_type = 12;
+  uint64 file_size = 13;
+  double snapshot_at_seconds = 14;
+  double clip_start_seconds = 15;
+  double clip_end_seconds = 16;
+}
+
+message CreateEvidenceArtifactResponse {
+  EvidenceArtifact artifact = 1;
+}
+
+message GetEvidenceArtifactRequest {
+  vms.common.v1.RequestContext context = 1;
+  string kind = 2;
+  uint64 id = 3;
+}
+
+message GetEvidenceArtifactResponse {
+  EvidenceArtifact artifact = 1;
+}
+
+message ListEvidenceArtifactsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  string sort = 4;
+  string order = 5;
+  string query = 6;
+  string kind = 7;
+  string asset_kind = 8;
+  uint64 dvr_id = 9;
+  uint64 camera_id = 10;
+  uint64 user_id = 11;
+  string status = 12;
+}
+
+message ListEvidenceArtifactsResponse {
+  repeated EvidenceArtifact items = 1;
+  uint32 page = 2;
+  uint32 per_page = 3;
+  uint64 total = 4;
+}
+
+message ListPendingConversionRecordingsRequest {
+  vms.common.v1.RequestContext context = 1;
+  repeated vms.common.v1.ConversionStatus conversion_statuses = 2;
+  uint32 limit = 3;
+}
+
+message ListPendingConversionRecordingsResponse {
+  repeated Recording items = 1;
+}
+
+message ListPendingConversionReplaySessionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  repeated vms.common.v1.ConversionStatus conversion_statuses = 2;
+  uint32 limit = 3;
+}
+
+message ListPendingConversionReplaySessionsResponse {
+  repeated ReplaySession items = 1;
+}
+
+message ListExpiredRecordingsRequest {
+  vms.common.v1.RequestContext context = 1;
+  google.protobuf.Timestamp created_before = 2;
+  repeated vms.common.v1.RecordingStatus statuses = 3;
+  repeated vms.common.v1.ConversionStatus conversion_statuses = 4;
+  uint32 limit = 5;
+  google.protobuf.Timestamp reference_time = 6;
+  uint32 default_retention_days = 7;
+}
+
+message ListExpiredRecordingsResponse {
+  repeated Recording items = 1;
+}
+
+message ListExpiredReplaySessionsRequest {
+  vms.common.v1.RequestContext context = 1;
+  google.protobuf.Timestamp created_before = 2;
+  repeated vms.common.v1.ReplayStatus statuses = 3;
+  repeated vms.common.v1.ConversionStatus conversion_statuses = 4;
+  uint32 limit = 5;
+}
+
+message ListExpiredReplaySessionsResponse {
+  repeated ReplaySession items = 1;
+}

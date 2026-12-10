@@ -1,0 +1,279 @@
+syntax = "proto3";
+
+package vms.database.v1.catalog;
+
+import "common/common.proto";
+import "database/core/database_core.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/catalog;catalog";
+
+// CRUD do catálogo (DVRs e Cameras) usado pelo gateway/admin.
+service VmsDatabaseCatalogService {
+  rpc ListCondominiums(ListCondominiumsRequest) returns (ListCondominiumsResponse);
+  rpc CountCondominiums(CountCondominiumsRequest) returns (CountCondominiumsResponse);
+  rpc GetCondominium(GetCondominiumRequest) returns (GetCondominiumResponse);
+  rpc CreateCondominium(CreateCondominiumRequest) returns (CreateCondominiumResponse);
+  rpc UpdateCondominium(UpdateCondominiumRequest) returns (UpdateCondominiumResponse);
+  rpc DeleteCondominium(DeleteCondominiumRequest) returns (DeleteCondominiumResponse);
+
+  rpc ListDvrs(ListDvrsRequest) returns (ListDvrsResponse);
+  rpc CountDvrs(CountDvrsRequest) returns (CountDvrsResponse);
+  rpc CreateDvr(CreateDvrRequest) returns (CreateDvrResponse);
+  rpc UpdateDvr(UpdateDvrRequest) returns (UpdateDvrResponse);
+  rpc DeleteDvr(DeleteDvrRequest) returns (DeleteDvrResponse);
+
+  rpc ListCameras(ListCamerasRequest) returns (ListCamerasResponse);
+  rpc CountCameras(CountCamerasRequest) returns (CountCamerasResponse);
+  rpc CreateCamera(CreateCameraRequest) returns (CreateCameraResponse);
+  rpc UpdateCamera(UpdateCameraRequest) returns (UpdateCameraResponse);
+  rpc DeleteCamera(DeleteCameraRequest) returns (DeleteCameraResponse);
+}
+
+enum CondominiumStatus {
+  CONDOMINIUM_STATUS_UNSPECIFIED = 0;
+  CONDOMINIUM_STATUS_ACTIVE = 1;
+  CONDOMINIUM_STATUS_INACTIVE = 2;
+}
+
+message PaginationRequest {
+  uint32 page = 1;
+  uint32 per_page = 2;
+  string sort = 3;
+  string order = 4; // asc|desc
+  string query = 5; // full-text-ish query
+}
+
+message PaginationMeta {
+  uint32 page = 1;
+  uint32 per_page = 2;
+  uint64 total = 3;
+}
+
+message Condominium {
+  uint64 id = 1;
+  string name = 2;
+  reserved 3;
+  reserved "document";
+  string address = 4;
+  CondominiumStatus status = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ListCondominiumsRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  CondominiumStatus status = 3;
+}
+
+message ListCondominiumsResponse {
+  repeated Condominium items = 1;
+  PaginationMeta meta = 2;
+}
+
+message CountCondominiumsRequest {
+  vms.common.v1.RequestContext context = 1;
+  CondominiumStatus status = 2;
+  string query = 3;
+}
+
+message CountCondominiumsResponse {
+  uint64 total = 1;
+}
+
+message GetCondominiumRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 condominium_id = 2;
+}
+
+message GetCondominiumResponse {
+  Condominium condominium = 1;
+}
+
+message CreateCondominiumRequest {
+  vms.common.v1.RequestContext context = 1;
+  string name = 2;
+  reserved 3;
+  reserved "document";
+  string address = 4;
+  CondominiumStatus status = 5;
+}
+
+message CreateCondominiumResponse {
+  Condominium condominium = 1;
+}
+
+message UpdateCondominiumRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 condominium_id = 2;
+  optional string name = 3;
+  reserved 4;
+  reserved "document";
+  optional string address = 5;
+  optional CondominiumStatus status = 6;
+}
+
+message UpdateCondominiumResponse {
+  Condominium condominium = 1;
+}
+
+message DeleteCondominiumRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 condominium_id = 2;
+}
+
+message DeleteCondominiumResponse {
+  bool deleted = 1;
+}
+
+message ListDvrsRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  vms.common.v1.DvrStatus status = 3;
+  string manufacturer = 4;
+  bool include_credentials = 5;
+  uint64 condominium_id = 6;
+}
+
+message ListDvrsResponse {
+  repeated vms.database.v1.core.Dvr items = 1;
+  PaginationMeta meta = 2;
+}
+
+message CountDvrsRequest {
+  vms.common.v1.RequestContext context = 1;
+  vms.common.v1.DvrStatus status = 2;
+  string manufacturer = 3;
+  string query = 4;
+  uint64 condominium_id = 5;
+}
+
+message CountDvrsResponse {
+  uint64 total = 1;
+}
+
+message CreateDvrRequest {
+  vms.common.v1.RequestContext context = 1;
+  string name = 2;
+  string description = 3;
+  string ip_address = 4;
+  uint32 port = 5;
+  string username = 6;
+  string password = 7;
+  string manufacturer = 8;
+  string model = 9;
+  string firmware_version = 10;
+  string serial_number = 11;
+  vms.common.v1.DvrStatus status = 12;
+  uint32 max_channels = 13;
+  uint64 condominium_id = 14;
+}
+
+message CreateDvrResponse {
+  vms.database.v1.core.Dvr dvr = 1;
+}
+
+message UpdateDvrRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  optional string name = 3;
+  optional string description = 4;
+  optional string ip_address = 5;
+  optional uint32 port = 6;
+  optional string username = 7;
+  optional string password = 8;
+  optional string manufacturer = 9;
+  optional string model = 10;
+  optional string firmware_version = 11;
+  optional string serial_number = 12;
+  optional vms.common.v1.DvrStatus status = 13;
+  optional uint32 max_channels = 14;
+  optional uint64 condominium_id = 15;
+}
+
+message UpdateDvrResponse {
+  vms.database.v1.core.Dvr dvr = 1;
+}
+
+message DeleteDvrRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+}
+
+message DeleteDvrResponse {
+  bool deleted = 1;
+}
+
+message ListCamerasRequest {
+  vms.common.v1.RequestContext context = 1;
+  PaginationRequest pagination = 2;
+  uint64 dvr_id = 3;
+  vms.common.v1.CameraStatus status = 4;
+  uint32 channel = 5;
+  uint64 condominium_id = 6;
+}
+
+message ListCamerasResponse {
+  repeated vms.database.v1.core.Camera items = 1;
+  PaginationMeta meta = 2;
+}
+
+message CountCamerasRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  vms.common.v1.CameraStatus status = 3;
+  uint32 channel = 4;
+  string query = 5;
+  uint64 condominium_id = 6;
+}
+
+message CountCamerasResponse {
+  uint64 total = 1;
+}
+
+message CreateCameraRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  uint32 channel = 3;
+  string name = 4;
+  string description = 5;
+  string model = 6;
+  vms.common.v1.StreamType stream_type = 7;
+  vms.common.v1.CameraStatus status = 8;
+  bool recording_enabled = 9;
+  bool streaming_enabled = 10;
+  bool continuous_stream_enabled = 11;
+}
+
+message CreateCameraResponse {
+  vms.database.v1.core.Camera camera = 1;
+}
+
+message UpdateCameraRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 camera_id = 2;
+  optional uint64 dvr_id = 3;
+  optional uint32 channel = 4;
+  optional string name = 5;
+  optional string description = 6;
+  optional string model = 7;
+  optional vms.common.v1.StreamType stream_type = 8;
+  optional vms.common.v1.CameraStatus status = 9;
+  optional bool recording_enabled = 10;
+  optional bool streaming_enabled = 11;
+  optional bool continuous_stream_enabled = 12;
+}
+
+message UpdateCameraResponse {
+  vms.database.v1.core.Camera camera = 1;
+}
+
+message DeleteCameraRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 camera_id = 2;
+}
+
+message DeleteCameraResponse {
+  bool deleted = 1;
+}
