@@ -84,6 +84,55 @@ func (PeriodRecordingStatus) EnumDescriptor() ([]byte, []int) {
 	return file_database_media_database_media_proto_rawDescGZIP(), []int{0}
 }
 
+type MaintenanceMediaKind int32
+
+const (
+	MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_UNSPECIFIED MaintenanceMediaKind = 0
+	MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_RECORDING   MaintenanceMediaKind = 1
+	MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_REPLAY      MaintenanceMediaKind = 2
+)
+
+// Enum value maps for MaintenanceMediaKind.
+var (
+	MaintenanceMediaKind_name = map[int32]string{
+		0: "MAINTENANCE_MEDIA_KIND_UNSPECIFIED",
+		1: "MAINTENANCE_MEDIA_KIND_RECORDING",
+		2: "MAINTENANCE_MEDIA_KIND_REPLAY",
+	}
+	MaintenanceMediaKind_value = map[string]int32{
+		"MAINTENANCE_MEDIA_KIND_UNSPECIFIED": 0,
+		"MAINTENANCE_MEDIA_KIND_RECORDING":   1,
+		"MAINTENANCE_MEDIA_KIND_REPLAY":      2,
+	}
+)
+
+func (x MaintenanceMediaKind) Enum() *MaintenanceMediaKind {
+	p := new(MaintenanceMediaKind)
+	*p = x
+	return p
+}
+
+func (x MaintenanceMediaKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MaintenanceMediaKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_database_media_database_media_proto_enumTypes[1].Descriptor()
+}
+
+func (MaintenanceMediaKind) Type() protoreflect.EnumType {
+	return &file_database_media_database_media_proto_enumTypes[1]
+}
+
+func (x MaintenanceMediaKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MaintenanceMediaKind.Descriptor instead.
+func (MaintenanceMediaKind) EnumDescriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{1}
+}
+
 type Recording struct {
 	state                  protoimpl.MessageState  `protogen:"open.v1"`
 	Id                     uint64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -110,6 +159,7 @@ type Recording struct {
 	OriginalDeleted        bool                    `protobuf:"varint,22,opt,name=original_deleted,json=originalDeleted,proto3" json:"original_deleted,omitempty"`
 	RetentionDays          uint32                  `protobuf:"varint,23,opt,name=retention_days,json=retentionDays,proto3" json:"retention_days,omitempty"`
 	ConversionGeneration   uint64                  `protobuf:"varint,24,opt,name=conversion_generation,json=conversionGeneration,proto3" json:"conversion_generation,omitempty"`
+	SourceFrameRate        string                  `protobuf:"bytes,25,opt,name=source_frame_rate,json=sourceFrameRate,proto3" json:"source_frame_rate,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -310,6 +360,13 @@ func (x *Recording) GetConversionGeneration() uint64 {
 		return x.ConversionGeneration
 	}
 	return 0
+}
+
+func (x *Recording) GetSourceFrameRate() string {
+	if x != nil {
+		return x.SourceFrameRate
+	}
+	return ""
 }
 
 type RecordingSchedule struct {
@@ -744,6 +801,7 @@ type ReplaySession struct {
 	ConversionStartedAt  *timestamppb.Timestamp  `protobuf:"bytes,16,opt,name=conversion_started_at,json=conversionStartedAt,proto3" json:"conversion_started_at,omitempty"`
 	OriginalDeleted      bool                    `protobuf:"varint,17,opt,name=original_deleted,json=originalDeleted,proto3" json:"original_deleted,omitempty"`
 	ConversionGeneration uint64                  `protobuf:"varint,18,opt,name=conversion_generation,json=conversionGeneration,proto3" json:"conversion_generation,omitempty"`
+	SourceFrameRate      string                  `protobuf:"bytes,19,opt,name=source_frame_rate,json=sourceFrameRate,proto3" json:"source_frame_rate,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -902,6 +960,13 @@ func (x *ReplaySession) GetConversionGeneration() uint64 {
 		return x.ConversionGeneration
 	}
 	return 0
+}
+
+func (x *ReplaySession) GetSourceFrameRate() string {
+	if x != nil {
+		return x.SourceFrameRate
+	}
+	return ""
 }
 
 type PeriodRecording struct {
@@ -2338,6 +2403,7 @@ type UpdateRecordingRequest struct {
 	ExpectedConversionStatus     *common.ConversionStatus `protobuf:"varint,18,opt,name=expected_conversion_status,json=expectedConversionStatus,proto3,enum=vms.common.v1.ConversionStatus,oneof" json:"expected_conversion_status,omitempty"`
 	ExpectedConversionStartedAt  *timestamppb.Timestamp   `protobuf:"bytes,19,opt,name=expected_conversion_started_at,json=expectedConversionStartedAt,proto3,oneof" json:"expected_conversion_started_at,omitempty"`
 	ExpectedConversionGeneration *uint64                  `protobuf:"varint,20,opt,name=expected_conversion_generation,json=expectedConversionGeneration,proto3,oneof" json:"expected_conversion_generation,omitempty"`
+	SourceFrameRate              *string                  `protobuf:"bytes,21,opt,name=source_frame_rate,json=sourceFrameRate,proto3,oneof" json:"source_frame_rate,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -2510,6 +2576,13 @@ func (x *UpdateRecordingRequest) GetExpectedConversionGeneration() uint64 {
 		return *x.ExpectedConversionGeneration
 	}
 	return 0
+}
+
+func (x *UpdateRecordingRequest) GetSourceFrameRate() string {
+	if x != nil && x.SourceFrameRate != nil {
+		return *x.SourceFrameRate
+	}
+	return ""
 }
 
 type UpdateRecordingResponse struct {
@@ -3102,6 +3175,7 @@ type UpdateReplaySessionRequest struct {
 	ExpectedConversionStatus     *common.ConversionStatus `protobuf:"varint,14,opt,name=expected_conversion_status,json=expectedConversionStatus,proto3,enum=vms.common.v1.ConversionStatus,oneof" json:"expected_conversion_status,omitempty"`
 	ExpectedConversionStartedAt  *timestamppb.Timestamp   `protobuf:"bytes,15,opt,name=expected_conversion_started_at,json=expectedConversionStartedAt,proto3,oneof" json:"expected_conversion_started_at,omitempty"`
 	ExpectedConversionGeneration *uint64                  `protobuf:"varint,16,opt,name=expected_conversion_generation,json=expectedConversionGeneration,proto3,oneof" json:"expected_conversion_generation,omitempty"`
+	SourceFrameRate              *string                  `protobuf:"bytes,17,opt,name=source_frame_rate,json=sourceFrameRate,proto3,oneof" json:"source_frame_rate,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -3246,6 +3320,13 @@ func (x *UpdateReplaySessionRequest) GetExpectedConversionGeneration() uint64 {
 		return *x.ExpectedConversionGeneration
 	}
 	return 0
+}
+
+func (x *UpdateReplaySessionRequest) GetSourceFrameRate() string {
+	if x != nil && x.SourceFrameRate != nil {
+		return *x.SourceFrameRate
+	}
+	return ""
 }
 
 type UpdateReplaySessionResponse struct {
@@ -9392,11 +9473,915 @@ func (x *ListExpiredReplaySessionsResponse) GetItems() []*ReplaySession {
 	return nil
 }
 
+type ListConversionReconcileCandidatesRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Kind    MaintenanceMediaKind   `protobuf:"varint,2,opt,name=kind,proto3,enum=vms.database.v1.media.MaintenanceMediaKind" json:"kind,omitempty"`
+	// Include new pending work alongside already admitted queued work and expired claims.
+	IncludePending bool   `protobuf:"varint,3,opt,name=include_pending,json=includePending,proto3" json:"include_pending,omitempty"`
+	AfterId        uint64 `protobuf:"varint,4,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
+	Limit          uint32 `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	// Include completed conversions whose original still needs cleanup.
+	IncludeCompletedCleanup bool `protobuf:"varint,6,opt,name=include_completed_cleanup,json=includeCompletedCleanup,proto3" json:"include_completed_cleanup,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ListConversionReconcileCandidatesRequest) Reset() {
+	*x = ListConversionReconcileCandidatesRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[127]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListConversionReconcileCandidatesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListConversionReconcileCandidatesRequest) ProtoMessage() {}
+
+func (x *ListConversionReconcileCandidatesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[127]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListConversionReconcileCandidatesRequest.ProtoReflect.Descriptor instead.
+func (*ListConversionReconcileCandidatesRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{127}
+}
+
+func (x *ListConversionReconcileCandidatesRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListConversionReconcileCandidatesRequest) GetKind() MaintenanceMediaKind {
+	if x != nil {
+		return x.Kind
+	}
+	return MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_UNSPECIFIED
+}
+
+func (x *ListConversionReconcileCandidatesRequest) GetIncludePending() bool {
+	if x != nil {
+		return x.IncludePending
+	}
+	return false
+}
+
+func (x *ListConversionReconcileCandidatesRequest) GetAfterId() uint64 {
+	if x != nil {
+		return x.AfterId
+	}
+	return 0
+}
+
+func (x *ListConversionReconcileCandidatesRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListConversionReconcileCandidatesRequest) GetIncludeCompletedCleanup() bool {
+	if x != nil {
+		return x.IncludeCompletedCleanup
+	}
+	return false
+}
+
+type ConversionReconcileObservation struct {
+	state                    protoimpl.MessageState  `protogen:"open.v1"`
+	MediaId                  uint64                  `protobuf:"varint,1,opt,name=media_id,json=mediaId,proto3" json:"media_id,omitempty"`
+	ConversionStatus         common.ConversionStatus `protobuf:"varint,2,opt,name=conversion_status,json=conversionStatus,proto3,enum=vms.common.v1.ConversionStatus" json:"conversion_status,omitempty"`
+	ConversionGeneration     uint64                  `protobuf:"varint,3,opt,name=conversion_generation,json=conversionGeneration,proto3" json:"conversion_generation,omitempty"`
+	ConversionStartedAt      *timestamppb.Timestamp  `protobuf:"bytes,4,opt,name=conversion_started_at,json=conversionStartedAt,proto3" json:"conversion_started_at,omitempty"`
+	ConversionLeaseExpiresAt *timestamppb.Timestamp  `protobuf:"bytes,5,opt,name=conversion_lease_expires_at,json=conversionLeaseExpiresAt,proto3" json:"conversion_lease_expires_at,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ConversionReconcileObservation) Reset() {
+	*x = ConversionReconcileObservation{}
+	mi := &file_database_media_database_media_proto_msgTypes[128]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConversionReconcileObservation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConversionReconcileObservation) ProtoMessage() {}
+
+func (x *ConversionReconcileObservation) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[128]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConversionReconcileObservation.ProtoReflect.Descriptor instead.
+func (*ConversionReconcileObservation) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{128}
+}
+
+func (x *ConversionReconcileObservation) GetMediaId() uint64 {
+	if x != nil {
+		return x.MediaId
+	}
+	return 0
+}
+
+func (x *ConversionReconcileObservation) GetConversionStatus() common.ConversionStatus {
+	if x != nil {
+		return x.ConversionStatus
+	}
+	return common.ConversionStatus(0)
+}
+
+func (x *ConversionReconcileObservation) GetConversionGeneration() uint64 {
+	if x != nil {
+		return x.ConversionGeneration
+	}
+	return 0
+}
+
+func (x *ConversionReconcileObservation) GetConversionStartedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ConversionStartedAt
+	}
+	return nil
+}
+
+func (x *ConversionReconcileObservation) GetConversionLeaseExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ConversionLeaseExpiresAt
+	}
+	return nil
+}
+
+type ConversionReconcileCandidate struct {
+	state           protoimpl.MessageState          `protogen:"open.v1"`
+	Observation     *ConversionReconcileObservation `protobuf:"bytes,1,opt,name=observation,proto3" json:"observation,omitempty"`
+	SourceFilePath  string                          `protobuf:"bytes,2,opt,name=source_file_path,json=sourceFilePath,proto3" json:"source_file_path,omitempty"`
+	TargetFilePath  string                          `protobuf:"bytes,3,opt,name=target_file_path,json=targetFilePath,proto3" json:"target_file_path,omitempty"`
+	SourceFrameRate string                          `protobuf:"bytes,4,opt,name=source_frame_rate,json=sourceFrameRate,proto3" json:"source_frame_rate,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ConversionReconcileCandidate) Reset() {
+	*x = ConversionReconcileCandidate{}
+	mi := &file_database_media_database_media_proto_msgTypes[129]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConversionReconcileCandidate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConversionReconcileCandidate) ProtoMessage() {}
+
+func (x *ConversionReconcileCandidate) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[129]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConversionReconcileCandidate.ProtoReflect.Descriptor instead.
+func (*ConversionReconcileCandidate) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{129}
+}
+
+func (x *ConversionReconcileCandidate) GetObservation() *ConversionReconcileObservation {
+	if x != nil {
+		return x.Observation
+	}
+	return nil
+}
+
+func (x *ConversionReconcileCandidate) GetSourceFilePath() string {
+	if x != nil {
+		return x.SourceFilePath
+	}
+	return ""
+}
+
+func (x *ConversionReconcileCandidate) GetTargetFilePath() string {
+	if x != nil {
+		return x.TargetFilePath
+	}
+	return ""
+}
+
+func (x *ConversionReconcileCandidate) GetSourceFrameRate() string {
+	if x != nil {
+		return x.SourceFrameRate
+	}
+	return ""
+}
+
+type ListConversionReconcileCandidatesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Candidates are ordered by ascending media ID.
+	Items []*ConversionReconcileCandidate `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	// Measured on the first page, including deferred work.
+	OldestBacklogAgeSeconds uint64 `protobuf:"varint,2,opt,name=oldest_backlog_age_seconds,json=oldestBacklogAgeSeconds,proto3" json:"oldest_backlog_age_seconds,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ListConversionReconcileCandidatesResponse) Reset() {
+	*x = ListConversionReconcileCandidatesResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListConversionReconcileCandidatesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListConversionReconcileCandidatesResponse) ProtoMessage() {}
+
+func (x *ListConversionReconcileCandidatesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListConversionReconcileCandidatesResponse.ProtoReflect.Descriptor instead.
+func (*ListConversionReconcileCandidatesResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{130}
+}
+
+func (x *ListConversionReconcileCandidatesResponse) GetItems() []*ConversionReconcileCandidate {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListConversionReconcileCandidatesResponse) GetOldestBacklogAgeSeconds() uint64 {
+	if x != nil {
+		return x.OldestBacklogAgeSeconds
+	}
+	return 0
+}
+
+type PrepareConversionReconcileRequest struct {
+	state       protoimpl.MessageState          `protogen:"open.v1"`
+	Context     *common.RequestContext          `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Kind        MaintenanceMediaKind            `protobuf:"varint,2,opt,name=kind,proto3,enum=vms.database.v1.media.MaintenanceMediaKind" json:"kind,omitempty"`
+	Observation *ConversionReconcileObservation `protobuf:"bytes,3,opt,name=observation,proto3" json:"observation,omitempty"`
+	// Queue before a publish attempt, or defer the storage probe while preserving the current state.
+	Queue         bool `protobuf:"varint,4,opt,name=queue,proto3" json:"queue,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrepareConversionReconcileRequest) Reset() {
+	*x = PrepareConversionReconcileRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[131]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrepareConversionReconcileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrepareConversionReconcileRequest) ProtoMessage() {}
+
+func (x *PrepareConversionReconcileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[131]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrepareConversionReconcileRequest.ProtoReflect.Descriptor instead.
+func (*PrepareConversionReconcileRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{131}
+}
+
+func (x *PrepareConversionReconcileRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *PrepareConversionReconcileRequest) GetKind() MaintenanceMediaKind {
+	if x != nil {
+		return x.Kind
+	}
+	return MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_UNSPECIFIED
+}
+
+func (x *PrepareConversionReconcileRequest) GetObservation() *ConversionReconcileObservation {
+	if x != nil {
+		return x.Observation
+	}
+	return nil
+}
+
+func (x *PrepareConversionReconcileRequest) GetQueue() bool {
+	if x != nil {
+		return x.Queue
+	}
+	return false
+}
+
+type PrepareConversionReconcileResponse struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Applied              bool                   `protobuf:"varint,1,opt,name=applied,proto3" json:"applied,omitempty"`
+	ConversionGeneration uint64                 `protobuf:"varint,2,opt,name=conversion_generation,json=conversionGeneration,proto3" json:"conversion_generation,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *PrepareConversionReconcileResponse) Reset() {
+	*x = PrepareConversionReconcileResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[132]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrepareConversionReconcileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrepareConversionReconcileResponse) ProtoMessage() {}
+
+func (x *PrepareConversionReconcileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[132]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrepareConversionReconcileResponse.ProtoReflect.Descriptor instead.
+func (*PrepareConversionReconcileResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{132}
+}
+
+func (x *PrepareConversionReconcileResponse) GetApplied() bool {
+	if x != nil {
+		return x.Applied
+	}
+	return false
+}
+
+func (x *PrepareConversionReconcileResponse) GetConversionGeneration() uint64 {
+	if x != nil {
+		return x.ConversionGeneration
+	}
+	return 0
+}
+
+type ListRetentionCandidatesRequest struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	Context                 *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Kind                    MaintenanceMediaKind   `protobuf:"varint,2,opt,name=kind,proto3,enum=vms.database.v1.media.MaintenanceMediaKind" json:"kind,omitempty"`
+	DefaultRetentionDays    uint32                 `protobuf:"varint,3,opt,name=default_retention_days,json=defaultRetentionDays,proto3" json:"default_retention_days,omitempty"`
+	AfterId                 uint64                 `protobuf:"varint,4,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
+	Limit                   uint32                 `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	AfterReadyAtUnixSeconds uint64                 `protobuf:"varint,6,opt,name=after_ready_at_unix_seconds,json=afterReadyAtUnixSeconds,proto3" json:"after_ready_at_unix_seconds,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ListRetentionCandidatesRequest) Reset() {
+	*x = ListRetentionCandidatesRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[133]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRetentionCandidatesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRetentionCandidatesRequest) ProtoMessage() {}
+
+func (x *ListRetentionCandidatesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[133]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRetentionCandidatesRequest.ProtoReflect.Descriptor instead.
+func (*ListRetentionCandidatesRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{133}
+}
+
+func (x *ListRetentionCandidatesRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListRetentionCandidatesRequest) GetKind() MaintenanceMediaKind {
+	if x != nil {
+		return x.Kind
+	}
+	return MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_UNSPECIFIED
+}
+
+func (x *ListRetentionCandidatesRequest) GetDefaultRetentionDays() uint32 {
+	if x != nil {
+		return x.DefaultRetentionDays
+	}
+	return 0
+}
+
+func (x *ListRetentionCandidatesRequest) GetAfterId() uint64 {
+	if x != nil {
+		return x.AfterId
+	}
+	return 0
+}
+
+func (x *ListRetentionCandidatesRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListRetentionCandidatesRequest) GetAfterReadyAtUnixSeconds() uint64 {
+	if x != nil {
+		return x.AfterReadyAtUnixSeconds
+	}
+	return 0
+}
+
+type RetentionCandidate struct {
+	state                protoimpl.MessageState  `protogen:"open.v1"`
+	MediaId              uint64                  `protobuf:"varint,1,opt,name=media_id,json=mediaId,proto3" json:"media_id,omitempty"`
+	ConversionStatus     common.ConversionStatus `protobuf:"varint,2,opt,name=conversion_status,json=conversionStatus,proto3,enum=vms.common.v1.ConversionStatus" json:"conversion_status,omitempty"`
+	ConversionGeneration uint64                  `protobuf:"varint,3,opt,name=conversion_generation,json=conversionGeneration,proto3" json:"conversion_generation,omitempty"`
+	Attempt              uint64                  `protobuf:"varint,4,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	ReadyAtUnixSeconds   uint64                  `protobuf:"varint,5,opt,name=ready_at_unix_seconds,json=readyAtUnixSeconds,proto3" json:"ready_at_unix_seconds,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *RetentionCandidate) Reset() {
+	*x = RetentionCandidate{}
+	mi := &file_database_media_database_media_proto_msgTypes[134]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetentionCandidate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetentionCandidate) ProtoMessage() {}
+
+func (x *RetentionCandidate) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[134]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetentionCandidate.ProtoReflect.Descriptor instead.
+func (*RetentionCandidate) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{134}
+}
+
+func (x *RetentionCandidate) GetMediaId() uint64 {
+	if x != nil {
+		return x.MediaId
+	}
+	return 0
+}
+
+func (x *RetentionCandidate) GetConversionStatus() common.ConversionStatus {
+	if x != nil {
+		return x.ConversionStatus
+	}
+	return common.ConversionStatus(0)
+}
+
+func (x *RetentionCandidate) GetConversionGeneration() uint64 {
+	if x != nil {
+		return x.ConversionGeneration
+	}
+	return 0
+}
+
+func (x *RetentionCandidate) GetAttempt() uint64 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *RetentionCandidate) GetReadyAtUnixSeconds() uint64 {
+	if x != nil {
+		return x.ReadyAtUnixSeconds
+	}
+	return 0
+}
+
+type ListRetentionCandidatesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Candidates are ordered by eligibility time, then media ID.
+	Items []*RetentionCandidate `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	// Measured on the first page, including reserved removals.
+	OldestBacklogAgeSeconds uint64 `protobuf:"varint,2,opt,name=oldest_backlog_age_seconds,json=oldestBacklogAgeSeconds,proto3" json:"oldest_backlog_age_seconds,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *ListRetentionCandidatesResponse) Reset() {
+	*x = ListRetentionCandidatesResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[135]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRetentionCandidatesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRetentionCandidatesResponse) ProtoMessage() {}
+
+func (x *ListRetentionCandidatesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[135]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRetentionCandidatesResponse.ProtoReflect.Descriptor instead.
+func (*ListRetentionCandidatesResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{135}
+}
+
+func (x *ListRetentionCandidatesResponse) GetItems() []*RetentionCandidate {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListRetentionCandidatesResponse) GetOldestBacklogAgeSeconds() uint64 {
+	if x != nil {
+		return x.OldestBacklogAgeSeconds
+	}
+	return 0
+}
+
+type ReserveRetentionRequest struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Context              *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Kind                 MaintenanceMediaKind   `protobuf:"varint,2,opt,name=kind,proto3,enum=vms.database.v1.media.MaintenanceMediaKind" json:"kind,omitempty"`
+	DefaultRetentionDays uint32                 `protobuf:"varint,3,opt,name=default_retention_days,json=defaultRetentionDays,proto3" json:"default_retention_days,omitempty"`
+	Candidate            *RetentionCandidate    `protobuf:"bytes,4,opt,name=candidate,proto3" json:"candidate,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *ReserveRetentionRequest) Reset() {
+	*x = ReserveRetentionRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[136]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveRetentionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveRetentionRequest) ProtoMessage() {}
+
+func (x *ReserveRetentionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[136]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveRetentionRequest.ProtoReflect.Descriptor instead.
+func (*ReserveRetentionRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{136}
+}
+
+func (x *ReserveRetentionRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ReserveRetentionRequest) GetKind() MaintenanceMediaKind {
+	if x != nil {
+		return x.Kind
+	}
+	return MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_UNSPECIFIED
+}
+
+func (x *ReserveRetentionRequest) GetDefaultRetentionDays() uint32 {
+	if x != nil {
+		return x.DefaultRetentionDays
+	}
+	return 0
+}
+
+func (x *ReserveRetentionRequest) GetCandidate() *RetentionCandidate {
+	if x != nil {
+		return x.Candidate
+	}
+	return nil
+}
+
+type RetentionReservation struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Attempt          uint64                 `protobuf:"varint,1,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	OriginalFilePath string                 `protobuf:"bytes,2,opt,name=original_file_path,json=originalFilePath,proto3" json:"original_file_path,omitempty"`
+	Mp4FilePath      string                 `protobuf:"bytes,3,opt,name=mp4_file_path,json=mp4FilePath,proto3" json:"mp4_file_path,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RetentionReservation) Reset() {
+	*x = RetentionReservation{}
+	mi := &file_database_media_database_media_proto_msgTypes[137]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetentionReservation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetentionReservation) ProtoMessage() {}
+
+func (x *RetentionReservation) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[137]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetentionReservation.ProtoReflect.Descriptor instead.
+func (*RetentionReservation) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{137}
+}
+
+func (x *RetentionReservation) GetAttempt() uint64 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *RetentionReservation) GetOriginalFilePath() string {
+	if x != nil {
+		return x.OriginalFilePath
+	}
+	return ""
+}
+
+func (x *RetentionReservation) GetMp4FilePath() string {
+	if x != nil {
+		return x.Mp4FilePath
+	}
+	return ""
+}
+
+type ReserveRetentionResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Absent when the candidate lost eligibility or another caller owns the reservation.
+	Reservation   *RetentionReservation `protobuf:"bytes,1,opt,name=reservation,proto3" json:"reservation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveRetentionResponse) Reset() {
+	*x = ReserveRetentionResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[138]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveRetentionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveRetentionResponse) ProtoMessage() {}
+
+func (x *ReserveRetentionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[138]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveRetentionResponse.ProtoReflect.Descriptor instead.
+func (*ReserveRetentionResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{138}
+}
+
+func (x *ReserveRetentionResponse) GetReservation() *RetentionReservation {
+	if x != nil {
+		return x.Reservation
+	}
+	return nil
+}
+
+type FinishRetentionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Kind          MaintenanceMediaKind   `protobuf:"varint,2,opt,name=kind,proto3,enum=vms.database.v1.media.MaintenanceMediaKind" json:"kind,omitempty"`
+	MediaId       uint64                 `protobuf:"varint,3,opt,name=media_id,json=mediaId,proto3" json:"media_id,omitempty"`
+	Attempt       uint64                 `protobuf:"varint,4,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishRetentionRequest) Reset() {
+	*x = FinishRetentionRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[139]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishRetentionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishRetentionRequest) ProtoMessage() {}
+
+func (x *FinishRetentionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[139]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishRetentionRequest.ProtoReflect.Descriptor instead.
+func (*FinishRetentionRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{139}
+}
+
+func (x *FinishRetentionRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *FinishRetentionRequest) GetKind() MaintenanceMediaKind {
+	if x != nil {
+		return x.Kind
+	}
+	return MaintenanceMediaKind_MAINTENANCE_MEDIA_KIND_UNSPECIFIED
+}
+
+func (x *FinishRetentionRequest) GetMediaId() uint64 {
+	if x != nil {
+		return x.MediaId
+	}
+	return 0
+}
+
+func (x *FinishRetentionRequest) GetAttempt() uint64 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+type FinishRetentionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Deleted       bool                   `protobuf:"varint,1,opt,name=deleted,proto3" json:"deleted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishRetentionResponse) Reset() {
+	*x = FinishRetentionResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[140]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishRetentionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishRetentionResponse) ProtoMessage() {}
+
+func (x *FinishRetentionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[140]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishRetentionResponse.ProtoReflect.Descriptor instead.
+func (*FinishRetentionResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{140}
+}
+
+func (x *FinishRetentionResponse) GetDeleted() bool {
+	if x != nil {
+		return x.Deleted
+	}
+	return false
+}
+
 var File_database_media_database_media_proto protoreflect.FileDescriptor
 
 const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
-	"#database/media/database_media.proto\x12\x15vms.database.v1.media\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13common/common.proto\"\xa9\b\n" +
+	"#database/media/database_media.proto\x12\x15vms.database.v1.media\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13common/common.proto\"\xd5\b\n" +
 	"\tRecording\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -9423,7 +10408,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x15conversion_started_at\x18\x15 \x01(\v2\x1a.google.protobuf.TimestampR\x13conversionStartedAt\x12)\n" +
 	"\x10original_deleted\x18\x16 \x01(\bR\x0foriginalDeleted\x12%\n" +
 	"\x0eretention_days\x18\x17 \x01(\rR\rretentionDays\x123\n" +
-	"\x15conversion_generation\x18\x18 \x01(\x04R\x14conversionGeneration\"\xd1\x05\n" +
+	"\x15conversion_generation\x18\x18 \x01(\x04R\x14conversionGeneration\x12*\n" +
+	"\x11source_frame_rate\x18\x19 \x01(\tR\x0fsourceFrameRate\"\xd1\x05\n" +
 	"\x11RecordingSchedule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -9479,7 +10465,7 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x86\x06\n" +
+	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xb2\x06\n" +
 	"\rReplaySession\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -9500,7 +10486,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x14mp4_duration_seconds\x18\x0f \x01(\x02R\x12mp4DurationSeconds\x12N\n" +
 	"\x15conversion_started_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\x13conversionStartedAt\x12)\n" +
 	"\x10original_deleted\x18\x11 \x01(\bR\x0foriginalDeleted\x123\n" +
-	"\x15conversion_generation\x18\x12 \x01(\x04R\x14conversionGeneration\"\xaa\x04\n" +
+	"\x15conversion_generation\x18\x12 \x01(\x04R\x14conversionGeneration\x12*\n" +
+	"\x11source_frame_rate\x18\x13 \x01(\tR\x0fsourceFrameRate\"\xaa\x04\n" +
 	"\x0fPeriodRecording\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -9671,7 +10658,7 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
 	"\frecording_id\x18\x02 \x01(\x04R\vrecordingId\"V\n" +
 	"\x14GetRecordingResponse\x12>\n" +
-	"\trecording\x18\x01 \x01(\v2 .vms.database.v1.media.RecordingR\trecording\"\xe5\f\n" +
+	"\trecording\x18\x01 \x01(\v2 .vms.database.v1.media.RecordingR\trecording\"\xac\r\n" +
 	"\x16UpdateRecordingRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
 	"\frecording_id\x18\x02 \x01(\x04R\vrecordingId\x12 \n" +
@@ -9694,7 +10681,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x11root_recording_id\x18\x11 \x01(\x04H\x0eR\x0frootRecordingId\x88\x01\x01\x12b\n" +
 	"\x1aexpected_conversion_status\x18\x12 \x01(\x0e2\x1f.vms.common.v1.ConversionStatusH\x0fR\x18expectedConversionStatus\x88\x01\x01\x12d\n" +
 	"\x1eexpected_conversion_started_at\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampH\x10R\x1bexpectedConversionStartedAt\x88\x01\x01\x12I\n" +
-	"\x1eexpected_conversion_generation\x18\x14 \x01(\x04H\x11R\x1cexpectedConversionGeneration\x88\x01\x01B\f\n" +
+	"\x1eexpected_conversion_generation\x18\x14 \x01(\x04H\x11R\x1cexpectedConversionGeneration\x88\x01\x01\x12/\n" +
+	"\x11source_frame_rate\x18\x15 \x01(\tH\x12R\x0fsourceFrameRate\x88\x01\x01B\f\n" +
 	"\n" +
 	"_file_sizeB\x13\n" +
 	"\x11_duration_secondsB\t\n" +
@@ -9713,7 +10701,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x12_root_recording_idB\x1d\n" +
 	"\x1b_expected_conversion_statusB!\n" +
 	"\x1f_expected_conversion_started_atB!\n" +
-	"\x1f_expected_conversion_generation\"M\n" +
+	"\x1f_expected_conversion_generationB\x14\n" +
+	"\x12_source_frame_rate\"M\n" +
 	"\x17UpdateRecordingResponse\x12\x18\n" +
 	"\aupdated\x18\x01 \x01(\bR\aupdated\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\"t\n" +
@@ -9754,8 +10743,7 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12*\n" +
 	"\x11replay_session_id\x18\x02 \x01(\x04R\x0freplaySessionId\"g\n" +
 	"\x18GetReplaySessionResponse\x12K\n" +
-	"\x0ereplay_session\x18\x01 \x01(\v2$.vms.database.v1.media.ReplaySessionR\rreplaySession\"\xc8\n" +
-	"\n" +
+	"\x0ereplay_session\x18\x01 \x01(\v2$.vms.database.v1.media.ReplaySessionR\rreplaySession\"\x8f\v\n" +
 	"\x1aUpdateReplaySessionRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12*\n" +
 	"\x11replay_session_id\x18\x02 \x01(\x04R\x0freplaySessionId\x12 \n" +
@@ -9774,7 +10762,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"R\x0foriginalDeleted\x88\x01\x01\x12b\n" +
 	"\x1aexpected_conversion_status\x18\x0e \x01(\x0e2\x1f.vms.common.v1.ConversionStatusH\vR\x18expectedConversionStatus\x88\x01\x01\x12d\n" +
 	"\x1eexpected_conversion_started_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampH\fR\x1bexpectedConversionStartedAt\x88\x01\x01\x12I\n" +
-	"\x1eexpected_conversion_generation\x18\x10 \x01(\x04H\rR\x1cexpectedConversionGeneration\x88\x01\x01B\f\n" +
+	"\x1eexpected_conversion_generation\x18\x10 \x01(\x04H\rR\x1cexpectedConversionGeneration\x88\x01\x01\x12/\n" +
+	"\x11source_frame_rate\x18\x11 \x01(\tH\x0eR\x0fsourceFrameRate\x88\x01\x01B\f\n" +
 	"\n" +
 	"_file_sizeB\t\n" +
 	"\a_statusB\x14\n" +
@@ -9789,7 +10778,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x11_original_deletedB\x1d\n" +
 	"\x1b_expected_conversion_statusB!\n" +
 	"\x1f_expected_conversion_started_atB!\n" +
-	"\x1f_expected_conversion_generation\"Q\n" +
+	"\x1f_expected_conversion_generationB\x14\n" +
+	"\x12_source_frame_rate\"Q\n" +
 	"\x1bUpdateReplaySessionResponse\x12\x18\n" +
 	"\aupdated\x18\x01 \x01(\bR\aupdated\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\"\x81\x01\n" +
@@ -10280,7 +11270,70 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x13conversion_statuses\x18\x04 \x03(\x0e2\x1f.vms.common.v1.ConversionStatusR\x12conversionStatuses\x12\x14\n" +
 	"\x05limit\x18\x05 \x01(\rR\x05limit\"_\n" +
 	"!ListExpiredReplaySessionsResponse\x12:\n" +
-	"\x05items\x18\x01 \x03(\v2$.vms.database.v1.media.ReplaySessionR\x05items*\xa5\x02\n" +
+	"\x05items\x18\x01 \x03(\v2$.vms.database.v1.media.ReplaySessionR\x05items\"\xba\x02\n" +
+	"(ListConversionReconcileCandidatesRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12?\n" +
+	"\x04kind\x18\x02 \x01(\x0e2+.vms.database.v1.media.MaintenanceMediaKindR\x04kind\x12'\n" +
+	"\x0finclude_pending\x18\x03 \x01(\bR\x0eincludePending\x12\x19\n" +
+	"\bafter_id\x18\x04 \x01(\x04R\aafterId\x12\x14\n" +
+	"\x05limit\x18\x05 \x01(\rR\x05limit\x12:\n" +
+	"\x19include_completed_cleanup\x18\x06 \x01(\bR\x17includeCompletedCleanup\"\xe9\x02\n" +
+	"\x1eConversionReconcileObservation\x12\x19\n" +
+	"\bmedia_id\x18\x01 \x01(\x04R\amediaId\x12L\n" +
+	"\x11conversion_status\x18\x02 \x01(\x0e2\x1f.vms.common.v1.ConversionStatusR\x10conversionStatus\x123\n" +
+	"\x15conversion_generation\x18\x03 \x01(\x04R\x14conversionGeneration\x12N\n" +
+	"\x15conversion_started_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x13conversionStartedAt\x12Y\n" +
+	"\x1bconversion_lease_expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x18conversionLeaseExpiresAt\"\xf7\x01\n" +
+	"\x1cConversionReconcileCandidate\x12W\n" +
+	"\vobservation\x18\x01 \x01(\v25.vms.database.v1.media.ConversionReconcileObservationR\vobservation\x12(\n" +
+	"\x10source_file_path\x18\x02 \x01(\tR\x0esourceFilePath\x12(\n" +
+	"\x10target_file_path\x18\x03 \x01(\tR\x0etargetFilePath\x12*\n" +
+	"\x11source_frame_rate\x18\x04 \x01(\tR\x0fsourceFrameRate\"\xb3\x01\n" +
+	")ListConversionReconcileCandidatesResponse\x12I\n" +
+	"\x05items\x18\x01 \x03(\v23.vms.database.v1.media.ConversionReconcileCandidateR\x05items\x12;\n" +
+	"\x1aoldest_backlog_age_seconds\x18\x02 \x01(\x04R\x17oldestBacklogAgeSeconds\"\x8c\x02\n" +
+	"!PrepareConversionReconcileRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12?\n" +
+	"\x04kind\x18\x02 \x01(\x0e2+.vms.database.v1.media.MaintenanceMediaKindR\x04kind\x12W\n" +
+	"\vobservation\x18\x03 \x01(\v25.vms.database.v1.media.ConversionReconcileObservationR\vobservation\x12\x14\n" +
+	"\x05queue\x18\x04 \x01(\bR\x05queue\"s\n" +
+	"\"PrepareConversionReconcileResponse\x12\x18\n" +
+	"\aapplied\x18\x01 \x01(\bR\aapplied\x123\n" +
+	"\x15conversion_generation\x18\x02 \x01(\x04R\x14conversionGeneration\"\xbf\x02\n" +
+	"\x1eListRetentionCandidatesRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12?\n" +
+	"\x04kind\x18\x02 \x01(\x0e2+.vms.database.v1.media.MaintenanceMediaKindR\x04kind\x124\n" +
+	"\x16default_retention_days\x18\x03 \x01(\rR\x14defaultRetentionDays\x12\x19\n" +
+	"\bafter_id\x18\x04 \x01(\x04R\aafterId\x12\x14\n" +
+	"\x05limit\x18\x05 \x01(\rR\x05limit\x12<\n" +
+	"\x1bafter_ready_at_unix_seconds\x18\x06 \x01(\x04R\x17afterReadyAtUnixSeconds\"\xff\x01\n" +
+	"\x12RetentionCandidate\x12\x19\n" +
+	"\bmedia_id\x18\x01 \x01(\x04R\amediaId\x12L\n" +
+	"\x11conversion_status\x18\x02 \x01(\x0e2\x1f.vms.common.v1.ConversionStatusR\x10conversionStatus\x123\n" +
+	"\x15conversion_generation\x18\x03 \x01(\x04R\x14conversionGeneration\x12\x18\n" +
+	"\aattempt\x18\x04 \x01(\x04R\aattempt\x121\n" +
+	"\x15ready_at_unix_seconds\x18\x05 \x01(\x04R\x12readyAtUnixSeconds\"\x9f\x01\n" +
+	"\x1fListRetentionCandidatesResponse\x12?\n" +
+	"\x05items\x18\x01 \x03(\v2).vms.database.v1.media.RetentionCandidateR\x05items\x12;\n" +
+	"\x1aoldest_backlog_age_seconds\x18\x02 \x01(\x04R\x17oldestBacklogAgeSeconds\"\x92\x02\n" +
+	"\x17ReserveRetentionRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12?\n" +
+	"\x04kind\x18\x02 \x01(\x0e2+.vms.database.v1.media.MaintenanceMediaKindR\x04kind\x124\n" +
+	"\x16default_retention_days\x18\x03 \x01(\rR\x14defaultRetentionDays\x12G\n" +
+	"\tcandidate\x18\x04 \x01(\v2).vms.database.v1.media.RetentionCandidateR\tcandidate\"\x82\x01\n" +
+	"\x14RetentionReservation\x12\x18\n" +
+	"\aattempt\x18\x01 \x01(\x04R\aattempt\x12,\n" +
+	"\x12original_file_path\x18\x02 \x01(\tR\x10originalFilePath\x12\"\n" +
+	"\rmp4_file_path\x18\x03 \x01(\tR\vmp4FilePath\"i\n" +
+	"\x18ReserveRetentionResponse\x12M\n" +
+	"\vreservation\x18\x01 \x01(\v2+.vms.database.v1.media.RetentionReservationR\vreservation\"\xc7\x01\n" +
+	"\x16FinishRetentionRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12?\n" +
+	"\x04kind\x18\x02 \x01(\x0e2+.vms.database.v1.media.MaintenanceMediaKindR\x04kind\x12\x19\n" +
+	"\bmedia_id\x18\x03 \x01(\x04R\amediaId\x12\x18\n" +
+	"\aattempt\x18\x04 \x01(\x04R\aattempt\"3\n" +
+	"\x17FinishRetentionResponse\x12\x18\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted*\xa5\x02\n" +
 	"\x15PeriodRecordingStatus\x12'\n" +
 	"#PERIOD_RECORDING_STATUS_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fPERIOD_RECORDING_STATUS_PENDING\x10\x01\x12&\n" +
@@ -10288,7 +11341,11 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"!PERIOD_RECORDING_STATUS_COMPLETED\x10\x03\x12\"\n" +
 	"\x1ePERIOD_RECORDING_STATUS_FAILED\x10\x04\x12$\n" +
 	" PERIOD_RECORDING_STATUS_CANCELED\x10\x05\x12%\n" +
-	"!PERIOD_RECORDING_STATUS_SCHEDULED\x10\x062\xf4<\n" +
+	"!PERIOD_RECORDING_STATUS_SCHEDULED\x10\x06*\x87\x01\n" +
+	"\x14MaintenanceMediaKind\x12&\n" +
+	"\"MAINTENANCE_MEDIA_KIND_UNSPECIFIED\x10\x00\x12$\n" +
+	" MAINTENANCE_MEDIA_KIND_RECORDING\x10\x01\x12!\n" +
+	"\x1dMAINTENANCE_MEDIA_KIND_REPLAY\x10\x022\xa3B\n" +
 	"\x17VmsDatabaseMediaService\x12p\n" +
 	"\x0fCreateRecording\x12-.vms.database.v1.media.CreateRecordingRequest\x1a..vms.database.v1.media.CreateRecordingResponse\x12m\n" +
 	"\x0eListRecordings\x12,.vms.database.v1.media.ListRecordingsRequest\x1a-.vms.database.v1.media.ListRecordingsResponse\x12g\n" +
@@ -10346,7 +11403,12 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x1fListPendingConversionRecordings\x12=.vms.database.v1.media.ListPendingConversionRecordingsRequest\x1a>.vms.database.v1.media.ListPendingConversionRecordingsResponse\x12\xac\x01\n" +
 	"#ListPendingConversionReplaySessions\x12A.vms.database.v1.media.ListPendingConversionReplaySessionsRequest\x1aB.vms.database.v1.media.ListPendingConversionReplaySessionsResponse\x12\x82\x01\n" +
 	"\x15ListExpiredRecordings\x123.vms.database.v1.media.ListExpiredRecordingsRequest\x1a4.vms.database.v1.media.ListExpiredRecordingsResponse\x12\x8e\x01\n" +
-	"\x19ListExpiredReplaySessions\x127.vms.database.v1.media.ListExpiredReplaySessionsRequest\x1a8.vms.database.v1.media.ListExpiredReplaySessionsResponseB<Z:github.com/macielcr7/vms-proto-go/gen/database/media;mediab\x06proto3"
+	"\x19ListExpiredReplaySessions\x127.vms.database.v1.media.ListExpiredReplaySessionsRequest\x1a8.vms.database.v1.media.ListExpiredReplaySessionsResponse\x12\xa6\x01\n" +
+	"!ListConversionReconcileCandidates\x12?.vms.database.v1.media.ListConversionReconcileCandidatesRequest\x1a@.vms.database.v1.media.ListConversionReconcileCandidatesResponse\x12\x91\x01\n" +
+	"\x1aPrepareConversionReconcile\x128.vms.database.v1.media.PrepareConversionReconcileRequest\x1a9.vms.database.v1.media.PrepareConversionReconcileResponse\x12\x88\x01\n" +
+	"\x17ListRetentionCandidates\x125.vms.database.v1.media.ListRetentionCandidatesRequest\x1a6.vms.database.v1.media.ListRetentionCandidatesResponse\x12s\n" +
+	"\x10ReserveRetention\x12..vms.database.v1.media.ReserveRetentionRequest\x1a/.vms.database.v1.media.ReserveRetentionResponse\x12p\n" +
+	"\x0fFinishRetention\x12-.vms.database.v1.media.FinishRetentionRequest\x1a..vms.database.v1.media.FinishRetentionResponseB<Z:github.com/macielcr7/vms-proto-go/gen/database/media;mediab\x06proto3"
 
 var (
 	file_database_media_database_media_proto_rawDescOnce sync.Once
@@ -10360,455 +11422,500 @@ func file_database_media_database_media_proto_rawDescGZIP() []byte {
 	return file_database_media_database_media_proto_rawDescData
 }
 
-var file_database_media_database_media_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_database_media_database_media_proto_msgTypes = make([]protoimpl.MessageInfo, 127)
+var file_database_media_database_media_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_database_media_database_media_proto_msgTypes = make([]protoimpl.MessageInfo, 141)
 var file_database_media_database_media_proto_goTypes = []any{
 	(PeriodRecordingStatus)(0),                            // 0: vms.database.v1.media.PeriodRecordingStatus
-	(*Recording)(nil),                                     // 1: vms.database.v1.media.Recording
-	(*RecordingSchedule)(nil),                             // 2: vms.database.v1.media.RecordingSchedule
-	(*RecordingPolicy)(nil),                               // 3: vms.database.v1.media.RecordingPolicy
-	(*RecordingPolicyBinding)(nil),                        // 4: vms.database.v1.media.RecordingPolicyBinding
-	(*ReplaySession)(nil),                                 // 5: vms.database.v1.media.ReplaySession
-	(*PeriodRecording)(nil),                               // 6: vms.database.v1.media.PeriodRecording
-	(*LiveStreamSession)(nil),                             // 7: vms.database.v1.media.LiveStreamSession
-	(*LiveWallLayout)(nil),                                // 8: vms.database.v1.media.LiveWallLayout
-	(*CameraGroup)(nil),                                   // 9: vms.database.v1.media.CameraGroup
-	(*BulkOperationJob)(nil),                              // 10: vms.database.v1.media.BulkOperationJob
-	(*BulkOperationJobItem)(nil),                          // 11: vms.database.v1.media.BulkOperationJobItem
-	(*EvidenceArtifact)(nil),                              // 12: vms.database.v1.media.EvidenceArtifact
-	(*CreateRecordingRequest)(nil),                        // 13: vms.database.v1.media.CreateRecordingRequest
-	(*CreateRecordingResponse)(nil),                       // 14: vms.database.v1.media.CreateRecordingResponse
-	(*ListRecordingsRequest)(nil),                         // 15: vms.database.v1.media.ListRecordingsRequest
-	(*ListRecordingsResponse)(nil),                        // 16: vms.database.v1.media.ListRecordingsResponse
-	(*GetRecordingRequest)(nil),                           // 17: vms.database.v1.media.GetRecordingRequest
-	(*GetRecordingResponse)(nil),                          // 18: vms.database.v1.media.GetRecordingResponse
-	(*UpdateRecordingRequest)(nil),                        // 19: vms.database.v1.media.UpdateRecordingRequest
-	(*UpdateRecordingResponse)(nil),                       // 20: vms.database.v1.media.UpdateRecordingResponse
-	(*DeleteRecordingRequest)(nil),                        // 21: vms.database.v1.media.DeleteRecordingRequest
-	(*DeleteRecordingResponse)(nil),                       // 22: vms.database.v1.media.DeleteRecordingResponse
-	(*CreateReplaySessionRequest)(nil),                    // 23: vms.database.v1.media.CreateReplaySessionRequest
-	(*CreateReplaySessionResponse)(nil),                   // 24: vms.database.v1.media.CreateReplaySessionResponse
-	(*ListReplaySessionsRequest)(nil),                     // 25: vms.database.v1.media.ListReplaySessionsRequest
-	(*ListReplaySessionsResponse)(nil),                    // 26: vms.database.v1.media.ListReplaySessionsResponse
-	(*GetReplaySessionRequest)(nil),                       // 27: vms.database.v1.media.GetReplaySessionRequest
-	(*GetReplaySessionResponse)(nil),                      // 28: vms.database.v1.media.GetReplaySessionResponse
-	(*UpdateReplaySessionRequest)(nil),                    // 29: vms.database.v1.media.UpdateReplaySessionRequest
-	(*UpdateReplaySessionResponse)(nil),                   // 30: vms.database.v1.media.UpdateReplaySessionResponse
-	(*DeleteReplaySessionRequest)(nil),                    // 31: vms.database.v1.media.DeleteReplaySessionRequest
-	(*DeleteReplaySessionResponse)(nil),                   // 32: vms.database.v1.media.DeleteReplaySessionResponse
-	(*CreatePeriodRecordingRequest)(nil),                  // 33: vms.database.v1.media.CreatePeriodRecordingRequest
-	(*CreatePeriodRecordingResponse)(nil),                 // 34: vms.database.v1.media.CreatePeriodRecordingResponse
-	(*ListPeriodRecordingsRequest)(nil),                   // 35: vms.database.v1.media.ListPeriodRecordingsRequest
-	(*ListPeriodRecordingsResponse)(nil),                  // 36: vms.database.v1.media.ListPeriodRecordingsResponse
-	(*GetPeriodRecordingRequest)(nil),                     // 37: vms.database.v1.media.GetPeriodRecordingRequest
-	(*GetPeriodRecordingResponse)(nil),                    // 38: vms.database.v1.media.GetPeriodRecordingResponse
-	(*UpdatePeriodRecordingStatusRequest)(nil),            // 39: vms.database.v1.media.UpdatePeriodRecordingStatusRequest
-	(*UpdatePeriodRecordingStatusResponse)(nil),           // 40: vms.database.v1.media.UpdatePeriodRecordingStatusResponse
-	(*CreateLiveStreamSessionRequest)(nil),                // 41: vms.database.v1.media.CreateLiveStreamSessionRequest
-	(*CreateLiveStreamSessionResponse)(nil),               // 42: vms.database.v1.media.CreateLiveStreamSessionResponse
-	(*ListLiveStreamSessionsRequest)(nil),                 // 43: vms.database.v1.media.ListLiveStreamSessionsRequest
-	(*ListLiveStreamSessionsResponse)(nil),                // 44: vms.database.v1.media.ListLiveStreamSessionsResponse
-	(*GetLiveStreamSessionRequest)(nil),                   // 45: vms.database.v1.media.GetLiveStreamSessionRequest
-	(*GetLiveStreamSessionResponse)(nil),                  // 46: vms.database.v1.media.GetLiveStreamSessionResponse
-	(*RenewLiveStreamSessionRequest)(nil),                 // 47: vms.database.v1.media.RenewLiveStreamSessionRequest
-	(*RenewLiveStreamSessionResponse)(nil),                // 48: vms.database.v1.media.RenewLiveStreamSessionResponse
-	(*UpdateLiveStreamSessionStreamStateRequest)(nil),     // 49: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
-	(*UpdateLiveStreamSessionStreamStateResponse)(nil),    // 50: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
-	(*DeleteLiveStreamSessionRequest)(nil),                // 51: vms.database.v1.media.DeleteLiveStreamSessionRequest
-	(*DeleteLiveStreamSessionResponse)(nil),               // 52: vms.database.v1.media.DeleteLiveStreamSessionResponse
-	(*ExpireLiveStreamSessionRequest)(nil),                // 53: vms.database.v1.media.ExpireLiveStreamSessionRequest
-	(*ExpireLiveStreamSessionResponse)(nil),               // 54: vms.database.v1.media.ExpireLiveStreamSessionResponse
-	(*DeleteExpiredLiveStreamSessionRequest)(nil),         // 55: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
-	(*DeleteExpiredLiveStreamSessionResponse)(nil),        // 56: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
-	(*DeferExpiredLiveStreamSessionRequest)(nil),          // 57: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
-	(*DeferExpiredLiveStreamSessionResponse)(nil),         // 58: vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
-	(*CheckLiveStreamSessionActiveRequest)(nil),           // 59: vms.database.v1.media.CheckLiveStreamSessionActiveRequest
-	(*CheckLiveStreamSessionActiveResponse)(nil),          // 60: vms.database.v1.media.CheckLiveStreamSessionActiveResponse
-	(*CountActiveLiveStreamSessionsByCameraRequest)(nil),  // 61: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
-	(*CountActiveLiveStreamSessionsByCameraResponse)(nil), // 62: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
-	(*ListExpiredLiveStreamSessionsRequest)(nil),          // 63: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
-	(*ListExpiredLiveStreamSessionsResponse)(nil),         // 64: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
-	(*ListLiveWallLayoutsRequest)(nil),                    // 65: vms.database.v1.media.ListLiveWallLayoutsRequest
-	(*ListLiveWallLayoutsResponse)(nil),                   // 66: vms.database.v1.media.ListLiveWallLayoutsResponse
-	(*CreateLiveWallLayoutRequest)(nil),                   // 67: vms.database.v1.media.CreateLiveWallLayoutRequest
-	(*CreateLiveWallLayoutResponse)(nil),                  // 68: vms.database.v1.media.CreateLiveWallLayoutResponse
-	(*UpdateLiveWallLayoutRequest)(nil),                   // 69: vms.database.v1.media.UpdateLiveWallLayoutRequest
-	(*UpdateLiveWallLayoutResponse)(nil),                  // 70: vms.database.v1.media.UpdateLiveWallLayoutResponse
-	(*DeleteLiveWallLayoutRequest)(nil),                   // 71: vms.database.v1.media.DeleteLiveWallLayoutRequest
-	(*DeleteLiveWallLayoutResponse)(nil),                  // 72: vms.database.v1.media.DeleteLiveWallLayoutResponse
-	(*ListCameraGroupsRequest)(nil),                       // 73: vms.database.v1.media.ListCameraGroupsRequest
-	(*ListCameraGroupsResponse)(nil),                      // 74: vms.database.v1.media.ListCameraGroupsResponse
-	(*CreateCameraGroupRequest)(nil),                      // 75: vms.database.v1.media.CreateCameraGroupRequest
-	(*CreateCameraGroupResponse)(nil),                     // 76: vms.database.v1.media.CreateCameraGroupResponse
-	(*UpdateCameraGroupRequest)(nil),                      // 77: vms.database.v1.media.UpdateCameraGroupRequest
-	(*UpdateCameraGroupResponse)(nil),                     // 78: vms.database.v1.media.UpdateCameraGroupResponse
-	(*DeleteCameraGroupRequest)(nil),                      // 79: vms.database.v1.media.DeleteCameraGroupRequest
-	(*DeleteCameraGroupResponse)(nil),                     // 80: vms.database.v1.media.DeleteCameraGroupResponse
-	(*ListRecordingPoliciesRequest)(nil),                  // 81: vms.database.v1.media.ListRecordingPoliciesRequest
-	(*ListRecordingPoliciesResponse)(nil),                 // 82: vms.database.v1.media.ListRecordingPoliciesResponse
-	(*ReplaceRecordingPoliciesRequest)(nil),               // 83: vms.database.v1.media.ReplaceRecordingPoliciesRequest
-	(*ReplaceRecordingPoliciesResponse)(nil),              // 84: vms.database.v1.media.ReplaceRecordingPoliciesResponse
-	(*ListRecordingPolicyBindingsRequest)(nil),            // 85: vms.database.v1.media.ListRecordingPolicyBindingsRequest
-	(*ListRecordingPolicyBindingsResponse)(nil),           // 86: vms.database.v1.media.ListRecordingPolicyBindingsResponse
-	(*UpsertRecordingPolicyBindingRequest)(nil),           // 87: vms.database.v1.media.UpsertRecordingPolicyBindingRequest
-	(*UpsertRecordingPolicyBindingResponse)(nil),          // 88: vms.database.v1.media.UpsertRecordingPolicyBindingResponse
-	(*DeleteRecordingPolicyBindingRequest)(nil),           // 89: vms.database.v1.media.DeleteRecordingPolicyBindingRequest
-	(*DeleteRecordingPolicyBindingResponse)(nil),          // 90: vms.database.v1.media.DeleteRecordingPolicyBindingResponse
-	(*ListRecordingSchedulesRequest)(nil),                 // 91: vms.database.v1.media.ListRecordingSchedulesRequest
-	(*ListRecordingSchedulesResponse)(nil),                // 92: vms.database.v1.media.ListRecordingSchedulesResponse
-	(*CreateRecordingScheduleRequest)(nil),                // 93: vms.database.v1.media.CreateRecordingScheduleRequest
-	(*CreateRecordingScheduleResponse)(nil),               // 94: vms.database.v1.media.CreateRecordingScheduleResponse
-	(*UpdateRecordingScheduleRequest)(nil),                // 95: vms.database.v1.media.UpdateRecordingScheduleRequest
-	(*UpdateRecordingScheduleResponse)(nil),               // 96: vms.database.v1.media.UpdateRecordingScheduleResponse
-	(*DeleteRecordingScheduleRequest)(nil),                // 97: vms.database.v1.media.DeleteRecordingScheduleRequest
-	(*DeleteRecordingScheduleResponse)(nil),               // 98: vms.database.v1.media.DeleteRecordingScheduleResponse
-	(*ListDueRecordingSchedulesRequest)(nil),              // 99: vms.database.v1.media.ListDueRecordingSchedulesRequest
-	(*ListDueRecordingSchedulesResponse)(nil),             // 100: vms.database.v1.media.ListDueRecordingSchedulesResponse
-	(*UpdateRecordingScheduleRunRequest)(nil),             // 101: vms.database.v1.media.UpdateRecordingScheduleRunRequest
-	(*UpdateRecordingScheduleRunResponse)(nil),            // 102: vms.database.v1.media.UpdateRecordingScheduleRunResponse
-	(*CreateBulkOperationJobItem)(nil),                    // 103: vms.database.v1.media.CreateBulkOperationJobItem
-	(*CreateBulkOperationJobRequest)(nil),                 // 104: vms.database.v1.media.CreateBulkOperationJobRequest
-	(*CreateBulkOperationJobResponse)(nil),                // 105: vms.database.v1.media.CreateBulkOperationJobResponse
-	(*GetBulkOperationJobRequest)(nil),                    // 106: vms.database.v1.media.GetBulkOperationJobRequest
-	(*GetBulkOperationJobResponse)(nil),                   // 107: vms.database.v1.media.GetBulkOperationJobResponse
-	(*ListBulkOperationJobsRequest)(nil),                  // 108: vms.database.v1.media.ListBulkOperationJobsRequest
-	(*ListBulkOperationJobsResponse)(nil),                 // 109: vms.database.v1.media.ListBulkOperationJobsResponse
-	(*UpdateBulkOperationJobRequest)(nil),                 // 110: vms.database.v1.media.UpdateBulkOperationJobRequest
-	(*UpdateBulkOperationJobResponse)(nil),                // 111: vms.database.v1.media.UpdateBulkOperationJobResponse
-	(*UpdateBulkOperationJobItemRequest)(nil),             // 112: vms.database.v1.media.UpdateBulkOperationJobItemRequest
-	(*UpdateBulkOperationJobItemResponse)(nil),            // 113: vms.database.v1.media.UpdateBulkOperationJobItemResponse
-	(*CreateEvidenceArtifactRequest)(nil),                 // 114: vms.database.v1.media.CreateEvidenceArtifactRequest
-	(*CreateEvidenceArtifactResponse)(nil),                // 115: vms.database.v1.media.CreateEvidenceArtifactResponse
-	(*GetEvidenceArtifactRequest)(nil),                    // 116: vms.database.v1.media.GetEvidenceArtifactRequest
-	(*GetEvidenceArtifactResponse)(nil),                   // 117: vms.database.v1.media.GetEvidenceArtifactResponse
-	(*ListEvidenceArtifactsRequest)(nil),                  // 118: vms.database.v1.media.ListEvidenceArtifactsRequest
-	(*ListEvidenceArtifactsResponse)(nil),                 // 119: vms.database.v1.media.ListEvidenceArtifactsResponse
-	(*ListPendingConversionRecordingsRequest)(nil),        // 120: vms.database.v1.media.ListPendingConversionRecordingsRequest
-	(*ListPendingConversionRecordingsResponse)(nil),       // 121: vms.database.v1.media.ListPendingConversionRecordingsResponse
-	(*ListPendingConversionReplaySessionsRequest)(nil),    // 122: vms.database.v1.media.ListPendingConversionReplaySessionsRequest
-	(*ListPendingConversionReplaySessionsResponse)(nil),   // 123: vms.database.v1.media.ListPendingConversionReplaySessionsResponse
-	(*ListExpiredRecordingsRequest)(nil),                  // 124: vms.database.v1.media.ListExpiredRecordingsRequest
-	(*ListExpiredRecordingsResponse)(nil),                 // 125: vms.database.v1.media.ListExpiredRecordingsResponse
-	(*ListExpiredReplaySessionsRequest)(nil),              // 126: vms.database.v1.media.ListExpiredReplaySessionsRequest
-	(*ListExpiredReplaySessionsResponse)(nil),             // 127: vms.database.v1.media.ListExpiredReplaySessionsResponse
-	(*timestamppb.Timestamp)(nil),                         // 128: google.protobuf.Timestamp
-	(common.RecordingType)(0),                             // 129: vms.common.v1.RecordingType
-	(common.RecordingStatus)(0),                           // 130: vms.common.v1.RecordingStatus
-	(common.ConversionStatus)(0),                          // 131: vms.common.v1.ConversionStatus
-	(common.ReplayStatus)(0),                              // 132: vms.common.v1.ReplayStatus
-	(common.StreamType)(0),                                // 133: vms.common.v1.StreamType
-	(*common.RequestContext)(nil),                         // 134: vms.common.v1.RequestContext
+	(MaintenanceMediaKind)(0),                             // 1: vms.database.v1.media.MaintenanceMediaKind
+	(*Recording)(nil),                                     // 2: vms.database.v1.media.Recording
+	(*RecordingSchedule)(nil),                             // 3: vms.database.v1.media.RecordingSchedule
+	(*RecordingPolicy)(nil),                               // 4: vms.database.v1.media.RecordingPolicy
+	(*RecordingPolicyBinding)(nil),                        // 5: vms.database.v1.media.RecordingPolicyBinding
+	(*ReplaySession)(nil),                                 // 6: vms.database.v1.media.ReplaySession
+	(*PeriodRecording)(nil),                               // 7: vms.database.v1.media.PeriodRecording
+	(*LiveStreamSession)(nil),                             // 8: vms.database.v1.media.LiveStreamSession
+	(*LiveWallLayout)(nil),                                // 9: vms.database.v1.media.LiveWallLayout
+	(*CameraGroup)(nil),                                   // 10: vms.database.v1.media.CameraGroup
+	(*BulkOperationJob)(nil),                              // 11: vms.database.v1.media.BulkOperationJob
+	(*BulkOperationJobItem)(nil),                          // 12: vms.database.v1.media.BulkOperationJobItem
+	(*EvidenceArtifact)(nil),                              // 13: vms.database.v1.media.EvidenceArtifact
+	(*CreateRecordingRequest)(nil),                        // 14: vms.database.v1.media.CreateRecordingRequest
+	(*CreateRecordingResponse)(nil),                       // 15: vms.database.v1.media.CreateRecordingResponse
+	(*ListRecordingsRequest)(nil),                         // 16: vms.database.v1.media.ListRecordingsRequest
+	(*ListRecordingsResponse)(nil),                        // 17: vms.database.v1.media.ListRecordingsResponse
+	(*GetRecordingRequest)(nil),                           // 18: vms.database.v1.media.GetRecordingRequest
+	(*GetRecordingResponse)(nil),                          // 19: vms.database.v1.media.GetRecordingResponse
+	(*UpdateRecordingRequest)(nil),                        // 20: vms.database.v1.media.UpdateRecordingRequest
+	(*UpdateRecordingResponse)(nil),                       // 21: vms.database.v1.media.UpdateRecordingResponse
+	(*DeleteRecordingRequest)(nil),                        // 22: vms.database.v1.media.DeleteRecordingRequest
+	(*DeleteRecordingResponse)(nil),                       // 23: vms.database.v1.media.DeleteRecordingResponse
+	(*CreateReplaySessionRequest)(nil),                    // 24: vms.database.v1.media.CreateReplaySessionRequest
+	(*CreateReplaySessionResponse)(nil),                   // 25: vms.database.v1.media.CreateReplaySessionResponse
+	(*ListReplaySessionsRequest)(nil),                     // 26: vms.database.v1.media.ListReplaySessionsRequest
+	(*ListReplaySessionsResponse)(nil),                    // 27: vms.database.v1.media.ListReplaySessionsResponse
+	(*GetReplaySessionRequest)(nil),                       // 28: vms.database.v1.media.GetReplaySessionRequest
+	(*GetReplaySessionResponse)(nil),                      // 29: vms.database.v1.media.GetReplaySessionResponse
+	(*UpdateReplaySessionRequest)(nil),                    // 30: vms.database.v1.media.UpdateReplaySessionRequest
+	(*UpdateReplaySessionResponse)(nil),                   // 31: vms.database.v1.media.UpdateReplaySessionResponse
+	(*DeleteReplaySessionRequest)(nil),                    // 32: vms.database.v1.media.DeleteReplaySessionRequest
+	(*DeleteReplaySessionResponse)(nil),                   // 33: vms.database.v1.media.DeleteReplaySessionResponse
+	(*CreatePeriodRecordingRequest)(nil),                  // 34: vms.database.v1.media.CreatePeriodRecordingRequest
+	(*CreatePeriodRecordingResponse)(nil),                 // 35: vms.database.v1.media.CreatePeriodRecordingResponse
+	(*ListPeriodRecordingsRequest)(nil),                   // 36: vms.database.v1.media.ListPeriodRecordingsRequest
+	(*ListPeriodRecordingsResponse)(nil),                  // 37: vms.database.v1.media.ListPeriodRecordingsResponse
+	(*GetPeriodRecordingRequest)(nil),                     // 38: vms.database.v1.media.GetPeriodRecordingRequest
+	(*GetPeriodRecordingResponse)(nil),                    // 39: vms.database.v1.media.GetPeriodRecordingResponse
+	(*UpdatePeriodRecordingStatusRequest)(nil),            // 40: vms.database.v1.media.UpdatePeriodRecordingStatusRequest
+	(*UpdatePeriodRecordingStatusResponse)(nil),           // 41: vms.database.v1.media.UpdatePeriodRecordingStatusResponse
+	(*CreateLiveStreamSessionRequest)(nil),                // 42: vms.database.v1.media.CreateLiveStreamSessionRequest
+	(*CreateLiveStreamSessionResponse)(nil),               // 43: vms.database.v1.media.CreateLiveStreamSessionResponse
+	(*ListLiveStreamSessionsRequest)(nil),                 // 44: vms.database.v1.media.ListLiveStreamSessionsRequest
+	(*ListLiveStreamSessionsResponse)(nil),                // 45: vms.database.v1.media.ListLiveStreamSessionsResponse
+	(*GetLiveStreamSessionRequest)(nil),                   // 46: vms.database.v1.media.GetLiveStreamSessionRequest
+	(*GetLiveStreamSessionResponse)(nil),                  // 47: vms.database.v1.media.GetLiveStreamSessionResponse
+	(*RenewLiveStreamSessionRequest)(nil),                 // 48: vms.database.v1.media.RenewLiveStreamSessionRequest
+	(*RenewLiveStreamSessionResponse)(nil),                // 49: vms.database.v1.media.RenewLiveStreamSessionResponse
+	(*UpdateLiveStreamSessionStreamStateRequest)(nil),     // 50: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
+	(*UpdateLiveStreamSessionStreamStateResponse)(nil),    // 51: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
+	(*DeleteLiveStreamSessionRequest)(nil),                // 52: vms.database.v1.media.DeleteLiveStreamSessionRequest
+	(*DeleteLiveStreamSessionResponse)(nil),               // 53: vms.database.v1.media.DeleteLiveStreamSessionResponse
+	(*ExpireLiveStreamSessionRequest)(nil),                // 54: vms.database.v1.media.ExpireLiveStreamSessionRequest
+	(*ExpireLiveStreamSessionResponse)(nil),               // 55: vms.database.v1.media.ExpireLiveStreamSessionResponse
+	(*DeleteExpiredLiveStreamSessionRequest)(nil),         // 56: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
+	(*DeleteExpiredLiveStreamSessionResponse)(nil),        // 57: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
+	(*DeferExpiredLiveStreamSessionRequest)(nil),          // 58: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
+	(*DeferExpiredLiveStreamSessionResponse)(nil),         // 59: vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
+	(*CheckLiveStreamSessionActiveRequest)(nil),           // 60: vms.database.v1.media.CheckLiveStreamSessionActiveRequest
+	(*CheckLiveStreamSessionActiveResponse)(nil),          // 61: vms.database.v1.media.CheckLiveStreamSessionActiveResponse
+	(*CountActiveLiveStreamSessionsByCameraRequest)(nil),  // 62: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
+	(*CountActiveLiveStreamSessionsByCameraResponse)(nil), // 63: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
+	(*ListExpiredLiveStreamSessionsRequest)(nil),          // 64: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
+	(*ListExpiredLiveStreamSessionsResponse)(nil),         // 65: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
+	(*ListLiveWallLayoutsRequest)(nil),                    // 66: vms.database.v1.media.ListLiveWallLayoutsRequest
+	(*ListLiveWallLayoutsResponse)(nil),                   // 67: vms.database.v1.media.ListLiveWallLayoutsResponse
+	(*CreateLiveWallLayoutRequest)(nil),                   // 68: vms.database.v1.media.CreateLiveWallLayoutRequest
+	(*CreateLiveWallLayoutResponse)(nil),                  // 69: vms.database.v1.media.CreateLiveWallLayoutResponse
+	(*UpdateLiveWallLayoutRequest)(nil),                   // 70: vms.database.v1.media.UpdateLiveWallLayoutRequest
+	(*UpdateLiveWallLayoutResponse)(nil),                  // 71: vms.database.v1.media.UpdateLiveWallLayoutResponse
+	(*DeleteLiveWallLayoutRequest)(nil),                   // 72: vms.database.v1.media.DeleteLiveWallLayoutRequest
+	(*DeleteLiveWallLayoutResponse)(nil),                  // 73: vms.database.v1.media.DeleteLiveWallLayoutResponse
+	(*ListCameraGroupsRequest)(nil),                       // 74: vms.database.v1.media.ListCameraGroupsRequest
+	(*ListCameraGroupsResponse)(nil),                      // 75: vms.database.v1.media.ListCameraGroupsResponse
+	(*CreateCameraGroupRequest)(nil),                      // 76: vms.database.v1.media.CreateCameraGroupRequest
+	(*CreateCameraGroupResponse)(nil),                     // 77: vms.database.v1.media.CreateCameraGroupResponse
+	(*UpdateCameraGroupRequest)(nil),                      // 78: vms.database.v1.media.UpdateCameraGroupRequest
+	(*UpdateCameraGroupResponse)(nil),                     // 79: vms.database.v1.media.UpdateCameraGroupResponse
+	(*DeleteCameraGroupRequest)(nil),                      // 80: vms.database.v1.media.DeleteCameraGroupRequest
+	(*DeleteCameraGroupResponse)(nil),                     // 81: vms.database.v1.media.DeleteCameraGroupResponse
+	(*ListRecordingPoliciesRequest)(nil),                  // 82: vms.database.v1.media.ListRecordingPoliciesRequest
+	(*ListRecordingPoliciesResponse)(nil),                 // 83: vms.database.v1.media.ListRecordingPoliciesResponse
+	(*ReplaceRecordingPoliciesRequest)(nil),               // 84: vms.database.v1.media.ReplaceRecordingPoliciesRequest
+	(*ReplaceRecordingPoliciesResponse)(nil),              // 85: vms.database.v1.media.ReplaceRecordingPoliciesResponse
+	(*ListRecordingPolicyBindingsRequest)(nil),            // 86: vms.database.v1.media.ListRecordingPolicyBindingsRequest
+	(*ListRecordingPolicyBindingsResponse)(nil),           // 87: vms.database.v1.media.ListRecordingPolicyBindingsResponse
+	(*UpsertRecordingPolicyBindingRequest)(nil),           // 88: vms.database.v1.media.UpsertRecordingPolicyBindingRequest
+	(*UpsertRecordingPolicyBindingResponse)(nil),          // 89: vms.database.v1.media.UpsertRecordingPolicyBindingResponse
+	(*DeleteRecordingPolicyBindingRequest)(nil),           // 90: vms.database.v1.media.DeleteRecordingPolicyBindingRequest
+	(*DeleteRecordingPolicyBindingResponse)(nil),          // 91: vms.database.v1.media.DeleteRecordingPolicyBindingResponse
+	(*ListRecordingSchedulesRequest)(nil),                 // 92: vms.database.v1.media.ListRecordingSchedulesRequest
+	(*ListRecordingSchedulesResponse)(nil),                // 93: vms.database.v1.media.ListRecordingSchedulesResponse
+	(*CreateRecordingScheduleRequest)(nil),                // 94: vms.database.v1.media.CreateRecordingScheduleRequest
+	(*CreateRecordingScheduleResponse)(nil),               // 95: vms.database.v1.media.CreateRecordingScheduleResponse
+	(*UpdateRecordingScheduleRequest)(nil),                // 96: vms.database.v1.media.UpdateRecordingScheduleRequest
+	(*UpdateRecordingScheduleResponse)(nil),               // 97: vms.database.v1.media.UpdateRecordingScheduleResponse
+	(*DeleteRecordingScheduleRequest)(nil),                // 98: vms.database.v1.media.DeleteRecordingScheduleRequest
+	(*DeleteRecordingScheduleResponse)(nil),               // 99: vms.database.v1.media.DeleteRecordingScheduleResponse
+	(*ListDueRecordingSchedulesRequest)(nil),              // 100: vms.database.v1.media.ListDueRecordingSchedulesRequest
+	(*ListDueRecordingSchedulesResponse)(nil),             // 101: vms.database.v1.media.ListDueRecordingSchedulesResponse
+	(*UpdateRecordingScheduleRunRequest)(nil),             // 102: vms.database.v1.media.UpdateRecordingScheduleRunRequest
+	(*UpdateRecordingScheduleRunResponse)(nil),            // 103: vms.database.v1.media.UpdateRecordingScheduleRunResponse
+	(*CreateBulkOperationJobItem)(nil),                    // 104: vms.database.v1.media.CreateBulkOperationJobItem
+	(*CreateBulkOperationJobRequest)(nil),                 // 105: vms.database.v1.media.CreateBulkOperationJobRequest
+	(*CreateBulkOperationJobResponse)(nil),                // 106: vms.database.v1.media.CreateBulkOperationJobResponse
+	(*GetBulkOperationJobRequest)(nil),                    // 107: vms.database.v1.media.GetBulkOperationJobRequest
+	(*GetBulkOperationJobResponse)(nil),                   // 108: vms.database.v1.media.GetBulkOperationJobResponse
+	(*ListBulkOperationJobsRequest)(nil),                  // 109: vms.database.v1.media.ListBulkOperationJobsRequest
+	(*ListBulkOperationJobsResponse)(nil),                 // 110: vms.database.v1.media.ListBulkOperationJobsResponse
+	(*UpdateBulkOperationJobRequest)(nil),                 // 111: vms.database.v1.media.UpdateBulkOperationJobRequest
+	(*UpdateBulkOperationJobResponse)(nil),                // 112: vms.database.v1.media.UpdateBulkOperationJobResponse
+	(*UpdateBulkOperationJobItemRequest)(nil),             // 113: vms.database.v1.media.UpdateBulkOperationJobItemRequest
+	(*UpdateBulkOperationJobItemResponse)(nil),            // 114: vms.database.v1.media.UpdateBulkOperationJobItemResponse
+	(*CreateEvidenceArtifactRequest)(nil),                 // 115: vms.database.v1.media.CreateEvidenceArtifactRequest
+	(*CreateEvidenceArtifactResponse)(nil),                // 116: vms.database.v1.media.CreateEvidenceArtifactResponse
+	(*GetEvidenceArtifactRequest)(nil),                    // 117: vms.database.v1.media.GetEvidenceArtifactRequest
+	(*GetEvidenceArtifactResponse)(nil),                   // 118: vms.database.v1.media.GetEvidenceArtifactResponse
+	(*ListEvidenceArtifactsRequest)(nil),                  // 119: vms.database.v1.media.ListEvidenceArtifactsRequest
+	(*ListEvidenceArtifactsResponse)(nil),                 // 120: vms.database.v1.media.ListEvidenceArtifactsResponse
+	(*ListPendingConversionRecordingsRequest)(nil),        // 121: vms.database.v1.media.ListPendingConversionRecordingsRequest
+	(*ListPendingConversionRecordingsResponse)(nil),       // 122: vms.database.v1.media.ListPendingConversionRecordingsResponse
+	(*ListPendingConversionReplaySessionsRequest)(nil),    // 123: vms.database.v1.media.ListPendingConversionReplaySessionsRequest
+	(*ListPendingConversionReplaySessionsResponse)(nil),   // 124: vms.database.v1.media.ListPendingConversionReplaySessionsResponse
+	(*ListExpiredRecordingsRequest)(nil),                  // 125: vms.database.v1.media.ListExpiredRecordingsRequest
+	(*ListExpiredRecordingsResponse)(nil),                 // 126: vms.database.v1.media.ListExpiredRecordingsResponse
+	(*ListExpiredReplaySessionsRequest)(nil),              // 127: vms.database.v1.media.ListExpiredReplaySessionsRequest
+	(*ListExpiredReplaySessionsResponse)(nil),             // 128: vms.database.v1.media.ListExpiredReplaySessionsResponse
+	(*ListConversionReconcileCandidatesRequest)(nil),      // 129: vms.database.v1.media.ListConversionReconcileCandidatesRequest
+	(*ConversionReconcileObservation)(nil),                // 130: vms.database.v1.media.ConversionReconcileObservation
+	(*ConversionReconcileCandidate)(nil),                  // 131: vms.database.v1.media.ConversionReconcileCandidate
+	(*ListConversionReconcileCandidatesResponse)(nil),     // 132: vms.database.v1.media.ListConversionReconcileCandidatesResponse
+	(*PrepareConversionReconcileRequest)(nil),             // 133: vms.database.v1.media.PrepareConversionReconcileRequest
+	(*PrepareConversionReconcileResponse)(nil),            // 134: vms.database.v1.media.PrepareConversionReconcileResponse
+	(*ListRetentionCandidatesRequest)(nil),                // 135: vms.database.v1.media.ListRetentionCandidatesRequest
+	(*RetentionCandidate)(nil),                            // 136: vms.database.v1.media.RetentionCandidate
+	(*ListRetentionCandidatesResponse)(nil),               // 137: vms.database.v1.media.ListRetentionCandidatesResponse
+	(*ReserveRetentionRequest)(nil),                       // 138: vms.database.v1.media.ReserveRetentionRequest
+	(*RetentionReservation)(nil),                          // 139: vms.database.v1.media.RetentionReservation
+	(*ReserveRetentionResponse)(nil),                      // 140: vms.database.v1.media.ReserveRetentionResponse
+	(*FinishRetentionRequest)(nil),                        // 141: vms.database.v1.media.FinishRetentionRequest
+	(*FinishRetentionResponse)(nil),                       // 142: vms.database.v1.media.FinishRetentionResponse
+	(*timestamppb.Timestamp)(nil),                         // 143: google.protobuf.Timestamp
+	(common.RecordingType)(0),                             // 144: vms.common.v1.RecordingType
+	(common.RecordingStatus)(0),                           // 145: vms.common.v1.RecordingStatus
+	(common.ConversionStatus)(0),                          // 146: vms.common.v1.ConversionStatus
+	(common.ReplayStatus)(0),                              // 147: vms.common.v1.ReplayStatus
+	(common.StreamType)(0),                                // 148: vms.common.v1.StreamType
+	(*common.RequestContext)(nil),                         // 149: vms.common.v1.RequestContext
 }
 var file_database_media_database_media_proto_depIdxs = []int32{
-	128, // 0: vms.database.v1.media.Recording.start_time:type_name -> google.protobuf.Timestamp
-	128, // 1: vms.database.v1.media.Recording.end_time:type_name -> google.protobuf.Timestamp
-	129, // 2: vms.database.v1.media.Recording.recording_type:type_name -> vms.common.v1.RecordingType
-	130, // 3: vms.database.v1.media.Recording.status:type_name -> vms.common.v1.RecordingStatus
-	131, // 4: vms.database.v1.media.Recording.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	128, // 5: vms.database.v1.media.Recording.conversion_started_at:type_name -> google.protobuf.Timestamp
-	128, // 6: vms.database.v1.media.RecordingSchedule.last_run_time:type_name -> google.protobuf.Timestamp
-	128, // 7: vms.database.v1.media.RecordingSchedule.next_run_time:type_name -> google.protobuf.Timestamp
-	128, // 8: vms.database.v1.media.RecordingSchedule.created_at:type_name -> google.protobuf.Timestamp
-	128, // 9: vms.database.v1.media.RecordingSchedule.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 10: vms.database.v1.media.RecordingPolicy.created_at:type_name -> google.protobuf.Timestamp
-	128, // 11: vms.database.v1.media.RecordingPolicy.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 12: vms.database.v1.media.RecordingPolicyBinding.created_at:type_name -> google.protobuf.Timestamp
-	128, // 13: vms.database.v1.media.RecordingPolicyBinding.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 14: vms.database.v1.media.ReplaySession.start_time:type_name -> google.protobuf.Timestamp
-	128, // 15: vms.database.v1.media.ReplaySession.end_time:type_name -> google.protobuf.Timestamp
-	132, // 16: vms.database.v1.media.ReplaySession.status:type_name -> vms.common.v1.ReplayStatus
-	131, // 17: vms.database.v1.media.ReplaySession.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	128, // 18: vms.database.v1.media.ReplaySession.conversion_started_at:type_name -> google.protobuf.Timestamp
-	128, // 19: vms.database.v1.media.PeriodRecording.start_time:type_name -> google.protobuf.Timestamp
-	128, // 20: vms.database.v1.media.PeriodRecording.end_time:type_name -> google.protobuf.Timestamp
-	128, // 21: vms.database.v1.media.PeriodRecording.release_at:type_name -> google.protobuf.Timestamp
+	143, // 0: vms.database.v1.media.Recording.start_time:type_name -> google.protobuf.Timestamp
+	143, // 1: vms.database.v1.media.Recording.end_time:type_name -> google.protobuf.Timestamp
+	144, // 2: vms.database.v1.media.Recording.recording_type:type_name -> vms.common.v1.RecordingType
+	145, // 3: vms.database.v1.media.Recording.status:type_name -> vms.common.v1.RecordingStatus
+	146, // 4: vms.database.v1.media.Recording.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	143, // 5: vms.database.v1.media.Recording.conversion_started_at:type_name -> google.protobuf.Timestamp
+	143, // 6: vms.database.v1.media.RecordingSchedule.last_run_time:type_name -> google.protobuf.Timestamp
+	143, // 7: vms.database.v1.media.RecordingSchedule.next_run_time:type_name -> google.protobuf.Timestamp
+	143, // 8: vms.database.v1.media.RecordingSchedule.created_at:type_name -> google.protobuf.Timestamp
+	143, // 9: vms.database.v1.media.RecordingSchedule.updated_at:type_name -> google.protobuf.Timestamp
+	143, // 10: vms.database.v1.media.RecordingPolicy.created_at:type_name -> google.protobuf.Timestamp
+	143, // 11: vms.database.v1.media.RecordingPolicy.updated_at:type_name -> google.protobuf.Timestamp
+	143, // 12: vms.database.v1.media.RecordingPolicyBinding.created_at:type_name -> google.protobuf.Timestamp
+	143, // 13: vms.database.v1.media.RecordingPolicyBinding.updated_at:type_name -> google.protobuf.Timestamp
+	143, // 14: vms.database.v1.media.ReplaySession.start_time:type_name -> google.protobuf.Timestamp
+	143, // 15: vms.database.v1.media.ReplaySession.end_time:type_name -> google.protobuf.Timestamp
+	147, // 16: vms.database.v1.media.ReplaySession.status:type_name -> vms.common.v1.ReplayStatus
+	146, // 17: vms.database.v1.media.ReplaySession.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	143, // 18: vms.database.v1.media.ReplaySession.conversion_started_at:type_name -> google.protobuf.Timestamp
+	143, // 19: vms.database.v1.media.PeriodRecording.start_time:type_name -> google.protobuf.Timestamp
+	143, // 20: vms.database.v1.media.PeriodRecording.end_time:type_name -> google.protobuf.Timestamp
+	143, // 21: vms.database.v1.media.PeriodRecording.release_at:type_name -> google.protobuf.Timestamp
 	0,   // 22: vms.database.v1.media.PeriodRecording.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
-	128, // 23: vms.database.v1.media.PeriodRecording.created_at:type_name -> google.protobuf.Timestamp
-	128, // 24: vms.database.v1.media.PeriodRecording.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 25: vms.database.v1.media.LiveStreamSession.expires_at:type_name -> google.protobuf.Timestamp
-	128, // 26: vms.database.v1.media.LiveStreamSession.created_at:type_name -> google.protobuf.Timestamp
-	128, // 27: vms.database.v1.media.LiveStreamSession.updated_at:type_name -> google.protobuf.Timestamp
-	133, // 28: vms.database.v1.media.LiveStreamSession.requested_stream_type:type_name -> vms.common.v1.StreamType
-	133, // 29: vms.database.v1.media.LiveStreamSession.effective_stream_type:type_name -> vms.common.v1.StreamType
-	128, // 30: vms.database.v1.media.LiveStreamSession.stream_switched_at:type_name -> google.protobuf.Timestamp
-	128, // 31: vms.database.v1.media.LiveWallLayout.created_at:type_name -> google.protobuf.Timestamp
-	128, // 32: vms.database.v1.media.LiveWallLayout.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 33: vms.database.v1.media.CameraGroup.created_at:type_name -> google.protobuf.Timestamp
-	128, // 34: vms.database.v1.media.CameraGroup.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 35: vms.database.v1.media.BulkOperationJob.started_at:type_name -> google.protobuf.Timestamp
-	128, // 36: vms.database.v1.media.BulkOperationJob.completed_at:type_name -> google.protobuf.Timestamp
-	128, // 37: vms.database.v1.media.BulkOperationJob.created_at:type_name -> google.protobuf.Timestamp
-	128, // 38: vms.database.v1.media.BulkOperationJob.updated_at:type_name -> google.protobuf.Timestamp
-	11,  // 39: vms.database.v1.media.BulkOperationJob.items:type_name -> vms.database.v1.media.BulkOperationJobItem
-	128, // 40: vms.database.v1.media.BulkOperationJobItem.processed_at:type_name -> google.protobuf.Timestamp
-	128, // 41: vms.database.v1.media.BulkOperationJobItem.created_at:type_name -> google.protobuf.Timestamp
-	128, // 42: vms.database.v1.media.BulkOperationJobItem.updated_at:type_name -> google.protobuf.Timestamp
-	128, // 43: vms.database.v1.media.EvidenceArtifact.created_at:type_name -> google.protobuf.Timestamp
-	128, // 44: vms.database.v1.media.EvidenceArtifact.updated_at:type_name -> google.protobuf.Timestamp
-	134, // 45: vms.database.v1.media.CreateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	129, // 46: vms.database.v1.media.CreateRecordingRequest.recording_type:type_name -> vms.common.v1.RecordingType
-	128, // 47: vms.database.v1.media.CreateRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
-	128, // 48: vms.database.v1.media.CreateRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
-	1,   // 49: vms.database.v1.media.CreateRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
-	134, // 50: vms.database.v1.media.ListRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
-	130, // 51: vms.database.v1.media.ListRecordingsRequest.status:type_name -> vms.common.v1.RecordingStatus
-	1,   // 52: vms.database.v1.media.ListRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
-	134, // 53: vms.database.v1.media.GetRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 54: vms.database.v1.media.GetRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
-	134, // 55: vms.database.v1.media.UpdateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	130, // 56: vms.database.v1.media.UpdateRecordingRequest.status:type_name -> vms.common.v1.RecordingStatus
-	131, // 57: vms.database.v1.media.UpdateRecordingRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	128, // 58: vms.database.v1.media.UpdateRecordingRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
-	128, // 59: vms.database.v1.media.UpdateRecordingRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
-	131, // 60: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
-	128, // 61: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
-	134, // 62: vms.database.v1.media.DeleteRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 63: vms.database.v1.media.CreateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 64: vms.database.v1.media.CreateReplaySessionRequest.start_time:type_name -> google.protobuf.Timestamp
-	128, // 65: vms.database.v1.media.CreateReplaySessionRequest.end_time:type_name -> google.protobuf.Timestamp
-	5,   // 66: vms.database.v1.media.CreateReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
-	134, // 67: vms.database.v1.media.ListReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	132, // 68: vms.database.v1.media.ListReplaySessionsRequest.status:type_name -> vms.common.v1.ReplayStatus
-	5,   // 69: vms.database.v1.media.ListReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
-	134, // 70: vms.database.v1.media.GetReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	5,   // 71: vms.database.v1.media.GetReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
-	134, // 72: vms.database.v1.media.UpdateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	132, // 73: vms.database.v1.media.UpdateReplaySessionRequest.status:type_name -> vms.common.v1.ReplayStatus
-	131, // 74: vms.database.v1.media.UpdateReplaySessionRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	128, // 75: vms.database.v1.media.UpdateReplaySessionRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
-	128, // 76: vms.database.v1.media.UpdateReplaySessionRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
-	131, // 77: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
-	128, // 78: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
-	134, // 79: vms.database.v1.media.DeleteReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 80: vms.database.v1.media.CreatePeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 81: vms.database.v1.media.CreatePeriodRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
-	128, // 82: vms.database.v1.media.CreatePeriodRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
-	128, // 83: vms.database.v1.media.CreatePeriodRecordingRequest.release_at:type_name -> google.protobuf.Timestamp
-	6,   // 84: vms.database.v1.media.CreatePeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
-	134, // 85: vms.database.v1.media.ListPeriodRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 23: vms.database.v1.media.PeriodRecording.created_at:type_name -> google.protobuf.Timestamp
+	143, // 24: vms.database.v1.media.PeriodRecording.updated_at:type_name -> google.protobuf.Timestamp
+	143, // 25: vms.database.v1.media.LiveStreamSession.expires_at:type_name -> google.protobuf.Timestamp
+	143, // 26: vms.database.v1.media.LiveStreamSession.created_at:type_name -> google.protobuf.Timestamp
+	143, // 27: vms.database.v1.media.LiveStreamSession.updated_at:type_name -> google.protobuf.Timestamp
+	148, // 28: vms.database.v1.media.LiveStreamSession.requested_stream_type:type_name -> vms.common.v1.StreamType
+	148, // 29: vms.database.v1.media.LiveStreamSession.effective_stream_type:type_name -> vms.common.v1.StreamType
+	143, // 30: vms.database.v1.media.LiveStreamSession.stream_switched_at:type_name -> google.protobuf.Timestamp
+	143, // 31: vms.database.v1.media.LiveWallLayout.created_at:type_name -> google.protobuf.Timestamp
+	143, // 32: vms.database.v1.media.LiveWallLayout.updated_at:type_name -> google.protobuf.Timestamp
+	143, // 33: vms.database.v1.media.CameraGroup.created_at:type_name -> google.protobuf.Timestamp
+	143, // 34: vms.database.v1.media.CameraGroup.updated_at:type_name -> google.protobuf.Timestamp
+	143, // 35: vms.database.v1.media.BulkOperationJob.started_at:type_name -> google.protobuf.Timestamp
+	143, // 36: vms.database.v1.media.BulkOperationJob.completed_at:type_name -> google.protobuf.Timestamp
+	143, // 37: vms.database.v1.media.BulkOperationJob.created_at:type_name -> google.protobuf.Timestamp
+	143, // 38: vms.database.v1.media.BulkOperationJob.updated_at:type_name -> google.protobuf.Timestamp
+	12,  // 39: vms.database.v1.media.BulkOperationJob.items:type_name -> vms.database.v1.media.BulkOperationJobItem
+	143, // 40: vms.database.v1.media.BulkOperationJobItem.processed_at:type_name -> google.protobuf.Timestamp
+	143, // 41: vms.database.v1.media.BulkOperationJobItem.created_at:type_name -> google.protobuf.Timestamp
+	143, // 42: vms.database.v1.media.BulkOperationJobItem.updated_at:type_name -> google.protobuf.Timestamp
+	143, // 43: vms.database.v1.media.EvidenceArtifact.created_at:type_name -> google.protobuf.Timestamp
+	143, // 44: vms.database.v1.media.EvidenceArtifact.updated_at:type_name -> google.protobuf.Timestamp
+	149, // 45: vms.database.v1.media.CreateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	144, // 46: vms.database.v1.media.CreateRecordingRequest.recording_type:type_name -> vms.common.v1.RecordingType
+	143, // 47: vms.database.v1.media.CreateRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
+	143, // 48: vms.database.v1.media.CreateRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
+	2,   // 49: vms.database.v1.media.CreateRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
+	149, // 50: vms.database.v1.media.ListRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	145, // 51: vms.database.v1.media.ListRecordingsRequest.status:type_name -> vms.common.v1.RecordingStatus
+	2,   // 52: vms.database.v1.media.ListRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
+	149, // 53: vms.database.v1.media.GetRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	2,   // 54: vms.database.v1.media.GetRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
+	149, // 55: vms.database.v1.media.UpdateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	145, // 56: vms.database.v1.media.UpdateRecordingRequest.status:type_name -> vms.common.v1.RecordingStatus
+	146, // 57: vms.database.v1.media.UpdateRecordingRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	143, // 58: vms.database.v1.media.UpdateRecordingRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
+	143, // 59: vms.database.v1.media.UpdateRecordingRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
+	146, // 60: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
+	143, // 61: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
+	149, // 62: vms.database.v1.media.DeleteRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 63: vms.database.v1.media.CreateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 64: vms.database.v1.media.CreateReplaySessionRequest.start_time:type_name -> google.protobuf.Timestamp
+	143, // 65: vms.database.v1.media.CreateReplaySessionRequest.end_time:type_name -> google.protobuf.Timestamp
+	6,   // 66: vms.database.v1.media.CreateReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
+	149, // 67: vms.database.v1.media.ListReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	147, // 68: vms.database.v1.media.ListReplaySessionsRequest.status:type_name -> vms.common.v1.ReplayStatus
+	6,   // 69: vms.database.v1.media.ListReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
+	149, // 70: vms.database.v1.media.GetReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	6,   // 71: vms.database.v1.media.GetReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
+	149, // 72: vms.database.v1.media.UpdateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	147, // 73: vms.database.v1.media.UpdateReplaySessionRequest.status:type_name -> vms.common.v1.ReplayStatus
+	146, // 74: vms.database.v1.media.UpdateReplaySessionRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	143, // 75: vms.database.v1.media.UpdateReplaySessionRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
+	143, // 76: vms.database.v1.media.UpdateReplaySessionRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
+	146, // 77: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
+	143, // 78: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
+	149, // 79: vms.database.v1.media.DeleteReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 80: vms.database.v1.media.CreatePeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 81: vms.database.v1.media.CreatePeriodRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
+	143, // 82: vms.database.v1.media.CreatePeriodRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
+	143, // 83: vms.database.v1.media.CreatePeriodRecordingRequest.release_at:type_name -> google.protobuf.Timestamp
+	7,   // 84: vms.database.v1.media.CreatePeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
+	149, // 85: vms.database.v1.media.ListPeriodRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
 	0,   // 86: vms.database.v1.media.ListPeriodRecordingsRequest.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
-	6,   // 87: vms.database.v1.media.ListPeriodRecordingsResponse.items:type_name -> vms.database.v1.media.PeriodRecording
-	134, // 88: vms.database.v1.media.GetPeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	6,   // 89: vms.database.v1.media.GetPeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
-	134, // 90: vms.database.v1.media.UpdatePeriodRecordingStatusRequest.context:type_name -> vms.common.v1.RequestContext
+	7,   // 87: vms.database.v1.media.ListPeriodRecordingsResponse.items:type_name -> vms.database.v1.media.PeriodRecording
+	149, // 88: vms.database.v1.media.GetPeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	7,   // 89: vms.database.v1.media.GetPeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
+	149, // 90: vms.database.v1.media.UpdatePeriodRecordingStatusRequest.context:type_name -> vms.common.v1.RequestContext
 	0,   // 91: vms.database.v1.media.UpdatePeriodRecordingStatusRequest.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
-	134, // 92: vms.database.v1.media.CreateLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 93: vms.database.v1.media.CreateLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 94: vms.database.v1.media.ListLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 95: vms.database.v1.media.ListLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 96: vms.database.v1.media.GetLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 97: vms.database.v1.media.GetLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 98: vms.database.v1.media.RenewLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 99: vms.database.v1.media.RenewLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 100: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.context:type_name -> vms.common.v1.RequestContext
-	133, // 101: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.requested_stream_type:type_name -> vms.common.v1.StreamType
-	133, // 102: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.effective_stream_type:type_name -> vms.common.v1.StreamType
-	128, // 103: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.switched_at:type_name -> google.protobuf.Timestamp
-	7,   // 104: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 105: vms.database.v1.media.DeleteLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 106: vms.database.v1.media.DeleteLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 107: vms.database.v1.media.ExpireLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 108: vms.database.v1.media.ExpireLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 109: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 110: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 111: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 112: vms.database.v1.media.CheckLiveStreamSessionActiveRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 113: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 114: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 115: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
-	134, // 116: vms.database.v1.media.ListLiveWallLayoutsRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 117: vms.database.v1.media.ListLiveWallLayoutsResponse.items:type_name -> vms.database.v1.media.LiveWallLayout
-	134, // 118: vms.database.v1.media.CreateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 119: vms.database.v1.media.CreateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
-	134, // 120: vms.database.v1.media.UpdateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 121: vms.database.v1.media.UpdateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
-	134, // 122: vms.database.v1.media.DeleteLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 123: vms.database.v1.media.ListCameraGroupsRequest.context:type_name -> vms.common.v1.RequestContext
-	9,   // 124: vms.database.v1.media.ListCameraGroupsResponse.items:type_name -> vms.database.v1.media.CameraGroup
-	134, // 125: vms.database.v1.media.CreateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
-	9,   // 126: vms.database.v1.media.CreateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
-	134, // 127: vms.database.v1.media.UpdateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
-	9,   // 128: vms.database.v1.media.UpdateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
-	134, // 129: vms.database.v1.media.DeleteCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 130: vms.database.v1.media.ListRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
-	3,   // 131: vms.database.v1.media.ListRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
-	134, // 132: vms.database.v1.media.ReplaceRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
-	3,   // 133: vms.database.v1.media.ReplaceRecordingPoliciesRequest.items:type_name -> vms.database.v1.media.RecordingPolicy
-	3,   // 134: vms.database.v1.media.ReplaceRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
-	134, // 135: vms.database.v1.media.ListRecordingPolicyBindingsRequest.context:type_name -> vms.common.v1.RequestContext
-	4,   // 136: vms.database.v1.media.ListRecordingPolicyBindingsResponse.items:type_name -> vms.database.v1.media.RecordingPolicyBinding
-	134, // 137: vms.database.v1.media.UpsertRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
-	4,   // 138: vms.database.v1.media.UpsertRecordingPolicyBindingResponse.binding:type_name -> vms.database.v1.media.RecordingPolicyBinding
-	134, // 139: vms.database.v1.media.DeleteRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 140: vms.database.v1.media.ListRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
-	2,   // 141: vms.database.v1.media.ListRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
-	134, // 142: vms.database.v1.media.CreateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
-	2,   // 143: vms.database.v1.media.CreateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
-	134, // 144: vms.database.v1.media.UpdateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
-	2,   // 145: vms.database.v1.media.UpdateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
-	134, // 146: vms.database.v1.media.DeleteRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
-	134, // 147: vms.database.v1.media.ListDueRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 148: vms.database.v1.media.ListDueRecordingSchedulesRequest.now:type_name -> google.protobuf.Timestamp
-	2,   // 149: vms.database.v1.media.ListDueRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
-	134, // 150: vms.database.v1.media.UpdateRecordingScheduleRunRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 151: vms.database.v1.media.UpdateRecordingScheduleRunRequest.last_run_time:type_name -> google.protobuf.Timestamp
-	128, // 152: vms.database.v1.media.UpdateRecordingScheduleRunRequest.next_run_time:type_name -> google.protobuf.Timestamp
-	134, // 153: vms.database.v1.media.CreateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
-	103, // 154: vms.database.v1.media.CreateBulkOperationJobRequest.items:type_name -> vms.database.v1.media.CreateBulkOperationJobItem
-	10,  // 155: vms.database.v1.media.CreateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
-	134, // 156: vms.database.v1.media.GetBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
-	10,  // 157: vms.database.v1.media.GetBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
-	134, // 158: vms.database.v1.media.ListBulkOperationJobsRequest.context:type_name -> vms.common.v1.RequestContext
-	10,  // 159: vms.database.v1.media.ListBulkOperationJobsResponse.items:type_name -> vms.database.v1.media.BulkOperationJob
-	134, // 160: vms.database.v1.media.UpdateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 161: vms.database.v1.media.UpdateBulkOperationJobRequest.started_at:type_name -> google.protobuf.Timestamp
-	128, // 162: vms.database.v1.media.UpdateBulkOperationJobRequest.completed_at:type_name -> google.protobuf.Timestamp
-	10,  // 163: vms.database.v1.media.UpdateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
-	134, // 164: vms.database.v1.media.UpdateBulkOperationJobItemRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 165: vms.database.v1.media.UpdateBulkOperationJobItemRequest.processed_at:type_name -> google.protobuf.Timestamp
-	11,  // 166: vms.database.v1.media.UpdateBulkOperationJobItemResponse.item:type_name -> vms.database.v1.media.BulkOperationJobItem
-	134, // 167: vms.database.v1.media.CreateEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
-	12,  // 168: vms.database.v1.media.CreateEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
-	134, // 169: vms.database.v1.media.GetEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
-	12,  // 170: vms.database.v1.media.GetEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
-	134, // 171: vms.database.v1.media.ListEvidenceArtifactsRequest.context:type_name -> vms.common.v1.RequestContext
-	12,  // 172: vms.database.v1.media.ListEvidenceArtifactsResponse.items:type_name -> vms.database.v1.media.EvidenceArtifact
-	134, // 173: vms.database.v1.media.ListPendingConversionRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
-	131, // 174: vms.database.v1.media.ListPendingConversionRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	1,   // 175: vms.database.v1.media.ListPendingConversionRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
-	134, // 176: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	131, // 177: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	5,   // 178: vms.database.v1.media.ListPendingConversionReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
-	134, // 179: vms.database.v1.media.ListExpiredRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 180: vms.database.v1.media.ListExpiredRecordingsRequest.created_before:type_name -> google.protobuf.Timestamp
-	130, // 181: vms.database.v1.media.ListExpiredRecordingsRequest.statuses:type_name -> vms.common.v1.RecordingStatus
-	131, // 182: vms.database.v1.media.ListExpiredRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	128, // 183: vms.database.v1.media.ListExpiredRecordingsRequest.reference_time:type_name -> google.protobuf.Timestamp
-	1,   // 184: vms.database.v1.media.ListExpiredRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
-	134, // 185: vms.database.v1.media.ListExpiredReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	128, // 186: vms.database.v1.media.ListExpiredReplaySessionsRequest.created_before:type_name -> google.protobuf.Timestamp
-	132, // 187: vms.database.v1.media.ListExpiredReplaySessionsRequest.statuses:type_name -> vms.common.v1.ReplayStatus
-	131, // 188: vms.database.v1.media.ListExpiredReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	5,   // 189: vms.database.v1.media.ListExpiredReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
-	13,  // 190: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:input_type -> vms.database.v1.media.CreateRecordingRequest
-	15,  // 191: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:input_type -> vms.database.v1.media.ListRecordingsRequest
-	17,  // 192: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:input_type -> vms.database.v1.media.GetRecordingRequest
-	19,  // 193: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:input_type -> vms.database.v1.media.UpdateRecordingRequest
-	21,  // 194: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:input_type -> vms.database.v1.media.DeleteRecordingRequest
-	23,  // 195: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:input_type -> vms.database.v1.media.CreateReplaySessionRequest
-	25,  // 196: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:input_type -> vms.database.v1.media.ListReplaySessionsRequest
-	27,  // 197: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:input_type -> vms.database.v1.media.GetReplaySessionRequest
-	29,  // 198: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:input_type -> vms.database.v1.media.UpdateReplaySessionRequest
-	31,  // 199: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:input_type -> vms.database.v1.media.DeleteReplaySessionRequest
-	33,  // 200: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:input_type -> vms.database.v1.media.CreatePeriodRecordingRequest
-	35,  // 201: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:input_type -> vms.database.v1.media.ListPeriodRecordingsRequest
-	37,  // 202: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:input_type -> vms.database.v1.media.GetPeriodRecordingRequest
-	39,  // 203: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:input_type -> vms.database.v1.media.UpdatePeriodRecordingStatusRequest
-	41,  // 204: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:input_type -> vms.database.v1.media.CreateLiveStreamSessionRequest
-	43,  // 205: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:input_type -> vms.database.v1.media.ListLiveStreamSessionsRequest
-	45,  // 206: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:input_type -> vms.database.v1.media.GetLiveStreamSessionRequest
-	47,  // 207: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:input_type -> vms.database.v1.media.RenewLiveStreamSessionRequest
-	49,  // 208: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:input_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
-	51,  // 209: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:input_type -> vms.database.v1.media.DeleteLiveStreamSessionRequest
-	53,  // 210: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:input_type -> vms.database.v1.media.ExpireLiveStreamSessionRequest
-	55,  // 211: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
-	57,  // 212: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
-	59,  // 213: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:input_type -> vms.database.v1.media.CheckLiveStreamSessionActiveRequest
-	61,  // 214: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:input_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
-	63,  // 215: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:input_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
-	65,  // 216: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:input_type -> vms.database.v1.media.ListLiveWallLayoutsRequest
-	67,  // 217: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:input_type -> vms.database.v1.media.CreateLiveWallLayoutRequest
-	69,  // 218: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:input_type -> vms.database.v1.media.UpdateLiveWallLayoutRequest
-	71,  // 219: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:input_type -> vms.database.v1.media.DeleteLiveWallLayoutRequest
-	73,  // 220: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:input_type -> vms.database.v1.media.ListCameraGroupsRequest
-	75,  // 221: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:input_type -> vms.database.v1.media.CreateCameraGroupRequest
-	77,  // 222: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:input_type -> vms.database.v1.media.UpdateCameraGroupRequest
-	79,  // 223: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:input_type -> vms.database.v1.media.DeleteCameraGroupRequest
-	81,  // 224: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:input_type -> vms.database.v1.media.ListRecordingPoliciesRequest
-	83,  // 225: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:input_type -> vms.database.v1.media.ReplaceRecordingPoliciesRequest
-	85,  // 226: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:input_type -> vms.database.v1.media.ListRecordingPolicyBindingsRequest
-	87,  // 227: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:input_type -> vms.database.v1.media.UpsertRecordingPolicyBindingRequest
-	89,  // 228: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:input_type -> vms.database.v1.media.DeleteRecordingPolicyBindingRequest
-	91,  // 229: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:input_type -> vms.database.v1.media.ListRecordingSchedulesRequest
-	93,  // 230: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:input_type -> vms.database.v1.media.CreateRecordingScheduleRequest
-	95,  // 231: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:input_type -> vms.database.v1.media.UpdateRecordingScheduleRequest
-	97,  // 232: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:input_type -> vms.database.v1.media.DeleteRecordingScheduleRequest
-	99,  // 233: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:input_type -> vms.database.v1.media.ListDueRecordingSchedulesRequest
-	101, // 234: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:input_type -> vms.database.v1.media.UpdateRecordingScheduleRunRequest
-	104, // 235: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:input_type -> vms.database.v1.media.CreateBulkOperationJobRequest
-	106, // 236: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:input_type -> vms.database.v1.media.GetBulkOperationJobRequest
-	108, // 237: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:input_type -> vms.database.v1.media.ListBulkOperationJobsRequest
-	110, // 238: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:input_type -> vms.database.v1.media.UpdateBulkOperationJobRequest
-	112, // 239: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:input_type -> vms.database.v1.media.UpdateBulkOperationJobItemRequest
-	114, // 240: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:input_type -> vms.database.v1.media.CreateEvidenceArtifactRequest
-	116, // 241: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:input_type -> vms.database.v1.media.GetEvidenceArtifactRequest
-	118, // 242: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:input_type -> vms.database.v1.media.ListEvidenceArtifactsRequest
-	120, // 243: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:input_type -> vms.database.v1.media.ListPendingConversionRecordingsRequest
-	122, // 244: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:input_type -> vms.database.v1.media.ListPendingConversionReplaySessionsRequest
-	124, // 245: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:input_type -> vms.database.v1.media.ListExpiredRecordingsRequest
-	126, // 246: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:input_type -> vms.database.v1.media.ListExpiredReplaySessionsRequest
-	14,  // 247: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:output_type -> vms.database.v1.media.CreateRecordingResponse
-	16,  // 248: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:output_type -> vms.database.v1.media.ListRecordingsResponse
-	18,  // 249: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:output_type -> vms.database.v1.media.GetRecordingResponse
-	20,  // 250: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:output_type -> vms.database.v1.media.UpdateRecordingResponse
-	22,  // 251: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:output_type -> vms.database.v1.media.DeleteRecordingResponse
-	24,  // 252: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:output_type -> vms.database.v1.media.CreateReplaySessionResponse
-	26,  // 253: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:output_type -> vms.database.v1.media.ListReplaySessionsResponse
-	28,  // 254: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:output_type -> vms.database.v1.media.GetReplaySessionResponse
-	30,  // 255: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:output_type -> vms.database.v1.media.UpdateReplaySessionResponse
-	32,  // 256: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:output_type -> vms.database.v1.media.DeleteReplaySessionResponse
-	34,  // 257: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:output_type -> vms.database.v1.media.CreatePeriodRecordingResponse
-	36,  // 258: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:output_type -> vms.database.v1.media.ListPeriodRecordingsResponse
-	38,  // 259: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:output_type -> vms.database.v1.media.GetPeriodRecordingResponse
-	40,  // 260: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:output_type -> vms.database.v1.media.UpdatePeriodRecordingStatusResponse
-	42,  // 261: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:output_type -> vms.database.v1.media.CreateLiveStreamSessionResponse
-	44,  // 262: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:output_type -> vms.database.v1.media.ListLiveStreamSessionsResponse
-	46,  // 263: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:output_type -> vms.database.v1.media.GetLiveStreamSessionResponse
-	48,  // 264: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:output_type -> vms.database.v1.media.RenewLiveStreamSessionResponse
-	50,  // 265: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:output_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
-	52,  // 266: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:output_type -> vms.database.v1.media.DeleteLiveStreamSessionResponse
-	54,  // 267: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:output_type -> vms.database.v1.media.ExpireLiveStreamSessionResponse
-	56,  // 268: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
-	58,  // 269: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
-	60,  // 270: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:output_type -> vms.database.v1.media.CheckLiveStreamSessionActiveResponse
-	62,  // 271: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:output_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
-	64,  // 272: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:output_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
-	66,  // 273: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:output_type -> vms.database.v1.media.ListLiveWallLayoutsResponse
-	68,  // 274: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:output_type -> vms.database.v1.media.CreateLiveWallLayoutResponse
-	70,  // 275: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:output_type -> vms.database.v1.media.UpdateLiveWallLayoutResponse
-	72,  // 276: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:output_type -> vms.database.v1.media.DeleteLiveWallLayoutResponse
-	74,  // 277: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:output_type -> vms.database.v1.media.ListCameraGroupsResponse
-	76,  // 278: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:output_type -> vms.database.v1.media.CreateCameraGroupResponse
-	78,  // 279: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:output_type -> vms.database.v1.media.UpdateCameraGroupResponse
-	80,  // 280: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:output_type -> vms.database.v1.media.DeleteCameraGroupResponse
-	82,  // 281: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:output_type -> vms.database.v1.media.ListRecordingPoliciesResponse
-	84,  // 282: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:output_type -> vms.database.v1.media.ReplaceRecordingPoliciesResponse
-	86,  // 283: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:output_type -> vms.database.v1.media.ListRecordingPolicyBindingsResponse
-	88,  // 284: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:output_type -> vms.database.v1.media.UpsertRecordingPolicyBindingResponse
-	90,  // 285: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:output_type -> vms.database.v1.media.DeleteRecordingPolicyBindingResponse
-	92,  // 286: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:output_type -> vms.database.v1.media.ListRecordingSchedulesResponse
-	94,  // 287: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:output_type -> vms.database.v1.media.CreateRecordingScheduleResponse
-	96,  // 288: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:output_type -> vms.database.v1.media.UpdateRecordingScheduleResponse
-	98,  // 289: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:output_type -> vms.database.v1.media.DeleteRecordingScheduleResponse
-	100, // 290: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:output_type -> vms.database.v1.media.ListDueRecordingSchedulesResponse
-	102, // 291: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:output_type -> vms.database.v1.media.UpdateRecordingScheduleRunResponse
-	105, // 292: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:output_type -> vms.database.v1.media.CreateBulkOperationJobResponse
-	107, // 293: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:output_type -> vms.database.v1.media.GetBulkOperationJobResponse
-	109, // 294: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:output_type -> vms.database.v1.media.ListBulkOperationJobsResponse
-	111, // 295: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:output_type -> vms.database.v1.media.UpdateBulkOperationJobResponse
-	113, // 296: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:output_type -> vms.database.v1.media.UpdateBulkOperationJobItemResponse
-	115, // 297: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:output_type -> vms.database.v1.media.CreateEvidenceArtifactResponse
-	117, // 298: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:output_type -> vms.database.v1.media.GetEvidenceArtifactResponse
-	119, // 299: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:output_type -> vms.database.v1.media.ListEvidenceArtifactsResponse
-	121, // 300: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:output_type -> vms.database.v1.media.ListPendingConversionRecordingsResponse
-	123, // 301: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:output_type -> vms.database.v1.media.ListPendingConversionReplaySessionsResponse
-	125, // 302: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:output_type -> vms.database.v1.media.ListExpiredRecordingsResponse
-	127, // 303: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:output_type -> vms.database.v1.media.ListExpiredReplaySessionsResponse
-	247, // [247:304] is the sub-list for method output_type
-	190, // [190:247] is the sub-list for method input_type
-	190, // [190:190] is the sub-list for extension type_name
-	190, // [190:190] is the sub-list for extension extendee
-	0,   // [0:190] is the sub-list for field type_name
+	149, // 92: vms.database.v1.media.CreateLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 93: vms.database.v1.media.CreateLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 94: vms.database.v1.media.ListLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 95: vms.database.v1.media.ListLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 96: vms.database.v1.media.GetLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 97: vms.database.v1.media.GetLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 98: vms.database.v1.media.RenewLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 99: vms.database.v1.media.RenewLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 100: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.context:type_name -> vms.common.v1.RequestContext
+	148, // 101: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.requested_stream_type:type_name -> vms.common.v1.StreamType
+	148, // 102: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.effective_stream_type:type_name -> vms.common.v1.StreamType
+	143, // 103: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.switched_at:type_name -> google.protobuf.Timestamp
+	8,   // 104: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 105: vms.database.v1.media.DeleteLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 106: vms.database.v1.media.DeleteLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 107: vms.database.v1.media.ExpireLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 108: vms.database.v1.media.ExpireLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 109: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 110: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 111: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 112: vms.database.v1.media.CheckLiveStreamSessionActiveRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 113: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 114: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 115: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
+	149, // 116: vms.database.v1.media.ListLiveWallLayoutsRequest.context:type_name -> vms.common.v1.RequestContext
+	9,   // 117: vms.database.v1.media.ListLiveWallLayoutsResponse.items:type_name -> vms.database.v1.media.LiveWallLayout
+	149, // 118: vms.database.v1.media.CreateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
+	9,   // 119: vms.database.v1.media.CreateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
+	149, // 120: vms.database.v1.media.UpdateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
+	9,   // 121: vms.database.v1.media.UpdateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
+	149, // 122: vms.database.v1.media.DeleteLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 123: vms.database.v1.media.ListCameraGroupsRequest.context:type_name -> vms.common.v1.RequestContext
+	10,  // 124: vms.database.v1.media.ListCameraGroupsResponse.items:type_name -> vms.database.v1.media.CameraGroup
+	149, // 125: vms.database.v1.media.CreateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
+	10,  // 126: vms.database.v1.media.CreateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
+	149, // 127: vms.database.v1.media.UpdateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
+	10,  // 128: vms.database.v1.media.UpdateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
+	149, // 129: vms.database.v1.media.DeleteCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 130: vms.database.v1.media.ListRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
+	4,   // 131: vms.database.v1.media.ListRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
+	149, // 132: vms.database.v1.media.ReplaceRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
+	4,   // 133: vms.database.v1.media.ReplaceRecordingPoliciesRequest.items:type_name -> vms.database.v1.media.RecordingPolicy
+	4,   // 134: vms.database.v1.media.ReplaceRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
+	149, // 135: vms.database.v1.media.ListRecordingPolicyBindingsRequest.context:type_name -> vms.common.v1.RequestContext
+	5,   // 136: vms.database.v1.media.ListRecordingPolicyBindingsResponse.items:type_name -> vms.database.v1.media.RecordingPolicyBinding
+	149, // 137: vms.database.v1.media.UpsertRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
+	5,   // 138: vms.database.v1.media.UpsertRecordingPolicyBindingResponse.binding:type_name -> vms.database.v1.media.RecordingPolicyBinding
+	149, // 139: vms.database.v1.media.DeleteRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 140: vms.database.v1.media.ListRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
+	3,   // 141: vms.database.v1.media.ListRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
+	149, // 142: vms.database.v1.media.CreateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
+	3,   // 143: vms.database.v1.media.CreateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
+	149, // 144: vms.database.v1.media.UpdateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
+	3,   // 145: vms.database.v1.media.UpdateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
+	149, // 146: vms.database.v1.media.DeleteRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
+	149, // 147: vms.database.v1.media.ListDueRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 148: vms.database.v1.media.ListDueRecordingSchedulesRequest.now:type_name -> google.protobuf.Timestamp
+	3,   // 149: vms.database.v1.media.ListDueRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
+	149, // 150: vms.database.v1.media.UpdateRecordingScheduleRunRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 151: vms.database.v1.media.UpdateRecordingScheduleRunRequest.last_run_time:type_name -> google.protobuf.Timestamp
+	143, // 152: vms.database.v1.media.UpdateRecordingScheduleRunRequest.next_run_time:type_name -> google.protobuf.Timestamp
+	149, // 153: vms.database.v1.media.CreateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
+	104, // 154: vms.database.v1.media.CreateBulkOperationJobRequest.items:type_name -> vms.database.v1.media.CreateBulkOperationJobItem
+	11,  // 155: vms.database.v1.media.CreateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
+	149, // 156: vms.database.v1.media.GetBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
+	11,  // 157: vms.database.v1.media.GetBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
+	149, // 158: vms.database.v1.media.ListBulkOperationJobsRequest.context:type_name -> vms.common.v1.RequestContext
+	11,  // 159: vms.database.v1.media.ListBulkOperationJobsResponse.items:type_name -> vms.database.v1.media.BulkOperationJob
+	149, // 160: vms.database.v1.media.UpdateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 161: vms.database.v1.media.UpdateBulkOperationJobRequest.started_at:type_name -> google.protobuf.Timestamp
+	143, // 162: vms.database.v1.media.UpdateBulkOperationJobRequest.completed_at:type_name -> google.protobuf.Timestamp
+	11,  // 163: vms.database.v1.media.UpdateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
+	149, // 164: vms.database.v1.media.UpdateBulkOperationJobItemRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 165: vms.database.v1.media.UpdateBulkOperationJobItemRequest.processed_at:type_name -> google.protobuf.Timestamp
+	12,  // 166: vms.database.v1.media.UpdateBulkOperationJobItemResponse.item:type_name -> vms.database.v1.media.BulkOperationJobItem
+	149, // 167: vms.database.v1.media.CreateEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 168: vms.database.v1.media.CreateEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
+	149, // 169: vms.database.v1.media.GetEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 170: vms.database.v1.media.GetEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
+	149, // 171: vms.database.v1.media.ListEvidenceArtifactsRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 172: vms.database.v1.media.ListEvidenceArtifactsResponse.items:type_name -> vms.database.v1.media.EvidenceArtifact
+	149, // 173: vms.database.v1.media.ListPendingConversionRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	146, // 174: vms.database.v1.media.ListPendingConversionRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	2,   // 175: vms.database.v1.media.ListPendingConversionRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
+	149, // 176: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	146, // 177: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	6,   // 178: vms.database.v1.media.ListPendingConversionReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
+	149, // 179: vms.database.v1.media.ListExpiredRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 180: vms.database.v1.media.ListExpiredRecordingsRequest.created_before:type_name -> google.protobuf.Timestamp
+	145, // 181: vms.database.v1.media.ListExpiredRecordingsRequest.statuses:type_name -> vms.common.v1.RecordingStatus
+	146, // 182: vms.database.v1.media.ListExpiredRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	143, // 183: vms.database.v1.media.ListExpiredRecordingsRequest.reference_time:type_name -> google.protobuf.Timestamp
+	2,   // 184: vms.database.v1.media.ListExpiredRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
+	149, // 185: vms.database.v1.media.ListExpiredReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	143, // 186: vms.database.v1.media.ListExpiredReplaySessionsRequest.created_before:type_name -> google.protobuf.Timestamp
+	147, // 187: vms.database.v1.media.ListExpiredReplaySessionsRequest.statuses:type_name -> vms.common.v1.ReplayStatus
+	146, // 188: vms.database.v1.media.ListExpiredReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	6,   // 189: vms.database.v1.media.ListExpiredReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
+	149, // 190: vms.database.v1.media.ListConversionReconcileCandidatesRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 191: vms.database.v1.media.ListConversionReconcileCandidatesRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	146, // 192: vms.database.v1.media.ConversionReconcileObservation.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	143, // 193: vms.database.v1.media.ConversionReconcileObservation.conversion_started_at:type_name -> google.protobuf.Timestamp
+	143, // 194: vms.database.v1.media.ConversionReconcileObservation.conversion_lease_expires_at:type_name -> google.protobuf.Timestamp
+	130, // 195: vms.database.v1.media.ConversionReconcileCandidate.observation:type_name -> vms.database.v1.media.ConversionReconcileObservation
+	131, // 196: vms.database.v1.media.ListConversionReconcileCandidatesResponse.items:type_name -> vms.database.v1.media.ConversionReconcileCandidate
+	149, // 197: vms.database.v1.media.PrepareConversionReconcileRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 198: vms.database.v1.media.PrepareConversionReconcileRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	130, // 199: vms.database.v1.media.PrepareConversionReconcileRequest.observation:type_name -> vms.database.v1.media.ConversionReconcileObservation
+	149, // 200: vms.database.v1.media.ListRetentionCandidatesRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 201: vms.database.v1.media.ListRetentionCandidatesRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	146, // 202: vms.database.v1.media.RetentionCandidate.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	136, // 203: vms.database.v1.media.ListRetentionCandidatesResponse.items:type_name -> vms.database.v1.media.RetentionCandidate
+	149, // 204: vms.database.v1.media.ReserveRetentionRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 205: vms.database.v1.media.ReserveRetentionRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	136, // 206: vms.database.v1.media.ReserveRetentionRequest.candidate:type_name -> vms.database.v1.media.RetentionCandidate
+	139, // 207: vms.database.v1.media.ReserveRetentionResponse.reservation:type_name -> vms.database.v1.media.RetentionReservation
+	149, // 208: vms.database.v1.media.FinishRetentionRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 209: vms.database.v1.media.FinishRetentionRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	14,  // 210: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:input_type -> vms.database.v1.media.CreateRecordingRequest
+	16,  // 211: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:input_type -> vms.database.v1.media.ListRecordingsRequest
+	18,  // 212: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:input_type -> vms.database.v1.media.GetRecordingRequest
+	20,  // 213: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:input_type -> vms.database.v1.media.UpdateRecordingRequest
+	22,  // 214: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:input_type -> vms.database.v1.media.DeleteRecordingRequest
+	24,  // 215: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:input_type -> vms.database.v1.media.CreateReplaySessionRequest
+	26,  // 216: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:input_type -> vms.database.v1.media.ListReplaySessionsRequest
+	28,  // 217: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:input_type -> vms.database.v1.media.GetReplaySessionRequest
+	30,  // 218: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:input_type -> vms.database.v1.media.UpdateReplaySessionRequest
+	32,  // 219: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:input_type -> vms.database.v1.media.DeleteReplaySessionRequest
+	34,  // 220: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:input_type -> vms.database.v1.media.CreatePeriodRecordingRequest
+	36,  // 221: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:input_type -> vms.database.v1.media.ListPeriodRecordingsRequest
+	38,  // 222: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:input_type -> vms.database.v1.media.GetPeriodRecordingRequest
+	40,  // 223: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:input_type -> vms.database.v1.media.UpdatePeriodRecordingStatusRequest
+	42,  // 224: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:input_type -> vms.database.v1.media.CreateLiveStreamSessionRequest
+	44,  // 225: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:input_type -> vms.database.v1.media.ListLiveStreamSessionsRequest
+	46,  // 226: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:input_type -> vms.database.v1.media.GetLiveStreamSessionRequest
+	48,  // 227: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:input_type -> vms.database.v1.media.RenewLiveStreamSessionRequest
+	50,  // 228: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:input_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
+	52,  // 229: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:input_type -> vms.database.v1.media.DeleteLiveStreamSessionRequest
+	54,  // 230: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:input_type -> vms.database.v1.media.ExpireLiveStreamSessionRequest
+	56,  // 231: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
+	58,  // 232: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
+	60,  // 233: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:input_type -> vms.database.v1.media.CheckLiveStreamSessionActiveRequest
+	62,  // 234: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:input_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
+	64,  // 235: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:input_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
+	66,  // 236: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:input_type -> vms.database.v1.media.ListLiveWallLayoutsRequest
+	68,  // 237: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:input_type -> vms.database.v1.media.CreateLiveWallLayoutRequest
+	70,  // 238: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:input_type -> vms.database.v1.media.UpdateLiveWallLayoutRequest
+	72,  // 239: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:input_type -> vms.database.v1.media.DeleteLiveWallLayoutRequest
+	74,  // 240: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:input_type -> vms.database.v1.media.ListCameraGroupsRequest
+	76,  // 241: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:input_type -> vms.database.v1.media.CreateCameraGroupRequest
+	78,  // 242: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:input_type -> vms.database.v1.media.UpdateCameraGroupRequest
+	80,  // 243: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:input_type -> vms.database.v1.media.DeleteCameraGroupRequest
+	82,  // 244: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:input_type -> vms.database.v1.media.ListRecordingPoliciesRequest
+	84,  // 245: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:input_type -> vms.database.v1.media.ReplaceRecordingPoliciesRequest
+	86,  // 246: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:input_type -> vms.database.v1.media.ListRecordingPolicyBindingsRequest
+	88,  // 247: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:input_type -> vms.database.v1.media.UpsertRecordingPolicyBindingRequest
+	90,  // 248: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:input_type -> vms.database.v1.media.DeleteRecordingPolicyBindingRequest
+	92,  // 249: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:input_type -> vms.database.v1.media.ListRecordingSchedulesRequest
+	94,  // 250: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:input_type -> vms.database.v1.media.CreateRecordingScheduleRequest
+	96,  // 251: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:input_type -> vms.database.v1.media.UpdateRecordingScheduleRequest
+	98,  // 252: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:input_type -> vms.database.v1.media.DeleteRecordingScheduleRequest
+	100, // 253: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:input_type -> vms.database.v1.media.ListDueRecordingSchedulesRequest
+	102, // 254: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:input_type -> vms.database.v1.media.UpdateRecordingScheduleRunRequest
+	105, // 255: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:input_type -> vms.database.v1.media.CreateBulkOperationJobRequest
+	107, // 256: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:input_type -> vms.database.v1.media.GetBulkOperationJobRequest
+	109, // 257: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:input_type -> vms.database.v1.media.ListBulkOperationJobsRequest
+	111, // 258: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:input_type -> vms.database.v1.media.UpdateBulkOperationJobRequest
+	113, // 259: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:input_type -> vms.database.v1.media.UpdateBulkOperationJobItemRequest
+	115, // 260: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:input_type -> vms.database.v1.media.CreateEvidenceArtifactRequest
+	117, // 261: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:input_type -> vms.database.v1.media.GetEvidenceArtifactRequest
+	119, // 262: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:input_type -> vms.database.v1.media.ListEvidenceArtifactsRequest
+	121, // 263: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:input_type -> vms.database.v1.media.ListPendingConversionRecordingsRequest
+	123, // 264: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:input_type -> vms.database.v1.media.ListPendingConversionReplaySessionsRequest
+	125, // 265: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:input_type -> vms.database.v1.media.ListExpiredRecordingsRequest
+	127, // 266: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:input_type -> vms.database.v1.media.ListExpiredReplaySessionsRequest
+	129, // 267: vms.database.v1.media.VmsDatabaseMediaService.ListConversionReconcileCandidates:input_type -> vms.database.v1.media.ListConversionReconcileCandidatesRequest
+	133, // 268: vms.database.v1.media.VmsDatabaseMediaService.PrepareConversionReconcile:input_type -> vms.database.v1.media.PrepareConversionReconcileRequest
+	135, // 269: vms.database.v1.media.VmsDatabaseMediaService.ListRetentionCandidates:input_type -> vms.database.v1.media.ListRetentionCandidatesRequest
+	138, // 270: vms.database.v1.media.VmsDatabaseMediaService.ReserveRetention:input_type -> vms.database.v1.media.ReserveRetentionRequest
+	141, // 271: vms.database.v1.media.VmsDatabaseMediaService.FinishRetention:input_type -> vms.database.v1.media.FinishRetentionRequest
+	15,  // 272: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:output_type -> vms.database.v1.media.CreateRecordingResponse
+	17,  // 273: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:output_type -> vms.database.v1.media.ListRecordingsResponse
+	19,  // 274: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:output_type -> vms.database.v1.media.GetRecordingResponse
+	21,  // 275: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:output_type -> vms.database.v1.media.UpdateRecordingResponse
+	23,  // 276: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:output_type -> vms.database.v1.media.DeleteRecordingResponse
+	25,  // 277: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:output_type -> vms.database.v1.media.CreateReplaySessionResponse
+	27,  // 278: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:output_type -> vms.database.v1.media.ListReplaySessionsResponse
+	29,  // 279: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:output_type -> vms.database.v1.media.GetReplaySessionResponse
+	31,  // 280: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:output_type -> vms.database.v1.media.UpdateReplaySessionResponse
+	33,  // 281: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:output_type -> vms.database.v1.media.DeleteReplaySessionResponse
+	35,  // 282: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:output_type -> vms.database.v1.media.CreatePeriodRecordingResponse
+	37,  // 283: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:output_type -> vms.database.v1.media.ListPeriodRecordingsResponse
+	39,  // 284: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:output_type -> vms.database.v1.media.GetPeriodRecordingResponse
+	41,  // 285: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:output_type -> vms.database.v1.media.UpdatePeriodRecordingStatusResponse
+	43,  // 286: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:output_type -> vms.database.v1.media.CreateLiveStreamSessionResponse
+	45,  // 287: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:output_type -> vms.database.v1.media.ListLiveStreamSessionsResponse
+	47,  // 288: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:output_type -> vms.database.v1.media.GetLiveStreamSessionResponse
+	49,  // 289: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:output_type -> vms.database.v1.media.RenewLiveStreamSessionResponse
+	51,  // 290: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:output_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
+	53,  // 291: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:output_type -> vms.database.v1.media.DeleteLiveStreamSessionResponse
+	55,  // 292: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:output_type -> vms.database.v1.media.ExpireLiveStreamSessionResponse
+	57,  // 293: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
+	59,  // 294: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
+	61,  // 295: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:output_type -> vms.database.v1.media.CheckLiveStreamSessionActiveResponse
+	63,  // 296: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:output_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
+	65,  // 297: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:output_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
+	67,  // 298: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:output_type -> vms.database.v1.media.ListLiveWallLayoutsResponse
+	69,  // 299: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:output_type -> vms.database.v1.media.CreateLiveWallLayoutResponse
+	71,  // 300: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:output_type -> vms.database.v1.media.UpdateLiveWallLayoutResponse
+	73,  // 301: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:output_type -> vms.database.v1.media.DeleteLiveWallLayoutResponse
+	75,  // 302: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:output_type -> vms.database.v1.media.ListCameraGroupsResponse
+	77,  // 303: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:output_type -> vms.database.v1.media.CreateCameraGroupResponse
+	79,  // 304: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:output_type -> vms.database.v1.media.UpdateCameraGroupResponse
+	81,  // 305: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:output_type -> vms.database.v1.media.DeleteCameraGroupResponse
+	83,  // 306: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:output_type -> vms.database.v1.media.ListRecordingPoliciesResponse
+	85,  // 307: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:output_type -> vms.database.v1.media.ReplaceRecordingPoliciesResponse
+	87,  // 308: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:output_type -> vms.database.v1.media.ListRecordingPolicyBindingsResponse
+	89,  // 309: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:output_type -> vms.database.v1.media.UpsertRecordingPolicyBindingResponse
+	91,  // 310: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:output_type -> vms.database.v1.media.DeleteRecordingPolicyBindingResponse
+	93,  // 311: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:output_type -> vms.database.v1.media.ListRecordingSchedulesResponse
+	95,  // 312: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:output_type -> vms.database.v1.media.CreateRecordingScheduleResponse
+	97,  // 313: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:output_type -> vms.database.v1.media.UpdateRecordingScheduleResponse
+	99,  // 314: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:output_type -> vms.database.v1.media.DeleteRecordingScheduleResponse
+	101, // 315: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:output_type -> vms.database.v1.media.ListDueRecordingSchedulesResponse
+	103, // 316: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:output_type -> vms.database.v1.media.UpdateRecordingScheduleRunResponse
+	106, // 317: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:output_type -> vms.database.v1.media.CreateBulkOperationJobResponse
+	108, // 318: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:output_type -> vms.database.v1.media.GetBulkOperationJobResponse
+	110, // 319: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:output_type -> vms.database.v1.media.ListBulkOperationJobsResponse
+	112, // 320: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:output_type -> vms.database.v1.media.UpdateBulkOperationJobResponse
+	114, // 321: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:output_type -> vms.database.v1.media.UpdateBulkOperationJobItemResponse
+	116, // 322: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:output_type -> vms.database.v1.media.CreateEvidenceArtifactResponse
+	118, // 323: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:output_type -> vms.database.v1.media.GetEvidenceArtifactResponse
+	120, // 324: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:output_type -> vms.database.v1.media.ListEvidenceArtifactsResponse
+	122, // 325: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:output_type -> vms.database.v1.media.ListPendingConversionRecordingsResponse
+	124, // 326: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:output_type -> vms.database.v1.media.ListPendingConversionReplaySessionsResponse
+	126, // 327: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:output_type -> vms.database.v1.media.ListExpiredRecordingsResponse
+	128, // 328: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:output_type -> vms.database.v1.media.ListExpiredReplaySessionsResponse
+	132, // 329: vms.database.v1.media.VmsDatabaseMediaService.ListConversionReconcileCandidates:output_type -> vms.database.v1.media.ListConversionReconcileCandidatesResponse
+	134, // 330: vms.database.v1.media.VmsDatabaseMediaService.PrepareConversionReconcile:output_type -> vms.database.v1.media.PrepareConversionReconcileResponse
+	137, // 331: vms.database.v1.media.VmsDatabaseMediaService.ListRetentionCandidates:output_type -> vms.database.v1.media.ListRetentionCandidatesResponse
+	140, // 332: vms.database.v1.media.VmsDatabaseMediaService.ReserveRetention:output_type -> vms.database.v1.media.ReserveRetentionResponse
+	142, // 333: vms.database.v1.media.VmsDatabaseMediaService.FinishRetention:output_type -> vms.database.v1.media.FinishRetentionResponse
+	272, // [272:334] is the sub-list for method output_type
+	210, // [210:272] is the sub-list for method input_type
+	210, // [210:210] is the sub-list for extension type_name
+	210, // [210:210] is the sub-list for extension extendee
+	0,   // [0:210] is the sub-list for field type_name
 }
 
 func init() { file_database_media_database_media_proto_init() }
@@ -10834,8 +11941,8 @@ func file_database_media_database_media_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_media_database_media_proto_rawDesc), len(file_database_media_database_media_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   127,
+			NumEnums:      2,
+			NumMessages:   141,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

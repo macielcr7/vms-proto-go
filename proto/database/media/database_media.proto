@@ -123,6 +123,16 @@ service VmsDatabaseMediaService {
   rpc ListExpiredRecordings(ListExpiredRecordingsRequest) returns (ListExpiredRecordingsResponse);
   // ListExpiredReplaySessions returns expired replay sessions eligible for retention cleanup.
   rpc ListExpiredReplaySessions(ListExpiredReplaySessionsRequest) returns (ListExpiredReplaySessionsResponse);
+  // ListConversionReconcileCandidates returns a page of due conversions, including expired claims.
+  rpc ListConversionReconcileCandidates(ListConversionReconcileCandidatesRequest) returns (ListConversionReconcileCandidatesResponse);
+  // PrepareConversionReconcile conditionally admits publication or defers the next storage probe.
+  rpc PrepareConversionReconcile(PrepareConversionReconcileRequest) returns (PrepareConversionReconcileResponse);
+  // ListRetentionCandidates returns a page of expired media or resumable removals.
+  rpc ListRetentionCandidates(ListRetentionCandidatesRequest) returns (ListRetentionCandidatesResponse);
+  // ReserveRetention conditionally prevents conversion and returns the immutable paths to remove.
+  rpc ReserveRetention(ReserveRetentionRequest) returns (ReserveRetentionResponse);
+  // FinishRetention removes the database row after storage cleanup under the active reservation.
+  rpc FinishRetention(FinishRetentionRequest) returns (FinishRetentionResponse);
 }
 
 message Recording {
@@ -150,6 +160,7 @@ message Recording {
   bool original_deleted = 22;
   uint32 retention_days = 23;
   uint64 conversion_generation = 24;
+  string source_frame_rate = 25;
 }
 
 message RecordingSchedule {
@@ -219,6 +230,7 @@ message ReplaySession {
   google.protobuf.Timestamp conversion_started_at = 16;
   bool original_deleted = 17;
   uint64 conversion_generation = 18;
+  string source_frame_rate = 19;
 }
 
 enum PeriodRecordingStatus {
@@ -409,6 +421,7 @@ message UpdateRecordingRequest {
   optional vms.common.v1.ConversionStatus expected_conversion_status = 18;
   optional google.protobuf.Timestamp expected_conversion_started_at = 19;
   optional uint64 expected_conversion_generation = 20;
+  optional string source_frame_rate = 21;
 }
 
 message UpdateRecordingResponse {
@@ -486,6 +499,7 @@ message UpdateReplaySessionRequest {
   optional vms.common.v1.ConversionStatus expected_conversion_status = 14;
   optional google.protobuf.Timestamp expected_conversion_started_at = 15;
   optional uint64 expected_conversion_generation = 16;
+  optional string source_frame_rate = 17;
 }
 
 message UpdateReplaySessionResponse {
@@ -1109,4 +1123,110 @@ message ListExpiredReplaySessionsRequest {
 
 message ListExpiredReplaySessionsResponse {
   repeated ReplaySession items = 1;
+}
+
+
+enum MaintenanceMediaKind {
+  MAINTENANCE_MEDIA_KIND_UNSPECIFIED = 0;
+  MAINTENANCE_MEDIA_KIND_RECORDING = 1;
+  MAINTENANCE_MEDIA_KIND_REPLAY = 2;
+}
+
+message ListConversionReconcileCandidatesRequest {
+  vms.common.v1.RequestContext context = 1;
+  MaintenanceMediaKind kind = 2;
+  // Include new pending work alongside already admitted queued work and expired claims.
+  bool include_pending = 3;
+  uint64 after_id = 4;
+  uint32 limit = 5;
+  // Include completed conversions whose original still needs cleanup.
+  bool include_completed_cleanup = 6;
+}
+
+message ConversionReconcileObservation {
+  uint64 media_id = 1;
+  vms.common.v1.ConversionStatus conversion_status = 2;
+  uint64 conversion_generation = 3;
+  google.protobuf.Timestamp conversion_started_at = 4;
+  google.protobuf.Timestamp conversion_lease_expires_at = 5;
+}
+
+message ConversionReconcileCandidate {
+  ConversionReconcileObservation observation = 1;
+  string source_file_path = 2;
+  string target_file_path = 3;
+  string source_frame_rate = 4;
+}
+
+message ListConversionReconcileCandidatesResponse {
+  // Candidates are ordered by ascending media ID.
+  repeated ConversionReconcileCandidate items = 1;
+  // Measured on the first page, including deferred work.
+  uint64 oldest_backlog_age_seconds = 2;
+}
+
+message PrepareConversionReconcileRequest {
+  vms.common.v1.RequestContext context = 1;
+  MaintenanceMediaKind kind = 2;
+  ConversionReconcileObservation observation = 3;
+  // Queue before a publish attempt, or defer the storage probe while preserving the current state.
+  bool queue = 4;
+}
+
+message PrepareConversionReconcileResponse {
+  bool applied = 1;
+  uint64 conversion_generation = 2;
+}
+
+message ListRetentionCandidatesRequest {
+  vms.common.v1.RequestContext context = 1;
+  MaintenanceMediaKind kind = 2;
+  uint32 default_retention_days = 3;
+  uint64 after_id = 4;
+  uint32 limit = 5;
+  uint64 after_ready_at_unix_seconds = 6;
+}
+
+message RetentionCandidate {
+  uint64 media_id = 1;
+  vms.common.v1.ConversionStatus conversion_status = 2;
+  uint64 conversion_generation = 3;
+  uint64 attempt = 4;
+  uint64 ready_at_unix_seconds = 5;
+}
+
+message ListRetentionCandidatesResponse {
+  // Candidates are ordered by eligibility time, then media ID.
+  repeated RetentionCandidate items = 1;
+  // Measured on the first page, including reserved removals.
+  uint64 oldest_backlog_age_seconds = 2;
+}
+
+message ReserveRetentionRequest {
+  vms.common.v1.RequestContext context = 1;
+  MaintenanceMediaKind kind = 2;
+  uint32 default_retention_days = 3;
+  RetentionCandidate candidate = 4;
+}
+
+message RetentionReservation {
+  uint64 attempt = 1;
+  string original_file_path = 2;
+  string mp4_file_path = 3;
+}
+
+message ReserveRetentionResponse {
+  // Absent when the candidate lost eligibility or another caller owns the reservation.
+  RetentionReservation reservation = 1;
+}
+
+message FinishRetentionRequest {
+  vms.common.v1.RequestContext context = 1;
+  MaintenanceMediaKind kind = 2;
+  uint64 media_id = 3;
+  uint64 attempt = 4;
+}
+
+message FinishRetentionResponse {
+  bool deleted = 1;
 }

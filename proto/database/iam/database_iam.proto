@@ -22,12 +22,18 @@ service VmsDatabaseIamService {
   rpc DeleteServiceAccount(DeleteServiceAccountRequest) returns (DeleteServiceAccountResponse);
   rpc RotateServiceAccountSecret(RotateServiceAccountSecretRequest) returns (RotateServiceAccountSecretResponse);
 
+  // Preserve the response type published for existing identity provider clients.
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc GetIdentityProviderByProviderKey(GetIdentityProviderByProviderKeyRequest) returns (GetIdentityProviderResponse);
   rpc ListIdentityProviders(ListIdentityProvidersRequest) returns (ListIdentityProvidersResponse);
   rpc UpsertIdentityProvider(UpsertIdentityProviderRequest) returns (UpsertIdentityProviderResponse);
   rpc ListExternalIdentities(ListExternalIdentitiesRequest) returns (ListExternalIdentitiesResponse);
   rpc GetExternalIdentity(GetExternalIdentityRequest) returns (GetExternalIdentityResponse);
+  // The published subject lookup shares its response with GetExternalIdentity.
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc GetExternalIdentityByProviderSubject(GetExternalIdentityByProviderSubjectRequest) returns (GetExternalIdentityResponse);
+  // The published provider user lookup shares its response with GetExternalIdentity.
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc GetExternalIdentityByProviderUser(GetExternalIdentityByProviderUserRequest) returns (GetExternalIdentityResponse);
   rpc RebindExternalIdentity(RebindExternalIdentityRequest) returns (RebindExternalIdentityResponse);
   rpc DeleteExternalIdentity(DeleteExternalIdentityRequest) returns (DeleteExternalIdentityResponse);

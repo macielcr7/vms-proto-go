@@ -19,10 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VmsDatabaseCoreService_ListActiveDvrs_FullMethodName   = "/vms.database.v1.core.VmsDatabaseCoreService/ListActiveDvrs"
-	VmsDatabaseCoreService_GetDvr_FullMethodName           = "/vms.database.v1.core.VmsDatabaseCoreService/GetDvr"
-	VmsDatabaseCoreService_GetCamera_FullMethodName        = "/vms.database.v1.core.VmsDatabaseCoreService/GetCamera"
-	VmsDatabaseCoreService_ListCamerasByDvr_FullMethodName = "/vms.database.v1.core.VmsDatabaseCoreService/ListCamerasByDvr"
+	VmsDatabaseCoreService_ListActiveDvrs_FullMethodName       = "/vms.database.v1.core.VmsDatabaseCoreService/ListActiveDvrs"
+	VmsDatabaseCoreService_GetDvr_FullMethodName               = "/vms.database.v1.core.VmsDatabaseCoreService/GetDvr"
+	VmsDatabaseCoreService_GetCamera_FullMethodName            = "/vms.database.v1.core.VmsDatabaseCoreService/GetCamera"
+	VmsDatabaseCoreService_ListCamerasByDvr_FullMethodName     = "/vms.database.v1.core.VmsDatabaseCoreService/ListCamerasByDvr"
+	VmsDatabaseCoreService_ListDvrHealthPage_FullMethodName    = "/vms.database.v1.core.VmsDatabaseCoreService/ListDvrHealthPage"
+	VmsDatabaseCoreService_ListCameraHealthPage_FullMethodName = "/vms.database.v1.core.VmsDatabaseCoreService/ListCameraHealthPage"
 )
 
 // VmsDatabaseCoreServiceClient is the client API for VmsDatabaseCoreService service.
@@ -39,6 +41,9 @@ type VmsDatabaseCoreServiceClient interface {
 	GetCamera(ctx context.Context, in *GetCameraRequest, opts ...grpc.CallOption) (*GetCameraResponse, error)
 	// Lista todas as câmeras associadas a um DVR específico
 	ListCamerasByDvr(ctx context.Context, in *ListCamerasByDvrRequest, opts ...grpc.CallOption) (*ListCamerasByDvrResponse, error)
+	// Bounded cursor-based catalog scans for the device-health capture job.
+	ListDvrHealthPage(ctx context.Context, in *ListDvrHealthPageRequest, opts ...grpc.CallOption) (*ListDvrHealthPageResponse, error)
+	ListCameraHealthPage(ctx context.Context, in *ListCameraHealthPageRequest, opts ...grpc.CallOption) (*ListCameraHealthPageResponse, error)
 }
 
 type vmsDatabaseCoreServiceClient struct {
@@ -89,6 +94,26 @@ func (c *vmsDatabaseCoreServiceClient) ListCamerasByDvr(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *vmsDatabaseCoreServiceClient) ListDvrHealthPage(ctx context.Context, in *ListDvrHealthPageRequest, opts ...grpc.CallOption) (*ListDvrHealthPageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDvrHealthPageResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseCoreService_ListDvrHealthPage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseCoreServiceClient) ListCameraHealthPage(ctx context.Context, in *ListCameraHealthPageRequest, opts ...grpc.CallOption) (*ListCameraHealthPageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCameraHealthPageResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseCoreService_ListCameraHealthPage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VmsDatabaseCoreServiceServer is the server API for VmsDatabaseCoreService service.
 // All implementations must embed UnimplementedVmsDatabaseCoreServiceServer
 // for forward compatibility.
@@ -103,6 +128,9 @@ type VmsDatabaseCoreServiceServer interface {
 	GetCamera(context.Context, *GetCameraRequest) (*GetCameraResponse, error)
 	// Lista todas as câmeras associadas a um DVR específico
 	ListCamerasByDvr(context.Context, *ListCamerasByDvrRequest) (*ListCamerasByDvrResponse, error)
+	// Bounded cursor-based catalog scans for the device-health capture job.
+	ListDvrHealthPage(context.Context, *ListDvrHealthPageRequest) (*ListDvrHealthPageResponse, error)
+	ListCameraHealthPage(context.Context, *ListCameraHealthPageRequest) (*ListCameraHealthPageResponse, error)
 	mustEmbedUnimplementedVmsDatabaseCoreServiceServer()
 }
 
@@ -124,6 +152,12 @@ func (UnimplementedVmsDatabaseCoreServiceServer) GetCamera(context.Context, *Get
 }
 func (UnimplementedVmsDatabaseCoreServiceServer) ListCamerasByDvr(context.Context, *ListCamerasByDvrRequest) (*ListCamerasByDvrResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListCamerasByDvr not implemented")
+}
+func (UnimplementedVmsDatabaseCoreServiceServer) ListDvrHealthPage(context.Context, *ListDvrHealthPageRequest) (*ListDvrHealthPageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDvrHealthPage not implemented")
+}
+func (UnimplementedVmsDatabaseCoreServiceServer) ListCameraHealthPage(context.Context, *ListCameraHealthPageRequest) (*ListCameraHealthPageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListCameraHealthPage not implemented")
 }
 func (UnimplementedVmsDatabaseCoreServiceServer) mustEmbedUnimplementedVmsDatabaseCoreServiceServer() {
 }
@@ -219,6 +253,42 @@ func _VmsDatabaseCoreService_ListCamerasByDvr_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseCoreService_ListDvrHealthPage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDvrHealthPageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseCoreServiceServer).ListDvrHealthPage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseCoreService_ListDvrHealthPage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseCoreServiceServer).ListDvrHealthPage(ctx, req.(*ListDvrHealthPageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseCoreService_ListCameraHealthPage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCameraHealthPageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseCoreServiceServer).ListCameraHealthPage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseCoreService_ListCameraHealthPage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseCoreServiceServer).ListCameraHealthPage(ctx, req.(*ListCameraHealthPageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VmsDatabaseCoreService_ServiceDesc is the grpc.ServiceDesc for VmsDatabaseCoreService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -241,6 +311,14 @@ var VmsDatabaseCoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListCamerasByDvr",
 			Handler:    _VmsDatabaseCoreService_ListCamerasByDvr_Handler,
+		},
+		{
+			MethodName: "ListDvrHealthPage",
+			Handler:    _VmsDatabaseCoreService_ListDvrHealthPage_Handler,
+		},
+		{
+			MethodName: "ListCameraHealthPage",
+			Handler:    _VmsDatabaseCoreService_ListCameraHealthPage_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

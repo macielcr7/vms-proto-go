@@ -176,6 +176,8 @@ message StartRecordRequest {
   string file_path = 7;
   DvrRuntime dvr = 8;
   uint64 recording_id = 9;
+  // Absolute end of a scheduled capture. Unset for ad hoc recordings.
+  google.protobuf.Timestamp scheduled_end = 10;
 }
 
 message StartRecordResponse {

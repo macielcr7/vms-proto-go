@@ -32,7 +32,7 @@ service VmsDatabaseAuthService {
   // Resolve uma sessão por ID para validar access tokens já emitidos.
   rpc GetSessionById(GetSessionByIdRequest) returns (GetSessionByIdResponse);
 
-  // Rotaciona o refresh_token_hash (invalidate old) e atualiza o expires_at.
+  // Rotaciona o refresh_token_hash para clientes legados.
   rpc RotateSessionRefreshToken(RotateSessionRefreshTokenRequest) returns (RotateSessionRefreshTokenResponse);
 
   // Invalida uma sessão específica (logout da sessão atual).
@@ -48,6 +48,10 @@ service VmsDatabaseAuthService {
   rpc ListUserActivityLogs(ListUserActivityLogsRequest) returns (ListUserActivityLogsResponse);
   // Conta trilha de auditoria de autenticação sem materializar registros.
   rpc CountUserActivityLogs(CountUserActivityLogsRequest) returns (CountUserActivityLogsResponse);
+
+  // Rotaciona somente se o hash ainda corresponder e a sessão estiver ativa e válida.
+  // Atualize o Database primeiro e encaminhe o tráfego de refresh para Gateways com este RPC.
+  rpc RotateSessionRefreshTokenIfCurrent(RotateSessionRefreshTokenIfCurrentRequest) returns (RotateSessionRefreshTokenIfCurrentResponse);
 }
 
 message AuthenticateUserRequest {
@@ -244,4 +248,17 @@ message CountUserActivityLogsRequest {
 
 message CountUserActivityLogsResponse {
   uint64 total = 1;
+}
+
+message RotateSessionRefreshTokenIfCurrentRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 session_id = 2;
+  string expected_refresh_token_hash = 3; // SHA-256 hex (current)
+  string refresh_token_hash = 4; // SHA-256 hex (new)
+  google.protobuf.Timestamp expires_at = 5;
+}
+
+message RotateSessionRefreshTokenIfCurrentResponse {
+  // Falso quando nenhuma sessão ativa e válida corresponde ao ID e ao hash.
+  bool updated = 1;
 }

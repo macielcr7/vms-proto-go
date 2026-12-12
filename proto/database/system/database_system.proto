@@ -381,10 +381,13 @@ message GetSystemDeviceHealthSnapshotsResponse {
 message UpsertSystemDeviceHealthSnapshotsRequest {
   vms.common.v1.RequestContext context = 1;
   repeated SystemDeviceHealthSnapshotInput items = 2;
+  // Compact mode acknowledges the write without reading snapshots back.
+  bool compact = 3;
 }
 
 message UpsertSystemDeviceHealthSnapshotsResponse {
   repeated SystemDeviceHealthSnapshot items = 1;
+  bool compact = 2;
 }
 
 enum SystemWebhookEndpointStatus {
