@@ -76,6 +76,11 @@ const (
 	VmsDatabaseMediaService_ListPendingConversionReplaySessions_FullMethodName   = "/vms.database.v1.media.VmsDatabaseMediaService/ListPendingConversionReplaySessions"
 	VmsDatabaseMediaService_ListExpiredRecordings_FullMethodName                 = "/vms.database.v1.media.VmsDatabaseMediaService/ListExpiredRecordings"
 	VmsDatabaseMediaService_ListExpiredReplaySessions_FullMethodName             = "/vms.database.v1.media.VmsDatabaseMediaService/ListExpiredReplaySessions"
+	VmsDatabaseMediaService_ListConversionReconcileCandidates_FullMethodName     = "/vms.database.v1.media.VmsDatabaseMediaService/ListConversionReconcileCandidates"
+	VmsDatabaseMediaService_PrepareConversionReconcile_FullMethodName            = "/vms.database.v1.media.VmsDatabaseMediaService/PrepareConversionReconcile"
+	VmsDatabaseMediaService_ListRetentionCandidates_FullMethodName               = "/vms.database.v1.media.VmsDatabaseMediaService/ListRetentionCandidates"
+	VmsDatabaseMediaService_ReserveRetention_FullMethodName                      = "/vms.database.v1.media.VmsDatabaseMediaService/ReserveRetention"
+	VmsDatabaseMediaService_FinishRetention_FullMethodName                       = "/vms.database.v1.media.VmsDatabaseMediaService/FinishRetention"
 )
 
 // VmsDatabaseMediaServiceClient is the client API for VmsDatabaseMediaService service.
@@ -198,6 +203,16 @@ type VmsDatabaseMediaServiceClient interface {
 	ListExpiredRecordings(ctx context.Context, in *ListExpiredRecordingsRequest, opts ...grpc.CallOption) (*ListExpiredRecordingsResponse, error)
 	// ListExpiredReplaySessions returns expired replay sessions eligible for retention cleanup.
 	ListExpiredReplaySessions(ctx context.Context, in *ListExpiredReplaySessionsRequest, opts ...grpc.CallOption) (*ListExpiredReplaySessionsResponse, error)
+	// ListConversionReconcileCandidates returns a page of due conversions, including expired claims.
+	ListConversionReconcileCandidates(ctx context.Context, in *ListConversionReconcileCandidatesRequest, opts ...grpc.CallOption) (*ListConversionReconcileCandidatesResponse, error)
+	// PrepareConversionReconcile conditionally admits publication or defers the next storage probe.
+	PrepareConversionReconcile(ctx context.Context, in *PrepareConversionReconcileRequest, opts ...grpc.CallOption) (*PrepareConversionReconcileResponse, error)
+	// ListRetentionCandidates returns a page of expired media or resumable removals.
+	ListRetentionCandidates(ctx context.Context, in *ListRetentionCandidatesRequest, opts ...grpc.CallOption) (*ListRetentionCandidatesResponse, error)
+	// ReserveRetention conditionally prevents conversion and returns the immutable paths to remove.
+	ReserveRetention(ctx context.Context, in *ReserveRetentionRequest, opts ...grpc.CallOption) (*ReserveRetentionResponse, error)
+	// FinishRetention removes the database row after storage cleanup under the active reservation.
+	FinishRetention(ctx context.Context, in *FinishRetentionRequest, opts ...grpc.CallOption) (*FinishRetentionResponse, error)
 }
 
 type vmsDatabaseMediaServiceClient struct {
@@ -778,6 +793,56 @@ func (c *vmsDatabaseMediaServiceClient) ListExpiredReplaySessions(ctx context.Co
 	return out, nil
 }
 
+func (c *vmsDatabaseMediaServiceClient) ListConversionReconcileCandidates(ctx context.Context, in *ListConversionReconcileCandidatesRequest, opts ...grpc.CallOption) (*ListConversionReconcileCandidatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListConversionReconcileCandidatesResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_ListConversionReconcileCandidates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) PrepareConversionReconcile(ctx context.Context, in *PrepareConversionReconcileRequest, opts ...grpc.CallOption) (*PrepareConversionReconcileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrepareConversionReconcileResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_PrepareConversionReconcile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) ListRetentionCandidates(ctx context.Context, in *ListRetentionCandidatesRequest, opts ...grpc.CallOption) (*ListRetentionCandidatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRetentionCandidatesResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_ListRetentionCandidates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) ReserveRetention(ctx context.Context, in *ReserveRetentionRequest, opts ...grpc.CallOption) (*ReserveRetentionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReserveRetentionResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_ReserveRetention_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) FinishRetention(ctx context.Context, in *FinishRetentionRequest, opts ...grpc.CallOption) (*FinishRetentionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FinishRetentionResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_FinishRetention_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VmsDatabaseMediaServiceServer is the server API for VmsDatabaseMediaService service.
 // All implementations must embed UnimplementedVmsDatabaseMediaServiceServer
 // for forward compatibility.
@@ -898,6 +963,16 @@ type VmsDatabaseMediaServiceServer interface {
 	ListExpiredRecordings(context.Context, *ListExpiredRecordingsRequest) (*ListExpiredRecordingsResponse, error)
 	// ListExpiredReplaySessions returns expired replay sessions eligible for retention cleanup.
 	ListExpiredReplaySessions(context.Context, *ListExpiredReplaySessionsRequest) (*ListExpiredReplaySessionsResponse, error)
+	// ListConversionReconcileCandidates returns a page of due conversions, including expired claims.
+	ListConversionReconcileCandidates(context.Context, *ListConversionReconcileCandidatesRequest) (*ListConversionReconcileCandidatesResponse, error)
+	// PrepareConversionReconcile conditionally admits publication or defers the next storage probe.
+	PrepareConversionReconcile(context.Context, *PrepareConversionReconcileRequest) (*PrepareConversionReconcileResponse, error)
+	// ListRetentionCandidates returns a page of expired media or resumable removals.
+	ListRetentionCandidates(context.Context, *ListRetentionCandidatesRequest) (*ListRetentionCandidatesResponse, error)
+	// ReserveRetention conditionally prevents conversion and returns the immutable paths to remove.
+	ReserveRetention(context.Context, *ReserveRetentionRequest) (*ReserveRetentionResponse, error)
+	// FinishRetention removes the database row after storage cleanup under the active reservation.
+	FinishRetention(context.Context, *FinishRetentionRequest) (*FinishRetentionResponse, error)
 	mustEmbedUnimplementedVmsDatabaseMediaServiceServer()
 }
 
@@ -1078,6 +1153,21 @@ func (UnimplementedVmsDatabaseMediaServiceServer) ListExpiredRecordings(context.
 }
 func (UnimplementedVmsDatabaseMediaServiceServer) ListExpiredReplaySessions(context.Context, *ListExpiredReplaySessionsRequest) (*ListExpiredReplaySessionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListExpiredReplaySessions not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) ListConversionReconcileCandidates(context.Context, *ListConversionReconcileCandidatesRequest) (*ListConversionReconcileCandidatesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListConversionReconcileCandidates not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) PrepareConversionReconcile(context.Context, *PrepareConversionReconcileRequest) (*PrepareConversionReconcileResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PrepareConversionReconcile not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) ListRetentionCandidates(context.Context, *ListRetentionCandidatesRequest) (*ListRetentionCandidatesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListRetentionCandidates not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) ReserveRetention(context.Context, *ReserveRetentionRequest) (*ReserveRetentionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReserveRetention not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) FinishRetention(context.Context, *FinishRetentionRequest) (*FinishRetentionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FinishRetention not implemented")
 }
 func (UnimplementedVmsDatabaseMediaServiceServer) mustEmbedUnimplementedVmsDatabaseMediaServiceServer() {
 }
@@ -2127,6 +2217,96 @@ func _VmsDatabaseMediaService_ListExpiredReplaySessions_Handler(srv interface{},
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseMediaService_ListConversionReconcileCandidates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListConversionReconcileCandidatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).ListConversionReconcileCandidates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_ListConversionReconcileCandidates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).ListConversionReconcileCandidates(ctx, req.(*ListConversionReconcileCandidatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_PrepareConversionReconcile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrepareConversionReconcileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).PrepareConversionReconcile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_PrepareConversionReconcile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).PrepareConversionReconcile(ctx, req.(*PrepareConversionReconcileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_ListRetentionCandidates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRetentionCandidatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).ListRetentionCandidates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_ListRetentionCandidates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).ListRetentionCandidates(ctx, req.(*ListRetentionCandidatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_ReserveRetention_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveRetentionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).ReserveRetention(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_ReserveRetention_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).ReserveRetention(ctx, req.(*ReserveRetentionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_FinishRetention_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FinishRetentionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).FinishRetention(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_FinishRetention_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).FinishRetention(ctx, req.(*FinishRetentionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VmsDatabaseMediaService_ServiceDesc is the grpc.ServiceDesc for VmsDatabaseMediaService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2361,6 +2541,26 @@ var VmsDatabaseMediaService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListExpiredReplaySessions",
 			Handler:    _VmsDatabaseMediaService_ListExpiredReplaySessions_Handler,
+		},
+		{
+			MethodName: "ListConversionReconcileCandidates",
+			Handler:    _VmsDatabaseMediaService_ListConversionReconcileCandidates_Handler,
+		},
+		{
+			MethodName: "PrepareConversionReconcile",
+			Handler:    _VmsDatabaseMediaService_PrepareConversionReconcile_Handler,
+		},
+		{
+			MethodName: "ListRetentionCandidates",
+			Handler:    _VmsDatabaseMediaService_ListRetentionCandidates_Handler,
+		},
+		{
+			MethodName: "ReserveRetention",
+			Handler:    _VmsDatabaseMediaService_ReserveRetention_Handler,
+		},
+		{
+			MethodName: "FinishRetention",
+			Handler:    _VmsDatabaseMediaService_FinishRetention_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

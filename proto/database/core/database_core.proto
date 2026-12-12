@@ -17,6 +17,9 @@ service VmsDatabaseCoreService {
   rpc GetCamera(GetCameraRequest) returns (GetCameraResponse);
   // Lista todas as câmeras associadas a um DVR específico
   rpc ListCamerasByDvr(ListCamerasByDvrRequest) returns (ListCamerasByDvrResponse);
+  // Bounded cursor-based catalog scans for the device-health capture job.
+  rpc ListDvrHealthPage(ListDvrHealthPageRequest) returns (ListDvrHealthPageResponse);
+  rpc ListCameraHealthPage(ListCameraHealthPageRequest) returns (ListCameraHealthPageResponse);
 }
 
 message Dvr {
@@ -36,6 +39,7 @@ message Dvr {
   google.protobuf.Timestamp created_at = 14;
   google.protobuf.Timestamp updated_at = 15;
   uint64 condominium_id = 16;
+  string condominium_name = 17;
 }
 
 message Camera {
@@ -53,6 +57,7 @@ message Camera {
   google.protobuf.Timestamp created_at = 12;
   google.protobuf.Timestamp updated_at = 13;
   uint64 condominium_id = 14;
+  string dvr_name = 15;
 }
 
 message ListActiveDvrsRequest {
@@ -90,4 +95,29 @@ message ListCamerasByDvrRequest {
 
 message ListCamerasByDvrResponse {
   repeated Camera cameras = 1;
+}
+
+// Health pages are ordered by ID and include only fields required for snapshots.
+message ListDvrHealthPageRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 after_id = 2;
+  uint32 page_size = 3;
+  uint32 max_bytes = 4;
+}
+message ListDvrHealthPageResponse {
+  repeated Dvr dvrs = 1;
+  bool has_more = 2;
+  uint64 next_after_id = 3;
+}
+message ListCameraHealthPageRequest {
+  vms.common.v1.RequestContext context = 1;
+  repeated uint64 dvr_ids = 2;
+  uint64 after_id = 3;
+  uint32 page_size = 4;
+  uint32 max_bytes = 5;
+}
+message ListCameraHealthPageResponse {
+  repeated Camera cameras = 1;
+  bool has_more = 2;
+  uint64 next_after_id = 3;
 }

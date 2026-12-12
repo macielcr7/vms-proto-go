@@ -74,12 +74,18 @@ type VmsDatabaseIamServiceClient interface {
 	UpdateServiceAccount(ctx context.Context, in *UpdateServiceAccountRequest, opts ...grpc.CallOption) (*UpdateServiceAccountResponse, error)
 	DeleteServiceAccount(ctx context.Context, in *DeleteServiceAccountRequest, opts ...grpc.CallOption) (*DeleteServiceAccountResponse, error)
 	RotateServiceAccountSecret(ctx context.Context, in *RotateServiceAccountSecretRequest, opts ...grpc.CallOption) (*RotateServiceAccountSecretResponse, error)
+	// Preserve the response type published for existing identity provider clients.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetIdentityProviderByProviderKey(ctx context.Context, in *GetIdentityProviderByProviderKeyRequest, opts ...grpc.CallOption) (*GetIdentityProviderResponse, error)
 	ListIdentityProviders(ctx context.Context, in *ListIdentityProvidersRequest, opts ...grpc.CallOption) (*ListIdentityProvidersResponse, error)
 	UpsertIdentityProvider(ctx context.Context, in *UpsertIdentityProviderRequest, opts ...grpc.CallOption) (*UpsertIdentityProviderResponse, error)
 	ListExternalIdentities(ctx context.Context, in *ListExternalIdentitiesRequest, opts ...grpc.CallOption) (*ListExternalIdentitiesResponse, error)
 	GetExternalIdentity(ctx context.Context, in *GetExternalIdentityRequest, opts ...grpc.CallOption) (*GetExternalIdentityResponse, error)
+	// The published subject lookup shares its response with GetExternalIdentity.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetExternalIdentityByProviderSubject(ctx context.Context, in *GetExternalIdentityByProviderSubjectRequest, opts ...grpc.CallOption) (*GetExternalIdentityResponse, error)
+	// The published provider user lookup shares its response with GetExternalIdentity.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetExternalIdentityByProviderUser(ctx context.Context, in *GetExternalIdentityByProviderUserRequest, opts ...grpc.CallOption) (*GetExternalIdentityResponse, error)
 	RebindExternalIdentity(ctx context.Context, in *RebindExternalIdentityRequest, opts ...grpc.CallOption) (*RebindExternalIdentityResponse, error)
 	DeleteExternalIdentity(ctx context.Context, in *DeleteExternalIdentityRequest, opts ...grpc.CallOption) (*DeleteExternalIdentityResponse, error)
@@ -486,12 +492,18 @@ type VmsDatabaseIamServiceServer interface {
 	UpdateServiceAccount(context.Context, *UpdateServiceAccountRequest) (*UpdateServiceAccountResponse, error)
 	DeleteServiceAccount(context.Context, *DeleteServiceAccountRequest) (*DeleteServiceAccountResponse, error)
 	RotateServiceAccountSecret(context.Context, *RotateServiceAccountSecretRequest) (*RotateServiceAccountSecretResponse, error)
+	// Preserve the response type published for existing identity provider clients.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetIdentityProviderByProviderKey(context.Context, *GetIdentityProviderByProviderKeyRequest) (*GetIdentityProviderResponse, error)
 	ListIdentityProviders(context.Context, *ListIdentityProvidersRequest) (*ListIdentityProvidersResponse, error)
 	UpsertIdentityProvider(context.Context, *UpsertIdentityProviderRequest) (*UpsertIdentityProviderResponse, error)
 	ListExternalIdentities(context.Context, *ListExternalIdentitiesRequest) (*ListExternalIdentitiesResponse, error)
 	GetExternalIdentity(context.Context, *GetExternalIdentityRequest) (*GetExternalIdentityResponse, error)
+	// The published subject lookup shares its response with GetExternalIdentity.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetExternalIdentityByProviderSubject(context.Context, *GetExternalIdentityByProviderSubjectRequest) (*GetExternalIdentityResponse, error)
+	// The published provider user lookup shares its response with GetExternalIdentity.
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetExternalIdentityByProviderUser(context.Context, *GetExternalIdentityByProviderUserRequest) (*GetExternalIdentityResponse, error)
 	RebindExternalIdentity(context.Context, *RebindExternalIdentityRequest) (*RebindExternalIdentityResponse, error)
 	DeleteExternalIdentity(context.Context, *DeleteExternalIdentityRequest) (*DeleteExternalIdentityResponse, error)

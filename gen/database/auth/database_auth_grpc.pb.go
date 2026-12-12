@@ -19,20 +19,21 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VmsDatabaseAuthService_AuthenticateUser_FullMethodName             = "/vms.database.v1.auth.VmsDatabaseAuthService/AuthenticateUser"
-	VmsDatabaseAuthService_AuthenticateServiceAccount_FullMethodName   = "/vms.database.v1.auth.VmsDatabaseAuthService/AuthenticateServiceAccount"
-	VmsDatabaseAuthService_GetLoginLockoutState_FullMethodName         = "/vms.database.v1.auth.VmsDatabaseAuthService/GetLoginLockoutState"
-	VmsDatabaseAuthService_RegisterLoginFailure_FullMethodName         = "/vms.database.v1.auth.VmsDatabaseAuthService/RegisterLoginFailure"
-	VmsDatabaseAuthService_ClearLoginLockoutState_FullMethodName       = "/vms.database.v1.auth.VmsDatabaseAuthService/ClearLoginLockoutState"
-	VmsDatabaseAuthService_CreateSession_FullMethodName                = "/vms.database.v1.auth.VmsDatabaseAuthService/CreateSession"
-	VmsDatabaseAuthService_GetSessionByRefreshTokenHash_FullMethodName = "/vms.database.v1.auth.VmsDatabaseAuthService/GetSessionByRefreshTokenHash"
-	VmsDatabaseAuthService_GetSessionById_FullMethodName               = "/vms.database.v1.auth.VmsDatabaseAuthService/GetSessionById"
-	VmsDatabaseAuthService_RotateSessionRefreshToken_FullMethodName    = "/vms.database.v1.auth.VmsDatabaseAuthService/RotateSessionRefreshToken"
-	VmsDatabaseAuthService_LogoutSession_FullMethodName                = "/vms.database.v1.auth.VmsDatabaseAuthService/LogoutSession"
-	VmsDatabaseAuthService_LogoutUserSessions_FullMethodName           = "/vms.database.v1.auth.VmsDatabaseAuthService/LogoutUserSessions"
-	VmsDatabaseAuthService_CreateUserActivityLog_FullMethodName        = "/vms.database.v1.auth.VmsDatabaseAuthService/CreateUserActivityLog"
-	VmsDatabaseAuthService_ListUserActivityLogs_FullMethodName         = "/vms.database.v1.auth.VmsDatabaseAuthService/ListUserActivityLogs"
-	VmsDatabaseAuthService_CountUserActivityLogs_FullMethodName        = "/vms.database.v1.auth.VmsDatabaseAuthService/CountUserActivityLogs"
+	VmsDatabaseAuthService_AuthenticateUser_FullMethodName                   = "/vms.database.v1.auth.VmsDatabaseAuthService/AuthenticateUser"
+	VmsDatabaseAuthService_AuthenticateServiceAccount_FullMethodName         = "/vms.database.v1.auth.VmsDatabaseAuthService/AuthenticateServiceAccount"
+	VmsDatabaseAuthService_GetLoginLockoutState_FullMethodName               = "/vms.database.v1.auth.VmsDatabaseAuthService/GetLoginLockoutState"
+	VmsDatabaseAuthService_RegisterLoginFailure_FullMethodName               = "/vms.database.v1.auth.VmsDatabaseAuthService/RegisterLoginFailure"
+	VmsDatabaseAuthService_ClearLoginLockoutState_FullMethodName             = "/vms.database.v1.auth.VmsDatabaseAuthService/ClearLoginLockoutState"
+	VmsDatabaseAuthService_CreateSession_FullMethodName                      = "/vms.database.v1.auth.VmsDatabaseAuthService/CreateSession"
+	VmsDatabaseAuthService_GetSessionByRefreshTokenHash_FullMethodName       = "/vms.database.v1.auth.VmsDatabaseAuthService/GetSessionByRefreshTokenHash"
+	VmsDatabaseAuthService_GetSessionById_FullMethodName                     = "/vms.database.v1.auth.VmsDatabaseAuthService/GetSessionById"
+	VmsDatabaseAuthService_RotateSessionRefreshToken_FullMethodName          = "/vms.database.v1.auth.VmsDatabaseAuthService/RotateSessionRefreshToken"
+	VmsDatabaseAuthService_LogoutSession_FullMethodName                      = "/vms.database.v1.auth.VmsDatabaseAuthService/LogoutSession"
+	VmsDatabaseAuthService_LogoutUserSessions_FullMethodName                 = "/vms.database.v1.auth.VmsDatabaseAuthService/LogoutUserSessions"
+	VmsDatabaseAuthService_CreateUserActivityLog_FullMethodName              = "/vms.database.v1.auth.VmsDatabaseAuthService/CreateUserActivityLog"
+	VmsDatabaseAuthService_ListUserActivityLogs_FullMethodName               = "/vms.database.v1.auth.VmsDatabaseAuthService/ListUserActivityLogs"
+	VmsDatabaseAuthService_CountUserActivityLogs_FullMethodName              = "/vms.database.v1.auth.VmsDatabaseAuthService/CountUserActivityLogs"
+	VmsDatabaseAuthService_RotateSessionRefreshTokenIfCurrent_FullMethodName = "/vms.database.v1.auth.VmsDatabaseAuthService/RotateSessionRefreshTokenIfCurrent"
 )
 
 // VmsDatabaseAuthServiceClient is the client API for VmsDatabaseAuthService service.
@@ -57,7 +58,7 @@ type VmsDatabaseAuthServiceClient interface {
 	GetSessionByRefreshTokenHash(ctx context.Context, in *GetSessionByRefreshTokenHashRequest, opts ...grpc.CallOption) (*GetSessionByRefreshTokenHashResponse, error)
 	// Resolve uma sessão por ID para validar access tokens já emitidos.
 	GetSessionById(ctx context.Context, in *GetSessionByIdRequest, opts ...grpc.CallOption) (*GetSessionByIdResponse, error)
-	// Rotaciona o refresh_token_hash (invalidate old) e atualiza o expires_at.
+	// Rotaciona o refresh_token_hash para clientes legados.
 	RotateSessionRefreshToken(ctx context.Context, in *RotateSessionRefreshTokenRequest, opts ...grpc.CallOption) (*RotateSessionRefreshTokenResponse, error)
 	// Invalida uma sessão específica (logout da sessão atual).
 	LogoutSession(ctx context.Context, in *LogoutSessionRequest, opts ...grpc.CallOption) (*LogoutSessionResponse, error)
@@ -69,6 +70,9 @@ type VmsDatabaseAuthServiceClient interface {
 	ListUserActivityLogs(ctx context.Context, in *ListUserActivityLogsRequest, opts ...grpc.CallOption) (*ListUserActivityLogsResponse, error)
 	// Conta trilha de auditoria de autenticação sem materializar registros.
 	CountUserActivityLogs(ctx context.Context, in *CountUserActivityLogsRequest, opts ...grpc.CallOption) (*CountUserActivityLogsResponse, error)
+	// Rotaciona somente se o hash ainda corresponder e a sessão estiver ativa e válida.
+	// Atualize o Database primeiro e encaminhe o tráfego de refresh para Gateways com este RPC.
+	RotateSessionRefreshTokenIfCurrent(ctx context.Context, in *RotateSessionRefreshTokenIfCurrentRequest, opts ...grpc.CallOption) (*RotateSessionRefreshTokenIfCurrentResponse, error)
 }
 
 type vmsDatabaseAuthServiceClient struct {
@@ -219,6 +223,16 @@ func (c *vmsDatabaseAuthServiceClient) CountUserActivityLogs(ctx context.Context
 	return out, nil
 }
 
+func (c *vmsDatabaseAuthServiceClient) RotateSessionRefreshTokenIfCurrent(ctx context.Context, in *RotateSessionRefreshTokenIfCurrentRequest, opts ...grpc.CallOption) (*RotateSessionRefreshTokenIfCurrentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RotateSessionRefreshTokenIfCurrentResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseAuthService_RotateSessionRefreshTokenIfCurrent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VmsDatabaseAuthServiceServer is the server API for VmsDatabaseAuthService service.
 // All implementations must embed UnimplementedVmsDatabaseAuthServiceServer
 // for forward compatibility.
@@ -241,7 +255,7 @@ type VmsDatabaseAuthServiceServer interface {
 	GetSessionByRefreshTokenHash(context.Context, *GetSessionByRefreshTokenHashRequest) (*GetSessionByRefreshTokenHashResponse, error)
 	// Resolve uma sessão por ID para validar access tokens já emitidos.
 	GetSessionById(context.Context, *GetSessionByIdRequest) (*GetSessionByIdResponse, error)
-	// Rotaciona o refresh_token_hash (invalidate old) e atualiza o expires_at.
+	// Rotaciona o refresh_token_hash para clientes legados.
 	RotateSessionRefreshToken(context.Context, *RotateSessionRefreshTokenRequest) (*RotateSessionRefreshTokenResponse, error)
 	// Invalida uma sessão específica (logout da sessão atual).
 	LogoutSession(context.Context, *LogoutSessionRequest) (*LogoutSessionResponse, error)
@@ -253,6 +267,9 @@ type VmsDatabaseAuthServiceServer interface {
 	ListUserActivityLogs(context.Context, *ListUserActivityLogsRequest) (*ListUserActivityLogsResponse, error)
 	// Conta trilha de auditoria de autenticação sem materializar registros.
 	CountUserActivityLogs(context.Context, *CountUserActivityLogsRequest) (*CountUserActivityLogsResponse, error)
+	// Rotaciona somente se o hash ainda corresponder e a sessão estiver ativa e válida.
+	// Atualize o Database primeiro e encaminhe o tráfego de refresh para Gateways com este RPC.
+	RotateSessionRefreshTokenIfCurrent(context.Context, *RotateSessionRefreshTokenIfCurrentRequest) (*RotateSessionRefreshTokenIfCurrentResponse, error)
 	mustEmbedUnimplementedVmsDatabaseAuthServiceServer()
 }
 
@@ -304,6 +321,9 @@ func (UnimplementedVmsDatabaseAuthServiceServer) ListUserActivityLogs(context.Co
 }
 func (UnimplementedVmsDatabaseAuthServiceServer) CountUserActivityLogs(context.Context, *CountUserActivityLogsRequest) (*CountUserActivityLogsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CountUserActivityLogs not implemented")
+}
+func (UnimplementedVmsDatabaseAuthServiceServer) RotateSessionRefreshTokenIfCurrent(context.Context, *RotateSessionRefreshTokenIfCurrentRequest) (*RotateSessionRefreshTokenIfCurrentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RotateSessionRefreshTokenIfCurrent not implemented")
 }
 func (UnimplementedVmsDatabaseAuthServiceServer) mustEmbedUnimplementedVmsDatabaseAuthServiceServer() {
 }
@@ -579,6 +599,24 @@ func _VmsDatabaseAuthService_CountUserActivityLogs_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseAuthService_RotateSessionRefreshTokenIfCurrent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RotateSessionRefreshTokenIfCurrentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseAuthServiceServer).RotateSessionRefreshTokenIfCurrent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseAuthService_RotateSessionRefreshTokenIfCurrent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseAuthServiceServer).RotateSessionRefreshTokenIfCurrent(ctx, req.(*RotateSessionRefreshTokenIfCurrentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VmsDatabaseAuthService_ServiceDesc is the grpc.ServiceDesc for VmsDatabaseAuthService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -641,6 +679,10 @@ var VmsDatabaseAuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CountUserActivityLogs",
 			Handler:    _VmsDatabaseAuthService_CountUserActivityLogs_Handler,
+		},
+		{
+			MethodName: "RotateSessionRefreshTokenIfCurrent",
+			Handler:    _VmsDatabaseAuthService_RotateSessionRefreshTokenIfCurrent_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package vms.database.v1.period_run;
+
+import "common/common.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/period_run;periodrun";
+
+service VmsDatabasePeriodRunService {
+  rpc ListDuePeriodRuns(ListDuePeriodRunsRequest) returns (ListDuePeriodRunsResponse);
+  rpc SchedulePeriodRun(SchedulePeriodRunRequest) returns (SchedulePeriodRunResponse);
+  rpc ClaimPeriodRun(ClaimPeriodRunRequest) returns (ClaimPeriodRunResponse);
+  rpc FinishPeriodRun(FinishPeriodRunRequest) returns (FinishPeriodRunResponse);
+}
+
+message ListDuePeriodRunsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 limit = 2;
+}
+
+message ListDuePeriodRunsResponse {
+  repeated uint64 period_recording_ids = 1;
+  uint64 oldest_due_age_seconds = 2;
+}
+
+message SchedulePeriodRunRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 period_recording_id = 2;
+}
+
+message SchedulePeriodRunResponse {
+  bool scheduled = 1;
+}
+
+message ClaimPeriodRunRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 period_recording_id = 2;
+  string owner_token = 3;
+  uint32 ttl_seconds = 4;
+}
+
+message ClaimPeriodRunResponse {
+  bool acquired = 1;
+  string period_status = 2;
+  uint64 period_recording_id = 3;
+  uint64 dvr_id = 4;
+  uint64 camera_id = 5;
+  uint64 user_id = 6;
+  google.protobuf.Timestamp start_time = 7;
+  google.protobuf.Timestamp end_time = 8;
+  google.protobuf.Timestamp release_at = 9;
+  uint64 replay_session_id = 10;
+  string replay_file_path = 11;
+  string replay_status = 12;
+  // Presence confirms support for the durable pre-dispatch protocol.
+  optional bool replay_proven_unstarted = 13;
+}
+
+message FinishPeriodRunRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 period_recording_id = 2;
+  string owner_token = 3;
+  bool failed = 4;
+  string message = 5;
+  bool mark_engine_attempt = 6;
+  uint64 expected_replay_session_id = 7;
+}
+
+message FinishPeriodRunResponse {
+  bool updated = 1;
+}

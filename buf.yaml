@@ -13,10 +13,6 @@ lint:
     - PACKAGE_VERSION_SUFFIX
     # Alguns RPCs compartilham mensagens de entrada e saída.
     - RPC_REQUEST_RESPONSE_UNIQUE
-  ignore_only:
-    # As consultas de identidade preservam os tipos de resposta já publicados pela API.
-    RPC_RESPONSE_STANDARD_NAME:
-      - proto/database/iam/database_iam.proto
 
 breaking:
   use:

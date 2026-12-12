@@ -1963,6 +1963,127 @@ func (x *CountUserActivityLogsResponse) GetTotal() uint64 {
 	return 0
 }
 
+type RotateSessionRefreshTokenIfCurrentRequest struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Context                  *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	SessionId                uint64                 `protobuf:"varint,2,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	ExpectedRefreshTokenHash string                 `protobuf:"bytes,3,opt,name=expected_refresh_token_hash,json=expectedRefreshTokenHash,proto3" json:"expected_refresh_token_hash,omitempty"` // SHA-256 hex (current)
+	RefreshTokenHash         string                 `protobuf:"bytes,4,opt,name=refresh_token_hash,json=refreshTokenHash,proto3" json:"refresh_token_hash,omitempty"`                           // SHA-256 hex (new)
+	ExpiresAt                *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) Reset() {
+	*x = RotateSessionRefreshTokenIfCurrentRequest{}
+	mi := &file_database_auth_database_auth_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RotateSessionRefreshTokenIfCurrentRequest) ProtoMessage() {}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_auth_database_auth_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RotateSessionRefreshTokenIfCurrentRequest.ProtoReflect.Descriptor instead.
+func (*RotateSessionRefreshTokenIfCurrentRequest) Descriptor() ([]byte, []int) {
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) GetSessionId() uint64 {
+	if x != nil {
+		return x.SessionId
+	}
+	return 0
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) GetExpectedRefreshTokenHash() string {
+	if x != nil {
+		return x.ExpectedRefreshTokenHash
+	}
+	return ""
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) GetRefreshTokenHash() string {
+	if x != nil {
+		return x.RefreshTokenHash
+	}
+	return ""
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentRequest) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type RotateSessionRefreshTokenIfCurrentResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Falso quando nenhuma sessão ativa e válida corresponde ao ID e ao hash.
+	Updated       bool `protobuf:"varint,1,opt,name=updated,proto3" json:"updated,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentResponse) Reset() {
+	*x = RotateSessionRefreshTokenIfCurrentResponse{}
+	mi := &file_database_auth_database_auth_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RotateSessionRefreshTokenIfCurrentResponse) ProtoMessage() {}
+
+func (x *RotateSessionRefreshTokenIfCurrentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_auth_database_auth_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RotateSessionRefreshTokenIfCurrentResponse.ProtoReflect.Descriptor instead.
+func (*RotateSessionRefreshTokenIfCurrentResponse) Descriptor() ([]byte, []int) {
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *RotateSessionRefreshTokenIfCurrentResponse) GetUpdated() bool {
+	if x != nil {
+		return x.Updated
+	}
+	return false
+}
+
 var File_database_auth_database_auth_proto protoreflect.FileDescriptor
 
 const file_database_auth_database_auth_proto_rawDesc = "" +
@@ -2127,7 +2248,17 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	"\auser_id\x18\x02 \x01(\x04R\x06userId\x12\x16\n" +
 	"\x06action\x18\x03 \x01(\tR\x06action\"5\n" +
 	"\x1dCountUserActivityLogsResponse\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x04R\x05total2\x87\x0e\n" +
+	"\x05total\x18\x01 \x01(\x04R\x05total\"\xab\x02\n" +
+	")RotateSessionRefreshTokenIfCurrentRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x02 \x01(\x04R\tsessionId\x12=\n" +
+	"\x1bexpected_refresh_token_hash\x18\x03 \x01(\tR\x18expectedRefreshTokenHash\x12,\n" +
+	"\x12refresh_token_hash\x18\x04 \x01(\tR\x10refreshTokenHash\x129\n" +
+	"\n" +
+	"expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"F\n" +
+	"*RotateSessionRefreshTokenIfCurrentResponse\x12\x18\n" +
+	"\aupdated\x18\x01 \x01(\bR\aupdated2\xb1\x0f\n" +
 	"\x16VmsDatabaseAuthService\x12q\n" +
 	"\x10AuthenticateUser\x12-.vms.database.v1.auth.AuthenticateUserRequest\x1a..vms.database.v1.auth.AuthenticateUserResponse\x12\x8f\x01\n" +
 	"\x1aAuthenticateServiceAccount\x127.vms.database.v1.auth.AuthenticateServiceAccountRequest\x1a8.vms.database.v1.auth.AuthenticateServiceAccountResponse\x12}\n" +
@@ -2142,7 +2273,8 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	"\x12LogoutUserSessions\x12/.vms.database.v1.auth.LogoutUserSessionsRequest\x1a0.vms.database.v1.auth.LogoutUserSessionsResponse\x12\x80\x01\n" +
 	"\x15CreateUserActivityLog\x122.vms.database.v1.auth.CreateUserActivityLogRequest\x1a3.vms.database.v1.auth.CreateUserActivityLogResponse\x12}\n" +
 	"\x14ListUserActivityLogs\x121.vms.database.v1.auth.ListUserActivityLogsRequest\x1a2.vms.database.v1.auth.ListUserActivityLogsResponse\x12\x80\x01\n" +
-	"\x15CountUserActivityLogs\x122.vms.database.v1.auth.CountUserActivityLogsRequest\x1a3.vms.database.v1.auth.CountUserActivityLogsResponseB:Z8github.com/macielcr7/vms-proto-go/gen/database/auth;authb\x06proto3"
+	"\x15CountUserActivityLogs\x122.vms.database.v1.auth.CountUserActivityLogsRequest\x1a3.vms.database.v1.auth.CountUserActivityLogsResponse\x12\xa7\x01\n" +
+	"\"RotateSessionRefreshTokenIfCurrent\x12?.vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest\x1a@.vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponseB:Z8github.com/macielcr7/vms-proto-go/gen/database/auth;authb\x06proto3"
 
 var (
 	file_database_auth_database_auth_proto_rawDescOnce sync.Once
@@ -2156,102 +2288,108 @@ func file_database_auth_database_auth_proto_rawDescGZIP() []byte {
 	return file_database_auth_database_auth_proto_rawDescData
 }
 
-var file_database_auth_database_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_database_auth_database_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_database_auth_database_auth_proto_goTypes = []any{
-	(*AuthenticateUserRequest)(nil),              // 0: vms.database.v1.auth.AuthenticateUserRequest
-	(*AuthenticateUserResponse)(nil),             // 1: vms.database.v1.auth.AuthenticateUserResponse
-	(*AuthenticateServiceAccountRequest)(nil),    // 2: vms.database.v1.auth.AuthenticateServiceAccountRequest
-	(*AuthenticateServiceAccountResponse)(nil),   // 3: vms.database.v1.auth.AuthenticateServiceAccountResponse
-	(*LoginLockoutPolicy)(nil),                   // 4: vms.database.v1.auth.LoginLockoutPolicy
-	(*LoginLockoutState)(nil),                    // 5: vms.database.v1.auth.LoginLockoutState
-	(*GetLoginLockoutStateRequest)(nil),          // 6: vms.database.v1.auth.GetLoginLockoutStateRequest
-	(*GetLoginLockoutStateResponse)(nil),         // 7: vms.database.v1.auth.GetLoginLockoutStateResponse
-	(*RegisterLoginFailureRequest)(nil),          // 8: vms.database.v1.auth.RegisterLoginFailureRequest
-	(*RegisterLoginFailureResponse)(nil),         // 9: vms.database.v1.auth.RegisterLoginFailureResponse
-	(*ClearLoginLockoutStateRequest)(nil),        // 10: vms.database.v1.auth.ClearLoginLockoutStateRequest
-	(*ClearLoginLockoutStateResponse)(nil),       // 11: vms.database.v1.auth.ClearLoginLockoutStateResponse
-	(*CreateSessionRequest)(nil),                 // 12: vms.database.v1.auth.CreateSessionRequest
-	(*CreateSessionResponse)(nil),                // 13: vms.database.v1.auth.CreateSessionResponse
-	(*GetSessionByRefreshTokenHashRequest)(nil),  // 14: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
-	(*GetSessionByRefreshTokenHashResponse)(nil), // 15: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
-	(*GetSessionByIdRequest)(nil),                // 16: vms.database.v1.auth.GetSessionByIdRequest
-	(*GetSessionByIdResponse)(nil),               // 17: vms.database.v1.auth.GetSessionByIdResponse
-	(*RotateSessionRefreshTokenRequest)(nil),     // 18: vms.database.v1.auth.RotateSessionRefreshTokenRequest
-	(*RotateSessionRefreshTokenResponse)(nil),    // 19: vms.database.v1.auth.RotateSessionRefreshTokenResponse
-	(*LogoutSessionRequest)(nil),                 // 20: vms.database.v1.auth.LogoutSessionRequest
-	(*LogoutSessionResponse)(nil),                // 21: vms.database.v1.auth.LogoutSessionResponse
-	(*LogoutUserSessionsRequest)(nil),            // 22: vms.database.v1.auth.LogoutUserSessionsRequest
-	(*LogoutUserSessionsResponse)(nil),           // 23: vms.database.v1.auth.LogoutUserSessionsResponse
-	(*CreateUserActivityLogRequest)(nil),         // 24: vms.database.v1.auth.CreateUserActivityLogRequest
-	(*CreateUserActivityLogResponse)(nil),        // 25: vms.database.v1.auth.CreateUserActivityLogResponse
-	(*ListUserActivityLogsRequest)(nil),          // 26: vms.database.v1.auth.ListUserActivityLogsRequest
-	(*UserActivityLog)(nil),                      // 27: vms.database.v1.auth.UserActivityLog
-	(*ListUserActivityLogsResponse)(nil),         // 28: vms.database.v1.auth.ListUserActivityLogsResponse
-	(*CountUserActivityLogsRequest)(nil),         // 29: vms.database.v1.auth.CountUserActivityLogsRequest
-	(*CountUserActivityLogsResponse)(nil),        // 30: vms.database.v1.auth.CountUserActivityLogsResponse
-	(*common.RequestContext)(nil),                // 31: vms.common.v1.RequestContext
-	(*timestamppb.Timestamp)(nil),                // 32: google.protobuf.Timestamp
+	(*AuthenticateUserRequest)(nil),                    // 0: vms.database.v1.auth.AuthenticateUserRequest
+	(*AuthenticateUserResponse)(nil),                   // 1: vms.database.v1.auth.AuthenticateUserResponse
+	(*AuthenticateServiceAccountRequest)(nil),          // 2: vms.database.v1.auth.AuthenticateServiceAccountRequest
+	(*AuthenticateServiceAccountResponse)(nil),         // 3: vms.database.v1.auth.AuthenticateServiceAccountResponse
+	(*LoginLockoutPolicy)(nil),                         // 4: vms.database.v1.auth.LoginLockoutPolicy
+	(*LoginLockoutState)(nil),                          // 5: vms.database.v1.auth.LoginLockoutState
+	(*GetLoginLockoutStateRequest)(nil),                // 6: vms.database.v1.auth.GetLoginLockoutStateRequest
+	(*GetLoginLockoutStateResponse)(nil),               // 7: vms.database.v1.auth.GetLoginLockoutStateResponse
+	(*RegisterLoginFailureRequest)(nil),                // 8: vms.database.v1.auth.RegisterLoginFailureRequest
+	(*RegisterLoginFailureResponse)(nil),               // 9: vms.database.v1.auth.RegisterLoginFailureResponse
+	(*ClearLoginLockoutStateRequest)(nil),              // 10: vms.database.v1.auth.ClearLoginLockoutStateRequest
+	(*ClearLoginLockoutStateResponse)(nil),             // 11: vms.database.v1.auth.ClearLoginLockoutStateResponse
+	(*CreateSessionRequest)(nil),                       // 12: vms.database.v1.auth.CreateSessionRequest
+	(*CreateSessionResponse)(nil),                      // 13: vms.database.v1.auth.CreateSessionResponse
+	(*GetSessionByRefreshTokenHashRequest)(nil),        // 14: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
+	(*GetSessionByRefreshTokenHashResponse)(nil),       // 15: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
+	(*GetSessionByIdRequest)(nil),                      // 16: vms.database.v1.auth.GetSessionByIdRequest
+	(*GetSessionByIdResponse)(nil),                     // 17: vms.database.v1.auth.GetSessionByIdResponse
+	(*RotateSessionRefreshTokenRequest)(nil),           // 18: vms.database.v1.auth.RotateSessionRefreshTokenRequest
+	(*RotateSessionRefreshTokenResponse)(nil),          // 19: vms.database.v1.auth.RotateSessionRefreshTokenResponse
+	(*LogoutSessionRequest)(nil),                       // 20: vms.database.v1.auth.LogoutSessionRequest
+	(*LogoutSessionResponse)(nil),                      // 21: vms.database.v1.auth.LogoutSessionResponse
+	(*LogoutUserSessionsRequest)(nil),                  // 22: vms.database.v1.auth.LogoutUserSessionsRequest
+	(*LogoutUserSessionsResponse)(nil),                 // 23: vms.database.v1.auth.LogoutUserSessionsResponse
+	(*CreateUserActivityLogRequest)(nil),               // 24: vms.database.v1.auth.CreateUserActivityLogRequest
+	(*CreateUserActivityLogResponse)(nil),              // 25: vms.database.v1.auth.CreateUserActivityLogResponse
+	(*ListUserActivityLogsRequest)(nil),                // 26: vms.database.v1.auth.ListUserActivityLogsRequest
+	(*UserActivityLog)(nil),                            // 27: vms.database.v1.auth.UserActivityLog
+	(*ListUserActivityLogsResponse)(nil),               // 28: vms.database.v1.auth.ListUserActivityLogsResponse
+	(*CountUserActivityLogsRequest)(nil),               // 29: vms.database.v1.auth.CountUserActivityLogsRequest
+	(*CountUserActivityLogsResponse)(nil),              // 30: vms.database.v1.auth.CountUserActivityLogsResponse
+	(*RotateSessionRefreshTokenIfCurrentRequest)(nil),  // 31: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest
+	(*RotateSessionRefreshTokenIfCurrentResponse)(nil), // 32: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponse
+	(*common.RequestContext)(nil),                      // 33: vms.common.v1.RequestContext
+	(*timestamppb.Timestamp)(nil),                      // 34: google.protobuf.Timestamp
 }
 var file_database_auth_database_auth_proto_depIdxs = []int32{
-	31, // 0: vms.database.v1.auth.AuthenticateUserRequest.context:type_name -> vms.common.v1.RequestContext
-	31, // 1: vms.database.v1.auth.AuthenticateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 2: vms.database.v1.auth.LoginLockoutState.locked_until:type_name -> google.protobuf.Timestamp
-	31, // 3: vms.database.v1.auth.GetLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 4: vms.database.v1.auth.GetLoginLockoutStateRequest.now:type_name -> google.protobuf.Timestamp
+	33, // 0: vms.database.v1.auth.AuthenticateUserRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 1: vms.database.v1.auth.AuthenticateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 2: vms.database.v1.auth.LoginLockoutState.locked_until:type_name -> google.protobuf.Timestamp
+	33, // 3: vms.database.v1.auth.GetLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 4: vms.database.v1.auth.GetLoginLockoutStateRequest.now:type_name -> google.protobuf.Timestamp
 	5,  // 5: vms.database.v1.auth.GetLoginLockoutStateResponse.state:type_name -> vms.database.v1.auth.LoginLockoutState
-	31, // 6: vms.database.v1.auth.RegisterLoginFailureRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 7: vms.database.v1.auth.RegisterLoginFailureRequest.now:type_name -> google.protobuf.Timestamp
+	33, // 6: vms.database.v1.auth.RegisterLoginFailureRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 7: vms.database.v1.auth.RegisterLoginFailureRequest.now:type_name -> google.protobuf.Timestamp
 	4,  // 8: vms.database.v1.auth.RegisterLoginFailureRequest.policy:type_name -> vms.database.v1.auth.LoginLockoutPolicy
 	5,  // 9: vms.database.v1.auth.RegisterLoginFailureResponse.state:type_name -> vms.database.v1.auth.LoginLockoutState
-	31, // 10: vms.database.v1.auth.ClearLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
-	31, // 11: vms.database.v1.auth.CreateSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 12: vms.database.v1.auth.CreateSessionRequest.expires_at:type_name -> google.protobuf.Timestamp
-	31, // 13: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 14: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse.expires_at:type_name -> google.protobuf.Timestamp
-	31, // 15: vms.database.v1.auth.GetSessionByIdRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 16: vms.database.v1.auth.GetSessionByIdResponse.expires_at:type_name -> google.protobuf.Timestamp
-	31, // 17: vms.database.v1.auth.RotateSessionRefreshTokenRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 18: vms.database.v1.auth.RotateSessionRefreshTokenRequest.expires_at:type_name -> google.protobuf.Timestamp
-	31, // 19: vms.database.v1.auth.LogoutSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	31, // 20: vms.database.v1.auth.LogoutUserSessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	31, // 21: vms.database.v1.auth.CreateUserActivityLogRequest.context:type_name -> vms.common.v1.RequestContext
-	31, // 22: vms.database.v1.auth.ListUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
-	32, // 23: vms.database.v1.auth.UserActivityLog.created_at:type_name -> google.protobuf.Timestamp
+	33, // 10: vms.database.v1.auth.ClearLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 11: vms.database.v1.auth.CreateSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 12: vms.database.v1.auth.CreateSessionRequest.expires_at:type_name -> google.protobuf.Timestamp
+	33, // 13: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 14: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse.expires_at:type_name -> google.protobuf.Timestamp
+	33, // 15: vms.database.v1.auth.GetSessionByIdRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 16: vms.database.v1.auth.GetSessionByIdResponse.expires_at:type_name -> google.protobuf.Timestamp
+	33, // 17: vms.database.v1.auth.RotateSessionRefreshTokenRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 18: vms.database.v1.auth.RotateSessionRefreshTokenRequest.expires_at:type_name -> google.protobuf.Timestamp
+	33, // 19: vms.database.v1.auth.LogoutSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 20: vms.database.v1.auth.LogoutUserSessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 21: vms.database.v1.auth.CreateUserActivityLogRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 22: vms.database.v1.auth.ListUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 23: vms.database.v1.auth.UserActivityLog.created_at:type_name -> google.protobuf.Timestamp
 	27, // 24: vms.database.v1.auth.ListUserActivityLogsResponse.items:type_name -> vms.database.v1.auth.UserActivityLog
-	31, // 25: vms.database.v1.auth.CountUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
-	0,  // 26: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:input_type -> vms.database.v1.auth.AuthenticateUserRequest
-	2,  // 27: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:input_type -> vms.database.v1.auth.AuthenticateServiceAccountRequest
-	6,  // 28: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:input_type -> vms.database.v1.auth.GetLoginLockoutStateRequest
-	8,  // 29: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:input_type -> vms.database.v1.auth.RegisterLoginFailureRequest
-	10, // 30: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:input_type -> vms.database.v1.auth.ClearLoginLockoutStateRequest
-	12, // 31: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:input_type -> vms.database.v1.auth.CreateSessionRequest
-	14, // 32: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:input_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
-	16, // 33: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:input_type -> vms.database.v1.auth.GetSessionByIdRequest
-	18, // 34: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:input_type -> vms.database.v1.auth.RotateSessionRefreshTokenRequest
-	20, // 35: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:input_type -> vms.database.v1.auth.LogoutSessionRequest
-	22, // 36: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:input_type -> vms.database.v1.auth.LogoutUserSessionsRequest
-	24, // 37: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:input_type -> vms.database.v1.auth.CreateUserActivityLogRequest
-	26, // 38: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:input_type -> vms.database.v1.auth.ListUserActivityLogsRequest
-	29, // 39: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:input_type -> vms.database.v1.auth.CountUserActivityLogsRequest
-	1,  // 40: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:output_type -> vms.database.v1.auth.AuthenticateUserResponse
-	3,  // 41: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:output_type -> vms.database.v1.auth.AuthenticateServiceAccountResponse
-	7,  // 42: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:output_type -> vms.database.v1.auth.GetLoginLockoutStateResponse
-	9,  // 43: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:output_type -> vms.database.v1.auth.RegisterLoginFailureResponse
-	11, // 44: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:output_type -> vms.database.v1.auth.ClearLoginLockoutStateResponse
-	13, // 45: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:output_type -> vms.database.v1.auth.CreateSessionResponse
-	15, // 46: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:output_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
-	17, // 47: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:output_type -> vms.database.v1.auth.GetSessionByIdResponse
-	19, // 48: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:output_type -> vms.database.v1.auth.RotateSessionRefreshTokenResponse
-	21, // 49: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:output_type -> vms.database.v1.auth.LogoutSessionResponse
-	23, // 50: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:output_type -> vms.database.v1.auth.LogoutUserSessionsResponse
-	25, // 51: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:output_type -> vms.database.v1.auth.CreateUserActivityLogResponse
-	28, // 52: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:output_type -> vms.database.v1.auth.ListUserActivityLogsResponse
-	30, // 53: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:output_type -> vms.database.v1.auth.CountUserActivityLogsResponse
-	40, // [40:54] is the sub-list for method output_type
-	26, // [26:40] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	33, // 25: vms.database.v1.auth.CountUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 26: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest.context:type_name -> vms.common.v1.RequestContext
+	34, // 27: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest.expires_at:type_name -> google.protobuf.Timestamp
+	0,  // 28: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:input_type -> vms.database.v1.auth.AuthenticateUserRequest
+	2,  // 29: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:input_type -> vms.database.v1.auth.AuthenticateServiceAccountRequest
+	6,  // 30: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:input_type -> vms.database.v1.auth.GetLoginLockoutStateRequest
+	8,  // 31: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:input_type -> vms.database.v1.auth.RegisterLoginFailureRequest
+	10, // 32: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:input_type -> vms.database.v1.auth.ClearLoginLockoutStateRequest
+	12, // 33: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:input_type -> vms.database.v1.auth.CreateSessionRequest
+	14, // 34: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:input_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
+	16, // 35: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:input_type -> vms.database.v1.auth.GetSessionByIdRequest
+	18, // 36: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:input_type -> vms.database.v1.auth.RotateSessionRefreshTokenRequest
+	20, // 37: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:input_type -> vms.database.v1.auth.LogoutSessionRequest
+	22, // 38: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:input_type -> vms.database.v1.auth.LogoutUserSessionsRequest
+	24, // 39: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:input_type -> vms.database.v1.auth.CreateUserActivityLogRequest
+	26, // 40: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:input_type -> vms.database.v1.auth.ListUserActivityLogsRequest
+	29, // 41: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:input_type -> vms.database.v1.auth.CountUserActivityLogsRequest
+	31, // 42: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshTokenIfCurrent:input_type -> vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest
+	1,  // 43: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:output_type -> vms.database.v1.auth.AuthenticateUserResponse
+	3,  // 44: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:output_type -> vms.database.v1.auth.AuthenticateServiceAccountResponse
+	7,  // 45: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:output_type -> vms.database.v1.auth.GetLoginLockoutStateResponse
+	9,  // 46: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:output_type -> vms.database.v1.auth.RegisterLoginFailureResponse
+	11, // 47: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:output_type -> vms.database.v1.auth.ClearLoginLockoutStateResponse
+	13, // 48: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:output_type -> vms.database.v1.auth.CreateSessionResponse
+	15, // 49: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:output_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
+	17, // 50: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:output_type -> vms.database.v1.auth.GetSessionByIdResponse
+	19, // 51: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:output_type -> vms.database.v1.auth.RotateSessionRefreshTokenResponse
+	21, // 52: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:output_type -> vms.database.v1.auth.LogoutSessionResponse
+	23, // 53: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:output_type -> vms.database.v1.auth.LogoutUserSessionsResponse
+	25, // 54: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:output_type -> vms.database.v1.auth.CreateUserActivityLogResponse
+	28, // 55: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:output_type -> vms.database.v1.auth.ListUserActivityLogsResponse
+	30, // 56: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:output_type -> vms.database.v1.auth.CountUserActivityLogsResponse
+	32, // 57: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshTokenIfCurrent:output_type -> vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponse
+	43, // [43:58] is the sub-list for method output_type
+	28, // [28:43] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_database_auth_database_auth_proto_init() }
@@ -2265,7 +2403,7 @@ func file_database_auth_database_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_auth_database_auth_proto_rawDesc), len(file_database_auth_database_auth_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   31,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -41,6 +41,7 @@ type Dvr struct {
 	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt       *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	CondominiumId   uint64                 `protobuf:"varint,16,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	CondominiumName string                 `protobuf:"bytes,17,opt,name=condominium_name,json=condominiumName,proto3" json:"condominium_name,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -187,6 +188,13 @@ func (x *Dvr) GetCondominiumId() uint64 {
 	return 0
 }
 
+func (x *Dvr) GetCondominiumName() string {
+	if x != nil {
+		return x.CondominiumName
+	}
+	return ""
+}
+
 type Camera struct {
 	state                   protoimpl.MessageState `protogen:"open.v1"`
 	Id                      uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -203,6 +211,7 @@ type Camera struct {
 	CreatedAt               *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt               *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	CondominiumId           uint64                 `protobuf:"varint,14,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	DvrName                 string                 `protobuf:"bytes,15,opt,name=dvr_name,json=dvrName,proto3" json:"dvr_name,omitempty"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -333,6 +342,13 @@ func (x *Camera) GetCondominiumId() uint64 {
 		return x.CondominiumId
 	}
 	return 0
+}
+
+func (x *Camera) GetDvrName() string {
+	if x != nil {
+		return x.DvrName
+	}
+	return ""
 }
 
 type ListActiveDvrsRequest struct {
@@ -727,11 +743,276 @@ func (x *ListCamerasByDvrResponse) GetCameras() []*Camera {
 	return nil
 }
 
+// Health pages are ordered by ID and include only fields required for snapshots.
+type ListDvrHealthPageRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	AfterId       uint64                 `protobuf:"varint,2,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
+	PageSize      uint32                 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	MaxBytes      uint32                 `protobuf:"varint,4,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDvrHealthPageRequest) Reset() {
+	*x = ListDvrHealthPageRequest{}
+	mi := &file_database_core_database_core_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDvrHealthPageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDvrHealthPageRequest) ProtoMessage() {}
+
+func (x *ListDvrHealthPageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_core_database_core_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDvrHealthPageRequest.ProtoReflect.Descriptor instead.
+func (*ListDvrHealthPageRequest) Descriptor() ([]byte, []int) {
+	return file_database_core_database_core_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ListDvrHealthPageRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListDvrHealthPageRequest) GetAfterId() uint64 {
+	if x != nil {
+		return x.AfterId
+	}
+	return 0
+}
+
+func (x *ListDvrHealthPageRequest) GetPageSize() uint32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListDvrHealthPageRequest) GetMaxBytes() uint32 {
+	if x != nil {
+		return x.MaxBytes
+	}
+	return 0
+}
+
+type ListDvrHealthPageResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Dvrs          []*Dvr                 `protobuf:"bytes,1,rep,name=dvrs,proto3" json:"dvrs,omitempty"`
+	HasMore       bool                   `protobuf:"varint,2,opt,name=has_more,json=hasMore,proto3" json:"has_more,omitempty"`
+	NextAfterId   uint64                 `protobuf:"varint,3,opt,name=next_after_id,json=nextAfterId,proto3" json:"next_after_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDvrHealthPageResponse) Reset() {
+	*x = ListDvrHealthPageResponse{}
+	mi := &file_database_core_database_core_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDvrHealthPageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDvrHealthPageResponse) ProtoMessage() {}
+
+func (x *ListDvrHealthPageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_core_database_core_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDvrHealthPageResponse.ProtoReflect.Descriptor instead.
+func (*ListDvrHealthPageResponse) Descriptor() ([]byte, []int) {
+	return file_database_core_database_core_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ListDvrHealthPageResponse) GetDvrs() []*Dvr {
+	if x != nil {
+		return x.Dvrs
+	}
+	return nil
+}
+
+func (x *ListDvrHealthPageResponse) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
+func (x *ListDvrHealthPageResponse) GetNextAfterId() uint64 {
+	if x != nil {
+		return x.NextAfterId
+	}
+	return 0
+}
+
+type ListCameraHealthPageRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	DvrIds        []uint64               `protobuf:"varint,2,rep,packed,name=dvr_ids,json=dvrIds,proto3" json:"dvr_ids,omitempty"`
+	AfterId       uint64                 `protobuf:"varint,3,opt,name=after_id,json=afterId,proto3" json:"after_id,omitempty"`
+	PageSize      uint32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	MaxBytes      uint32                 `protobuf:"varint,5,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCameraHealthPageRequest) Reset() {
+	*x = ListCameraHealthPageRequest{}
+	mi := &file_database_core_database_core_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCameraHealthPageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCameraHealthPageRequest) ProtoMessage() {}
+
+func (x *ListCameraHealthPageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_core_database_core_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCameraHealthPageRequest.ProtoReflect.Descriptor instead.
+func (*ListCameraHealthPageRequest) Descriptor() ([]byte, []int) {
+	return file_database_core_database_core_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListCameraHealthPageRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListCameraHealthPageRequest) GetDvrIds() []uint64 {
+	if x != nil {
+		return x.DvrIds
+	}
+	return nil
+}
+
+func (x *ListCameraHealthPageRequest) GetAfterId() uint64 {
+	if x != nil {
+		return x.AfterId
+	}
+	return 0
+}
+
+func (x *ListCameraHealthPageRequest) GetPageSize() uint32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListCameraHealthPageRequest) GetMaxBytes() uint32 {
+	if x != nil {
+		return x.MaxBytes
+	}
+	return 0
+}
+
+type ListCameraHealthPageResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Cameras       []*Camera              `protobuf:"bytes,1,rep,name=cameras,proto3" json:"cameras,omitempty"`
+	HasMore       bool                   `protobuf:"varint,2,opt,name=has_more,json=hasMore,proto3" json:"has_more,omitempty"`
+	NextAfterId   uint64                 `protobuf:"varint,3,opt,name=next_after_id,json=nextAfterId,proto3" json:"next_after_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCameraHealthPageResponse) Reset() {
+	*x = ListCameraHealthPageResponse{}
+	mi := &file_database_core_database_core_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCameraHealthPageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCameraHealthPageResponse) ProtoMessage() {}
+
+func (x *ListCameraHealthPageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_core_database_core_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCameraHealthPageResponse.ProtoReflect.Descriptor instead.
+func (*ListCameraHealthPageResponse) Descriptor() ([]byte, []int) {
+	return file_database_core_database_core_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListCameraHealthPageResponse) GetCameras() []*Camera {
+	if x != nil {
+		return x.Cameras
+	}
+	return nil
+}
+
+func (x *ListCameraHealthPageResponse) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
+func (x *ListCameraHealthPageResponse) GetNextAfterId() uint64 {
+	if x != nil {
+		return x.NextAfterId
+	}
+	return 0
+}
+
 var File_database_core_database_core_proto protoreflect.FileDescriptor
 
 const file_database_core_database_core_proto_rawDesc = "" +
 	"\n" +
-	"!database/core/database_core.proto\x12\x14vms.database.v1.core\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13common/common.proto\"\xb2\x04\n" +
+	"!database/core/database_core.proto\x12\x14vms.database.v1.core\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13common/common.proto\"\xdd\x04\n" +
 	"\x03Dvr\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
@@ -752,7 +1033,8 @@ const file_database_core_database_core_proto_rawDesc = "" +
 	"created_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12%\n" +
-	"\x0econdominium_id\x18\x10 \x01(\x04R\rcondominiumId\"\xb9\x04\n" +
+	"\x0econdominium_id\x18\x10 \x01(\x04R\rcondominiumId\x12)\n" +
+	"\x10condominium_name\x18\x11 \x01(\tR\x0fcondominiumName\"\xd4\x04\n" +
 	"\x06Camera\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x18\n" +
@@ -771,7 +1053,8 @@ const file_database_core_database_core_proto_rawDesc = "" +
 	"created_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12%\n" +
-	"\x0econdominium_id\x18\x0e \x01(\x04R\rcondominiumId\"\x81\x01\n" +
+	"\x0econdominium_id\x18\x0e \x01(\x04R\rcondominiumId\x12\x19\n" +
+	"\bdvr_name\x18\x0f \x01(\tR\advrName\"\x81\x01\n" +
 	"\x15ListActiveDvrsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12/\n" +
 	"\x13include_credentials\x18\x02 \x01(\bR\x12includeCredentials\"G\n" +
@@ -792,12 +1075,33 @@ const file_database_core_database_core_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\"R\n" +
 	"\x18ListCamerasByDvrResponse\x126\n" +
-	"\acameras\x18\x01 \x03(\v2\x1c.vms.database.v1.core.CameraR\acameras2\xab\x03\n" +
+	"\acameras\x18\x01 \x03(\v2\x1c.vms.database.v1.core.CameraR\acameras\"\xa8\x01\n" +
+	"\x18ListDvrHealthPageRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x19\n" +
+	"\bafter_id\x18\x02 \x01(\x04R\aafterId\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\rR\bpageSize\x12\x1b\n" +
+	"\tmax_bytes\x18\x04 \x01(\rR\bmaxBytes\"\x89\x01\n" +
+	"\x19ListDvrHealthPageResponse\x12-\n" +
+	"\x04dvrs\x18\x01 \x03(\v2\x19.vms.database.v1.core.DvrR\x04dvrs\x12\x19\n" +
+	"\bhas_more\x18\x02 \x01(\bR\ahasMore\x12\"\n" +
+	"\rnext_after_id\x18\x03 \x01(\x04R\vnextAfterId\"\xc4\x01\n" +
+	"\x1bListCameraHealthPageRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x17\n" +
+	"\advr_ids\x18\x02 \x03(\x04R\x06dvrIds\x12\x19\n" +
+	"\bafter_id\x18\x03 \x01(\x04R\aafterId\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\rR\bpageSize\x12\x1b\n" +
+	"\tmax_bytes\x18\x05 \x01(\rR\bmaxBytes\"\x95\x01\n" +
+	"\x1cListCameraHealthPageResponse\x126\n" +
+	"\acameras\x18\x01 \x03(\v2\x1c.vms.database.v1.core.CameraR\acameras\x12\x19\n" +
+	"\bhas_more\x18\x02 \x01(\bR\ahasMore\x12\"\n" +
+	"\rnext_after_id\x18\x03 \x01(\x04R\vnextAfterId2\xa0\x05\n" +
 	"\x16VmsDatabaseCoreService\x12k\n" +
 	"\x0eListActiveDvrs\x12+.vms.database.v1.core.ListActiveDvrsRequest\x1a,.vms.database.v1.core.ListActiveDvrsResponse\x12S\n" +
 	"\x06GetDvr\x12#.vms.database.v1.core.GetDvrRequest\x1a$.vms.database.v1.core.GetDvrResponse\x12\\\n" +
 	"\tGetCamera\x12&.vms.database.v1.core.GetCameraRequest\x1a'.vms.database.v1.core.GetCameraResponse\x12q\n" +
-	"\x10ListCamerasByDvr\x12-.vms.database.v1.core.ListCamerasByDvrRequest\x1a..vms.database.v1.core.ListCamerasByDvrResponseB:Z8github.com/macielcr7/vms-proto-go/gen/database/core;coreb\x06proto3"
+	"\x10ListCamerasByDvr\x12-.vms.database.v1.core.ListCamerasByDvrRequest\x1a..vms.database.v1.core.ListCamerasByDvrResponse\x12t\n" +
+	"\x11ListDvrHealthPage\x12..vms.database.v1.core.ListDvrHealthPageRequest\x1a/.vms.database.v1.core.ListDvrHealthPageResponse\x12}\n" +
+	"\x14ListCameraHealthPage\x121.vms.database.v1.core.ListCameraHealthPageRequest\x1a2.vms.database.v1.core.ListCameraHealthPageResponseB:Z8github.com/macielcr7/vms-proto-go/gen/database/core;coreb\x06proto3"
 
 var (
 	file_database_core_database_core_proto_rawDescOnce sync.Once
@@ -811,53 +1115,65 @@ func file_database_core_database_core_proto_rawDescGZIP() []byte {
 	return file_database_core_database_core_proto_rawDescData
 }
 
-var file_database_core_database_core_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_database_core_database_core_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_database_core_database_core_proto_goTypes = []any{
-	(*Dvr)(nil),                      // 0: vms.database.v1.core.Dvr
-	(*Camera)(nil),                   // 1: vms.database.v1.core.Camera
-	(*ListActiveDvrsRequest)(nil),    // 2: vms.database.v1.core.ListActiveDvrsRequest
-	(*ListActiveDvrsResponse)(nil),   // 3: vms.database.v1.core.ListActiveDvrsResponse
-	(*GetDvrRequest)(nil),            // 4: vms.database.v1.core.GetDvrRequest
-	(*GetDvrResponse)(nil),           // 5: vms.database.v1.core.GetDvrResponse
-	(*GetCameraRequest)(nil),         // 6: vms.database.v1.core.GetCameraRequest
-	(*GetCameraResponse)(nil),        // 7: vms.database.v1.core.GetCameraResponse
-	(*ListCamerasByDvrRequest)(nil),  // 8: vms.database.v1.core.ListCamerasByDvrRequest
-	(*ListCamerasByDvrResponse)(nil), // 9: vms.database.v1.core.ListCamerasByDvrResponse
-	(common.DvrStatus)(0),            // 10: vms.common.v1.DvrStatus
-	(*timestamppb.Timestamp)(nil),    // 11: google.protobuf.Timestamp
-	(common.StreamType)(0),           // 12: vms.common.v1.StreamType
-	(common.CameraStatus)(0),         // 13: vms.common.v1.CameraStatus
-	(*common.RequestContext)(nil),    // 14: vms.common.v1.RequestContext
+	(*Dvr)(nil),                          // 0: vms.database.v1.core.Dvr
+	(*Camera)(nil),                       // 1: vms.database.v1.core.Camera
+	(*ListActiveDvrsRequest)(nil),        // 2: vms.database.v1.core.ListActiveDvrsRequest
+	(*ListActiveDvrsResponse)(nil),       // 3: vms.database.v1.core.ListActiveDvrsResponse
+	(*GetDvrRequest)(nil),                // 4: vms.database.v1.core.GetDvrRequest
+	(*GetDvrResponse)(nil),               // 5: vms.database.v1.core.GetDvrResponse
+	(*GetCameraRequest)(nil),             // 6: vms.database.v1.core.GetCameraRequest
+	(*GetCameraResponse)(nil),            // 7: vms.database.v1.core.GetCameraResponse
+	(*ListCamerasByDvrRequest)(nil),      // 8: vms.database.v1.core.ListCamerasByDvrRequest
+	(*ListCamerasByDvrResponse)(nil),     // 9: vms.database.v1.core.ListCamerasByDvrResponse
+	(*ListDvrHealthPageRequest)(nil),     // 10: vms.database.v1.core.ListDvrHealthPageRequest
+	(*ListDvrHealthPageResponse)(nil),    // 11: vms.database.v1.core.ListDvrHealthPageResponse
+	(*ListCameraHealthPageRequest)(nil),  // 12: vms.database.v1.core.ListCameraHealthPageRequest
+	(*ListCameraHealthPageResponse)(nil), // 13: vms.database.v1.core.ListCameraHealthPageResponse
+	(common.DvrStatus)(0),                // 14: vms.common.v1.DvrStatus
+	(*timestamppb.Timestamp)(nil),        // 15: google.protobuf.Timestamp
+	(common.StreamType)(0),               // 16: vms.common.v1.StreamType
+	(common.CameraStatus)(0),             // 17: vms.common.v1.CameraStatus
+	(*common.RequestContext)(nil),        // 18: vms.common.v1.RequestContext
 }
 var file_database_core_database_core_proto_depIdxs = []int32{
-	10, // 0: vms.database.v1.core.Dvr.status:type_name -> vms.common.v1.DvrStatus
-	11, // 1: vms.database.v1.core.Dvr.created_at:type_name -> google.protobuf.Timestamp
-	11, // 2: vms.database.v1.core.Dvr.updated_at:type_name -> google.protobuf.Timestamp
-	12, // 3: vms.database.v1.core.Camera.stream_type:type_name -> vms.common.v1.StreamType
-	13, // 4: vms.database.v1.core.Camera.status:type_name -> vms.common.v1.CameraStatus
-	11, // 5: vms.database.v1.core.Camera.created_at:type_name -> google.protobuf.Timestamp
-	11, // 6: vms.database.v1.core.Camera.updated_at:type_name -> google.protobuf.Timestamp
-	14, // 7: vms.database.v1.core.ListActiveDvrsRequest.context:type_name -> vms.common.v1.RequestContext
+	14, // 0: vms.database.v1.core.Dvr.status:type_name -> vms.common.v1.DvrStatus
+	15, // 1: vms.database.v1.core.Dvr.created_at:type_name -> google.protobuf.Timestamp
+	15, // 2: vms.database.v1.core.Dvr.updated_at:type_name -> google.protobuf.Timestamp
+	16, // 3: vms.database.v1.core.Camera.stream_type:type_name -> vms.common.v1.StreamType
+	17, // 4: vms.database.v1.core.Camera.status:type_name -> vms.common.v1.CameraStatus
+	15, // 5: vms.database.v1.core.Camera.created_at:type_name -> google.protobuf.Timestamp
+	15, // 6: vms.database.v1.core.Camera.updated_at:type_name -> google.protobuf.Timestamp
+	18, // 7: vms.database.v1.core.ListActiveDvrsRequest.context:type_name -> vms.common.v1.RequestContext
 	0,  // 8: vms.database.v1.core.ListActiveDvrsResponse.dvrs:type_name -> vms.database.v1.core.Dvr
-	14, // 9: vms.database.v1.core.GetDvrRequest.context:type_name -> vms.common.v1.RequestContext
+	18, // 9: vms.database.v1.core.GetDvrRequest.context:type_name -> vms.common.v1.RequestContext
 	0,  // 10: vms.database.v1.core.GetDvrResponse.dvr:type_name -> vms.database.v1.core.Dvr
-	14, // 11: vms.database.v1.core.GetCameraRequest.context:type_name -> vms.common.v1.RequestContext
+	18, // 11: vms.database.v1.core.GetCameraRequest.context:type_name -> vms.common.v1.RequestContext
 	1,  // 12: vms.database.v1.core.GetCameraResponse.camera:type_name -> vms.database.v1.core.Camera
-	14, // 13: vms.database.v1.core.ListCamerasByDvrRequest.context:type_name -> vms.common.v1.RequestContext
+	18, // 13: vms.database.v1.core.ListCamerasByDvrRequest.context:type_name -> vms.common.v1.RequestContext
 	1,  // 14: vms.database.v1.core.ListCamerasByDvrResponse.cameras:type_name -> vms.database.v1.core.Camera
-	2,  // 15: vms.database.v1.core.VmsDatabaseCoreService.ListActiveDvrs:input_type -> vms.database.v1.core.ListActiveDvrsRequest
-	4,  // 16: vms.database.v1.core.VmsDatabaseCoreService.GetDvr:input_type -> vms.database.v1.core.GetDvrRequest
-	6,  // 17: vms.database.v1.core.VmsDatabaseCoreService.GetCamera:input_type -> vms.database.v1.core.GetCameraRequest
-	8,  // 18: vms.database.v1.core.VmsDatabaseCoreService.ListCamerasByDvr:input_type -> vms.database.v1.core.ListCamerasByDvrRequest
-	3,  // 19: vms.database.v1.core.VmsDatabaseCoreService.ListActiveDvrs:output_type -> vms.database.v1.core.ListActiveDvrsResponse
-	5,  // 20: vms.database.v1.core.VmsDatabaseCoreService.GetDvr:output_type -> vms.database.v1.core.GetDvrResponse
-	7,  // 21: vms.database.v1.core.VmsDatabaseCoreService.GetCamera:output_type -> vms.database.v1.core.GetCameraResponse
-	9,  // 22: vms.database.v1.core.VmsDatabaseCoreService.ListCamerasByDvr:output_type -> vms.database.v1.core.ListCamerasByDvrResponse
-	19, // [19:23] is the sub-list for method output_type
-	15, // [15:19] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	18, // 15: vms.database.v1.core.ListDvrHealthPageRequest.context:type_name -> vms.common.v1.RequestContext
+	0,  // 16: vms.database.v1.core.ListDvrHealthPageResponse.dvrs:type_name -> vms.database.v1.core.Dvr
+	18, // 17: vms.database.v1.core.ListCameraHealthPageRequest.context:type_name -> vms.common.v1.RequestContext
+	1,  // 18: vms.database.v1.core.ListCameraHealthPageResponse.cameras:type_name -> vms.database.v1.core.Camera
+	2,  // 19: vms.database.v1.core.VmsDatabaseCoreService.ListActiveDvrs:input_type -> vms.database.v1.core.ListActiveDvrsRequest
+	4,  // 20: vms.database.v1.core.VmsDatabaseCoreService.GetDvr:input_type -> vms.database.v1.core.GetDvrRequest
+	6,  // 21: vms.database.v1.core.VmsDatabaseCoreService.GetCamera:input_type -> vms.database.v1.core.GetCameraRequest
+	8,  // 22: vms.database.v1.core.VmsDatabaseCoreService.ListCamerasByDvr:input_type -> vms.database.v1.core.ListCamerasByDvrRequest
+	10, // 23: vms.database.v1.core.VmsDatabaseCoreService.ListDvrHealthPage:input_type -> vms.database.v1.core.ListDvrHealthPageRequest
+	12, // 24: vms.database.v1.core.VmsDatabaseCoreService.ListCameraHealthPage:input_type -> vms.database.v1.core.ListCameraHealthPageRequest
+	3,  // 25: vms.database.v1.core.VmsDatabaseCoreService.ListActiveDvrs:output_type -> vms.database.v1.core.ListActiveDvrsResponse
+	5,  // 26: vms.database.v1.core.VmsDatabaseCoreService.GetDvr:output_type -> vms.database.v1.core.GetDvrResponse
+	7,  // 27: vms.database.v1.core.VmsDatabaseCoreService.GetCamera:output_type -> vms.database.v1.core.GetCameraResponse
+	9,  // 28: vms.database.v1.core.VmsDatabaseCoreService.ListCamerasByDvr:output_type -> vms.database.v1.core.ListCamerasByDvrResponse
+	11, // 29: vms.database.v1.core.VmsDatabaseCoreService.ListDvrHealthPage:output_type -> vms.database.v1.core.ListDvrHealthPageResponse
+	13, // 30: vms.database.v1.core.VmsDatabaseCoreService.ListCameraHealthPage:output_type -> vms.database.v1.core.ListCameraHealthPageResponse
+	25, // [25:31] is the sub-list for method output_type
+	19, // [19:25] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_database_core_database_core_proto_init() }
@@ -871,7 +1187,7 @@ func file_database_core_database_core_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_core_database_core_proto_rawDesc), len(file_database_core_database_core_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

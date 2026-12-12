@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package vms.database.v1.schedule_run;
+
+import "common/common.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/macielcr7/vms-proto-go/gen/database/schedule_run;schedule_run";
+
+// VmsDatabaseScheduleRunService coordinates one durable recording per scheduled occurrence.
+service VmsDatabaseScheduleRunService {
+  rpc ClaimScheduleRun(ClaimScheduleRunRequest) returns (ClaimScheduleRunResponse);
+  rpc PrepareScheduleRecording(PrepareScheduleRecordingRequest) returns (PrepareScheduleRecordingResponse);
+  rpc FinishScheduleRun(FinishScheduleRunRequest) returns (FinishScheduleRunResponse);
+  rpc ReleaseScheduleRun(ReleaseScheduleRunRequest) returns (ReleaseScheduleRunResponse);
+  rpc InitializeScheduleCursor(InitializeScheduleCursorRequest) returns (InitializeScheduleCursorResponse);
+}
+
+message ScheduleRunRef {
+  uint64 schedule_id = 1;
+  google.protobuf.Timestamp scheduled_start = 2;
+  string attempt_token = 3;
+}
+
+enum ScheduleRunClaimStatus {
+  SCHEDULE_RUN_CLAIM_STATUS_UNSPECIFIED = 0;
+  SCHEDULE_RUN_CLAIM_STATUS_ACQUIRED = 1;
+  SCHEDULE_RUN_CLAIM_STATUS_BUSY = 2;
+  SCHEDULE_RUN_CLAIM_STATUS_STALE = 3;
+}
+
+enum ScheduleRunOutcome {
+  SCHEDULE_RUN_OUTCOME_UNSPECIFIED = 0;
+  SCHEDULE_RUN_OUTCOME_STARTED = 1;
+  SCHEDULE_RUN_OUTCOME_SKIPPED = 2;
+}
+
+message ClaimScheduleRunRequest {
+  vms.common.v1.RequestContext context = 1;
+  ScheduleRunRef run = 2;
+}
+
+message ClaimScheduleRunResponse {
+  ScheduleRunClaimStatus status = 1;
+  google.protobuf.Timestamp database_time = 2;
+  google.protobuf.Timestamp lease_expires_at = 3;
+  google.protobuf.Timestamp scheduled_end = 4;
+  uint64 dvr_id = 5;
+  uint64 camera_id = 6;
+  string start_time = 7;
+  string end_time = 8;
+  repeated uint32 days_of_week = 9;
+  ScheduleRunOutcome outcome = 10;
+}
+
+message PrepareScheduleRecordingRequest {
+  vms.common.v1.RequestContext context = 1;
+  ScheduleRunRef run = 2;
+  uint32 retention_days = 3;
+}
+
+message PrepareScheduleRecordingResponse {
+  google.protobuf.Timestamp database_time = 1;
+  google.protobuf.Timestamp lease_expires_at = 2;
+  uint64 recording_id = 3;
+  string file_path = 4;
+  uint32 duration_seconds = 5;
+  ScheduleRunOutcome outcome = 6;
+}
+
+message FinishScheduleRunRequest {
+  vms.common.v1.RequestContext context = 1;
+  ScheduleRunRef run = 2;
+  ScheduleRunOutcome outcome = 3;
+  string reason = 4;
+  google.protobuf.Timestamp next_run_time = 5;
+}
+
+message FinishScheduleRunResponse {}
+
+message ReleaseScheduleRunRequest {
+  vms.common.v1.RequestContext context = 1;
+  ScheduleRunRef run = 2;
+}
+
+message ReleaseScheduleRunResponse {}
+
+message InitializeScheduleCursorRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 schedule_id = 2;
+  google.protobuf.Timestamp next_run_time = 3;
+}
+
+message InitializeScheduleCursorResponse {
+  bool updated = 1;
+}

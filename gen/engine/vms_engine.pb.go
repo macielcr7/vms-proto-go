@@ -1361,8 +1361,10 @@ type StartRecordRequest struct {
 	FilePath        string            `protobuf:"bytes,7,opt,name=file_path,json=filePath,proto3" json:"file_path,omitempty"`
 	Dvr             *DvrRuntime       `protobuf:"bytes,8,opt,name=dvr,proto3" json:"dvr,omitempty"`
 	RecordingId     uint64            `protobuf:"varint,9,opt,name=recording_id,json=recordingId,proto3" json:"recording_id,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Absolute end of a scheduled capture. Unset for ad hoc recordings.
+	ScheduledEnd  *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=scheduled_end,json=scheduledEnd,proto3" json:"scheduled_end,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *StartRecordRequest) Reset() {
@@ -1457,6 +1459,13 @@ func (x *StartRecordRequest) GetRecordingId() uint64 {
 		return x.RecordingId
 	}
 	return 0
+}
+
+func (x *StartRecordRequest) GetScheduledEnd() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ScheduledEnd
+	}
+	return nil
 }
 
 type StartRecordResponse struct {
@@ -1994,7 +2003,7 @@ const file_engine_vms_engine_proto_rawDesc = "" +
 	"\achannel\x18\x01 \x01(\rR\achannel\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
 	"\aread_ok\x18\x03 \x01(\bR\x06readOk\x12\x1b\n" +
-	"\tsdk_error\x18\x04 \x01(\rR\bsdkError\"\xf3\x02\n" +
+	"\tsdk_error\x18\x04 \x01(\rR\bsdkError\"\xb4\x03\n" +
 	"\x12StartRecordRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x19\n" +
 	"\x06dvr_ip\x18\x02 \x01(\tB\x02\x18\x01R\x05dvrIp\x12\x1b\n" +
@@ -2005,7 +2014,9 @@ const file_engine_vms_engine_proto_rawDesc = "" +
 	"\x10duration_seconds\x18\x06 \x01(\rR\x0fdurationSeconds\x12\x1b\n" +
 	"\tfile_path\x18\a \x01(\tR\bfilePath\x12+\n" +
 	"\x03dvr\x18\b \x01(\v2\x19.vms.engine.v1.DvrRuntimeR\x03dvr\x12!\n" +
-	"\frecording_id\x18\t \x01(\x04R\vrecordingId\"\xbf\x01\n" +
+	"\frecording_id\x18\t \x01(\x04R\vrecordingId\x12?\n" +
+	"\rscheduled_end\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\fscheduledEnd\"\xbf\x01\n" +
 	"\x13StartRecordResponse\x12\x1a\n" +
 	"\baccepted\x18\x01 \x01(\bR\baccepted\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12!\n" +
@@ -2126,39 +2137,40 @@ var file_engine_vms_engine_proto_depIdxs = []int32{
 	28, // 20: vms.engine.v1.StartRecordRequest.context:type_name -> vms.common.v1.RequestContext
 	29, // 21: vms.engine.v1.StartRecordRequest.stream_type:type_name -> vms.common.v1.StreamType
 	0,  // 22: vms.engine.v1.StartRecordRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
-	27, // 23: vms.engine.v1.StartRecordResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
-	28, // 24: vms.engine.v1.StopRecordRequest.context:type_name -> vms.common.v1.RequestContext
-	28, // 25: vms.engine.v1.DownloadReplayRequest.context:type_name -> vms.common.v1.RequestContext
-	29, // 26: vms.engine.v1.DownloadReplayRequest.stream_type:type_name -> vms.common.v1.StreamType
-	30, // 27: vms.engine.v1.DownloadReplayRequest.start_time:type_name -> google.protobuf.Timestamp
-	30, // 28: vms.engine.v1.DownloadReplayRequest.end_time:type_name -> google.protobuf.Timestamp
-	0,  // 29: vms.engine.v1.DownloadReplayRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
-	27, // 30: vms.engine.v1.DownloadReplayResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
-	8,  // 31: vms.engine.v1.VmsEngineService.EnsureDvrSession:input_type -> vms.engine.v1.EnsureDvrSessionRequest
-	7,  // 32: vms.engine.v1.VmsEngineService.StartLive:input_type -> vms.engine.v1.StartLiveRequest
-	11, // 33: vms.engine.v1.VmsEngineService.StartLiveForSession:input_type -> vms.engine.v1.StartLiveForSessionRequest
-	13, // 34: vms.engine.v1.VmsEngineService.StopLive:input_type -> vms.engine.v1.StopLiveRequest
-	15, // 35: vms.engine.v1.VmsEngineService.StopLiveIfIdle:input_type -> vms.engine.v1.StopLiveIfIdleRequest
-	17, // 36: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:input_type -> vms.engine.v1.DiscoverDvrCatalogRequest
-	21, // 37: vms.engine.v1.VmsEngineService.StartRecord:input_type -> vms.engine.v1.StartRecordRequest
-	23, // 38: vms.engine.v1.VmsEngineService.StopRecord:input_type -> vms.engine.v1.StopRecordRequest
-	25, // 39: vms.engine.v1.VmsEngineService.DownloadReplay:input_type -> vms.engine.v1.DownloadReplayRequest
-	5,  // 40: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:input_type -> vms.engine.v1.UpdateMediaConversionConfigRequest
-	9,  // 41: vms.engine.v1.VmsEngineService.EnsureDvrSession:output_type -> vms.engine.v1.EnsureDvrSessionResponse
-	10, // 42: vms.engine.v1.VmsEngineService.StartLive:output_type -> vms.engine.v1.StartLiveResponse
-	12, // 43: vms.engine.v1.VmsEngineService.StartLiveForSession:output_type -> vms.engine.v1.StartLiveForSessionResponse
-	14, // 44: vms.engine.v1.VmsEngineService.StopLive:output_type -> vms.engine.v1.StopLiveResponse
-	16, // 45: vms.engine.v1.VmsEngineService.StopLiveIfIdle:output_type -> vms.engine.v1.StopLiveIfIdleResponse
-	18, // 46: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:output_type -> vms.engine.v1.DiscoverDvrCatalogResponse
-	22, // 47: vms.engine.v1.VmsEngineService.StartRecord:output_type -> vms.engine.v1.StartRecordResponse
-	24, // 48: vms.engine.v1.VmsEngineService.StopRecord:output_type -> vms.engine.v1.StopRecordResponse
-	26, // 49: vms.engine.v1.VmsEngineService.DownloadReplay:output_type -> vms.engine.v1.DownloadReplayResponse
-	6,  // 50: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:output_type -> vms.engine.v1.UpdateMediaConversionConfigResponse
-	41, // [41:51] is the sub-list for method output_type
-	31, // [31:41] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	30, // 23: vms.engine.v1.StartRecordRequest.scheduled_end:type_name -> google.protobuf.Timestamp
+	27, // 24: vms.engine.v1.StartRecordResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	28, // 25: vms.engine.v1.StopRecordRequest.context:type_name -> vms.common.v1.RequestContext
+	28, // 26: vms.engine.v1.DownloadReplayRequest.context:type_name -> vms.common.v1.RequestContext
+	29, // 27: vms.engine.v1.DownloadReplayRequest.stream_type:type_name -> vms.common.v1.StreamType
+	30, // 28: vms.engine.v1.DownloadReplayRequest.start_time:type_name -> google.protobuf.Timestamp
+	30, // 29: vms.engine.v1.DownloadReplayRequest.end_time:type_name -> google.protobuf.Timestamp
+	0,  // 30: vms.engine.v1.DownloadReplayRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
+	27, // 31: vms.engine.v1.DownloadReplayResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	8,  // 32: vms.engine.v1.VmsEngineService.EnsureDvrSession:input_type -> vms.engine.v1.EnsureDvrSessionRequest
+	7,  // 33: vms.engine.v1.VmsEngineService.StartLive:input_type -> vms.engine.v1.StartLiveRequest
+	11, // 34: vms.engine.v1.VmsEngineService.StartLiveForSession:input_type -> vms.engine.v1.StartLiveForSessionRequest
+	13, // 35: vms.engine.v1.VmsEngineService.StopLive:input_type -> vms.engine.v1.StopLiveRequest
+	15, // 36: vms.engine.v1.VmsEngineService.StopLiveIfIdle:input_type -> vms.engine.v1.StopLiveIfIdleRequest
+	17, // 37: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:input_type -> vms.engine.v1.DiscoverDvrCatalogRequest
+	21, // 38: vms.engine.v1.VmsEngineService.StartRecord:input_type -> vms.engine.v1.StartRecordRequest
+	23, // 39: vms.engine.v1.VmsEngineService.StopRecord:input_type -> vms.engine.v1.StopRecordRequest
+	25, // 40: vms.engine.v1.VmsEngineService.DownloadReplay:input_type -> vms.engine.v1.DownloadReplayRequest
+	5,  // 41: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:input_type -> vms.engine.v1.UpdateMediaConversionConfigRequest
+	9,  // 42: vms.engine.v1.VmsEngineService.EnsureDvrSession:output_type -> vms.engine.v1.EnsureDvrSessionResponse
+	10, // 43: vms.engine.v1.VmsEngineService.StartLive:output_type -> vms.engine.v1.StartLiveResponse
+	12, // 44: vms.engine.v1.VmsEngineService.StartLiveForSession:output_type -> vms.engine.v1.StartLiveForSessionResponse
+	14, // 45: vms.engine.v1.VmsEngineService.StopLive:output_type -> vms.engine.v1.StopLiveResponse
+	16, // 46: vms.engine.v1.VmsEngineService.StopLiveIfIdle:output_type -> vms.engine.v1.StopLiveIfIdleResponse
+	18, // 47: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:output_type -> vms.engine.v1.DiscoverDvrCatalogResponse
+	22, // 48: vms.engine.v1.VmsEngineService.StartRecord:output_type -> vms.engine.v1.StartRecordResponse
+	24, // 49: vms.engine.v1.VmsEngineService.StopRecord:output_type -> vms.engine.v1.StopRecordResponse
+	26, // 50: vms.engine.v1.VmsEngineService.DownloadReplay:output_type -> vms.engine.v1.DownloadReplayResponse
+	6,  // 51: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:output_type -> vms.engine.v1.UpdateMediaConversionConfigResponse
+	42, // [42:52] is the sub-list for method output_type
+	32, // [32:42] is the sub-list for method input_type
+	32, // [32:32] is the sub-list for extension type_name
+	32, // [32:32] is the sub-list for extension extendee
+	0,  // [0:32] is the sub-list for field type_name
 }
 
 func init() { file_engine_vms_engine_proto_init() }

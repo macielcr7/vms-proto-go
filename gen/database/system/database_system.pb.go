@@ -3215,9 +3215,11 @@ func (x *GetSystemDeviceHealthSnapshotsResponse) GetItems() []*SystemDeviceHealt
 }
 
 type UpsertSystemDeviceHealthSnapshotsRequest struct {
-	state         protoimpl.MessageState             `protogen:"open.v1"`
-	Context       *common.RequestContext             `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	Items         []*SystemDeviceHealthSnapshotInput `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	state   protoimpl.MessageState             `protogen:"open.v1"`
+	Context *common.RequestContext             `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Items   []*SystemDeviceHealthSnapshotInput `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	// Compact mode acknowledges the write without reading snapshots back.
+	Compact       bool `protobuf:"varint,3,opt,name=compact,proto3" json:"compact,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3266,9 +3268,17 @@ func (x *UpsertSystemDeviceHealthSnapshotsRequest) GetItems() []*SystemDeviceHea
 	return nil
 }
 
+func (x *UpsertSystemDeviceHealthSnapshotsRequest) GetCompact() bool {
+	if x != nil {
+		return x.Compact
+	}
+	return false
+}
+
 type UpsertSystemDeviceHealthSnapshotsResponse struct {
 	state         protoimpl.MessageState        `protogen:"open.v1"`
 	Items         []*SystemDeviceHealthSnapshot `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Compact       bool                          `protobuf:"varint,2,opt,name=compact,proto3" json:"compact,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3308,6 +3318,13 @@ func (x *UpsertSystemDeviceHealthSnapshotsResponse) GetItems() []*SystemDeviceHe
 		return x.Items
 	}
 	return nil
+}
+
+func (x *UpsertSystemDeviceHealthSnapshotsResponse) GetCompact() bool {
+	if x != nil {
+		return x.Compact
+	}
+	return false
 }
 
 type SystemWebhookEndpoint struct {
@@ -4933,12 +4950,14 @@ const file_database_system_database_system_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12I\n" +
 	"\x04refs\x18\x02 \x03(\v25.vms.database.v1.system.SystemDeviceHealthSnapshotRefR\x04refs\"r\n" +
 	"&GetSystemDeviceHealthSnapshotsResponse\x12H\n" +
-	"\x05items\x18\x01 \x03(\v22.vms.database.v1.system.SystemDeviceHealthSnapshotR\x05items\"\xb2\x01\n" +
+	"\x05items\x18\x01 \x03(\v22.vms.database.v1.system.SystemDeviceHealthSnapshotR\x05items\"\xcc\x01\n" +
 	"(UpsertSystemDeviceHealthSnapshotsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12M\n" +
-	"\x05items\x18\x02 \x03(\v27.vms.database.v1.system.SystemDeviceHealthSnapshotInputR\x05items\"u\n" +
+	"\x05items\x18\x02 \x03(\v27.vms.database.v1.system.SystemDeviceHealthSnapshotInputR\x05items\x12\x18\n" +
+	"\acompact\x18\x03 \x01(\bR\acompact\"\x8f\x01\n" +
 	")UpsertSystemDeviceHealthSnapshotsResponse\x12H\n" +
-	"\x05items\x18\x01 \x03(\v22.vms.database.v1.system.SystemDeviceHealthSnapshotR\x05items\"\xe9\a\n" +
+	"\x05items\x18\x01 \x03(\v22.vms.database.v1.system.SystemDeviceHealthSnapshotR\x05items\x12\x18\n" +
+	"\acompact\x18\x02 \x01(\bR\acompact\"\xe9\a\n" +
 	"\x15SystemWebhookEndpoint\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
