@@ -89,6 +89,7 @@ type AuthenticateUserResponse struct {
 	RoleId              uint64                 `protobuf:"varint,2,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
 	ForcePasswordChange bool                   `protobuf:"varint,3,opt,name=force_password_change,json=forcePasswordChange,proto3" json:"force_password_change,omitempty"`
 	CondominiumId       uint64                 `protobuf:"varint,4,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	AuthGeneration      uint64                 `protobuf:"varint,5,opt,name=auth_generation,json=authGeneration,proto3" json:"auth_generation,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -147,6 +148,13 @@ func (x *AuthenticateUserResponse) GetForcePasswordChange() bool {
 func (x *AuthenticateUserResponse) GetCondominiumId() uint64 {
 	if x != nil {
 		return x.CondominiumId
+	}
+	return 0
+}
+
+func (x *AuthenticateUserResponse) GetAuthGeneration() uint64 {
+	if x != nil {
+		return x.AuthGeneration
 	}
 	return 0
 }
@@ -887,6 +895,102 @@ func (x *CreateSessionResponse) GetSessionId() uint64 {
 	return 0
 }
 
+type CreateSessionForGenerationRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Session        *CreateSessionRequest  `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
+	AuthGeneration uint64                 `protobuf:"varint,2,opt,name=auth_generation,json=authGeneration,proto3" json:"auth_generation,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CreateSessionForGenerationRequest) Reset() {
+	*x = CreateSessionForGenerationRequest{}
+	mi := &file_database_auth_database_auth_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSessionForGenerationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSessionForGenerationRequest) ProtoMessage() {}
+
+func (x *CreateSessionForGenerationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_auth_database_auth_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSessionForGenerationRequest.ProtoReflect.Descriptor instead.
+func (*CreateSessionForGenerationRequest) Descriptor() ([]byte, []int) {
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *CreateSessionForGenerationRequest) GetSession() *CreateSessionRequest {
+	if x != nil {
+		return x.Session
+	}
+	return nil
+}
+
+func (x *CreateSessionForGenerationRequest) GetAuthGeneration() uint64 {
+	if x != nil {
+		return x.AuthGeneration
+	}
+	return 0
+}
+
+type CreateSessionForGenerationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     uint64                 `protobuf:"varint,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateSessionForGenerationResponse) Reset() {
+	*x = CreateSessionForGenerationResponse{}
+	mi := &file_database_auth_database_auth_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSessionForGenerationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSessionForGenerationResponse) ProtoMessage() {}
+
+func (x *CreateSessionForGenerationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_auth_database_auth_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSessionForGenerationResponse.ProtoReflect.Descriptor instead.
+func (*CreateSessionForGenerationResponse) Descriptor() ([]byte, []int) {
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *CreateSessionForGenerationResponse) GetSessionId() uint64 {
+	if x != nil {
+		return x.SessionId
+	}
+	return 0
+}
+
 type GetSessionByRefreshTokenHashRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Context          *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -897,7 +1001,7 @@ type GetSessionByRefreshTokenHashRequest struct {
 
 func (x *GetSessionByRefreshTokenHashRequest) Reset() {
 	*x = GetSessionByRefreshTokenHashRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[14]
+	mi := &file_database_auth_database_auth_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -909,7 +1013,7 @@ func (x *GetSessionByRefreshTokenHashRequest) String() string {
 func (*GetSessionByRefreshTokenHashRequest) ProtoMessage() {}
 
 func (x *GetSessionByRefreshTokenHashRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[14]
+	mi := &file_database_auth_database_auth_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -922,7 +1026,7 @@ func (x *GetSessionByRefreshTokenHashRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetSessionByRefreshTokenHashRequest.ProtoReflect.Descriptor instead.
 func (*GetSessionByRefreshTokenHashRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{14}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetSessionByRefreshTokenHashRequest) GetContext() *common.RequestContext {
@@ -947,13 +1051,15 @@ type GetSessionByRefreshTokenHashResponse struct {
 	IsActive      bool                   `protobuf:"varint,4,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
 	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
 	CondominiumId uint64                 `protobuf:"varint,6,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Read from the current user. Absence indicates an older database service.
+	ForcePasswordChange *bool `protobuf:"varint,7,opt,name=force_password_change,json=forcePasswordChange,proto3,oneof" json:"force_password_change,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GetSessionByRefreshTokenHashResponse) Reset() {
 	*x = GetSessionByRefreshTokenHashResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[15]
+	mi := &file_database_auth_database_auth_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -965,7 +1071,7 @@ func (x *GetSessionByRefreshTokenHashResponse) String() string {
 func (*GetSessionByRefreshTokenHashResponse) ProtoMessage() {}
 
 func (x *GetSessionByRefreshTokenHashResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[15]
+	mi := &file_database_auth_database_auth_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -978,7 +1084,7 @@ func (x *GetSessionByRefreshTokenHashResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetSessionByRefreshTokenHashResponse.ProtoReflect.Descriptor instead.
 func (*GetSessionByRefreshTokenHashResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{15}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetSessionByRefreshTokenHashResponse) GetSessionId() uint64 {
@@ -1023,6 +1129,13 @@ func (x *GetSessionByRefreshTokenHashResponse) GetCondominiumId() uint64 {
 	return 0
 }
 
+func (x *GetSessionByRefreshTokenHashResponse) GetForcePasswordChange() bool {
+	if x != nil && x.ForcePasswordChange != nil {
+		return *x.ForcePasswordChange
+	}
+	return false
+}
+
 type GetSessionByIdRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -1033,7 +1146,7 @@ type GetSessionByIdRequest struct {
 
 func (x *GetSessionByIdRequest) Reset() {
 	*x = GetSessionByIdRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[16]
+	mi := &file_database_auth_database_auth_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1045,7 +1158,7 @@ func (x *GetSessionByIdRequest) String() string {
 func (*GetSessionByIdRequest) ProtoMessage() {}
 
 func (x *GetSessionByIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[16]
+	mi := &file_database_auth_database_auth_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1058,7 +1171,7 @@ func (x *GetSessionByIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSessionByIdRequest.ProtoReflect.Descriptor instead.
 func (*GetSessionByIdRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{16}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetSessionByIdRequest) GetContext() *common.RequestContext {
@@ -1083,13 +1196,15 @@ type GetSessionByIdResponse struct {
 	IsActive      bool                   `protobuf:"varint,4,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
 	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
 	CondominiumId uint64                 `protobuf:"varint,6,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Required for user sessions. Service account sessions have no password.
+	ForcePasswordChange *bool `protobuf:"varint,7,opt,name=force_password_change,json=forcePasswordChange,proto3,oneof" json:"force_password_change,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GetSessionByIdResponse) Reset() {
 	*x = GetSessionByIdResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[17]
+	mi := &file_database_auth_database_auth_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1101,7 +1216,7 @@ func (x *GetSessionByIdResponse) String() string {
 func (*GetSessionByIdResponse) ProtoMessage() {}
 
 func (x *GetSessionByIdResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[17]
+	mi := &file_database_auth_database_auth_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1114,7 +1229,7 @@ func (x *GetSessionByIdResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSessionByIdResponse.ProtoReflect.Descriptor instead.
 func (*GetSessionByIdResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{17}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetSessionByIdResponse) GetSessionId() uint64 {
@@ -1159,6 +1274,13 @@ func (x *GetSessionByIdResponse) GetCondominiumId() uint64 {
 	return 0
 }
 
+func (x *GetSessionByIdResponse) GetForcePasswordChange() bool {
+	if x != nil && x.ForcePasswordChange != nil {
+		return *x.ForcePasswordChange
+	}
+	return false
+}
+
 type RotateSessionRefreshTokenRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Context          *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -1171,7 +1293,7 @@ type RotateSessionRefreshTokenRequest struct {
 
 func (x *RotateSessionRefreshTokenRequest) Reset() {
 	*x = RotateSessionRefreshTokenRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[18]
+	mi := &file_database_auth_database_auth_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1183,7 +1305,7 @@ func (x *RotateSessionRefreshTokenRequest) String() string {
 func (*RotateSessionRefreshTokenRequest) ProtoMessage() {}
 
 func (x *RotateSessionRefreshTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[18]
+	mi := &file_database_auth_database_auth_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1196,7 +1318,7 @@ func (x *RotateSessionRefreshTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RotateSessionRefreshTokenRequest.ProtoReflect.Descriptor instead.
 func (*RotateSessionRefreshTokenRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{18}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *RotateSessionRefreshTokenRequest) GetContext() *common.RequestContext {
@@ -1236,7 +1358,7 @@ type RotateSessionRefreshTokenResponse struct {
 
 func (x *RotateSessionRefreshTokenResponse) Reset() {
 	*x = RotateSessionRefreshTokenResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[19]
+	mi := &file_database_auth_database_auth_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1248,7 +1370,7 @@ func (x *RotateSessionRefreshTokenResponse) String() string {
 func (*RotateSessionRefreshTokenResponse) ProtoMessage() {}
 
 func (x *RotateSessionRefreshTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[19]
+	mi := &file_database_auth_database_auth_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1261,7 +1383,7 @@ func (x *RotateSessionRefreshTokenResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RotateSessionRefreshTokenResponse.ProtoReflect.Descriptor instead.
 func (*RotateSessionRefreshTokenResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{19}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RotateSessionRefreshTokenResponse) GetUpdated() bool {
@@ -1281,7 +1403,7 @@ type LogoutSessionRequest struct {
 
 func (x *LogoutSessionRequest) Reset() {
 	*x = LogoutSessionRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[20]
+	mi := &file_database_auth_database_auth_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1293,7 +1415,7 @@ func (x *LogoutSessionRequest) String() string {
 func (*LogoutSessionRequest) ProtoMessage() {}
 
 func (x *LogoutSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[20]
+	mi := &file_database_auth_database_auth_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1306,7 +1428,7 @@ func (x *LogoutSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutSessionRequest.ProtoReflect.Descriptor instead.
 func (*LogoutSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{20}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *LogoutSessionRequest) GetContext() *common.RequestContext {
@@ -1332,7 +1454,7 @@ type LogoutSessionResponse struct {
 
 func (x *LogoutSessionResponse) Reset() {
 	*x = LogoutSessionResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[21]
+	mi := &file_database_auth_database_auth_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1344,7 +1466,7 @@ func (x *LogoutSessionResponse) String() string {
 func (*LogoutSessionResponse) ProtoMessage() {}
 
 func (x *LogoutSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[21]
+	mi := &file_database_auth_database_auth_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1357,7 +1479,7 @@ func (x *LogoutSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutSessionResponse.ProtoReflect.Descriptor instead.
 func (*LogoutSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{21}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *LogoutSessionResponse) GetLoggedOut() bool {
@@ -1377,7 +1499,7 @@ type LogoutUserSessionsRequest struct {
 
 func (x *LogoutUserSessionsRequest) Reset() {
 	*x = LogoutUserSessionsRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[22]
+	mi := &file_database_auth_database_auth_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1389,7 +1511,7 @@ func (x *LogoutUserSessionsRequest) String() string {
 func (*LogoutUserSessionsRequest) ProtoMessage() {}
 
 func (x *LogoutUserSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[22]
+	mi := &file_database_auth_database_auth_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1402,7 +1524,7 @@ func (x *LogoutUserSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutUserSessionsRequest.ProtoReflect.Descriptor instead.
 func (*LogoutUserSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{22}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *LogoutUserSessionsRequest) GetContext() *common.RequestContext {
@@ -1428,7 +1550,7 @@ type LogoutUserSessionsResponse struct {
 
 func (x *LogoutUserSessionsResponse) Reset() {
 	*x = LogoutUserSessionsResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[23]
+	mi := &file_database_auth_database_auth_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1440,7 +1562,7 @@ func (x *LogoutUserSessionsResponse) String() string {
 func (*LogoutUserSessionsResponse) ProtoMessage() {}
 
 func (x *LogoutUserSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[23]
+	mi := &file_database_auth_database_auth_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1453,7 +1575,7 @@ func (x *LogoutUserSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutUserSessionsResponse.ProtoReflect.Descriptor instead.
 func (*LogoutUserSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{23}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *LogoutUserSessionsResponse) GetAffected() uint64 {
@@ -1480,7 +1602,7 @@ type CreateUserActivityLogRequest struct {
 
 func (x *CreateUserActivityLogRequest) Reset() {
 	*x = CreateUserActivityLogRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[24]
+	mi := &file_database_auth_database_auth_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1492,7 +1614,7 @@ func (x *CreateUserActivityLogRequest) String() string {
 func (*CreateUserActivityLogRequest) ProtoMessage() {}
 
 func (x *CreateUserActivityLogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[24]
+	mi := &file_database_auth_database_auth_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1505,7 +1627,7 @@ func (x *CreateUserActivityLogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserActivityLogRequest.ProtoReflect.Descriptor instead.
 func (*CreateUserActivityLogRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{24}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CreateUserActivityLogRequest) GetContext() *common.RequestContext {
@@ -1580,7 +1702,7 @@ type CreateUserActivityLogResponse struct {
 
 func (x *CreateUserActivityLogResponse) Reset() {
 	*x = CreateUserActivityLogResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[25]
+	mi := &file_database_auth_database_auth_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1592,7 +1714,7 @@ func (x *CreateUserActivityLogResponse) String() string {
 func (*CreateUserActivityLogResponse) ProtoMessage() {}
 
 func (x *CreateUserActivityLogResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[25]
+	mi := &file_database_auth_database_auth_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1605,7 +1727,7 @@ func (x *CreateUserActivityLogResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserActivityLogResponse.ProtoReflect.Descriptor instead.
 func (*CreateUserActivityLogResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{25}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CreateUserActivityLogResponse) GetLogId() uint64 {
@@ -1628,7 +1750,7 @@ type ListUserActivityLogsRequest struct {
 
 func (x *ListUserActivityLogsRequest) Reset() {
 	*x = ListUserActivityLogsRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[26]
+	mi := &file_database_auth_database_auth_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1640,7 +1762,7 @@ func (x *ListUserActivityLogsRequest) String() string {
 func (*ListUserActivityLogsRequest) ProtoMessage() {}
 
 func (x *ListUserActivityLogsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[26]
+	mi := &file_database_auth_database_auth_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1653,7 +1775,7 @@ func (x *ListUserActivityLogsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserActivityLogsRequest.ProtoReflect.Descriptor instead.
 func (*ListUserActivityLogsRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{26}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListUserActivityLogsRequest) GetContext() *common.RequestContext {
@@ -1709,7 +1831,7 @@ type UserActivityLog struct {
 
 func (x *UserActivityLog) Reset() {
 	*x = UserActivityLog{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[27]
+	mi := &file_database_auth_database_auth_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1721,7 +1843,7 @@ func (x *UserActivityLog) String() string {
 func (*UserActivityLog) ProtoMessage() {}
 
 func (x *UserActivityLog) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[27]
+	mi := &file_database_auth_database_auth_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1734,7 +1856,7 @@ func (x *UserActivityLog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserActivityLog.ProtoReflect.Descriptor instead.
 func (*UserActivityLog) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{27}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *UserActivityLog) GetId() uint64 {
@@ -1817,7 +1939,7 @@ type ListUserActivityLogsResponse struct {
 
 func (x *ListUserActivityLogsResponse) Reset() {
 	*x = ListUserActivityLogsResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[28]
+	mi := &file_database_auth_database_auth_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1829,7 +1951,7 @@ func (x *ListUserActivityLogsResponse) String() string {
 func (*ListUserActivityLogsResponse) ProtoMessage() {}
 
 func (x *ListUserActivityLogsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[28]
+	mi := &file_database_auth_database_auth_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1842,7 +1964,7 @@ func (x *ListUserActivityLogsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserActivityLogsResponse.ProtoReflect.Descriptor instead.
 func (*ListUserActivityLogsResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{28}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListUserActivityLogsResponse) GetItems() []*UserActivityLog {
@@ -1859,18 +1981,194 @@ func (x *ListUserActivityLogsResponse) GetTotal() uint64 {
 	return 0
 }
 
-type CountUserActivityLogsRequest struct {
+type UserActivityLogCursor struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	UserId        uint64                 `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Action        string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	LogId         uint64                 `protobuf:"varint,2,opt,name=log_id,json=logId,proto3" json:"log_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserActivityLogCursor) Reset() {
+	*x = UserActivityLogCursor{}
+	mi := &file_database_auth_database_auth_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserActivityLogCursor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserActivityLogCursor) ProtoMessage() {}
+
+func (x *UserActivityLogCursor) ProtoReflect() protoreflect.Message {
+	mi := &file_database_auth_database_auth_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserActivityLogCursor.ProtoReflect.Descriptor instead.
+func (*UserActivityLogCursor) Descriptor() ([]byte, []int) {
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *UserActivityLogCursor) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *UserActivityLogCursor) GetLogId() uint64 {
+	if x != nil {
+		return x.LogId
+	}
+	return 0
+}
+
+type ListUserActivityLogsPageRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	UserId  uint64                 `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Action  string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	// Omita o cursor na primeira página. Nas seguintes, use o cursor anterior com os mesmos filtros.
+	Before        *UserActivityLogCursor `protobuf:"bytes,4,opt,name=before,proto3" json:"before,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListUserActivityLogsPageRequest) Reset() {
+	*x = ListUserActivityLogsPageRequest{}
+	mi := &file_database_auth_database_auth_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListUserActivityLogsPageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListUserActivityLogsPageRequest) ProtoMessage() {}
+
+func (x *ListUserActivityLogsPageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_auth_database_auth_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListUserActivityLogsPageRequest.ProtoReflect.Descriptor instead.
+func (*ListUserActivityLogsPageRequest) Descriptor() ([]byte, []int) {
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ListUserActivityLogsPageRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListUserActivityLogsPageRequest) GetUserId() uint64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *ListUserActivityLogsPageRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ListUserActivityLogsPageRequest) GetBefore() *UserActivityLogCursor {
+	if x != nil {
+		return x.Before
+	}
+	return nil
+}
+
+type ListUserActivityLogsPageResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Items []*UserActivityLog     `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	// Presente quando há mais registros.
+	Next          *UserActivityLogCursor `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListUserActivityLogsPageResponse) Reset() {
+	*x = ListUserActivityLogsPageResponse{}
+	mi := &file_database_auth_database_auth_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListUserActivityLogsPageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListUserActivityLogsPageResponse) ProtoMessage() {}
+
+func (x *ListUserActivityLogsPageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_auth_database_auth_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListUserActivityLogsPageResponse.ProtoReflect.Descriptor instead.
+func (*ListUserActivityLogsPageResponse) Descriptor() ([]byte, []int) {
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ListUserActivityLogsPageResponse) GetItems() []*UserActivityLog {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListUserActivityLogsPageResponse) GetNext() *UserActivityLogCursor {
+	if x != nil {
+		return x.Next
+	}
+	return nil
+}
+
+type CountUserActivityLogsRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	UserId  uint64                 `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Action  string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	// Inclusive lower bound for reporting over a rolling time window.
+	CreatedSince  *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_since,json=createdSince,proto3" json:"created_since,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CountUserActivityLogsRequest) Reset() {
 	*x = CountUserActivityLogsRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[29]
+	mi := &file_database_auth_database_auth_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1882,7 +2180,7 @@ func (x *CountUserActivityLogsRequest) String() string {
 func (*CountUserActivityLogsRequest) ProtoMessage() {}
 
 func (x *CountUserActivityLogsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[29]
+	mi := &file_database_auth_database_auth_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1895,7 +2193,7 @@ func (x *CountUserActivityLogsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountUserActivityLogsRequest.ProtoReflect.Descriptor instead.
 func (*CountUserActivityLogsRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{29}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CountUserActivityLogsRequest) GetContext() *common.RequestContext {
@@ -1919,6 +2217,13 @@ func (x *CountUserActivityLogsRequest) GetAction() string {
 	return ""
 }
 
+func (x *CountUserActivityLogsRequest) GetCreatedSince() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedSince
+	}
+	return nil
+}
+
 type CountUserActivityLogsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Total         uint64                 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
@@ -1928,7 +2233,7 @@ type CountUserActivityLogsResponse struct {
 
 func (x *CountUserActivityLogsResponse) Reset() {
 	*x = CountUserActivityLogsResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[30]
+	mi := &file_database_auth_database_auth_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1940,7 +2245,7 @@ func (x *CountUserActivityLogsResponse) String() string {
 func (*CountUserActivityLogsResponse) ProtoMessage() {}
 
 func (x *CountUserActivityLogsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[30]
+	mi := &file_database_auth_database_auth_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1953,7 +2258,7 @@ func (x *CountUserActivityLogsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountUserActivityLogsResponse.ProtoReflect.Descriptor instead.
 func (*CountUserActivityLogsResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{30}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CountUserActivityLogsResponse) GetTotal() uint64 {
@@ -1976,7 +2281,7 @@ type RotateSessionRefreshTokenIfCurrentRequest struct {
 
 func (x *RotateSessionRefreshTokenIfCurrentRequest) Reset() {
 	*x = RotateSessionRefreshTokenIfCurrentRequest{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[31]
+	mi := &file_database_auth_database_auth_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1988,7 +2293,7 @@ func (x *RotateSessionRefreshTokenIfCurrentRequest) String() string {
 func (*RotateSessionRefreshTokenIfCurrentRequest) ProtoMessage() {}
 
 func (x *RotateSessionRefreshTokenIfCurrentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[31]
+	mi := &file_database_auth_database_auth_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2001,7 +2306,7 @@ func (x *RotateSessionRefreshTokenIfCurrentRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use RotateSessionRefreshTokenIfCurrentRequest.ProtoReflect.Descriptor instead.
 func (*RotateSessionRefreshTokenIfCurrentRequest) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{31}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *RotateSessionRefreshTokenIfCurrentRequest) GetContext() *common.RequestContext {
@@ -2049,7 +2354,7 @@ type RotateSessionRefreshTokenIfCurrentResponse struct {
 
 func (x *RotateSessionRefreshTokenIfCurrentResponse) Reset() {
 	*x = RotateSessionRefreshTokenIfCurrentResponse{}
-	mi := &file_database_auth_database_auth_proto_msgTypes[32]
+	mi := &file_database_auth_database_auth_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2061,7 +2366,7 @@ func (x *RotateSessionRefreshTokenIfCurrentResponse) String() string {
 func (*RotateSessionRefreshTokenIfCurrentResponse) ProtoMessage() {}
 
 func (x *RotateSessionRefreshTokenIfCurrentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_auth_database_auth_proto_msgTypes[32]
+	mi := &file_database_auth_database_auth_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2074,7 +2379,7 @@ func (x *RotateSessionRefreshTokenIfCurrentResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use RotateSessionRefreshTokenIfCurrentResponse.ProtoReflect.Descriptor instead.
 func (*RotateSessionRefreshTokenIfCurrentResponse) Descriptor() ([]byte, []int) {
-	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{32}
+	return file_database_auth_database_auth_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RotateSessionRefreshTokenIfCurrentResponse) GetUpdated() bool {
@@ -2092,12 +2397,13 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	"\x17AuthenticateUserRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12*\n" +
 	"\x11username_or_email\x18\x02 \x01(\tR\x0fusernameOrEmail\x12\x1a\n" +
-	"\bpassword\x18\x03 \x01(\tR\bpassword\"\xa7\x01\n" +
+	"\bpassword\x18\x03 \x01(\tR\bpassword\"\xd0\x01\n" +
 	"\x18AuthenticateUserResponse\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x04R\x06userId\x12\x17\n" +
 	"\arole_id\x18\x02 \x01(\x04R\x06roleId\x122\n" +
 	"\x15force_password_change\x18\x03 \x01(\bR\x13forcePasswordChange\x12%\n" +
-	"\x0econdominium_id\x18\x04 \x01(\x04R\rcondominiumId\"\x9e\x01\n" +
+	"\x0econdominium_id\x18\x04 \x01(\x04R\rcondominiumId\x12'\n" +
+	"\x0fauth_generation\x18\x05 \x01(\x04R\x0eauthGeneration\"\x9e\x01\n" +
 	"!AuthenticateServiceAccountRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12#\n" +
@@ -2154,10 +2460,16 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	"user_agent\x18\x06 \x01(\tR\tuserAgent\"6\n" +
 	"\x15CreateSessionResponse\x12\x1d\n" +
 	"\n" +
+	"session_id\x18\x01 \x01(\x04R\tsessionId\"\x92\x01\n" +
+	"!CreateSessionForGenerationRequest\x12D\n" +
+	"\asession\x18\x01 \x01(\v2*.vms.database.v1.auth.CreateSessionRequestR\asession\x12'\n" +
+	"\x0fauth_generation\x18\x02 \x01(\x04R\x0eauthGeneration\"C\n" +
+	"\"CreateSessionForGenerationResponse\x12\x1d\n" +
+	"\n" +
 	"session_id\x18\x01 \x01(\x04R\tsessionId\"\x8c\x01\n" +
 	"#GetSessionByRefreshTokenHashRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12,\n" +
-	"\x12refresh_token_hash\x18\x02 \x01(\tR\x10refreshTokenHash\"\xf6\x01\n" +
+	"\x12refresh_token_hash\x18\x02 \x01(\tR\x10refreshTokenHash\"\xc9\x02\n" +
 	"$GetSessionByRefreshTokenHashResponse\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\x04R\tsessionId\x12\x17\n" +
@@ -2166,11 +2478,13 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	"\tis_active\x18\x04 \x01(\bR\bisActive\x129\n" +
 	"\n" +
 	"expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12%\n" +
-	"\x0econdominium_id\x18\x06 \x01(\x04R\rcondominiumId\"o\n" +
+	"\x0econdominium_id\x18\x06 \x01(\x04R\rcondominiumId\x127\n" +
+	"\x15force_password_change\x18\a \x01(\bH\x00R\x13forcePasswordChange\x88\x01\x01B\x18\n" +
+	"\x16_force_password_change\"o\n" +
 	"\x15GetSessionByIdRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x02 \x01(\x04R\tsessionId\"\xe8\x01\n" +
+	"session_id\x18\x02 \x01(\x04R\tsessionId\"\xbb\x02\n" +
 	"\x16GetSessionByIdResponse\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\x04R\tsessionId\x12\x17\n" +
@@ -2179,7 +2493,9 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	"\tis_active\x18\x04 \x01(\bR\bisActive\x129\n" +
 	"\n" +
 	"expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12%\n" +
-	"\x0econdominium_id\x18\x06 \x01(\x04R\rcondominiumId\"\xe3\x01\n" +
+	"\x0econdominium_id\x18\x06 \x01(\x04R\rcondominiumId\x127\n" +
+	"\x15force_password_change\x18\a \x01(\bH\x00R\x13forcePasswordChange\x88\x01\x01B\x18\n" +
+	"\x16_force_password_change\"\xe3\x01\n" +
 	" RotateSessionRefreshTokenRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x1d\n" +
 	"\n" +
@@ -2242,11 +2558,24 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"q\n" +
 	"\x1cListUserActivityLogsResponse\x12;\n" +
 	"\x05items\x18\x01 \x03(\v2%.vms.database.v1.auth.UserActivityLogR\x05items\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x04R\x05total\"\x88\x01\n" +
+	"\x05total\x18\x02 \x01(\x04R\x05total\"i\n" +
+	"\x15UserActivityLogCursor\x129\n" +
+	"\n" +
+	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x15\n" +
+	"\x06log_id\x18\x02 \x01(\x04R\x05logId\"\xd0\x01\n" +
+	"\x1fListUserActivityLogsPageRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\x04R\x06userId\x12\x16\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action\x12C\n" +
+	"\x06before\x18\x04 \x01(\v2+.vms.database.v1.auth.UserActivityLogCursorR\x06before\"\xa0\x01\n" +
+	" ListUserActivityLogsPageResponse\x12;\n" +
+	"\x05items\x18\x01 \x03(\v2%.vms.database.v1.auth.UserActivityLogR\x05items\x12?\n" +
+	"\x04next\x18\x02 \x01(\v2+.vms.database.v1.auth.UserActivityLogCursorR\x04next\"\xc9\x01\n" +
 	"\x1cCountUserActivityLogsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\x04R\x06userId\x12\x16\n" +
-	"\x06action\x18\x03 \x01(\tR\x06action\"5\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action\x12?\n" +
+	"\rcreated_since\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\fcreatedSince\"5\n" +
 	"\x1dCountUserActivityLogsResponse\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x04R\x05total\"\xab\x02\n" +
 	")RotateSessionRefreshTokenIfCurrentRequest\x127\n" +
@@ -2258,21 +2587,23 @@ const file_database_auth_database_auth_proto_rawDesc = "" +
 	"\n" +
 	"expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"F\n" +
 	"*RotateSessionRefreshTokenIfCurrentResponse\x12\x18\n" +
-	"\aupdated\x18\x01 \x01(\bR\aupdated2\xb1\x0f\n" +
+	"\aupdated\x18\x01 \x01(\bR\aupdated2\xcf\x11\n" +
 	"\x16VmsDatabaseAuthService\x12q\n" +
 	"\x10AuthenticateUser\x12-.vms.database.v1.auth.AuthenticateUserRequest\x1a..vms.database.v1.auth.AuthenticateUserResponse\x12\x8f\x01\n" +
 	"\x1aAuthenticateServiceAccount\x127.vms.database.v1.auth.AuthenticateServiceAccountRequest\x1a8.vms.database.v1.auth.AuthenticateServiceAccountResponse\x12}\n" +
 	"\x14GetLoginLockoutState\x121.vms.database.v1.auth.GetLoginLockoutStateRequest\x1a2.vms.database.v1.auth.GetLoginLockoutStateResponse\x12}\n" +
 	"\x14RegisterLoginFailure\x121.vms.database.v1.auth.RegisterLoginFailureRequest\x1a2.vms.database.v1.auth.RegisterLoginFailureResponse\x12\x83\x01\n" +
 	"\x16ClearLoginLockoutState\x123.vms.database.v1.auth.ClearLoginLockoutStateRequest\x1a4.vms.database.v1.auth.ClearLoginLockoutStateResponse\x12h\n" +
-	"\rCreateSession\x12*.vms.database.v1.auth.CreateSessionRequest\x1a+.vms.database.v1.auth.CreateSessionResponse\x12\x95\x01\n" +
+	"\rCreateSession\x12*.vms.database.v1.auth.CreateSessionRequest\x1a+.vms.database.v1.auth.CreateSessionResponse\x12\x8f\x01\n" +
+	"\x1aCreateSessionForGeneration\x127.vms.database.v1.auth.CreateSessionForGenerationRequest\x1a8.vms.database.v1.auth.CreateSessionForGenerationResponse\x12\x95\x01\n" +
 	"\x1cGetSessionByRefreshTokenHash\x129.vms.database.v1.auth.GetSessionByRefreshTokenHashRequest\x1a:.vms.database.v1.auth.GetSessionByRefreshTokenHashResponse\x12k\n" +
 	"\x0eGetSessionById\x12+.vms.database.v1.auth.GetSessionByIdRequest\x1a,.vms.database.v1.auth.GetSessionByIdResponse\x12\x8c\x01\n" +
 	"\x19RotateSessionRefreshToken\x126.vms.database.v1.auth.RotateSessionRefreshTokenRequest\x1a7.vms.database.v1.auth.RotateSessionRefreshTokenResponse\x12h\n" +
 	"\rLogoutSession\x12*.vms.database.v1.auth.LogoutSessionRequest\x1a+.vms.database.v1.auth.LogoutSessionResponse\x12w\n" +
 	"\x12LogoutUserSessions\x12/.vms.database.v1.auth.LogoutUserSessionsRequest\x1a0.vms.database.v1.auth.LogoutUserSessionsResponse\x12\x80\x01\n" +
 	"\x15CreateUserActivityLog\x122.vms.database.v1.auth.CreateUserActivityLogRequest\x1a3.vms.database.v1.auth.CreateUserActivityLogResponse\x12}\n" +
-	"\x14ListUserActivityLogs\x121.vms.database.v1.auth.ListUserActivityLogsRequest\x1a2.vms.database.v1.auth.ListUserActivityLogsResponse\x12\x80\x01\n" +
+	"\x14ListUserActivityLogs\x121.vms.database.v1.auth.ListUserActivityLogsRequest\x1a2.vms.database.v1.auth.ListUserActivityLogsResponse\x12\x89\x01\n" +
+	"\x18ListUserActivityLogsPage\x125.vms.database.v1.auth.ListUserActivityLogsPageRequest\x1a6.vms.database.v1.auth.ListUserActivityLogsPageResponse\x12\x80\x01\n" +
 	"\x15CountUserActivityLogs\x122.vms.database.v1.auth.CountUserActivityLogsRequest\x1a3.vms.database.v1.auth.CountUserActivityLogsResponse\x12\xa7\x01\n" +
 	"\"RotateSessionRefreshTokenIfCurrent\x12?.vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest\x1a@.vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponseB:Z8github.com/macielcr7/vms-proto-go/gen/database/auth;authb\x06proto3"
 
@@ -2288,7 +2619,7 @@ func file_database_auth_database_auth_proto_rawDescGZIP() []byte {
 	return file_database_auth_database_auth_proto_rawDescData
 }
 
-var file_database_auth_database_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
+var file_database_auth_database_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_database_auth_database_auth_proto_goTypes = []any{
 	(*AuthenticateUserRequest)(nil),                    // 0: vms.database.v1.auth.AuthenticateUserRequest
 	(*AuthenticateUserResponse)(nil),                   // 1: vms.database.v1.auth.AuthenticateUserResponse
@@ -2304,92 +2635,108 @@ var file_database_auth_database_auth_proto_goTypes = []any{
 	(*ClearLoginLockoutStateResponse)(nil),             // 11: vms.database.v1.auth.ClearLoginLockoutStateResponse
 	(*CreateSessionRequest)(nil),                       // 12: vms.database.v1.auth.CreateSessionRequest
 	(*CreateSessionResponse)(nil),                      // 13: vms.database.v1.auth.CreateSessionResponse
-	(*GetSessionByRefreshTokenHashRequest)(nil),        // 14: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
-	(*GetSessionByRefreshTokenHashResponse)(nil),       // 15: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
-	(*GetSessionByIdRequest)(nil),                      // 16: vms.database.v1.auth.GetSessionByIdRequest
-	(*GetSessionByIdResponse)(nil),                     // 17: vms.database.v1.auth.GetSessionByIdResponse
-	(*RotateSessionRefreshTokenRequest)(nil),           // 18: vms.database.v1.auth.RotateSessionRefreshTokenRequest
-	(*RotateSessionRefreshTokenResponse)(nil),          // 19: vms.database.v1.auth.RotateSessionRefreshTokenResponse
-	(*LogoutSessionRequest)(nil),                       // 20: vms.database.v1.auth.LogoutSessionRequest
-	(*LogoutSessionResponse)(nil),                      // 21: vms.database.v1.auth.LogoutSessionResponse
-	(*LogoutUserSessionsRequest)(nil),                  // 22: vms.database.v1.auth.LogoutUserSessionsRequest
-	(*LogoutUserSessionsResponse)(nil),                 // 23: vms.database.v1.auth.LogoutUserSessionsResponse
-	(*CreateUserActivityLogRequest)(nil),               // 24: vms.database.v1.auth.CreateUserActivityLogRequest
-	(*CreateUserActivityLogResponse)(nil),              // 25: vms.database.v1.auth.CreateUserActivityLogResponse
-	(*ListUserActivityLogsRequest)(nil),                // 26: vms.database.v1.auth.ListUserActivityLogsRequest
-	(*UserActivityLog)(nil),                            // 27: vms.database.v1.auth.UserActivityLog
-	(*ListUserActivityLogsResponse)(nil),               // 28: vms.database.v1.auth.ListUserActivityLogsResponse
-	(*CountUserActivityLogsRequest)(nil),               // 29: vms.database.v1.auth.CountUserActivityLogsRequest
-	(*CountUserActivityLogsResponse)(nil),              // 30: vms.database.v1.auth.CountUserActivityLogsResponse
-	(*RotateSessionRefreshTokenIfCurrentRequest)(nil),  // 31: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest
-	(*RotateSessionRefreshTokenIfCurrentResponse)(nil), // 32: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponse
-	(*common.RequestContext)(nil),                      // 33: vms.common.v1.RequestContext
-	(*timestamppb.Timestamp)(nil),                      // 34: google.protobuf.Timestamp
+	(*CreateSessionForGenerationRequest)(nil),          // 14: vms.database.v1.auth.CreateSessionForGenerationRequest
+	(*CreateSessionForGenerationResponse)(nil),         // 15: vms.database.v1.auth.CreateSessionForGenerationResponse
+	(*GetSessionByRefreshTokenHashRequest)(nil),        // 16: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
+	(*GetSessionByRefreshTokenHashResponse)(nil),       // 17: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
+	(*GetSessionByIdRequest)(nil),                      // 18: vms.database.v1.auth.GetSessionByIdRequest
+	(*GetSessionByIdResponse)(nil),                     // 19: vms.database.v1.auth.GetSessionByIdResponse
+	(*RotateSessionRefreshTokenRequest)(nil),           // 20: vms.database.v1.auth.RotateSessionRefreshTokenRequest
+	(*RotateSessionRefreshTokenResponse)(nil),          // 21: vms.database.v1.auth.RotateSessionRefreshTokenResponse
+	(*LogoutSessionRequest)(nil),                       // 22: vms.database.v1.auth.LogoutSessionRequest
+	(*LogoutSessionResponse)(nil),                      // 23: vms.database.v1.auth.LogoutSessionResponse
+	(*LogoutUserSessionsRequest)(nil),                  // 24: vms.database.v1.auth.LogoutUserSessionsRequest
+	(*LogoutUserSessionsResponse)(nil),                 // 25: vms.database.v1.auth.LogoutUserSessionsResponse
+	(*CreateUserActivityLogRequest)(nil),               // 26: vms.database.v1.auth.CreateUserActivityLogRequest
+	(*CreateUserActivityLogResponse)(nil),              // 27: vms.database.v1.auth.CreateUserActivityLogResponse
+	(*ListUserActivityLogsRequest)(nil),                // 28: vms.database.v1.auth.ListUserActivityLogsRequest
+	(*UserActivityLog)(nil),                            // 29: vms.database.v1.auth.UserActivityLog
+	(*ListUserActivityLogsResponse)(nil),               // 30: vms.database.v1.auth.ListUserActivityLogsResponse
+	(*UserActivityLogCursor)(nil),                      // 31: vms.database.v1.auth.UserActivityLogCursor
+	(*ListUserActivityLogsPageRequest)(nil),            // 32: vms.database.v1.auth.ListUserActivityLogsPageRequest
+	(*ListUserActivityLogsPageResponse)(nil),           // 33: vms.database.v1.auth.ListUserActivityLogsPageResponse
+	(*CountUserActivityLogsRequest)(nil),               // 34: vms.database.v1.auth.CountUserActivityLogsRequest
+	(*CountUserActivityLogsResponse)(nil),              // 35: vms.database.v1.auth.CountUserActivityLogsResponse
+	(*RotateSessionRefreshTokenIfCurrentRequest)(nil),  // 36: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest
+	(*RotateSessionRefreshTokenIfCurrentResponse)(nil), // 37: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponse
+	(*common.RequestContext)(nil),                      // 38: vms.common.v1.RequestContext
+	(*timestamppb.Timestamp)(nil),                      // 39: google.protobuf.Timestamp
 }
 var file_database_auth_database_auth_proto_depIdxs = []int32{
-	33, // 0: vms.database.v1.auth.AuthenticateUserRequest.context:type_name -> vms.common.v1.RequestContext
-	33, // 1: vms.database.v1.auth.AuthenticateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 2: vms.database.v1.auth.LoginLockoutState.locked_until:type_name -> google.protobuf.Timestamp
-	33, // 3: vms.database.v1.auth.GetLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 4: vms.database.v1.auth.GetLoginLockoutStateRequest.now:type_name -> google.protobuf.Timestamp
+	38, // 0: vms.database.v1.auth.AuthenticateUserRequest.context:type_name -> vms.common.v1.RequestContext
+	38, // 1: vms.database.v1.auth.AuthenticateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 2: vms.database.v1.auth.LoginLockoutState.locked_until:type_name -> google.protobuf.Timestamp
+	38, // 3: vms.database.v1.auth.GetLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 4: vms.database.v1.auth.GetLoginLockoutStateRequest.now:type_name -> google.protobuf.Timestamp
 	5,  // 5: vms.database.v1.auth.GetLoginLockoutStateResponse.state:type_name -> vms.database.v1.auth.LoginLockoutState
-	33, // 6: vms.database.v1.auth.RegisterLoginFailureRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 7: vms.database.v1.auth.RegisterLoginFailureRequest.now:type_name -> google.protobuf.Timestamp
+	38, // 6: vms.database.v1.auth.RegisterLoginFailureRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 7: vms.database.v1.auth.RegisterLoginFailureRequest.now:type_name -> google.protobuf.Timestamp
 	4,  // 8: vms.database.v1.auth.RegisterLoginFailureRequest.policy:type_name -> vms.database.v1.auth.LoginLockoutPolicy
 	5,  // 9: vms.database.v1.auth.RegisterLoginFailureResponse.state:type_name -> vms.database.v1.auth.LoginLockoutState
-	33, // 10: vms.database.v1.auth.ClearLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
-	33, // 11: vms.database.v1.auth.CreateSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 12: vms.database.v1.auth.CreateSessionRequest.expires_at:type_name -> google.protobuf.Timestamp
-	33, // 13: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 14: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse.expires_at:type_name -> google.protobuf.Timestamp
-	33, // 15: vms.database.v1.auth.GetSessionByIdRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 16: vms.database.v1.auth.GetSessionByIdResponse.expires_at:type_name -> google.protobuf.Timestamp
-	33, // 17: vms.database.v1.auth.RotateSessionRefreshTokenRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 18: vms.database.v1.auth.RotateSessionRefreshTokenRequest.expires_at:type_name -> google.protobuf.Timestamp
-	33, // 19: vms.database.v1.auth.LogoutSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	33, // 20: vms.database.v1.auth.LogoutUserSessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	33, // 21: vms.database.v1.auth.CreateUserActivityLogRequest.context:type_name -> vms.common.v1.RequestContext
-	33, // 22: vms.database.v1.auth.ListUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 23: vms.database.v1.auth.UserActivityLog.created_at:type_name -> google.protobuf.Timestamp
-	27, // 24: vms.database.v1.auth.ListUserActivityLogsResponse.items:type_name -> vms.database.v1.auth.UserActivityLog
-	33, // 25: vms.database.v1.auth.CountUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
-	33, // 26: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest.context:type_name -> vms.common.v1.RequestContext
-	34, // 27: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest.expires_at:type_name -> google.protobuf.Timestamp
-	0,  // 28: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:input_type -> vms.database.v1.auth.AuthenticateUserRequest
-	2,  // 29: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:input_type -> vms.database.v1.auth.AuthenticateServiceAccountRequest
-	6,  // 30: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:input_type -> vms.database.v1.auth.GetLoginLockoutStateRequest
-	8,  // 31: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:input_type -> vms.database.v1.auth.RegisterLoginFailureRequest
-	10, // 32: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:input_type -> vms.database.v1.auth.ClearLoginLockoutStateRequest
-	12, // 33: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:input_type -> vms.database.v1.auth.CreateSessionRequest
-	14, // 34: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:input_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
-	16, // 35: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:input_type -> vms.database.v1.auth.GetSessionByIdRequest
-	18, // 36: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:input_type -> vms.database.v1.auth.RotateSessionRefreshTokenRequest
-	20, // 37: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:input_type -> vms.database.v1.auth.LogoutSessionRequest
-	22, // 38: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:input_type -> vms.database.v1.auth.LogoutUserSessionsRequest
-	24, // 39: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:input_type -> vms.database.v1.auth.CreateUserActivityLogRequest
-	26, // 40: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:input_type -> vms.database.v1.auth.ListUserActivityLogsRequest
-	29, // 41: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:input_type -> vms.database.v1.auth.CountUserActivityLogsRequest
-	31, // 42: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshTokenIfCurrent:input_type -> vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest
-	1,  // 43: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:output_type -> vms.database.v1.auth.AuthenticateUserResponse
-	3,  // 44: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:output_type -> vms.database.v1.auth.AuthenticateServiceAccountResponse
-	7,  // 45: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:output_type -> vms.database.v1.auth.GetLoginLockoutStateResponse
-	9,  // 46: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:output_type -> vms.database.v1.auth.RegisterLoginFailureResponse
-	11, // 47: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:output_type -> vms.database.v1.auth.ClearLoginLockoutStateResponse
-	13, // 48: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:output_type -> vms.database.v1.auth.CreateSessionResponse
-	15, // 49: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:output_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
-	17, // 50: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:output_type -> vms.database.v1.auth.GetSessionByIdResponse
-	19, // 51: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:output_type -> vms.database.v1.auth.RotateSessionRefreshTokenResponse
-	21, // 52: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:output_type -> vms.database.v1.auth.LogoutSessionResponse
-	23, // 53: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:output_type -> vms.database.v1.auth.LogoutUserSessionsResponse
-	25, // 54: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:output_type -> vms.database.v1.auth.CreateUserActivityLogResponse
-	28, // 55: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:output_type -> vms.database.v1.auth.ListUserActivityLogsResponse
-	30, // 56: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:output_type -> vms.database.v1.auth.CountUserActivityLogsResponse
-	32, // 57: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshTokenIfCurrent:output_type -> vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponse
-	43, // [43:58] is the sub-list for method output_type
-	28, // [28:43] is the sub-list for method input_type
-	28, // [28:28] is the sub-list for extension type_name
-	28, // [28:28] is the sub-list for extension extendee
-	0,  // [0:28] is the sub-list for field type_name
+	38, // 10: vms.database.v1.auth.ClearLoginLockoutStateRequest.context:type_name -> vms.common.v1.RequestContext
+	38, // 11: vms.database.v1.auth.CreateSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 12: vms.database.v1.auth.CreateSessionRequest.expires_at:type_name -> google.protobuf.Timestamp
+	12, // 13: vms.database.v1.auth.CreateSessionForGenerationRequest.session:type_name -> vms.database.v1.auth.CreateSessionRequest
+	38, // 14: vms.database.v1.auth.GetSessionByRefreshTokenHashRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 15: vms.database.v1.auth.GetSessionByRefreshTokenHashResponse.expires_at:type_name -> google.protobuf.Timestamp
+	38, // 16: vms.database.v1.auth.GetSessionByIdRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 17: vms.database.v1.auth.GetSessionByIdResponse.expires_at:type_name -> google.protobuf.Timestamp
+	38, // 18: vms.database.v1.auth.RotateSessionRefreshTokenRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 19: vms.database.v1.auth.RotateSessionRefreshTokenRequest.expires_at:type_name -> google.protobuf.Timestamp
+	38, // 20: vms.database.v1.auth.LogoutSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	38, // 21: vms.database.v1.auth.LogoutUserSessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	38, // 22: vms.database.v1.auth.CreateUserActivityLogRequest.context:type_name -> vms.common.v1.RequestContext
+	38, // 23: vms.database.v1.auth.ListUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 24: vms.database.v1.auth.UserActivityLog.created_at:type_name -> google.protobuf.Timestamp
+	29, // 25: vms.database.v1.auth.ListUserActivityLogsResponse.items:type_name -> vms.database.v1.auth.UserActivityLog
+	39, // 26: vms.database.v1.auth.UserActivityLogCursor.created_at:type_name -> google.protobuf.Timestamp
+	38, // 27: vms.database.v1.auth.ListUserActivityLogsPageRequest.context:type_name -> vms.common.v1.RequestContext
+	31, // 28: vms.database.v1.auth.ListUserActivityLogsPageRequest.before:type_name -> vms.database.v1.auth.UserActivityLogCursor
+	29, // 29: vms.database.v1.auth.ListUserActivityLogsPageResponse.items:type_name -> vms.database.v1.auth.UserActivityLog
+	31, // 30: vms.database.v1.auth.ListUserActivityLogsPageResponse.next:type_name -> vms.database.v1.auth.UserActivityLogCursor
+	38, // 31: vms.database.v1.auth.CountUserActivityLogsRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 32: vms.database.v1.auth.CountUserActivityLogsRequest.created_since:type_name -> google.protobuf.Timestamp
+	38, // 33: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest.context:type_name -> vms.common.v1.RequestContext
+	39, // 34: vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest.expires_at:type_name -> google.protobuf.Timestamp
+	0,  // 35: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:input_type -> vms.database.v1.auth.AuthenticateUserRequest
+	2,  // 36: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:input_type -> vms.database.v1.auth.AuthenticateServiceAccountRequest
+	6,  // 37: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:input_type -> vms.database.v1.auth.GetLoginLockoutStateRequest
+	8,  // 38: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:input_type -> vms.database.v1.auth.RegisterLoginFailureRequest
+	10, // 39: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:input_type -> vms.database.v1.auth.ClearLoginLockoutStateRequest
+	12, // 40: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:input_type -> vms.database.v1.auth.CreateSessionRequest
+	14, // 41: vms.database.v1.auth.VmsDatabaseAuthService.CreateSessionForGeneration:input_type -> vms.database.v1.auth.CreateSessionForGenerationRequest
+	16, // 42: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:input_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashRequest
+	18, // 43: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:input_type -> vms.database.v1.auth.GetSessionByIdRequest
+	20, // 44: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:input_type -> vms.database.v1.auth.RotateSessionRefreshTokenRequest
+	22, // 45: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:input_type -> vms.database.v1.auth.LogoutSessionRequest
+	24, // 46: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:input_type -> vms.database.v1.auth.LogoutUserSessionsRequest
+	26, // 47: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:input_type -> vms.database.v1.auth.CreateUserActivityLogRequest
+	28, // 48: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:input_type -> vms.database.v1.auth.ListUserActivityLogsRequest
+	32, // 49: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogsPage:input_type -> vms.database.v1.auth.ListUserActivityLogsPageRequest
+	34, // 50: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:input_type -> vms.database.v1.auth.CountUserActivityLogsRequest
+	36, // 51: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshTokenIfCurrent:input_type -> vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentRequest
+	1,  // 52: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateUser:output_type -> vms.database.v1.auth.AuthenticateUserResponse
+	3,  // 53: vms.database.v1.auth.VmsDatabaseAuthService.AuthenticateServiceAccount:output_type -> vms.database.v1.auth.AuthenticateServiceAccountResponse
+	7,  // 54: vms.database.v1.auth.VmsDatabaseAuthService.GetLoginLockoutState:output_type -> vms.database.v1.auth.GetLoginLockoutStateResponse
+	9,  // 55: vms.database.v1.auth.VmsDatabaseAuthService.RegisterLoginFailure:output_type -> vms.database.v1.auth.RegisterLoginFailureResponse
+	11, // 56: vms.database.v1.auth.VmsDatabaseAuthService.ClearLoginLockoutState:output_type -> vms.database.v1.auth.ClearLoginLockoutStateResponse
+	13, // 57: vms.database.v1.auth.VmsDatabaseAuthService.CreateSession:output_type -> vms.database.v1.auth.CreateSessionResponse
+	15, // 58: vms.database.v1.auth.VmsDatabaseAuthService.CreateSessionForGeneration:output_type -> vms.database.v1.auth.CreateSessionForGenerationResponse
+	17, // 59: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionByRefreshTokenHash:output_type -> vms.database.v1.auth.GetSessionByRefreshTokenHashResponse
+	19, // 60: vms.database.v1.auth.VmsDatabaseAuthService.GetSessionById:output_type -> vms.database.v1.auth.GetSessionByIdResponse
+	21, // 61: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshToken:output_type -> vms.database.v1.auth.RotateSessionRefreshTokenResponse
+	23, // 62: vms.database.v1.auth.VmsDatabaseAuthService.LogoutSession:output_type -> vms.database.v1.auth.LogoutSessionResponse
+	25, // 63: vms.database.v1.auth.VmsDatabaseAuthService.LogoutUserSessions:output_type -> vms.database.v1.auth.LogoutUserSessionsResponse
+	27, // 64: vms.database.v1.auth.VmsDatabaseAuthService.CreateUserActivityLog:output_type -> vms.database.v1.auth.CreateUserActivityLogResponse
+	30, // 65: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogs:output_type -> vms.database.v1.auth.ListUserActivityLogsResponse
+	33, // 66: vms.database.v1.auth.VmsDatabaseAuthService.ListUserActivityLogsPage:output_type -> vms.database.v1.auth.ListUserActivityLogsPageResponse
+	35, // 67: vms.database.v1.auth.VmsDatabaseAuthService.CountUserActivityLogs:output_type -> vms.database.v1.auth.CountUserActivityLogsResponse
+	37, // 68: vms.database.v1.auth.VmsDatabaseAuthService.RotateSessionRefreshTokenIfCurrent:output_type -> vms.database.v1.auth.RotateSessionRefreshTokenIfCurrentResponse
+	52, // [52:69] is the sub-list for method output_type
+	35, // [35:52] is the sub-list for method input_type
+	35, // [35:35] is the sub-list for extension type_name
+	35, // [35:35] is the sub-list for extension extendee
+	0,  // [0:35] is the sub-list for field type_name
 }
 
 func init() { file_database_auth_database_auth_proto_init() }
@@ -2397,13 +2744,15 @@ func file_database_auth_database_auth_proto_init() {
 	if File_database_auth_database_auth_proto != nil {
 		return
 	}
+	file_database_auth_database_auth_proto_msgTypes[17].OneofWrappers = []any{}
+	file_database_auth_database_auth_proto_msgTypes[19].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_auth_database_auth_proto_rawDesc), len(file_database_auth_database_auth_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   33,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -25,6 +25,7 @@ const (
 	VmsDatabaseAuthService_RegisterLoginFailure_FullMethodName               = "/vms.database.v1.auth.VmsDatabaseAuthService/RegisterLoginFailure"
 	VmsDatabaseAuthService_ClearLoginLockoutState_FullMethodName             = "/vms.database.v1.auth.VmsDatabaseAuthService/ClearLoginLockoutState"
 	VmsDatabaseAuthService_CreateSession_FullMethodName                      = "/vms.database.v1.auth.VmsDatabaseAuthService/CreateSession"
+	VmsDatabaseAuthService_CreateSessionForGeneration_FullMethodName         = "/vms.database.v1.auth.VmsDatabaseAuthService/CreateSessionForGeneration"
 	VmsDatabaseAuthService_GetSessionByRefreshTokenHash_FullMethodName       = "/vms.database.v1.auth.VmsDatabaseAuthService/GetSessionByRefreshTokenHash"
 	VmsDatabaseAuthService_GetSessionById_FullMethodName                     = "/vms.database.v1.auth.VmsDatabaseAuthService/GetSessionById"
 	VmsDatabaseAuthService_RotateSessionRefreshToken_FullMethodName          = "/vms.database.v1.auth.VmsDatabaseAuthService/RotateSessionRefreshToken"
@@ -32,6 +33,7 @@ const (
 	VmsDatabaseAuthService_LogoutUserSessions_FullMethodName                 = "/vms.database.v1.auth.VmsDatabaseAuthService/LogoutUserSessions"
 	VmsDatabaseAuthService_CreateUserActivityLog_FullMethodName              = "/vms.database.v1.auth.VmsDatabaseAuthService/CreateUserActivityLog"
 	VmsDatabaseAuthService_ListUserActivityLogs_FullMethodName               = "/vms.database.v1.auth.VmsDatabaseAuthService/ListUserActivityLogs"
+	VmsDatabaseAuthService_ListUserActivityLogsPage_FullMethodName           = "/vms.database.v1.auth.VmsDatabaseAuthService/ListUserActivityLogsPage"
 	VmsDatabaseAuthService_CountUserActivityLogs_FullMethodName              = "/vms.database.v1.auth.VmsDatabaseAuthService/CountUserActivityLogs"
 	VmsDatabaseAuthService_RotateSessionRefreshTokenIfCurrent_FullMethodName = "/vms.database.v1.auth.VmsDatabaseAuthService/RotateSessionRefreshTokenIfCurrent"
 )
@@ -54,6 +56,7 @@ type VmsDatabaseAuthServiceClient interface {
 	ClearLoginLockoutState(ctx context.Context, in *ClearLoginLockoutStateRequest, opts ...grpc.CallOption) (*ClearLoginLockoutStateResponse, error)
 	// Cria uma sessão associada a um refresh_token_hash (token opaco).
 	CreateSession(ctx context.Context, in *CreateSessionRequest, opts ...grpc.CallOption) (*CreateSessionResponse, error)
+	CreateSessionForGeneration(ctx context.Context, in *CreateSessionForGenerationRequest, opts ...grpc.CallOption) (*CreateSessionForGenerationResponse, error)
 	// Resolve uma sessão ativa pelo refresh_token_hash (para refresh/rotação).
 	GetSessionByRefreshTokenHash(ctx context.Context, in *GetSessionByRefreshTokenHashRequest, opts ...grpc.CallOption) (*GetSessionByRefreshTokenHashResponse, error)
 	// Resolve uma sessão por ID para validar access tokens já emitidos.
@@ -68,6 +71,8 @@ type VmsDatabaseAuthServiceClient interface {
 	CreateUserActivityLog(ctx context.Context, in *CreateUserActivityLogRequest, opts ...grpc.CallOption) (*CreateUserActivityLogResponse, error)
 	// Lista trilha de auditoria de autenticação.
 	ListUserActivityLogs(ctx context.Context, in *ListUserActivityLogsRequest, opts ...grpc.CallOption) (*ListUserActivityLogsResponse, error)
+	// Percorre a trilha de auditoria em ordem decrescente para exportação.
+	ListUserActivityLogsPage(ctx context.Context, in *ListUserActivityLogsPageRequest, opts ...grpc.CallOption) (*ListUserActivityLogsPageResponse, error)
 	// Conta trilha de auditoria de autenticação sem materializar registros.
 	CountUserActivityLogs(ctx context.Context, in *CountUserActivityLogsRequest, opts ...grpc.CallOption) (*CountUserActivityLogsResponse, error)
 	// Rotaciona somente se o hash ainda corresponder e a sessão estiver ativa e válida.
@@ -137,6 +142,16 @@ func (c *vmsDatabaseAuthServiceClient) CreateSession(ctx context.Context, in *Cr
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateSessionResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseAuthService_CreateSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseAuthServiceClient) CreateSessionForGeneration(ctx context.Context, in *CreateSessionForGenerationRequest, opts ...grpc.CallOption) (*CreateSessionForGenerationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateSessionForGenerationResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseAuthService_CreateSessionForGeneration_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -213,6 +228,16 @@ func (c *vmsDatabaseAuthServiceClient) ListUserActivityLogs(ctx context.Context,
 	return out, nil
 }
 
+func (c *vmsDatabaseAuthServiceClient) ListUserActivityLogsPage(ctx context.Context, in *ListUserActivityLogsPageRequest, opts ...grpc.CallOption) (*ListUserActivityLogsPageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListUserActivityLogsPageResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseAuthService_ListUserActivityLogsPage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseAuthServiceClient) CountUserActivityLogs(ctx context.Context, in *CountUserActivityLogsRequest, opts ...grpc.CallOption) (*CountUserActivityLogsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CountUserActivityLogsResponse)
@@ -251,6 +276,7 @@ type VmsDatabaseAuthServiceServer interface {
 	ClearLoginLockoutState(context.Context, *ClearLoginLockoutStateRequest) (*ClearLoginLockoutStateResponse, error)
 	// Cria uma sessão associada a um refresh_token_hash (token opaco).
 	CreateSession(context.Context, *CreateSessionRequest) (*CreateSessionResponse, error)
+	CreateSessionForGeneration(context.Context, *CreateSessionForGenerationRequest) (*CreateSessionForGenerationResponse, error)
 	// Resolve uma sessão ativa pelo refresh_token_hash (para refresh/rotação).
 	GetSessionByRefreshTokenHash(context.Context, *GetSessionByRefreshTokenHashRequest) (*GetSessionByRefreshTokenHashResponse, error)
 	// Resolve uma sessão por ID para validar access tokens já emitidos.
@@ -265,6 +291,8 @@ type VmsDatabaseAuthServiceServer interface {
 	CreateUserActivityLog(context.Context, *CreateUserActivityLogRequest) (*CreateUserActivityLogResponse, error)
 	// Lista trilha de auditoria de autenticação.
 	ListUserActivityLogs(context.Context, *ListUserActivityLogsRequest) (*ListUserActivityLogsResponse, error)
+	// Percorre a trilha de auditoria em ordem decrescente para exportação.
+	ListUserActivityLogsPage(context.Context, *ListUserActivityLogsPageRequest) (*ListUserActivityLogsPageResponse, error)
 	// Conta trilha de auditoria de autenticação sem materializar registros.
 	CountUserActivityLogs(context.Context, *CountUserActivityLogsRequest) (*CountUserActivityLogsResponse, error)
 	// Rotaciona somente se o hash ainda corresponder e a sessão estiver ativa e válida.
@@ -298,6 +326,9 @@ func (UnimplementedVmsDatabaseAuthServiceServer) ClearLoginLockoutState(context.
 func (UnimplementedVmsDatabaseAuthServiceServer) CreateSession(context.Context, *CreateSessionRequest) (*CreateSessionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateSession not implemented")
 }
+func (UnimplementedVmsDatabaseAuthServiceServer) CreateSessionForGeneration(context.Context, *CreateSessionForGenerationRequest) (*CreateSessionForGenerationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateSessionForGeneration not implemented")
+}
 func (UnimplementedVmsDatabaseAuthServiceServer) GetSessionByRefreshTokenHash(context.Context, *GetSessionByRefreshTokenHashRequest) (*GetSessionByRefreshTokenHashResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSessionByRefreshTokenHash not implemented")
 }
@@ -318,6 +349,9 @@ func (UnimplementedVmsDatabaseAuthServiceServer) CreateUserActivityLog(context.C
 }
 func (UnimplementedVmsDatabaseAuthServiceServer) ListUserActivityLogs(context.Context, *ListUserActivityLogsRequest) (*ListUserActivityLogsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListUserActivityLogs not implemented")
+}
+func (UnimplementedVmsDatabaseAuthServiceServer) ListUserActivityLogsPage(context.Context, *ListUserActivityLogsPageRequest) (*ListUserActivityLogsPageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListUserActivityLogsPage not implemented")
 }
 func (UnimplementedVmsDatabaseAuthServiceServer) CountUserActivityLogs(context.Context, *CountUserActivityLogsRequest) (*CountUserActivityLogsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CountUserActivityLogs not implemented")
@@ -455,6 +489,24 @@ func _VmsDatabaseAuthService_CreateSession_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseAuthService_CreateSessionForGeneration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateSessionForGenerationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseAuthServiceServer).CreateSessionForGeneration(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseAuthService_CreateSessionForGeneration_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseAuthServiceServer).CreateSessionForGeneration(ctx, req.(*CreateSessionForGenerationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseAuthService_GetSessionByRefreshTokenHash_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetSessionByRefreshTokenHashRequest)
 	if err := dec(in); err != nil {
@@ -581,6 +633,24 @@ func _VmsDatabaseAuthService_ListUserActivityLogs_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseAuthService_ListUserActivityLogsPage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListUserActivityLogsPageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseAuthServiceServer).ListUserActivityLogsPage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseAuthService_ListUserActivityLogsPage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseAuthServiceServer).ListUserActivityLogsPage(ctx, req.(*ListUserActivityLogsPageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseAuthService_CountUserActivityLogs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CountUserActivityLogsRequest)
 	if err := dec(in); err != nil {
@@ -649,6 +719,10 @@ var VmsDatabaseAuthService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseAuthService_CreateSession_Handler,
 		},
 		{
+			MethodName: "CreateSessionForGeneration",
+			Handler:    _VmsDatabaseAuthService_CreateSessionForGeneration_Handler,
+		},
+		{
 			MethodName: "GetSessionByRefreshTokenHash",
 			Handler:    _VmsDatabaseAuthService_GetSessionByRefreshTokenHash_Handler,
 		},
@@ -675,6 +749,10 @@ var VmsDatabaseAuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListUserActivityLogs",
 			Handler:    _VmsDatabaseAuthService_ListUserActivityLogs_Handler,
+		},
+		{
+			MethodName: "ListUserActivityLogsPage",
+			Handler:    _VmsDatabaseAuthService_ListUserActivityLogsPage_Handler,
 		},
 		{
 			MethodName: "CountUserActivityLogs",

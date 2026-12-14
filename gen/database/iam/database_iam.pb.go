@@ -225,6 +225,7 @@ type User struct {
 	CreatedAt           *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt           *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	CondominiumId       uint64                 `protobuf:"varint,15,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	AuthGeneration      uint64                 `protobuf:"varint,16,opt,name=auth_generation,json=authGeneration,proto3" json:"auth_generation,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -364,33 +365,45 @@ func (x *User) GetCondominiumId() uint64 {
 	return 0
 }
 
+func (x *User) GetAuthGeneration() uint64 {
+	if x != nil {
+		return x.AuthGeneration
+	}
+	return 0
+}
+
 type IdentityProvider struct {
-	state               protoimpl.MessageState           `protogen:"open.v1"`
-	Id                  uint64                           `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	ProviderKey         string                           `protobuf:"bytes,2,opt,name=provider_key,json=providerKey,proto3" json:"provider_key,omitempty"`
-	Name                string                           `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	ProviderType        string                           `protobuf:"bytes,4,opt,name=provider_type,json=providerType,proto3" json:"provider_type,omitempty"`
-	IssuerUrl           string                           `protobuf:"bytes,5,opt,name=issuer_url,json=issuerUrl,proto3" json:"issuer_url,omitempty"`
-	ClientId            string                           `protobuf:"bytes,6,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
-	ClientSecret        string                           `protobuf:"bytes,7,opt,name=client_secret,json=clientSecret,proto3" json:"client_secret,omitempty"`
-	RedirectUrl         string                           `protobuf:"bytes,8,opt,name=redirect_url,json=redirectUrl,proto3" json:"redirect_url,omitempty"`
-	Scopes              []string                         `protobuf:"bytes,9,rep,name=scopes,proto3" json:"scopes,omitempty"`
-	HasClientSecret     bool                             `protobuf:"varint,10,opt,name=has_client_secret,json=hasClientSecret,proto3" json:"has_client_secret,omitempty"`
-	Status              EntityStatus                     `protobuf:"varint,11,opt,name=status,proto3,enum=vms.database.v1.iam.EntityStatus" json:"status,omitempty"`
-	CreatedAt           *timestamppb.Timestamp           `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt           *timestamppb.Timestamp           `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	RoleClaimKey        string                           `protobuf:"bytes,14,opt,name=role_claim_key,json=roleClaimKey,proto3" json:"role_claim_key,omitempty"`
-	DefaultRoleId       uint64                           `protobuf:"varint,15,opt,name=default_role_id,json=defaultRoleId,proto3" json:"default_role_id,omitempty"`
-	RoleMappings        []*IdentityProviderRoleMapping   `protobuf:"bytes,16,rep,name=role_mappings,json=roleMappings,proto3" json:"role_mappings,omitempty"`
-	AllowEmailLinking   bool                             `protobuf:"varint,17,opt,name=allow_email_linking,json=allowEmailLinking,proto3" json:"allow_email_linking,omitempty"`
-	AllowedEmailDomains []string                         `protobuf:"bytes,18,rep,name=allowed_email_domains,json=allowedEmailDomains,proto3" json:"allowed_email_domains,omitempty"`
-	RequiredClaims      []*IdentityProviderRequiredClaim `protobuf:"bytes,19,rep,name=required_claims,json=requiredClaims,proto3" json:"required_claims,omitempty"`
-	SyncEmail           bool                             `protobuf:"varint,20,opt,name=sync_email,json=syncEmail,proto3" json:"sync_email,omitempty"`
-	SyncFullName        bool                             `protobuf:"varint,21,opt,name=sync_full_name,json=syncFullName,proto3" json:"sync_full_name,omitempty"`
-	SyncRole            bool                             `protobuf:"varint,22,opt,name=sync_role,json=syncRole,proto3" json:"sync_role,omitempty"`
-	DepartmentClaimKey  string                           `protobuf:"bytes,23,opt,name=department_claim_key,json=departmentClaimKey,proto3" json:"department_claim_key,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	state                 protoimpl.MessageState           `protogen:"open.v1"`
+	Id                    uint64                           `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	ProviderKey           string                           `protobuf:"bytes,2,opt,name=provider_key,json=providerKey,proto3" json:"provider_key,omitempty"`
+	Name                  string                           `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	ProviderType          string                           `protobuf:"bytes,4,opt,name=provider_type,json=providerType,proto3" json:"provider_type,omitempty"`
+	IssuerUrl             string                           `protobuf:"bytes,5,opt,name=issuer_url,json=issuerUrl,proto3" json:"issuer_url,omitempty"`
+	ClientId              string                           `protobuf:"bytes,6,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	ClientSecret          string                           `protobuf:"bytes,7,opt,name=client_secret,json=clientSecret,proto3" json:"client_secret,omitempty"`
+	RedirectUrl           string                           `protobuf:"bytes,8,opt,name=redirect_url,json=redirectUrl,proto3" json:"redirect_url,omitempty"`
+	Scopes                []string                         `protobuf:"bytes,9,rep,name=scopes,proto3" json:"scopes,omitempty"`
+	HasClientSecret       bool                             `protobuf:"varint,10,opt,name=has_client_secret,json=hasClientSecret,proto3" json:"has_client_secret,omitempty"`
+	Status                EntityStatus                     `protobuf:"varint,11,opt,name=status,proto3,enum=vms.database.v1.iam.EntityStatus" json:"status,omitempty"`
+	CreatedAt             *timestamppb.Timestamp           `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt             *timestamppb.Timestamp           `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	RoleClaimKey          string                           `protobuf:"bytes,14,opt,name=role_claim_key,json=roleClaimKey,proto3" json:"role_claim_key,omitempty"`
+	DefaultRoleId         uint64                           `protobuf:"varint,15,opt,name=default_role_id,json=defaultRoleId,proto3" json:"default_role_id,omitempty"`
+	RoleMappings          []*IdentityProviderRoleMapping   `protobuf:"bytes,16,rep,name=role_mappings,json=roleMappings,proto3" json:"role_mappings,omitempty"`
+	AllowEmailLinking     bool                             `protobuf:"varint,17,opt,name=allow_email_linking,json=allowEmailLinking,proto3" json:"allow_email_linking,omitempty"`
+	AllowedEmailDomains   []string                         `protobuf:"bytes,18,rep,name=allowed_email_domains,json=allowedEmailDomains,proto3" json:"allowed_email_domains,omitempty"`
+	RequiredClaims        []*IdentityProviderRequiredClaim `protobuf:"bytes,19,rep,name=required_claims,json=requiredClaims,proto3" json:"required_claims,omitempty"`
+	SyncEmail             bool                             `protobuf:"varint,20,opt,name=sync_email,json=syncEmail,proto3" json:"sync_email,omitempty"`
+	SyncFullName          bool                             `protobuf:"varint,21,opt,name=sync_full_name,json=syncFullName,proto3" json:"sync_full_name,omitempty"`
+	SyncRole              bool                             `protobuf:"varint,22,opt,name=sync_role,json=syncRole,proto3" json:"sync_role,omitempty"`
+	DepartmentClaimKey    string                           `protobuf:"bytes,23,opt,name=department_claim_key,json=departmentClaimKey,proto3" json:"department_claim_key,omitempty"`
+	MetadataOnly          bool                             `protobuf:"varint,24,opt,name=metadata_only,json=metadataOnly,proto3" json:"metadata_only,omitempty"`
+	LastTestAt            *timestamppb.Timestamp           `protobuf:"bytes,25,opt,name=last_test_at,json=lastTestAt,proto3" json:"last_test_at,omitempty"`
+	LastTestSuccess       bool                             `protobuf:"varint,26,opt,name=last_test_success,json=lastTestSuccess,proto3" json:"last_test_success,omitempty"`
+	LastTestMessage       string                           `protobuf:"bytes,27,opt,name=last_test_message,json=lastTestMessage,proto3" json:"last_test_message,omitempty"`
+	CredentialUnavailable bool                             `protobuf:"varint,28,opt,name=credential_unavailable,json=credentialUnavailable,proto3" json:"credential_unavailable,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *IdentityProvider) Reset() {
@@ -582,6 +595,41 @@ func (x *IdentityProvider) GetDepartmentClaimKey() string {
 		return x.DepartmentClaimKey
 	}
 	return ""
+}
+
+func (x *IdentityProvider) GetMetadataOnly() bool {
+	if x != nil {
+		return x.MetadataOnly
+	}
+	return false
+}
+
+func (x *IdentityProvider) GetLastTestAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastTestAt
+	}
+	return nil
+}
+
+func (x *IdentityProvider) GetLastTestSuccess() bool {
+	if x != nil {
+		return x.LastTestSuccess
+	}
+	return false
+}
+
+func (x *IdentityProvider) GetLastTestMessage() string {
+	if x != nil {
+		return x.LastTestMessage
+	}
+	return ""
+}
+
+func (x *IdentityProvider) GetCredentialUnavailable() bool {
+	if x != nil {
+		return x.CredentialUnavailable
+	}
+	return false
 }
 
 type IdentityProviderRoleMapping struct {
@@ -1611,8 +1659,10 @@ type UpdateUserRequest struct {
 	Status              *EntityStatus          `protobuf:"varint,11,opt,name=status,proto3,enum=vms.database.v1.iam.EntityStatus,oneof" json:"status,omitempty"`
 	ForcePasswordChange *bool                  `protobuf:"varint,12,opt,name=force_password_change,json=forcePasswordChange,proto3,oneof" json:"force_password_change,omitempty"`
 	CondominiumId       *uint64                `protobuf:"varint,13,opt,name=condominium_id,json=condominiumId,proto3,oneof" json:"condominium_id,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// For self-service password changes, require this session to still be active.
+	PasswordSessionId uint64 `protobuf:"varint,14,opt,name=password_session_id,json=passwordSessionId,proto3" json:"password_session_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *UpdateUserRequest) Reset() {
@@ -1732,6 +1782,13 @@ func (x *UpdateUserRequest) GetForcePasswordChange() bool {
 func (x *UpdateUserRequest) GetCondominiumId() uint64 {
 	if x != nil && x.CondominiumId != nil {
 		return *x.CondominiumId
+	}
+	return 0
+}
+
+func (x *UpdateUserRequest) GetPasswordSessionId() uint64 {
+	if x != nil {
+		return x.PasswordSessionId
 	}
 	return 0
 }
@@ -2572,6 +2629,156 @@ func (x *RotateServiceAccountSecretResponse) GetServiceAccount() *ServiceAccount
 	return nil
 }
 
+type IssueServiceAccountSecretRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Scope          string                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	IdempotencyKey string                 `protobuf:"bytes,2,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	OwnerToken     string                 `protobuf:"bytes,3,opt,name=owner_token,json=ownerToken,proto3" json:"owner_token,omitempty"`
+	// Types that are valid to be assigned to Mutation:
+	//
+	//	*IssueServiceAccountSecretRequest_Create
+	//	*IssueServiceAccountSecretRequest_Rotate
+	Mutation      isIssueServiceAccountSecretRequest_Mutation `protobuf_oneof:"mutation"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueServiceAccountSecretRequest) Reset() {
+	*x = IssueServiceAccountSecretRequest{}
+	mi := &file_database_iam_database_iam_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueServiceAccountSecretRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueServiceAccountSecretRequest) ProtoMessage() {}
+
+func (x *IssueServiceAccountSecretRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_iam_database_iam_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueServiceAccountSecretRequest.ProtoReflect.Descriptor instead.
+func (*IssueServiceAccountSecretRequest) Descriptor() ([]byte, []int) {
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *IssueServiceAccountSecretRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *IssueServiceAccountSecretRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *IssueServiceAccountSecretRequest) GetOwnerToken() string {
+	if x != nil {
+		return x.OwnerToken
+	}
+	return ""
+}
+
+func (x *IssueServiceAccountSecretRequest) GetMutation() isIssueServiceAccountSecretRequest_Mutation {
+	if x != nil {
+		return x.Mutation
+	}
+	return nil
+}
+
+func (x *IssueServiceAccountSecretRequest) GetCreate() *CreateServiceAccountRequest {
+	if x != nil {
+		if x, ok := x.Mutation.(*IssueServiceAccountSecretRequest_Create); ok {
+			return x.Create
+		}
+	}
+	return nil
+}
+
+func (x *IssueServiceAccountSecretRequest) GetRotate() *RotateServiceAccountSecretRequest {
+	if x != nil {
+		if x, ok := x.Mutation.(*IssueServiceAccountSecretRequest_Rotate); ok {
+			return x.Rotate
+		}
+	}
+	return nil
+}
+
+type isIssueServiceAccountSecretRequest_Mutation interface {
+	isIssueServiceAccountSecretRequest_Mutation()
+}
+
+type IssueServiceAccountSecretRequest_Create struct {
+	Create *CreateServiceAccountRequest `protobuf:"bytes,4,opt,name=create,proto3,oneof"`
+}
+
+type IssueServiceAccountSecretRequest_Rotate struct {
+	Rotate *RotateServiceAccountSecretRequest `protobuf:"bytes,5,opt,name=rotate,proto3,oneof"`
+}
+
+func (*IssueServiceAccountSecretRequest_Create) isIssueServiceAccountSecretRequest_Mutation() {}
+
+func (*IssueServiceAccountSecretRequest_Rotate) isIssueServiceAccountSecretRequest_Mutation() {}
+
+type IssueServiceAccountSecretResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ServiceAccount *ServiceAccount        `protobuf:"bytes,1,opt,name=service_account,json=serviceAccount,proto3" json:"service_account,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *IssueServiceAccountSecretResponse) Reset() {
+	*x = IssueServiceAccountSecretResponse{}
+	mi := &file_database_iam_database_iam_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueServiceAccountSecretResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueServiceAccountSecretResponse) ProtoMessage() {}
+
+func (x *IssueServiceAccountSecretResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_iam_database_iam_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueServiceAccountSecretResponse.ProtoReflect.Descriptor instead.
+func (*IssueServiceAccountSecretResponse) Descriptor() ([]byte, []int) {
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *IssueServiceAccountSecretResponse) GetServiceAccount() *ServiceAccount {
+	if x != nil {
+		return x.ServiceAccount
+	}
+	return nil
+}
+
 type GetIdentityProviderByProviderKeyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -2582,7 +2789,7 @@ type GetIdentityProviderByProviderKeyRequest struct {
 
 func (x *GetIdentityProviderByProviderKeyRequest) Reset() {
 	*x = GetIdentityProviderByProviderKeyRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[33]
+	mi := &file_database_iam_database_iam_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2594,7 +2801,7 @@ func (x *GetIdentityProviderByProviderKeyRequest) String() string {
 func (*GetIdentityProviderByProviderKeyRequest) ProtoMessage() {}
 
 func (x *GetIdentityProviderByProviderKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[33]
+	mi := &file_database_iam_database_iam_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2607,7 +2814,7 @@ func (x *GetIdentityProviderByProviderKeyRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetIdentityProviderByProviderKeyRequest.ProtoReflect.Descriptor instead.
 func (*GetIdentityProviderByProviderKeyRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{33}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetIdentityProviderByProviderKeyRequest) GetContext() *common.RequestContext {
@@ -2633,7 +2840,7 @@ type GetIdentityProviderResponse struct {
 
 func (x *GetIdentityProviderResponse) Reset() {
 	*x = GetIdentityProviderResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[34]
+	mi := &file_database_iam_database_iam_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2645,7 +2852,7 @@ func (x *GetIdentityProviderResponse) String() string {
 func (*GetIdentityProviderResponse) ProtoMessage() {}
 
 func (x *GetIdentityProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[34]
+	mi := &file_database_iam_database_iam_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2658,7 +2865,7 @@ func (x *GetIdentityProviderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIdentityProviderResponse.ProtoReflect.Descriptor instead.
 func (*GetIdentityProviderResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{34}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetIdentityProviderResponse) GetIdentityProvider() *IdentityProvider {
@@ -2678,7 +2885,7 @@ type ListIdentityProvidersRequest struct {
 
 func (x *ListIdentityProvidersRequest) Reset() {
 	*x = ListIdentityProvidersRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[35]
+	mi := &file_database_iam_database_iam_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2690,7 +2897,7 @@ func (x *ListIdentityProvidersRequest) String() string {
 func (*ListIdentityProvidersRequest) ProtoMessage() {}
 
 func (x *ListIdentityProvidersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[35]
+	mi := &file_database_iam_database_iam_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2703,7 +2910,7 @@ func (x *ListIdentityProvidersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIdentityProvidersRequest.ProtoReflect.Descriptor instead.
 func (*ListIdentityProvidersRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{35}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListIdentityProvidersRequest) GetContext() *common.RequestContext {
@@ -2729,7 +2936,7 @@ type ListIdentityProvidersResponse struct {
 
 func (x *ListIdentityProvidersResponse) Reset() {
 	*x = ListIdentityProvidersResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[36]
+	mi := &file_database_iam_database_iam_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2741,7 +2948,7 @@ func (x *ListIdentityProvidersResponse) String() string {
 func (*ListIdentityProvidersResponse) ProtoMessage() {}
 
 func (x *ListIdentityProvidersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[36]
+	mi := &file_database_iam_database_iam_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2754,7 +2961,7 @@ func (x *ListIdentityProvidersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIdentityProvidersResponse.ProtoReflect.Descriptor instead.
 func (*ListIdentityProvidersResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{36}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListIdentityProvidersResponse) GetItems() []*IdentityProvider {
@@ -2791,13 +2998,16 @@ type UpsertIdentityProviderRequest struct {
 	SyncRole                      bool                             `protobuf:"varint,23,opt,name=sync_role,json=syncRole,proto3" json:"sync_role,omitempty"`
 	DepartmentClaimKey            string                           `protobuf:"bytes,24,opt,name=department_claim_key,json=departmentClaimKey,proto3" json:"department_claim_key,omitempty"`
 	ApplyProfileSyncPolicy        bool                             `protobuf:"varint,25,opt,name=apply_profile_sync_policy,json=applyProfileSyncPolicy,proto3" json:"apply_profile_sync_policy,omitempty"`
-	unknownFields                 protoimpl.UnknownFields
-	sizeCache                     protoimpl.SizeCache
+	// With both modes unset, register discovery metadata without altering a saved provider.
+	CreateOnly    bool `protobuf:"varint,26,opt,name=create_only,json=createOnly,proto3" json:"create_only,omitempty"`
+	UpdateOnly    bool `protobuf:"varint,27,opt,name=update_only,json=updateOnly,proto3" json:"update_only,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpsertIdentityProviderRequest) Reset() {
 	*x = UpsertIdentityProviderRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[37]
+	mi := &file_database_iam_database_iam_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2809,7 +3019,7 @@ func (x *UpsertIdentityProviderRequest) String() string {
 func (*UpsertIdentityProviderRequest) ProtoMessage() {}
 
 func (x *UpsertIdentityProviderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[37]
+	mi := &file_database_iam_database_iam_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2822,7 +3032,7 @@ func (x *UpsertIdentityProviderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertIdentityProviderRequest.ProtoReflect.Descriptor instead.
 func (*UpsertIdentityProviderRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{37}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *UpsertIdentityProviderRequest) GetContext() *common.RequestContext {
@@ -3000,6 +3210,20 @@ func (x *UpsertIdentityProviderRequest) GetApplyProfileSyncPolicy() bool {
 	return false
 }
 
+func (x *UpsertIdentityProviderRequest) GetCreateOnly() bool {
+	if x != nil {
+		return x.CreateOnly
+	}
+	return false
+}
+
+func (x *UpsertIdentityProviderRequest) GetUpdateOnly() bool {
+	if x != nil {
+		return x.UpdateOnly
+	}
+	return false
+}
+
 type UpsertIdentityProviderResponse struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	IdentityProvider *IdentityProvider      `protobuf:"bytes,1,opt,name=identity_provider,json=identityProvider,proto3" json:"identity_provider,omitempty"`
@@ -3009,7 +3233,7 @@ type UpsertIdentityProviderResponse struct {
 
 func (x *UpsertIdentityProviderResponse) Reset() {
 	*x = UpsertIdentityProviderResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[38]
+	mi := &file_database_iam_database_iam_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3021,7 +3245,7 @@ func (x *UpsertIdentityProviderResponse) String() string {
 func (*UpsertIdentityProviderResponse) ProtoMessage() {}
 
 func (x *UpsertIdentityProviderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[38]
+	mi := &file_database_iam_database_iam_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3034,7 +3258,7 @@ func (x *UpsertIdentityProviderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertIdentityProviderResponse.ProtoReflect.Descriptor instead.
 func (*UpsertIdentityProviderResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{38}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *UpsertIdentityProviderResponse) GetIdentityProvider() *IdentityProvider {
@@ -3042,6 +3266,118 @@ func (x *UpsertIdentityProviderResponse) GetIdentityProvider() *IdentityProvider
 		return x.IdentityProvider
 	}
 	return nil
+}
+
+type RecordIdentityProviderConnectionTestRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	ProviderKey   string                 `protobuf:"bytes,2,opt,name=provider_key,json=providerKey,proto3" json:"provider_key,omitempty"`
+	TestedAt      *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=tested_at,json=testedAt,proto3" json:"tested_at,omitempty"`
+	Success       bool                   `protobuf:"varint,4,opt,name=success,proto3" json:"success,omitempty"`
+	Message       string                 `protobuf:"bytes,5,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordIdentityProviderConnectionTestRequest) Reset() {
+	*x = RecordIdentityProviderConnectionTestRequest{}
+	mi := &file_database_iam_database_iam_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordIdentityProviderConnectionTestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordIdentityProviderConnectionTestRequest) ProtoMessage() {}
+
+func (x *RecordIdentityProviderConnectionTestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_iam_database_iam_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordIdentityProviderConnectionTestRequest.ProtoReflect.Descriptor instead.
+func (*RecordIdentityProviderConnectionTestRequest) Descriptor() ([]byte, []int) {
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *RecordIdentityProviderConnectionTestRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *RecordIdentityProviderConnectionTestRequest) GetProviderKey() string {
+	if x != nil {
+		return x.ProviderKey
+	}
+	return ""
+}
+
+func (x *RecordIdentityProviderConnectionTestRequest) GetTestedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.TestedAt
+	}
+	return nil
+}
+
+func (x *RecordIdentityProviderConnectionTestRequest) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *RecordIdentityProviderConnectionTestRequest) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type RecordIdentityProviderConnectionTestResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordIdentityProviderConnectionTestResponse) Reset() {
+	*x = RecordIdentityProviderConnectionTestResponse{}
+	mi := &file_database_iam_database_iam_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordIdentityProviderConnectionTestResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordIdentityProviderConnectionTestResponse) ProtoMessage() {}
+
+func (x *RecordIdentityProviderConnectionTestResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_iam_database_iam_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordIdentityProviderConnectionTestResponse.ProtoReflect.Descriptor instead.
+func (*RecordIdentityProviderConnectionTestResponse) Descriptor() ([]byte, []int) {
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{42}
 }
 
 type ListExternalIdentitiesRequest struct {
@@ -3056,7 +3392,7 @@ type ListExternalIdentitiesRequest struct {
 
 func (x *ListExternalIdentitiesRequest) Reset() {
 	*x = ListExternalIdentitiesRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[39]
+	mi := &file_database_iam_database_iam_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3068,7 +3404,7 @@ func (x *ListExternalIdentitiesRequest) String() string {
 func (*ListExternalIdentitiesRequest) ProtoMessage() {}
 
 func (x *ListExternalIdentitiesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[39]
+	mi := &file_database_iam_database_iam_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3081,7 +3417,7 @@ func (x *ListExternalIdentitiesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExternalIdentitiesRequest.ProtoReflect.Descriptor instead.
 func (*ListExternalIdentitiesRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{39}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ListExternalIdentitiesRequest) GetContext() *common.RequestContext {
@@ -3116,13 +3452,14 @@ type ListExternalIdentitiesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*ExternalIdentity    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
 	Meta          *PaginationMeta        `protobuf:"bytes,2,opt,name=meta,proto3" json:"meta,omitempty"`
+	UniqueUsers   uint64                 `protobuf:"varint,3,opt,name=unique_users,json=uniqueUsers,proto3" json:"unique_users,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListExternalIdentitiesResponse) Reset() {
 	*x = ListExternalIdentitiesResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[40]
+	mi := &file_database_iam_database_iam_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3134,7 +3471,7 @@ func (x *ListExternalIdentitiesResponse) String() string {
 func (*ListExternalIdentitiesResponse) ProtoMessage() {}
 
 func (x *ListExternalIdentitiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[40]
+	mi := &file_database_iam_database_iam_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3147,7 +3484,7 @@ func (x *ListExternalIdentitiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExternalIdentitiesResponse.ProtoReflect.Descriptor instead.
 func (*ListExternalIdentitiesResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{40}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListExternalIdentitiesResponse) GetItems() []*ExternalIdentity {
@@ -3164,6 +3501,13 @@ func (x *ListExternalIdentitiesResponse) GetMeta() *PaginationMeta {
 	return nil
 }
 
+func (x *ListExternalIdentitiesResponse) GetUniqueUsers() uint64 {
+	if x != nil {
+		return x.UniqueUsers
+	}
+	return 0
+}
+
 type GetExternalIdentityRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Context            *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -3174,7 +3518,7 @@ type GetExternalIdentityRequest struct {
 
 func (x *GetExternalIdentityRequest) Reset() {
 	*x = GetExternalIdentityRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[41]
+	mi := &file_database_iam_database_iam_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3186,7 +3530,7 @@ func (x *GetExternalIdentityRequest) String() string {
 func (*GetExternalIdentityRequest) ProtoMessage() {}
 
 func (x *GetExternalIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[41]
+	mi := &file_database_iam_database_iam_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3199,7 +3543,7 @@ func (x *GetExternalIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExternalIdentityRequest.ProtoReflect.Descriptor instead.
 func (*GetExternalIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{41}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *GetExternalIdentityRequest) GetContext() *common.RequestContext {
@@ -3227,7 +3571,7 @@ type GetExternalIdentityByProviderSubjectRequest struct {
 
 func (x *GetExternalIdentityByProviderSubjectRequest) Reset() {
 	*x = GetExternalIdentityByProviderSubjectRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[42]
+	mi := &file_database_iam_database_iam_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3239,7 +3583,7 @@ func (x *GetExternalIdentityByProviderSubjectRequest) String() string {
 func (*GetExternalIdentityByProviderSubjectRequest) ProtoMessage() {}
 
 func (x *GetExternalIdentityByProviderSubjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[42]
+	mi := &file_database_iam_database_iam_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3252,7 +3596,7 @@ func (x *GetExternalIdentityByProviderSubjectRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use GetExternalIdentityByProviderSubjectRequest.ProtoReflect.Descriptor instead.
 func (*GetExternalIdentityByProviderSubjectRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{42}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *GetExternalIdentityByProviderSubjectRequest) GetContext() *common.RequestContext {
@@ -3287,7 +3631,7 @@ type GetExternalIdentityByProviderUserRequest struct {
 
 func (x *GetExternalIdentityByProviderUserRequest) Reset() {
 	*x = GetExternalIdentityByProviderUserRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[43]
+	mi := &file_database_iam_database_iam_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3299,7 +3643,7 @@ func (x *GetExternalIdentityByProviderUserRequest) String() string {
 func (*GetExternalIdentityByProviderUserRequest) ProtoMessage() {}
 
 func (x *GetExternalIdentityByProviderUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[43]
+	mi := &file_database_iam_database_iam_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3312,7 +3656,7 @@ func (x *GetExternalIdentityByProviderUserRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetExternalIdentityByProviderUserRequest.ProtoReflect.Descriptor instead.
 func (*GetExternalIdentityByProviderUserRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{43}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetExternalIdentityByProviderUserRequest) GetContext() *common.RequestContext {
@@ -3345,7 +3689,7 @@ type GetExternalIdentityResponse struct {
 
 func (x *GetExternalIdentityResponse) Reset() {
 	*x = GetExternalIdentityResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[44]
+	mi := &file_database_iam_database_iam_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3357,7 +3701,7 @@ func (x *GetExternalIdentityResponse) String() string {
 func (*GetExternalIdentityResponse) ProtoMessage() {}
 
 func (x *GetExternalIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[44]
+	mi := &file_database_iam_database_iam_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3370,7 +3714,7 @@ func (x *GetExternalIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExternalIdentityResponse.ProtoReflect.Descriptor instead.
 func (*GetExternalIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{44}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetExternalIdentityResponse) GetExternalIdentity() *ExternalIdentity {
@@ -3385,13 +3729,15 @@ type RebindExternalIdentityRequest struct {
 	Context            *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
 	ExternalIdentityId uint64                 `protobuf:"varint,2,opt,name=external_identity_id,json=externalIdentityId,proto3" json:"external_identity_id,omitempty"`
 	UserId             uint64                 `protobuf:"varint,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// When set, the binding must still belong to the authorized user.
+	ExpectedUserId uint64 `protobuf:"varint,4,opt,name=expected_user_id,json=expectedUserId,proto3" json:"expected_user_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *RebindExternalIdentityRequest) Reset() {
 	*x = RebindExternalIdentityRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[45]
+	mi := &file_database_iam_database_iam_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3403,7 +3749,7 @@ func (x *RebindExternalIdentityRequest) String() string {
 func (*RebindExternalIdentityRequest) ProtoMessage() {}
 
 func (x *RebindExternalIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[45]
+	mi := &file_database_iam_database_iam_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3416,7 +3762,7 @@ func (x *RebindExternalIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RebindExternalIdentityRequest.ProtoReflect.Descriptor instead.
 func (*RebindExternalIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{45}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *RebindExternalIdentityRequest) GetContext() *common.RequestContext {
@@ -3440,6 +3786,13 @@ func (x *RebindExternalIdentityRequest) GetUserId() uint64 {
 	return 0
 }
 
+func (x *RebindExternalIdentityRequest) GetExpectedUserId() uint64 {
+	if x != nil {
+		return x.ExpectedUserId
+	}
+	return 0
+}
+
 type RebindExternalIdentityResponse struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ExternalIdentity *ExternalIdentity      `protobuf:"bytes,1,opt,name=external_identity,json=externalIdentity,proto3" json:"external_identity,omitempty"`
@@ -3449,7 +3802,7 @@ type RebindExternalIdentityResponse struct {
 
 func (x *RebindExternalIdentityResponse) Reset() {
 	*x = RebindExternalIdentityResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[46]
+	mi := &file_database_iam_database_iam_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3461,7 +3814,7 @@ func (x *RebindExternalIdentityResponse) String() string {
 func (*RebindExternalIdentityResponse) ProtoMessage() {}
 
 func (x *RebindExternalIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[46]
+	mi := &file_database_iam_database_iam_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3474,7 +3827,7 @@ func (x *RebindExternalIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RebindExternalIdentityResponse.ProtoReflect.Descriptor instead.
 func (*RebindExternalIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{46}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *RebindExternalIdentityResponse) GetExternalIdentity() *ExternalIdentity {
@@ -3488,13 +3841,15 @@ type DeleteExternalIdentityRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Context            *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
 	ExternalIdentityId uint64                 `protobuf:"varint,2,opt,name=external_identity_id,json=externalIdentityId,proto3" json:"external_identity_id,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// When set, the binding must still belong to the authorized user.
+	ExpectedUserId uint64 `protobuf:"varint,3,opt,name=expected_user_id,json=expectedUserId,proto3" json:"expected_user_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *DeleteExternalIdentityRequest) Reset() {
 	*x = DeleteExternalIdentityRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[47]
+	mi := &file_database_iam_database_iam_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3506,7 +3861,7 @@ func (x *DeleteExternalIdentityRequest) String() string {
 func (*DeleteExternalIdentityRequest) ProtoMessage() {}
 
 func (x *DeleteExternalIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[47]
+	mi := &file_database_iam_database_iam_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3519,7 +3874,7 @@ func (x *DeleteExternalIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteExternalIdentityRequest.ProtoReflect.Descriptor instead.
 func (*DeleteExternalIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{47}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *DeleteExternalIdentityRequest) GetContext() *common.RequestContext {
@@ -3536,6 +3891,13 @@ func (x *DeleteExternalIdentityRequest) GetExternalIdentityId() uint64 {
 	return 0
 }
 
+func (x *DeleteExternalIdentityRequest) GetExpectedUserId() uint64 {
+	if x != nil {
+		return x.ExpectedUserId
+	}
+	return 0
+}
+
 type DeleteExternalIdentityResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Deleted       bool                   `protobuf:"varint,1,opt,name=deleted,proto3" json:"deleted,omitempty"`
@@ -3545,7 +3907,7 @@ type DeleteExternalIdentityResponse struct {
 
 func (x *DeleteExternalIdentityResponse) Reset() {
 	*x = DeleteExternalIdentityResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[48]
+	mi := &file_database_iam_database_iam_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3557,7 +3919,7 @@ func (x *DeleteExternalIdentityResponse) String() string {
 func (*DeleteExternalIdentityResponse) ProtoMessage() {}
 
 func (x *DeleteExternalIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[48]
+	mi := &file_database_iam_database_iam_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3570,7 +3932,7 @@ func (x *DeleteExternalIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteExternalIdentityResponse.ProtoReflect.Descriptor instead.
 func (*DeleteExternalIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{48}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *DeleteExternalIdentityResponse) GetDeleted() bool {
@@ -3589,13 +3951,17 @@ type UpsertExternalIdentityRequest struct {
 	ExternalEmail      string                 `protobuf:"bytes,5,opt,name=external_email,json=externalEmail,proto3" json:"external_email,omitempty"`
 	ExternalName       string                 `protobuf:"bytes,6,opt,name=external_name,json=externalName,proto3" json:"external_name,omitempty"`
 	LastLoginAt        *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=last_login_at,json=lastLoginAt,proto3" json:"last_login_at,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	CreateOnly         bool                   `protobuf:"varint,8,opt,name=create_only,json=createOnly,proto3" json:"create_only,omitempty"`
+	ExpectedIssuer     string                 `protobuf:"bytes,9,opt,name=expected_issuer,json=expectedIssuer,proto3" json:"expected_issuer,omitempty"`
+	// When set, only this existing binding may record a login.
+	ExpectedExternalIdentityId uint64 `protobuf:"varint,10,opt,name=expected_external_identity_id,json=expectedExternalIdentityId,proto3" json:"expected_external_identity_id,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *UpsertExternalIdentityRequest) Reset() {
 	*x = UpsertExternalIdentityRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[49]
+	mi := &file_database_iam_database_iam_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3607,7 +3973,7 @@ func (x *UpsertExternalIdentityRequest) String() string {
 func (*UpsertExternalIdentityRequest) ProtoMessage() {}
 
 func (x *UpsertExternalIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[49]
+	mi := &file_database_iam_database_iam_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3620,7 +3986,7 @@ func (x *UpsertExternalIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertExternalIdentityRequest.ProtoReflect.Descriptor instead.
 func (*UpsertExternalIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{49}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *UpsertExternalIdentityRequest) GetContext() *common.RequestContext {
@@ -3672,6 +4038,27 @@ func (x *UpsertExternalIdentityRequest) GetLastLoginAt() *timestamppb.Timestamp 
 	return nil
 }
 
+func (x *UpsertExternalIdentityRequest) GetCreateOnly() bool {
+	if x != nil {
+		return x.CreateOnly
+	}
+	return false
+}
+
+func (x *UpsertExternalIdentityRequest) GetExpectedIssuer() string {
+	if x != nil {
+		return x.ExpectedIssuer
+	}
+	return ""
+}
+
+func (x *UpsertExternalIdentityRequest) GetExpectedExternalIdentityId() uint64 {
+	if x != nil {
+		return x.ExpectedExternalIdentityId
+	}
+	return 0
+}
+
 type UpsertExternalIdentityResponse struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ExternalIdentity *ExternalIdentity      `protobuf:"bytes,1,opt,name=external_identity,json=externalIdentity,proto3" json:"external_identity,omitempty"`
@@ -3681,7 +4068,7 @@ type UpsertExternalIdentityResponse struct {
 
 func (x *UpsertExternalIdentityResponse) Reset() {
 	*x = UpsertExternalIdentityResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[50]
+	mi := &file_database_iam_database_iam_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3693,7 +4080,7 @@ func (x *UpsertExternalIdentityResponse) String() string {
 func (*UpsertExternalIdentityResponse) ProtoMessage() {}
 
 func (x *UpsertExternalIdentityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[50]
+	mi := &file_database_iam_database_iam_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3706,7 +4093,7 @@ func (x *UpsertExternalIdentityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertExternalIdentityResponse.ProtoReflect.Descriptor instead.
 func (*UpsertExternalIdentityResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{50}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *UpsertExternalIdentityResponse) GetExternalIdentity() *ExternalIdentity {
@@ -3728,7 +4115,7 @@ type ListRolesRequest struct {
 
 func (x *ListRolesRequest) Reset() {
 	*x = ListRolesRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[51]
+	mi := &file_database_iam_database_iam_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3740,7 +4127,7 @@ func (x *ListRolesRequest) String() string {
 func (*ListRolesRequest) ProtoMessage() {}
 
 func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[51]
+	mi := &file_database_iam_database_iam_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3753,7 +4140,7 @@ func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesRequest.ProtoReflect.Descriptor instead.
 func (*ListRolesRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{51}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListRolesRequest) GetContext() *common.RequestContext {
@@ -3794,7 +4181,7 @@ type GetRoleRequest struct {
 
 func (x *GetRoleRequest) Reset() {
 	*x = GetRoleRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[52]
+	mi := &file_database_iam_database_iam_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3806,7 +4193,7 @@ func (x *GetRoleRequest) String() string {
 func (*GetRoleRequest) ProtoMessage() {}
 
 func (x *GetRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[52]
+	mi := &file_database_iam_database_iam_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3819,7 +4206,7 @@ func (x *GetRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRoleRequest.ProtoReflect.Descriptor instead.
 func (*GetRoleRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{52}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetRoleRequest) GetContext() *common.RequestContext {
@@ -3845,7 +4232,7 @@ type GetRoleResponse struct {
 
 func (x *GetRoleResponse) Reset() {
 	*x = GetRoleResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[53]
+	mi := &file_database_iam_database_iam_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3857,7 +4244,7 @@ func (x *GetRoleResponse) String() string {
 func (*GetRoleResponse) ProtoMessage() {}
 
 func (x *GetRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[53]
+	mi := &file_database_iam_database_iam_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3870,7 +4257,7 @@ func (x *GetRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRoleResponse.ProtoReflect.Descriptor instead.
 func (*GetRoleResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{53}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *GetRoleResponse) GetRole() *Role {
@@ -3890,7 +4277,7 @@ type ListRolesResponse struct {
 
 func (x *ListRolesResponse) Reset() {
 	*x = ListRolesResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[54]
+	mi := &file_database_iam_database_iam_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3902,7 +4289,7 @@ func (x *ListRolesResponse) String() string {
 func (*ListRolesResponse) ProtoMessage() {}
 
 func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[54]
+	mi := &file_database_iam_database_iam_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3915,7 +4302,7 @@ func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesResponse.ProtoReflect.Descriptor instead.
 func (*ListRolesResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{54}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ListRolesResponse) GetItems() []*Role {
@@ -3945,7 +4332,7 @@ type CreateRoleRequest struct {
 
 func (x *CreateRoleRequest) Reset() {
 	*x = CreateRoleRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[55]
+	mi := &file_database_iam_database_iam_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3957,7 +4344,7 @@ func (x *CreateRoleRequest) String() string {
 func (*CreateRoleRequest) ProtoMessage() {}
 
 func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[55]
+	mi := &file_database_iam_database_iam_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3970,7 +4357,7 @@ func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRoleRequest.ProtoReflect.Descriptor instead.
 func (*CreateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{55}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *CreateRoleRequest) GetContext() *common.RequestContext {
@@ -4017,7 +4404,7 @@ type CreateRoleResponse struct {
 
 func (x *CreateRoleResponse) Reset() {
 	*x = CreateRoleResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[56]
+	mi := &file_database_iam_database_iam_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4029,7 +4416,7 @@ func (x *CreateRoleResponse) String() string {
 func (*CreateRoleResponse) ProtoMessage() {}
 
 func (x *CreateRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[56]
+	mi := &file_database_iam_database_iam_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4042,7 +4429,7 @@ func (x *CreateRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRoleResponse.ProtoReflect.Descriptor instead.
 func (*CreateRoleResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{56}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *CreateRoleResponse) GetRole() *Role {
@@ -4066,7 +4453,7 @@ type UpdateRoleRequest struct {
 
 func (x *UpdateRoleRequest) Reset() {
 	*x = UpdateRoleRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[57]
+	mi := &file_database_iam_database_iam_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4078,7 +4465,7 @@ func (x *UpdateRoleRequest) String() string {
 func (*UpdateRoleRequest) ProtoMessage() {}
 
 func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[57]
+	mi := &file_database_iam_database_iam_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4091,7 +4478,7 @@ func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{57}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *UpdateRoleRequest) GetContext() *common.RequestContext {
@@ -4145,7 +4532,7 @@ type UpdateRoleResponse struct {
 
 func (x *UpdateRoleResponse) Reset() {
 	*x = UpdateRoleResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[58]
+	mi := &file_database_iam_database_iam_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4157,7 +4544,7 @@ func (x *UpdateRoleResponse) String() string {
 func (*UpdateRoleResponse) ProtoMessage() {}
 
 func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[58]
+	mi := &file_database_iam_database_iam_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4170,7 +4557,7 @@ func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRoleResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{58}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *UpdateRoleResponse) GetRole() *Role {
@@ -4190,7 +4577,7 @@ type DeleteRoleRequest struct {
 
 func (x *DeleteRoleRequest) Reset() {
 	*x = DeleteRoleRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[59]
+	mi := &file_database_iam_database_iam_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4202,7 +4589,7 @@ func (x *DeleteRoleRequest) String() string {
 func (*DeleteRoleRequest) ProtoMessage() {}
 
 func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[59]
+	mi := &file_database_iam_database_iam_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4215,7 +4602,7 @@ func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRoleRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{59}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *DeleteRoleRequest) GetContext() *common.RequestContext {
@@ -4241,7 +4628,7 @@ type DeleteRoleResponse struct {
 
 func (x *DeleteRoleResponse) Reset() {
 	*x = DeleteRoleResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[60]
+	mi := &file_database_iam_database_iam_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4253,7 +4640,7 @@ func (x *DeleteRoleResponse) String() string {
 func (*DeleteRoleResponse) ProtoMessage() {}
 
 func (x *DeleteRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[60]
+	mi := &file_database_iam_database_iam_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4266,7 +4653,7 @@ func (x *DeleteRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRoleResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{60}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *DeleteRoleResponse) GetDeleted() bool {
@@ -4287,7 +4674,7 @@ type ListPermissionsRequest struct {
 
 func (x *ListPermissionsRequest) Reset() {
 	*x = ListPermissionsRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[61]
+	mi := &file_database_iam_database_iam_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4299,7 +4686,7 @@ func (x *ListPermissionsRequest) String() string {
 func (*ListPermissionsRequest) ProtoMessage() {}
 
 func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[61]
+	mi := &file_database_iam_database_iam_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4312,7 +4699,7 @@ func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsRequest.ProtoReflect.Descriptor instead.
 func (*ListPermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{61}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListPermissionsRequest) GetContext() *common.RequestContext {
@@ -4346,7 +4733,7 @@ type GetPermissionRequest struct {
 
 func (x *GetPermissionRequest) Reset() {
 	*x = GetPermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[62]
+	mi := &file_database_iam_database_iam_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4358,7 +4745,7 @@ func (x *GetPermissionRequest) String() string {
 func (*GetPermissionRequest) ProtoMessage() {}
 
 func (x *GetPermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[62]
+	mi := &file_database_iam_database_iam_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4371,7 +4758,7 @@ func (x *GetPermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPermissionRequest.ProtoReflect.Descriptor instead.
 func (*GetPermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{62}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *GetPermissionRequest) GetContext() *common.RequestContext {
@@ -4397,7 +4784,7 @@ type GetPermissionResponse struct {
 
 func (x *GetPermissionResponse) Reset() {
 	*x = GetPermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[63]
+	mi := &file_database_iam_database_iam_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4409,7 +4796,7 @@ func (x *GetPermissionResponse) String() string {
 func (*GetPermissionResponse) ProtoMessage() {}
 
 func (x *GetPermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[63]
+	mi := &file_database_iam_database_iam_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4422,7 +4809,7 @@ func (x *GetPermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPermissionResponse.ProtoReflect.Descriptor instead.
 func (*GetPermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{63}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetPermissionResponse) GetPermission() *Permission {
@@ -4442,7 +4829,7 @@ type ListPermissionsResponse struct {
 
 func (x *ListPermissionsResponse) Reset() {
 	*x = ListPermissionsResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[64]
+	mi := &file_database_iam_database_iam_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4454,7 +4841,7 @@ func (x *ListPermissionsResponse) String() string {
 func (*ListPermissionsResponse) ProtoMessage() {}
 
 func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[64]
+	mi := &file_database_iam_database_iam_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4467,7 +4854,7 @@ func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{64}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ListPermissionsResponse) GetItems() []*Permission {
@@ -4496,7 +4883,7 @@ type CreatePermissionRequest struct {
 
 func (x *CreatePermissionRequest) Reset() {
 	*x = CreatePermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[65]
+	mi := &file_database_iam_database_iam_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4508,7 +4895,7 @@ func (x *CreatePermissionRequest) String() string {
 func (*CreatePermissionRequest) ProtoMessage() {}
 
 func (x *CreatePermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[65]
+	mi := &file_database_iam_database_iam_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4521,7 +4908,7 @@ func (x *CreatePermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePermissionRequest.ProtoReflect.Descriptor instead.
 func (*CreatePermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{65}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *CreatePermissionRequest) GetContext() *common.RequestContext {
@@ -4561,7 +4948,7 @@ type CreatePermissionResponse struct {
 
 func (x *CreatePermissionResponse) Reset() {
 	*x = CreatePermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[66]
+	mi := &file_database_iam_database_iam_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4573,7 +4960,7 @@ func (x *CreatePermissionResponse) String() string {
 func (*CreatePermissionResponse) ProtoMessage() {}
 
 func (x *CreatePermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[66]
+	mi := &file_database_iam_database_iam_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4586,7 +4973,7 @@ func (x *CreatePermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePermissionResponse.ProtoReflect.Descriptor instead.
 func (*CreatePermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{66}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *CreatePermissionResponse) GetPermission() *Permission {
@@ -4609,7 +4996,7 @@ type UpdatePermissionRequest struct {
 
 func (x *UpdatePermissionRequest) Reset() {
 	*x = UpdatePermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[67]
+	mi := &file_database_iam_database_iam_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4621,7 +5008,7 @@ func (x *UpdatePermissionRequest) String() string {
 func (*UpdatePermissionRequest) ProtoMessage() {}
 
 func (x *UpdatePermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[67]
+	mi := &file_database_iam_database_iam_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4634,7 +5021,7 @@ func (x *UpdatePermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePermissionRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{67}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *UpdatePermissionRequest) GetContext() *common.RequestContext {
@@ -4681,7 +5068,7 @@ type UpdatePermissionResponse struct {
 
 func (x *UpdatePermissionResponse) Reset() {
 	*x = UpdatePermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[68]
+	mi := &file_database_iam_database_iam_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4693,7 +5080,7 @@ func (x *UpdatePermissionResponse) String() string {
 func (*UpdatePermissionResponse) ProtoMessage() {}
 
 func (x *UpdatePermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[68]
+	mi := &file_database_iam_database_iam_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4706,7 +5093,7 @@ func (x *UpdatePermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePermissionResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{68}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *UpdatePermissionResponse) GetPermission() *Permission {
@@ -4726,7 +5113,7 @@ type DeletePermissionRequest struct {
 
 func (x *DeletePermissionRequest) Reset() {
 	*x = DeletePermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[69]
+	mi := &file_database_iam_database_iam_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4738,7 +5125,7 @@ func (x *DeletePermissionRequest) String() string {
 func (*DeletePermissionRequest) ProtoMessage() {}
 
 func (x *DeletePermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[69]
+	mi := &file_database_iam_database_iam_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4751,7 +5138,7 @@ func (x *DeletePermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePermissionRequest.ProtoReflect.Descriptor instead.
 func (*DeletePermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{69}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *DeletePermissionRequest) GetContext() *common.RequestContext {
@@ -4777,7 +5164,7 @@ type DeletePermissionResponse struct {
 
 func (x *DeletePermissionResponse) Reset() {
 	*x = DeletePermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[70]
+	mi := &file_database_iam_database_iam_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4789,7 +5176,7 @@ func (x *DeletePermissionResponse) String() string {
 func (*DeletePermissionResponse) ProtoMessage() {}
 
 func (x *DeletePermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[70]
+	mi := &file_database_iam_database_iam_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4802,7 +5189,7 @@ func (x *DeletePermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePermissionResponse.ProtoReflect.Descriptor instead.
 func (*DeletePermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{70}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *DeletePermissionResponse) GetDeleted() bool {
@@ -4824,7 +5211,7 @@ type ListRolePermissionsRequest struct {
 
 func (x *ListRolePermissionsRequest) Reset() {
 	*x = ListRolePermissionsRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[71]
+	mi := &file_database_iam_database_iam_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4836,7 +5223,7 @@ func (x *ListRolePermissionsRequest) String() string {
 func (*ListRolePermissionsRequest) ProtoMessage() {}
 
 func (x *ListRolePermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[71]
+	mi := &file_database_iam_database_iam_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4849,7 +5236,7 @@ func (x *ListRolePermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolePermissionsRequest.ProtoReflect.Descriptor instead.
 func (*ListRolePermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{71}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ListRolePermissionsRequest) GetContext() *common.RequestContext {
@@ -4890,7 +5277,7 @@ type GetRolePermissionRequest struct {
 
 func (x *GetRolePermissionRequest) Reset() {
 	*x = GetRolePermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[72]
+	mi := &file_database_iam_database_iam_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4902,7 +5289,7 @@ func (x *GetRolePermissionRequest) String() string {
 func (*GetRolePermissionRequest) ProtoMessage() {}
 
 func (x *GetRolePermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[72]
+	mi := &file_database_iam_database_iam_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4915,7 +5302,7 @@ func (x *GetRolePermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRolePermissionRequest.ProtoReflect.Descriptor instead.
 func (*GetRolePermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{72}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetRolePermissionRequest) GetContext() *common.RequestContext {
@@ -4941,7 +5328,7 @@ type GetRolePermissionResponse struct {
 
 func (x *GetRolePermissionResponse) Reset() {
 	*x = GetRolePermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[73]
+	mi := &file_database_iam_database_iam_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4953,7 +5340,7 @@ func (x *GetRolePermissionResponse) String() string {
 func (*GetRolePermissionResponse) ProtoMessage() {}
 
 func (x *GetRolePermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[73]
+	mi := &file_database_iam_database_iam_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4966,7 +5353,7 @@ func (x *GetRolePermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRolePermissionResponse.ProtoReflect.Descriptor instead.
 func (*GetRolePermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{73}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetRolePermissionResponse) GetRolePermission() *RolePermission {
@@ -4986,7 +5373,7 @@ type ListRolePermissionsResponse struct {
 
 func (x *ListRolePermissionsResponse) Reset() {
 	*x = ListRolePermissionsResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[74]
+	mi := &file_database_iam_database_iam_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4998,7 +5385,7 @@ func (x *ListRolePermissionsResponse) String() string {
 func (*ListRolePermissionsResponse) ProtoMessage() {}
 
 func (x *ListRolePermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[74]
+	mi := &file_database_iam_database_iam_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5011,7 +5398,7 @@ func (x *ListRolePermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolePermissionsResponse.ProtoReflect.Descriptor instead.
 func (*ListRolePermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{74}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ListRolePermissionsResponse) GetItems() []*RolePermission {
@@ -5028,6 +5415,120 @@ func (x *ListRolePermissionsResponse) GetMeta() *PaginationMeta {
 	return nil
 }
 
+type ListActiveRolePermissionKeysRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	RoleId  uint64                 `protobuf:"varint,2,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
+	// Zero starts the scan. For later pages, use the cursor returned for this role.
+	AfterPermissionId uint64 `protobuf:"varint,3,opt,name=after_permission_id,json=afterPermissionId,proto3" json:"after_permission_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ListActiveRolePermissionKeysRequest) Reset() {
+	*x = ListActiveRolePermissionKeysRequest{}
+	mi := &file_database_iam_database_iam_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListActiveRolePermissionKeysRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListActiveRolePermissionKeysRequest) ProtoMessage() {}
+
+func (x *ListActiveRolePermissionKeysRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_iam_database_iam_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListActiveRolePermissionKeysRequest.ProtoReflect.Descriptor instead.
+func (*ListActiveRolePermissionKeysRequest) Descriptor() ([]byte, []int) {
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *ListActiveRolePermissionKeysRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListActiveRolePermissionKeysRequest) GetRoleId() uint64 {
+	if x != nil {
+		return x.RoleId
+	}
+	return 0
+}
+
+func (x *ListActiveRolePermissionKeysRequest) GetAfterPermissionId() uint64 {
+	if x != nil {
+		return x.AfterPermissionId
+	}
+	return 0
+}
+
+type ListActiveRolePermissionKeysResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PermissionKeys []string               `protobuf:"bytes,1,rep,name=permission_keys,json=permissionKeys,proto3" json:"permission_keys,omitempty"`
+	// Zero means this is the last page.
+	NextAfterPermissionId uint64 `protobuf:"varint,2,opt,name=next_after_permission_id,json=nextAfterPermissionId,proto3" json:"next_after_permission_id,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *ListActiveRolePermissionKeysResponse) Reset() {
+	*x = ListActiveRolePermissionKeysResponse{}
+	mi := &file_database_iam_database_iam_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListActiveRolePermissionKeysResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListActiveRolePermissionKeysResponse) ProtoMessage() {}
+
+func (x *ListActiveRolePermissionKeysResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_iam_database_iam_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListActiveRolePermissionKeysResponse.ProtoReflect.Descriptor instead.
+func (*ListActiveRolePermissionKeysResponse) Descriptor() ([]byte, []int) {
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *ListActiveRolePermissionKeysResponse) GetPermissionKeys() []string {
+	if x != nil {
+		return x.PermissionKeys
+	}
+	return nil
+}
+
+func (x *ListActiveRolePermissionKeysResponse) GetNextAfterPermissionId() uint64 {
+	if x != nil {
+		return x.NextAfterPermissionId
+	}
+	return 0
+}
+
 type CreateRolePermissionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -5040,7 +5541,7 @@ type CreateRolePermissionRequest struct {
 
 func (x *CreateRolePermissionRequest) Reset() {
 	*x = CreateRolePermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[75]
+	mi := &file_database_iam_database_iam_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5052,7 +5553,7 @@ func (x *CreateRolePermissionRequest) String() string {
 func (*CreateRolePermissionRequest) ProtoMessage() {}
 
 func (x *CreateRolePermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[75]
+	mi := &file_database_iam_database_iam_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5065,7 +5566,7 @@ func (x *CreateRolePermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRolePermissionRequest.ProtoReflect.Descriptor instead.
 func (*CreateRolePermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{75}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *CreateRolePermissionRequest) GetContext() *common.RequestContext {
@@ -5105,7 +5606,7 @@ type CreateRolePermissionResponse struct {
 
 func (x *CreateRolePermissionResponse) Reset() {
 	*x = CreateRolePermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[76]
+	mi := &file_database_iam_database_iam_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5117,7 +5618,7 @@ func (x *CreateRolePermissionResponse) String() string {
 func (*CreateRolePermissionResponse) ProtoMessage() {}
 
 func (x *CreateRolePermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[76]
+	mi := &file_database_iam_database_iam_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5130,7 +5631,7 @@ func (x *CreateRolePermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRolePermissionResponse.ProtoReflect.Descriptor instead.
 func (*CreateRolePermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{76}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *CreateRolePermissionResponse) GetRolePermission() *RolePermission {
@@ -5153,7 +5654,7 @@ type UpdateRolePermissionRequest struct {
 
 func (x *UpdateRolePermissionRequest) Reset() {
 	*x = UpdateRolePermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[77]
+	mi := &file_database_iam_database_iam_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5165,7 +5666,7 @@ func (x *UpdateRolePermissionRequest) String() string {
 func (*UpdateRolePermissionRequest) ProtoMessage() {}
 
 func (x *UpdateRolePermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[77]
+	mi := &file_database_iam_database_iam_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5178,7 +5679,7 @@ func (x *UpdateRolePermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRolePermissionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRolePermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{77}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *UpdateRolePermissionRequest) GetContext() *common.RequestContext {
@@ -5225,7 +5726,7 @@ type UpdateRolePermissionResponse struct {
 
 func (x *UpdateRolePermissionResponse) Reset() {
 	*x = UpdateRolePermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[78]
+	mi := &file_database_iam_database_iam_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5237,7 +5738,7 @@ func (x *UpdateRolePermissionResponse) String() string {
 func (*UpdateRolePermissionResponse) ProtoMessage() {}
 
 func (x *UpdateRolePermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[78]
+	mi := &file_database_iam_database_iam_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5250,7 +5751,7 @@ func (x *UpdateRolePermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRolePermissionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRolePermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{78}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *UpdateRolePermissionResponse) GetRolePermission() *RolePermission {
@@ -5270,7 +5771,7 @@ type DeleteRolePermissionRequest struct {
 
 func (x *DeleteRolePermissionRequest) Reset() {
 	*x = DeleteRolePermissionRequest{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[79]
+	mi := &file_database_iam_database_iam_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5282,7 +5783,7 @@ func (x *DeleteRolePermissionRequest) String() string {
 func (*DeleteRolePermissionRequest) ProtoMessage() {}
 
 func (x *DeleteRolePermissionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[79]
+	mi := &file_database_iam_database_iam_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5295,7 +5796,7 @@ func (x *DeleteRolePermissionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRolePermissionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRolePermissionRequest) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{79}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *DeleteRolePermissionRequest) GetContext() *common.RequestContext {
@@ -5321,7 +5822,7 @@ type DeleteRolePermissionResponse struct {
 
 func (x *DeleteRolePermissionResponse) Reset() {
 	*x = DeleteRolePermissionResponse{}
-	mi := &file_database_iam_database_iam_proto_msgTypes[80]
+	mi := &file_database_iam_database_iam_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5333,7 +5834,7 @@ func (x *DeleteRolePermissionResponse) String() string {
 func (*DeleteRolePermissionResponse) ProtoMessage() {}
 
 func (x *DeleteRolePermissionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_iam_database_iam_proto_msgTypes[80]
+	mi := &file_database_iam_database_iam_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5346,7 +5847,7 @@ func (x *DeleteRolePermissionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRolePermissionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRolePermissionResponse) Descriptor() ([]byte, []int) {
-	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{80}
+	return file_database_iam_database_iam_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *DeleteRolePermissionResponse) GetDeleted() bool {
@@ -5370,7 +5871,7 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x0ePaginationMeta\x12\x12\n" +
 	"\x04page\x18\x01 \x01(\rR\x04page\x12\x19\n" +
 	"\bper_page\x18\x02 \x01(\rR\aperPage\x12\x14\n" +
-	"\x05total\x18\x03 \x01(\x04R\x05total\"\xe6\x04\n" +
+	"\x05total\x18\x03 \x01(\x04R\x05total\"\x8f\x05\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
@@ -5393,7 +5894,8 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"created_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12%\n" +
-	"\x0econdominium_id\x18\x0f \x01(\x04R\rcondominiumId\"\xf1\a\n" +
+	"\x0econdominium_id\x18\x0f \x01(\x04R\rcondominiumId\x12'\n" +
+	"\x0fauth_generation\x18\x10 \x01(\x04R\x0eauthGeneration\"\xe3\t\n" +
 	"\x10IdentityProvider\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12!\n" +
 	"\fprovider_key\x18\x02 \x01(\tR\vproviderKey\x12\x12\n" +
@@ -5422,7 +5924,13 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"sync_email\x18\x14 \x01(\bR\tsyncEmail\x12$\n" +
 	"\x0esync_full_name\x18\x15 \x01(\bR\fsyncFullName\x12\x1b\n" +
 	"\tsync_role\x18\x16 \x01(\bR\bsyncRole\x120\n" +
-	"\x14department_claim_key\x18\x17 \x01(\tR\x12departmentClaimKey\"W\n" +
+	"\x14department_claim_key\x18\x17 \x01(\tR\x12departmentClaimKey\x12#\n" +
+	"\rmetadata_only\x18\x18 \x01(\bR\fmetadataOnly\x12<\n" +
+	"\flast_test_at\x18\x19 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"lastTestAt\x12*\n" +
+	"\x11last_test_success\x18\x1a \x01(\bR\x0flastTestSuccess\x12*\n" +
+	"\x11last_test_message\x18\x1b \x01(\tR\x0flastTestMessage\x125\n" +
+	"\x16credential_unavailable\x18\x1c \x01(\bR\x15credentialUnavailable\"W\n" +
 	"\x1bIdentityProviderRoleMapping\x12\x1f\n" +
 	"\vclaim_value\x18\x01 \x01(\tR\n" +
 	"claimValue\x12\x17\n" +
@@ -5526,7 +6034,7 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x15force_password_change\x18\v \x01(\bR\x13forcePasswordChange\x12%\n" +
 	"\x0econdominium_id\x18\f \x01(\x04R\rcondominiumId\"C\n" +
 	"\x12CreateUserResponse\x12-\n" +
-	"\x04user\x18\x01 \x01(\v2\x19.vms.database.v1.iam.UserR\x04user\"\xa9\x05\n" +
+	"\x04user\x18\x01 \x01(\v2\x19.vms.database.v1.iam.UserR\x04user\"\xd9\x05\n" +
 	"\x11UpdateUserRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\x04R\x06userId\x12\x1f\n" +
@@ -5545,7 +6053,8 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x06status\x18\v \x01(\x0e2!.vms.database.v1.iam.EntityStatusH\bR\x06status\x88\x01\x01\x127\n" +
 	"\x15force_password_change\x18\f \x01(\bH\tR\x13forcePasswordChange\x88\x01\x01\x12*\n" +
 	"\x0econdominium_id\x18\r \x01(\x04H\n" +
-	"R\rcondominiumId\x88\x01\x01B\v\n" +
+	"R\rcondominiumId\x88\x01\x01\x12.\n" +
+	"\x13password_session_id\x18\x0e \x01(\x04R\x11passwordSessionIdB\v\n" +
 	"\t_usernameB\b\n" +
 	"\x06_emailB\v\n" +
 	"\t_passwordB\f\n" +
@@ -5618,6 +6127,17 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x12service_account_id\x18\x02 \x01(\x04R\x10serviceAccountId\x12#\n" +
 	"\rclient_secret\x18\x03 \x01(\tR\fclientSecret\"r\n" +
 	"\"RotateServiceAccountSecretResponse\x12L\n" +
+	"\x0fservice_account\x18\x01 \x01(\v2#.vms.database.v1.iam.ServiceAccountR\x0eserviceAccount\"\xac\x02\n" +
+	" IssueServiceAccountSecretRequest\x12\x14\n" +
+	"\x05scope\x18\x01 \x01(\tR\x05scope\x12'\n" +
+	"\x0fidempotency_key\x18\x02 \x01(\tR\x0eidempotencyKey\x12\x1f\n" +
+	"\vowner_token\x18\x03 \x01(\tR\n" +
+	"ownerToken\x12J\n" +
+	"\x06create\x18\x04 \x01(\v20.vms.database.v1.iam.CreateServiceAccountRequestH\x00R\x06create\x12P\n" +
+	"\x06rotate\x18\x05 \x01(\v26.vms.database.v1.iam.RotateServiceAccountSecretRequestH\x00R\x06rotateB\n" +
+	"\n" +
+	"\bmutation\"q\n" +
+	"!IssueServiceAccountSecretResponse\x12L\n" +
 	"\x0fservice_account\x18\x01 \x01(\v2#.vms.database.v1.iam.ServiceAccountR\x0eserviceAccount\"\x85\x01\n" +
 	"'GetIdentityProviderByProviderKeyRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
@@ -5628,7 +6148,8 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x129\n" +
 	"\x06status\x18\x02 \x01(\x0e2!.vms.database.v1.iam.EntityStatusR\x06status\"\\\n" +
 	"\x1dListIdentityProvidersResponse\x12;\n" +
-	"\x05items\x18\x01 \x03(\v2%.vms.database.v1.iam.IdentityProviderR\x05items\"\xda\t\n" +
+	"\x05items\x18\x01 \x03(\v2%.vms.database.v1.iam.IdentityProviderR\x05items\"\x9c\n" +
+	"\n" +
 	"\x1dUpsertIdentityProviderRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
 	"\fprovider_key\x18\x02 \x01(\tR\vproviderKey\x12\x12\n" +
@@ -5657,20 +6178,32 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x0esync_full_name\x18\x16 \x01(\bR\fsyncFullName\x12\x1b\n" +
 	"\tsync_role\x18\x17 \x01(\bR\bsyncRole\x120\n" +
 	"\x14department_claim_key\x18\x18 \x01(\tR\x12departmentClaimKey\x129\n" +
-	"\x19apply_profile_sync_policy\x18\x19 \x01(\bR\x16applyProfileSyncPolicyB\x10\n" +
+	"\x19apply_profile_sync_policy\x18\x19 \x01(\bR\x16applyProfileSyncPolicy\x12\x1f\n" +
+	"\vcreate_only\x18\x1a \x01(\bR\n" +
+	"createOnly\x12\x1f\n" +
+	"\vupdate_only\x18\x1b \x01(\bR\n" +
+	"updateOnlyB\x10\n" +
 	"\x0e_client_secret\"t\n" +
 	"\x1eUpsertIdentityProviderResponse\x12R\n" +
-	"\x11identity_provider\x18\x01 \x01(\v2%.vms.database.v1.iam.IdentityProviderR\x10identityProvider\"\x8e\x02\n" +
+	"\x11identity_provider\x18\x01 \x01(\v2%.vms.database.v1.iam.IdentityProviderR\x10identityProvider\"\xf6\x01\n" +
+	"+RecordIdentityProviderConnectionTestRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
+	"\fprovider_key\x18\x02 \x01(\tR\vproviderKey\x127\n" +
+	"\ttested_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\btestedAt\x12\x18\n" +
+	"\asuccess\x18\x04 \x01(\bR\asuccess\x12\x18\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\".\n" +
+	",RecordIdentityProviderConnectionTestResponse\"\x8e\x02\n" +
 	"\x1dListExternalIdentitiesRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12F\n" +
 	"\n" +
 	"pagination\x18\x02 \x01(\v2&.vms.database.v1.iam.PaginationRequestR\n" +
 	"pagination\x120\n" +
 	"\x14identity_provider_id\x18\x03 \x01(\x04R\x12identityProviderId\x12:\n" +
-	"\x19delegated_assignable_only\x18\x04 \x01(\bR\x17delegatedAssignableOnly\"\x96\x01\n" +
+	"\x19delegated_assignable_only\x18\x04 \x01(\bR\x17delegatedAssignableOnly\"\xb9\x01\n" +
 	"\x1eListExternalIdentitiesResponse\x12;\n" +
 	"\x05items\x18\x01 \x03(\v2%.vms.database.v1.iam.ExternalIdentityR\x05items\x127\n" +
-	"\x04meta\x18\x02 \x01(\v2#.vms.database.v1.iam.PaginationMetaR\x04meta\"\x87\x01\n" +
+	"\x04meta\x18\x02 \x01(\v2#.vms.database.v1.iam.PaginationMetaR\x04meta\x12!\n" +
+	"\funique_users\x18\x03 \x01(\x04R\vuniqueUsers\"\x87\x01\n" +
 	"\x1aGetExternalIdentityRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x120\n" +
 	"\x14external_identity_id\x18\x02 \x01(\x04R\x12externalIdentityId\"\xc3\x01\n" +
@@ -5683,18 +6216,20 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x14identity_provider_id\x18\x02 \x01(\x04R\x12identityProviderId\x12\x17\n" +
 	"\auser_id\x18\x03 \x01(\x04R\x06userId\"q\n" +
 	"\x1bGetExternalIdentityResponse\x12R\n" +
-	"\x11external_identity\x18\x01 \x01(\v2%.vms.database.v1.iam.ExternalIdentityR\x10externalIdentity\"\xa3\x01\n" +
+	"\x11external_identity\x18\x01 \x01(\v2%.vms.database.v1.iam.ExternalIdentityR\x10externalIdentity\"\xcd\x01\n" +
 	"\x1dRebindExternalIdentityRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x120\n" +
 	"\x14external_identity_id\x18\x02 \x01(\x04R\x12externalIdentityId\x12\x17\n" +
-	"\auser_id\x18\x03 \x01(\x04R\x06userId\"t\n" +
+	"\auser_id\x18\x03 \x01(\x04R\x06userId\x12(\n" +
+	"\x10expected_user_id\x18\x04 \x01(\x04R\x0eexpectedUserId\"t\n" +
 	"\x1eRebindExternalIdentityResponse\x12R\n" +
-	"\x11external_identity\x18\x01 \x01(\v2%.vms.database.v1.iam.ExternalIdentityR\x10externalIdentity\"\x8a\x01\n" +
+	"\x11external_identity\x18\x01 \x01(\v2%.vms.database.v1.iam.ExternalIdentityR\x10externalIdentity\"\xb4\x01\n" +
 	"\x1dDeleteExternalIdentityRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x120\n" +
-	"\x14external_identity_id\x18\x02 \x01(\x04R\x12externalIdentityId\":\n" +
+	"\x14external_identity_id\x18\x02 \x01(\x04R\x12externalIdentityId\x12(\n" +
+	"\x10expected_user_id\x18\x03 \x01(\x04R\x0eexpectedUserId\":\n" +
 	"\x1eDeleteExternalIdentityResponse\x12\x18\n" +
-	"\adeleted\x18\x01 \x01(\bR\adeleted\"\xda\x02\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted\"\xe7\x03\n" +
 	"\x1dUpsertExternalIdentityRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x120\n" +
 	"\x14identity_provider_id\x18\x02 \x01(\x04R\x12identityProviderId\x12\x17\n" +
@@ -5702,7 +6237,12 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x10external_subject\x18\x04 \x01(\tR\x0fexternalSubject\x12%\n" +
 	"\x0eexternal_email\x18\x05 \x01(\tR\rexternalEmail\x12#\n" +
 	"\rexternal_name\x18\x06 \x01(\tR\fexternalName\x12>\n" +
-	"\rlast_login_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vlastLoginAt\"t\n" +
+	"\rlast_login_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vlastLoginAt\x12\x1f\n" +
+	"\vcreate_only\x18\b \x01(\bR\n" +
+	"createOnly\x12'\n" +
+	"\x0fexpected_issuer\x18\t \x01(\tR\x0eexpectedIssuer\x12A\n" +
+	"\x1dexpected_external_identity_id\x18\n" +
+	" \x01(\x04R\x1aexpectedExternalIdentityId\"t\n" +
 	"\x1eUpsertExternalIdentityResponse\x12R\n" +
 	"\x11external_identity\x18\x01 \x01(\v2%.vms.database.v1.iam.ExternalIdentityR\x10externalIdentity\"\x8a\x02\n" +
 	"\x10ListRolesRequest\x127\n" +
@@ -5807,7 +6347,14 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x0frole_permission\x18\x01 \x01(\v2#.vms.database.v1.iam.RolePermissionR\x0erolePermission\"\x91\x01\n" +
 	"\x1bListRolePermissionsResponse\x129\n" +
 	"\x05items\x18\x01 \x03(\v2#.vms.database.v1.iam.RolePermissionR\x05items\x127\n" +
-	"\x04meta\x18\x02 \x01(\v2#.vms.database.v1.iam.PaginationMetaR\x04meta\"\xb3\x01\n" +
+	"\x04meta\x18\x02 \x01(\v2#.vms.database.v1.iam.PaginationMetaR\x04meta\"\xa7\x01\n" +
+	"#ListActiveRolePermissionKeysRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x17\n" +
+	"\arole_id\x18\x02 \x01(\x04R\x06roleId\x12.\n" +
+	"\x13after_permission_id\x18\x03 \x01(\x04R\x11afterPermissionId\"\x88\x01\n" +
+	"$ListActiveRolePermissionKeysResponse\x12'\n" +
+	"\x0fpermission_keys\x18\x01 \x03(\tR\x0epermissionKeys\x127\n" +
+	"\x18next_after_permission_id\x18\x02 \x01(\x04R\x15nextAfterPermissionId\"\xb3\x01\n" +
 	"\x1bCreateRolePermissionRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x17\n" +
 	"\arole_id\x18\x02 \x01(\x04R\x06roleId\x12#\n" +
@@ -5837,7 +6384,7 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\fEntityStatus\x12\x1d\n" +
 	"\x19ENTITY_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14ENTITY_STATUS_ACTIVE\x10\x01\x12\x1a\n" +
-	"\x16ENTITY_STATUS_INACTIVE\x10\x022\x8f!\n" +
+	"\x16ENTITY_STATUS_INACTIVE\x10\x022\xe0$\n" +
 	"\x15VmsDatabaseIamService\x12Z\n" +
 	"\tListUsers\x12%.vms.database.v1.iam.ListUsersRequest\x1a&.vms.database.v1.iam.ListUsersResponse\x12T\n" +
 	"\aGetUser\x12#.vms.database.v1.iam.GetUserRequest\x1a$.vms.database.v1.iam.GetUserResponse\x12]\n" +
@@ -5852,10 +6399,12 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x14CreateServiceAccount\x120.vms.database.v1.iam.CreateServiceAccountRequest\x1a1.vms.database.v1.iam.CreateServiceAccountResponse\x12{\n" +
 	"\x14UpdateServiceAccount\x120.vms.database.v1.iam.UpdateServiceAccountRequest\x1a1.vms.database.v1.iam.UpdateServiceAccountResponse\x12{\n" +
 	"\x14DeleteServiceAccount\x120.vms.database.v1.iam.DeleteServiceAccountRequest\x1a1.vms.database.v1.iam.DeleteServiceAccountResponse\x12\x8d\x01\n" +
-	"\x1aRotateServiceAccountSecret\x126.vms.database.v1.iam.RotateServiceAccountSecretRequest\x1a7.vms.database.v1.iam.RotateServiceAccountSecretResponse\x12\x92\x01\n" +
+	"\x1aRotateServiceAccountSecret\x126.vms.database.v1.iam.RotateServiceAccountSecretRequest\x1a7.vms.database.v1.iam.RotateServiceAccountSecretResponse\x12\x8a\x01\n" +
+	"\x19IssueServiceAccountSecret\x125.vms.database.v1.iam.IssueServiceAccountSecretRequest\x1a6.vms.database.v1.iam.IssueServiceAccountSecretResponse\x12\x92\x01\n" +
 	" GetIdentityProviderByProviderKey\x12<.vms.database.v1.iam.GetIdentityProviderByProviderKeyRequest\x1a0.vms.database.v1.iam.GetIdentityProviderResponse\x12~\n" +
 	"\x15ListIdentityProviders\x121.vms.database.v1.iam.ListIdentityProvidersRequest\x1a2.vms.database.v1.iam.ListIdentityProvidersResponse\x12\x81\x01\n" +
-	"\x16UpsertIdentityProvider\x122.vms.database.v1.iam.UpsertIdentityProviderRequest\x1a3.vms.database.v1.iam.UpsertIdentityProviderResponse\x12\x81\x01\n" +
+	"\x16UpsertIdentityProvider\x122.vms.database.v1.iam.UpsertIdentityProviderRequest\x1a3.vms.database.v1.iam.UpsertIdentityProviderResponse\x12\xab\x01\n" +
+	"$RecordIdentityProviderConnectionTest\x12@.vms.database.v1.iam.RecordIdentityProviderConnectionTestRequest\x1aA.vms.database.v1.iam.RecordIdentityProviderConnectionTestResponse\x12\x81\x01\n" +
 	"\x16ListExternalIdentities\x122.vms.database.v1.iam.ListExternalIdentitiesRequest\x1a3.vms.database.v1.iam.ListExternalIdentitiesResponse\x12x\n" +
 	"\x13GetExternalIdentity\x12/.vms.database.v1.iam.GetExternalIdentityRequest\x1a0.vms.database.v1.iam.GetExternalIdentityResponse\x12\x9a\x01\n" +
 	"$GetExternalIdentityByProviderSubject\x12@.vms.database.v1.iam.GetExternalIdentityByProviderSubjectRequest\x1a0.vms.database.v1.iam.GetExternalIdentityResponse\x12\x94\x01\n" +
@@ -5876,7 +6425,8 @@ const file_database_iam_database_iam_proto_rawDesc = "" +
 	"\x10CreatePermission\x12,.vms.database.v1.iam.CreatePermissionRequest\x1a-.vms.database.v1.iam.CreatePermissionResponse\x12o\n" +
 	"\x10UpdatePermission\x12,.vms.database.v1.iam.UpdatePermissionRequest\x1a-.vms.database.v1.iam.UpdatePermissionResponse\x12o\n" +
 	"\x10DeletePermission\x12,.vms.database.v1.iam.DeletePermissionRequest\x1a-.vms.database.v1.iam.DeletePermissionResponse\x12x\n" +
-	"\x13ListRolePermissions\x12/.vms.database.v1.iam.ListRolePermissionsRequest\x1a0.vms.database.v1.iam.ListRolePermissionsResponse\x12r\n" +
+	"\x13ListRolePermissions\x12/.vms.database.v1.iam.ListRolePermissionsRequest\x1a0.vms.database.v1.iam.ListRolePermissionsResponse\x12\x93\x01\n" +
+	"\x1cListActiveRolePermissionKeys\x128.vms.database.v1.iam.ListActiveRolePermissionKeysRequest\x1a9.vms.database.v1.iam.ListActiveRolePermissionKeysResponse\x12r\n" +
 	"\x11GetRolePermission\x12-.vms.database.v1.iam.GetRolePermissionRequest\x1a..vms.database.v1.iam.GetRolePermissionResponse\x12{\n" +
 	"\x14CreateRolePermission\x120.vms.database.v1.iam.CreateRolePermissionRequest\x1a1.vms.database.v1.iam.CreateRolePermissionResponse\x12{\n" +
 	"\x14UpdateRolePermission\x120.vms.database.v1.iam.UpdateRolePermissionRequest\x1a1.vms.database.v1.iam.UpdateRolePermissionResponse\x12{\n" +
@@ -5895,287 +6445,306 @@ func file_database_iam_database_iam_proto_rawDescGZIP() []byte {
 }
 
 var file_database_iam_database_iam_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_database_iam_database_iam_proto_msgTypes = make([]protoimpl.MessageInfo, 81)
+var file_database_iam_database_iam_proto_msgTypes = make([]protoimpl.MessageInfo, 87)
 var file_database_iam_database_iam_proto_goTypes = []any{
-	(EntityStatus)(0),                                   // 0: vms.database.v1.iam.EntityStatus
-	(*PaginationRequest)(nil),                           // 1: vms.database.v1.iam.PaginationRequest
-	(*PaginationMeta)(nil),                              // 2: vms.database.v1.iam.PaginationMeta
-	(*User)(nil),                                        // 3: vms.database.v1.iam.User
-	(*IdentityProvider)(nil),                            // 4: vms.database.v1.iam.IdentityProvider
-	(*IdentityProviderRoleMapping)(nil),                 // 5: vms.database.v1.iam.IdentityProviderRoleMapping
-	(*IdentityProviderRequiredClaim)(nil),               // 6: vms.database.v1.iam.IdentityProviderRequiredClaim
-	(*ExternalIdentity)(nil),                            // 7: vms.database.v1.iam.ExternalIdentity
-	(*ServiceAccount)(nil),                              // 8: vms.database.v1.iam.ServiceAccount
-	(*Role)(nil),                                        // 9: vms.database.v1.iam.Role
-	(*Permission)(nil),                                  // 10: vms.database.v1.iam.Permission
-	(*RolePermission)(nil),                              // 11: vms.database.v1.iam.RolePermission
-	(*ListUsersRequest)(nil),                            // 12: vms.database.v1.iam.ListUsersRequest
-	(*GetUserRequest)(nil),                              // 13: vms.database.v1.iam.GetUserRequest
-	(*GetUserResponse)(nil),                             // 14: vms.database.v1.iam.GetUserResponse
-	(*ListUsersResponse)(nil),                           // 15: vms.database.v1.iam.ListUsersResponse
-	(*CreateUserRequest)(nil),                           // 16: vms.database.v1.iam.CreateUserRequest
-	(*CreateUserResponse)(nil),                          // 17: vms.database.v1.iam.CreateUserResponse
-	(*UpdateUserRequest)(nil),                           // 18: vms.database.v1.iam.UpdateUserRequest
-	(*UpdateUserResponse)(nil),                          // 19: vms.database.v1.iam.UpdateUserResponse
-	(*DeleteUserRequest)(nil),                           // 20: vms.database.v1.iam.DeleteUserRequest
-	(*DeleteUserResponse)(nil),                          // 21: vms.database.v1.iam.DeleteUserResponse
-	(*ListServiceAccountsRequest)(nil),                  // 22: vms.database.v1.iam.ListServiceAccountsRequest
-	(*ListServiceAccountsResponse)(nil),                 // 23: vms.database.v1.iam.ListServiceAccountsResponse
-	(*GetServiceAccountRequest)(nil),                    // 24: vms.database.v1.iam.GetServiceAccountRequest
-	(*GetServiceAccountResponse)(nil),                   // 25: vms.database.v1.iam.GetServiceAccountResponse
-	(*CreateServiceAccountRequest)(nil),                 // 26: vms.database.v1.iam.CreateServiceAccountRequest
-	(*CreateServiceAccountResponse)(nil),                // 27: vms.database.v1.iam.CreateServiceAccountResponse
-	(*UpdateServiceAccountRequest)(nil),                 // 28: vms.database.v1.iam.UpdateServiceAccountRequest
-	(*UpdateServiceAccountResponse)(nil),                // 29: vms.database.v1.iam.UpdateServiceAccountResponse
-	(*DeleteServiceAccountRequest)(nil),                 // 30: vms.database.v1.iam.DeleteServiceAccountRequest
-	(*DeleteServiceAccountResponse)(nil),                // 31: vms.database.v1.iam.DeleteServiceAccountResponse
-	(*RotateServiceAccountSecretRequest)(nil),           // 32: vms.database.v1.iam.RotateServiceAccountSecretRequest
-	(*RotateServiceAccountSecretResponse)(nil),          // 33: vms.database.v1.iam.RotateServiceAccountSecretResponse
-	(*GetIdentityProviderByProviderKeyRequest)(nil),     // 34: vms.database.v1.iam.GetIdentityProviderByProviderKeyRequest
-	(*GetIdentityProviderResponse)(nil),                 // 35: vms.database.v1.iam.GetIdentityProviderResponse
-	(*ListIdentityProvidersRequest)(nil),                // 36: vms.database.v1.iam.ListIdentityProvidersRequest
-	(*ListIdentityProvidersResponse)(nil),               // 37: vms.database.v1.iam.ListIdentityProvidersResponse
-	(*UpsertIdentityProviderRequest)(nil),               // 38: vms.database.v1.iam.UpsertIdentityProviderRequest
-	(*UpsertIdentityProviderResponse)(nil),              // 39: vms.database.v1.iam.UpsertIdentityProviderResponse
-	(*ListExternalIdentitiesRequest)(nil),               // 40: vms.database.v1.iam.ListExternalIdentitiesRequest
-	(*ListExternalIdentitiesResponse)(nil),              // 41: vms.database.v1.iam.ListExternalIdentitiesResponse
-	(*GetExternalIdentityRequest)(nil),                  // 42: vms.database.v1.iam.GetExternalIdentityRequest
-	(*GetExternalIdentityByProviderSubjectRequest)(nil), // 43: vms.database.v1.iam.GetExternalIdentityByProviderSubjectRequest
-	(*GetExternalIdentityByProviderUserRequest)(nil),    // 44: vms.database.v1.iam.GetExternalIdentityByProviderUserRequest
-	(*GetExternalIdentityResponse)(nil),                 // 45: vms.database.v1.iam.GetExternalIdentityResponse
-	(*RebindExternalIdentityRequest)(nil),               // 46: vms.database.v1.iam.RebindExternalIdentityRequest
-	(*RebindExternalIdentityResponse)(nil),              // 47: vms.database.v1.iam.RebindExternalIdentityResponse
-	(*DeleteExternalIdentityRequest)(nil),               // 48: vms.database.v1.iam.DeleteExternalIdentityRequest
-	(*DeleteExternalIdentityResponse)(nil),              // 49: vms.database.v1.iam.DeleteExternalIdentityResponse
-	(*UpsertExternalIdentityRequest)(nil),               // 50: vms.database.v1.iam.UpsertExternalIdentityRequest
-	(*UpsertExternalIdentityResponse)(nil),              // 51: vms.database.v1.iam.UpsertExternalIdentityResponse
-	(*ListRolesRequest)(nil),                            // 52: vms.database.v1.iam.ListRolesRequest
-	(*GetRoleRequest)(nil),                              // 53: vms.database.v1.iam.GetRoleRequest
-	(*GetRoleResponse)(nil),                             // 54: vms.database.v1.iam.GetRoleResponse
-	(*ListRolesResponse)(nil),                           // 55: vms.database.v1.iam.ListRolesResponse
-	(*CreateRoleRequest)(nil),                           // 56: vms.database.v1.iam.CreateRoleRequest
-	(*CreateRoleResponse)(nil),                          // 57: vms.database.v1.iam.CreateRoleResponse
-	(*UpdateRoleRequest)(nil),                           // 58: vms.database.v1.iam.UpdateRoleRequest
-	(*UpdateRoleResponse)(nil),                          // 59: vms.database.v1.iam.UpdateRoleResponse
-	(*DeleteRoleRequest)(nil),                           // 60: vms.database.v1.iam.DeleteRoleRequest
-	(*DeleteRoleResponse)(nil),                          // 61: vms.database.v1.iam.DeleteRoleResponse
-	(*ListPermissionsRequest)(nil),                      // 62: vms.database.v1.iam.ListPermissionsRequest
-	(*GetPermissionRequest)(nil),                        // 63: vms.database.v1.iam.GetPermissionRequest
-	(*GetPermissionResponse)(nil),                       // 64: vms.database.v1.iam.GetPermissionResponse
-	(*ListPermissionsResponse)(nil),                     // 65: vms.database.v1.iam.ListPermissionsResponse
-	(*CreatePermissionRequest)(nil),                     // 66: vms.database.v1.iam.CreatePermissionRequest
-	(*CreatePermissionResponse)(nil),                    // 67: vms.database.v1.iam.CreatePermissionResponse
-	(*UpdatePermissionRequest)(nil),                     // 68: vms.database.v1.iam.UpdatePermissionRequest
-	(*UpdatePermissionResponse)(nil),                    // 69: vms.database.v1.iam.UpdatePermissionResponse
-	(*DeletePermissionRequest)(nil),                     // 70: vms.database.v1.iam.DeletePermissionRequest
-	(*DeletePermissionResponse)(nil),                    // 71: vms.database.v1.iam.DeletePermissionResponse
-	(*ListRolePermissionsRequest)(nil),                  // 72: vms.database.v1.iam.ListRolePermissionsRequest
-	(*GetRolePermissionRequest)(nil),                    // 73: vms.database.v1.iam.GetRolePermissionRequest
-	(*GetRolePermissionResponse)(nil),                   // 74: vms.database.v1.iam.GetRolePermissionResponse
-	(*ListRolePermissionsResponse)(nil),                 // 75: vms.database.v1.iam.ListRolePermissionsResponse
-	(*CreateRolePermissionRequest)(nil),                 // 76: vms.database.v1.iam.CreateRolePermissionRequest
-	(*CreateRolePermissionResponse)(nil),                // 77: vms.database.v1.iam.CreateRolePermissionResponse
-	(*UpdateRolePermissionRequest)(nil),                 // 78: vms.database.v1.iam.UpdateRolePermissionRequest
-	(*UpdateRolePermissionResponse)(nil),                // 79: vms.database.v1.iam.UpdateRolePermissionResponse
-	(*DeleteRolePermissionRequest)(nil),                 // 80: vms.database.v1.iam.DeleteRolePermissionRequest
-	(*DeleteRolePermissionResponse)(nil),                // 81: vms.database.v1.iam.DeleteRolePermissionResponse
-	(*timestamppb.Timestamp)(nil),                       // 82: google.protobuf.Timestamp
-	(*common.RequestContext)(nil),                       // 83: vms.common.v1.RequestContext
+	(EntityStatus)(0),                                    // 0: vms.database.v1.iam.EntityStatus
+	(*PaginationRequest)(nil),                            // 1: vms.database.v1.iam.PaginationRequest
+	(*PaginationMeta)(nil),                               // 2: vms.database.v1.iam.PaginationMeta
+	(*User)(nil),                                         // 3: vms.database.v1.iam.User
+	(*IdentityProvider)(nil),                             // 4: vms.database.v1.iam.IdentityProvider
+	(*IdentityProviderRoleMapping)(nil),                  // 5: vms.database.v1.iam.IdentityProviderRoleMapping
+	(*IdentityProviderRequiredClaim)(nil),                // 6: vms.database.v1.iam.IdentityProviderRequiredClaim
+	(*ExternalIdentity)(nil),                             // 7: vms.database.v1.iam.ExternalIdentity
+	(*ServiceAccount)(nil),                               // 8: vms.database.v1.iam.ServiceAccount
+	(*Role)(nil),                                         // 9: vms.database.v1.iam.Role
+	(*Permission)(nil),                                   // 10: vms.database.v1.iam.Permission
+	(*RolePermission)(nil),                               // 11: vms.database.v1.iam.RolePermission
+	(*ListUsersRequest)(nil),                             // 12: vms.database.v1.iam.ListUsersRequest
+	(*GetUserRequest)(nil),                               // 13: vms.database.v1.iam.GetUserRequest
+	(*GetUserResponse)(nil),                              // 14: vms.database.v1.iam.GetUserResponse
+	(*ListUsersResponse)(nil),                            // 15: vms.database.v1.iam.ListUsersResponse
+	(*CreateUserRequest)(nil),                            // 16: vms.database.v1.iam.CreateUserRequest
+	(*CreateUserResponse)(nil),                           // 17: vms.database.v1.iam.CreateUserResponse
+	(*UpdateUserRequest)(nil),                            // 18: vms.database.v1.iam.UpdateUserRequest
+	(*UpdateUserResponse)(nil),                           // 19: vms.database.v1.iam.UpdateUserResponse
+	(*DeleteUserRequest)(nil),                            // 20: vms.database.v1.iam.DeleteUserRequest
+	(*DeleteUserResponse)(nil),                           // 21: vms.database.v1.iam.DeleteUserResponse
+	(*ListServiceAccountsRequest)(nil),                   // 22: vms.database.v1.iam.ListServiceAccountsRequest
+	(*ListServiceAccountsResponse)(nil),                  // 23: vms.database.v1.iam.ListServiceAccountsResponse
+	(*GetServiceAccountRequest)(nil),                     // 24: vms.database.v1.iam.GetServiceAccountRequest
+	(*GetServiceAccountResponse)(nil),                    // 25: vms.database.v1.iam.GetServiceAccountResponse
+	(*CreateServiceAccountRequest)(nil),                  // 26: vms.database.v1.iam.CreateServiceAccountRequest
+	(*CreateServiceAccountResponse)(nil),                 // 27: vms.database.v1.iam.CreateServiceAccountResponse
+	(*UpdateServiceAccountRequest)(nil),                  // 28: vms.database.v1.iam.UpdateServiceAccountRequest
+	(*UpdateServiceAccountResponse)(nil),                 // 29: vms.database.v1.iam.UpdateServiceAccountResponse
+	(*DeleteServiceAccountRequest)(nil),                  // 30: vms.database.v1.iam.DeleteServiceAccountRequest
+	(*DeleteServiceAccountResponse)(nil),                 // 31: vms.database.v1.iam.DeleteServiceAccountResponse
+	(*RotateServiceAccountSecretRequest)(nil),            // 32: vms.database.v1.iam.RotateServiceAccountSecretRequest
+	(*RotateServiceAccountSecretResponse)(nil),           // 33: vms.database.v1.iam.RotateServiceAccountSecretResponse
+	(*IssueServiceAccountSecretRequest)(nil),             // 34: vms.database.v1.iam.IssueServiceAccountSecretRequest
+	(*IssueServiceAccountSecretResponse)(nil),            // 35: vms.database.v1.iam.IssueServiceAccountSecretResponse
+	(*GetIdentityProviderByProviderKeyRequest)(nil),      // 36: vms.database.v1.iam.GetIdentityProviderByProviderKeyRequest
+	(*GetIdentityProviderResponse)(nil),                  // 37: vms.database.v1.iam.GetIdentityProviderResponse
+	(*ListIdentityProvidersRequest)(nil),                 // 38: vms.database.v1.iam.ListIdentityProvidersRequest
+	(*ListIdentityProvidersResponse)(nil),                // 39: vms.database.v1.iam.ListIdentityProvidersResponse
+	(*UpsertIdentityProviderRequest)(nil),                // 40: vms.database.v1.iam.UpsertIdentityProviderRequest
+	(*UpsertIdentityProviderResponse)(nil),               // 41: vms.database.v1.iam.UpsertIdentityProviderResponse
+	(*RecordIdentityProviderConnectionTestRequest)(nil),  // 42: vms.database.v1.iam.RecordIdentityProviderConnectionTestRequest
+	(*RecordIdentityProviderConnectionTestResponse)(nil), // 43: vms.database.v1.iam.RecordIdentityProviderConnectionTestResponse
+	(*ListExternalIdentitiesRequest)(nil),                // 44: vms.database.v1.iam.ListExternalIdentitiesRequest
+	(*ListExternalIdentitiesResponse)(nil),               // 45: vms.database.v1.iam.ListExternalIdentitiesResponse
+	(*GetExternalIdentityRequest)(nil),                   // 46: vms.database.v1.iam.GetExternalIdentityRequest
+	(*GetExternalIdentityByProviderSubjectRequest)(nil),  // 47: vms.database.v1.iam.GetExternalIdentityByProviderSubjectRequest
+	(*GetExternalIdentityByProviderUserRequest)(nil),     // 48: vms.database.v1.iam.GetExternalIdentityByProviderUserRequest
+	(*GetExternalIdentityResponse)(nil),                  // 49: vms.database.v1.iam.GetExternalIdentityResponse
+	(*RebindExternalIdentityRequest)(nil),                // 50: vms.database.v1.iam.RebindExternalIdentityRequest
+	(*RebindExternalIdentityResponse)(nil),               // 51: vms.database.v1.iam.RebindExternalIdentityResponse
+	(*DeleteExternalIdentityRequest)(nil),                // 52: vms.database.v1.iam.DeleteExternalIdentityRequest
+	(*DeleteExternalIdentityResponse)(nil),               // 53: vms.database.v1.iam.DeleteExternalIdentityResponse
+	(*UpsertExternalIdentityRequest)(nil),                // 54: vms.database.v1.iam.UpsertExternalIdentityRequest
+	(*UpsertExternalIdentityResponse)(nil),               // 55: vms.database.v1.iam.UpsertExternalIdentityResponse
+	(*ListRolesRequest)(nil),                             // 56: vms.database.v1.iam.ListRolesRequest
+	(*GetRoleRequest)(nil),                               // 57: vms.database.v1.iam.GetRoleRequest
+	(*GetRoleResponse)(nil),                              // 58: vms.database.v1.iam.GetRoleResponse
+	(*ListRolesResponse)(nil),                            // 59: vms.database.v1.iam.ListRolesResponse
+	(*CreateRoleRequest)(nil),                            // 60: vms.database.v1.iam.CreateRoleRequest
+	(*CreateRoleResponse)(nil),                           // 61: vms.database.v1.iam.CreateRoleResponse
+	(*UpdateRoleRequest)(nil),                            // 62: vms.database.v1.iam.UpdateRoleRequest
+	(*UpdateRoleResponse)(nil),                           // 63: vms.database.v1.iam.UpdateRoleResponse
+	(*DeleteRoleRequest)(nil),                            // 64: vms.database.v1.iam.DeleteRoleRequest
+	(*DeleteRoleResponse)(nil),                           // 65: vms.database.v1.iam.DeleteRoleResponse
+	(*ListPermissionsRequest)(nil),                       // 66: vms.database.v1.iam.ListPermissionsRequest
+	(*GetPermissionRequest)(nil),                         // 67: vms.database.v1.iam.GetPermissionRequest
+	(*GetPermissionResponse)(nil),                        // 68: vms.database.v1.iam.GetPermissionResponse
+	(*ListPermissionsResponse)(nil),                      // 69: vms.database.v1.iam.ListPermissionsResponse
+	(*CreatePermissionRequest)(nil),                      // 70: vms.database.v1.iam.CreatePermissionRequest
+	(*CreatePermissionResponse)(nil),                     // 71: vms.database.v1.iam.CreatePermissionResponse
+	(*UpdatePermissionRequest)(nil),                      // 72: vms.database.v1.iam.UpdatePermissionRequest
+	(*UpdatePermissionResponse)(nil),                     // 73: vms.database.v1.iam.UpdatePermissionResponse
+	(*DeletePermissionRequest)(nil),                      // 74: vms.database.v1.iam.DeletePermissionRequest
+	(*DeletePermissionResponse)(nil),                     // 75: vms.database.v1.iam.DeletePermissionResponse
+	(*ListRolePermissionsRequest)(nil),                   // 76: vms.database.v1.iam.ListRolePermissionsRequest
+	(*GetRolePermissionRequest)(nil),                     // 77: vms.database.v1.iam.GetRolePermissionRequest
+	(*GetRolePermissionResponse)(nil),                    // 78: vms.database.v1.iam.GetRolePermissionResponse
+	(*ListRolePermissionsResponse)(nil),                  // 79: vms.database.v1.iam.ListRolePermissionsResponse
+	(*ListActiveRolePermissionKeysRequest)(nil),          // 80: vms.database.v1.iam.ListActiveRolePermissionKeysRequest
+	(*ListActiveRolePermissionKeysResponse)(nil),         // 81: vms.database.v1.iam.ListActiveRolePermissionKeysResponse
+	(*CreateRolePermissionRequest)(nil),                  // 82: vms.database.v1.iam.CreateRolePermissionRequest
+	(*CreateRolePermissionResponse)(nil),                 // 83: vms.database.v1.iam.CreateRolePermissionResponse
+	(*UpdateRolePermissionRequest)(nil),                  // 84: vms.database.v1.iam.UpdateRolePermissionRequest
+	(*UpdateRolePermissionResponse)(nil),                 // 85: vms.database.v1.iam.UpdateRolePermissionResponse
+	(*DeleteRolePermissionRequest)(nil),                  // 86: vms.database.v1.iam.DeleteRolePermissionRequest
+	(*DeleteRolePermissionResponse)(nil),                 // 87: vms.database.v1.iam.DeleteRolePermissionResponse
+	(*timestamppb.Timestamp)(nil),                        // 88: google.protobuf.Timestamp
+	(*common.RequestContext)(nil),                        // 89: vms.common.v1.RequestContext
 }
 var file_database_iam_database_iam_proto_depIdxs = []int32{
 	0,   // 0: vms.database.v1.iam.User.status:type_name -> vms.database.v1.iam.EntityStatus
-	82,  // 1: vms.database.v1.iam.User.last_login:type_name -> google.protobuf.Timestamp
-	82,  // 2: vms.database.v1.iam.User.password_changed_at:type_name -> google.protobuf.Timestamp
-	82,  // 3: vms.database.v1.iam.User.created_at:type_name -> google.protobuf.Timestamp
-	82,  // 4: vms.database.v1.iam.User.updated_at:type_name -> google.protobuf.Timestamp
+	88,  // 1: vms.database.v1.iam.User.last_login:type_name -> google.protobuf.Timestamp
+	88,  // 2: vms.database.v1.iam.User.password_changed_at:type_name -> google.protobuf.Timestamp
+	88,  // 3: vms.database.v1.iam.User.created_at:type_name -> google.protobuf.Timestamp
+	88,  // 4: vms.database.v1.iam.User.updated_at:type_name -> google.protobuf.Timestamp
 	0,   // 5: vms.database.v1.iam.IdentityProvider.status:type_name -> vms.database.v1.iam.EntityStatus
-	82,  // 6: vms.database.v1.iam.IdentityProvider.created_at:type_name -> google.protobuf.Timestamp
-	82,  // 7: vms.database.v1.iam.IdentityProvider.updated_at:type_name -> google.protobuf.Timestamp
+	88,  // 6: vms.database.v1.iam.IdentityProvider.created_at:type_name -> google.protobuf.Timestamp
+	88,  // 7: vms.database.v1.iam.IdentityProvider.updated_at:type_name -> google.protobuf.Timestamp
 	5,   // 8: vms.database.v1.iam.IdentityProvider.role_mappings:type_name -> vms.database.v1.iam.IdentityProviderRoleMapping
 	6,   // 9: vms.database.v1.iam.IdentityProvider.required_claims:type_name -> vms.database.v1.iam.IdentityProviderRequiredClaim
-	82,  // 10: vms.database.v1.iam.ExternalIdentity.last_login_at:type_name -> google.protobuf.Timestamp
-	82,  // 11: vms.database.v1.iam.ExternalIdentity.created_at:type_name -> google.protobuf.Timestamp
-	82,  // 12: vms.database.v1.iam.ExternalIdentity.updated_at:type_name -> google.protobuf.Timestamp
-	0,   // 13: vms.database.v1.iam.ExternalIdentity.user_status:type_name -> vms.database.v1.iam.EntityStatus
-	0,   // 14: vms.database.v1.iam.ServiceAccount.status:type_name -> vms.database.v1.iam.EntityStatus
-	82,  // 15: vms.database.v1.iam.ServiceAccount.last_used_at:type_name -> google.protobuf.Timestamp
-	82,  // 16: vms.database.v1.iam.ServiceAccount.created_at:type_name -> google.protobuf.Timestamp
-	82,  // 17: vms.database.v1.iam.ServiceAccount.updated_at:type_name -> google.protobuf.Timestamp
-	0,   // 18: vms.database.v1.iam.Role.status:type_name -> vms.database.v1.iam.EntityStatus
-	82,  // 19: vms.database.v1.iam.Role.created_at:type_name -> google.protobuf.Timestamp
-	0,   // 20: vms.database.v1.iam.Permission.status:type_name -> vms.database.v1.iam.EntityStatus
-	82,  // 21: vms.database.v1.iam.Permission.created_at:type_name -> google.protobuf.Timestamp
-	82,  // 22: vms.database.v1.iam.RolePermission.created_at:type_name -> google.protobuf.Timestamp
-	83,  // 23: vms.database.v1.iam.ListUsersRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 24: vms.database.v1.iam.ListUsersRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
-	0,   // 25: vms.database.v1.iam.ListUsersRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	83,  // 26: vms.database.v1.iam.GetUserRequest.context:type_name -> vms.common.v1.RequestContext
-	3,   // 27: vms.database.v1.iam.GetUserResponse.user:type_name -> vms.database.v1.iam.User
-	3,   // 28: vms.database.v1.iam.ListUsersResponse.items:type_name -> vms.database.v1.iam.User
-	2,   // 29: vms.database.v1.iam.ListUsersResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
-	83,  // 30: vms.database.v1.iam.CreateUserRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 31: vms.database.v1.iam.CreateUserRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	3,   // 32: vms.database.v1.iam.CreateUserResponse.user:type_name -> vms.database.v1.iam.User
-	83,  // 33: vms.database.v1.iam.UpdateUserRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 34: vms.database.v1.iam.UpdateUserRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	3,   // 35: vms.database.v1.iam.UpdateUserResponse.user:type_name -> vms.database.v1.iam.User
-	83,  // 36: vms.database.v1.iam.DeleteUserRequest.context:type_name -> vms.common.v1.RequestContext
-	83,  // 37: vms.database.v1.iam.ListServiceAccountsRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 38: vms.database.v1.iam.ListServiceAccountsRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
-	0,   // 39: vms.database.v1.iam.ListServiceAccountsRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	8,   // 40: vms.database.v1.iam.ListServiceAccountsResponse.items:type_name -> vms.database.v1.iam.ServiceAccount
-	2,   // 41: vms.database.v1.iam.ListServiceAccountsResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
-	83,  // 42: vms.database.v1.iam.GetServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 43: vms.database.v1.iam.GetServiceAccountResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
-	83,  // 44: vms.database.v1.iam.CreateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 45: vms.database.v1.iam.CreateServiceAccountRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	8,   // 46: vms.database.v1.iam.CreateServiceAccountResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
-	83,  // 47: vms.database.v1.iam.UpdateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 48: vms.database.v1.iam.UpdateServiceAccountRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	8,   // 49: vms.database.v1.iam.UpdateServiceAccountResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
-	83,  // 50: vms.database.v1.iam.DeleteServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
-	83,  // 51: vms.database.v1.iam.RotateServiceAccountSecretRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 52: vms.database.v1.iam.RotateServiceAccountSecretResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
-	83,  // 53: vms.database.v1.iam.GetIdentityProviderByProviderKeyRequest.context:type_name -> vms.common.v1.RequestContext
-	4,   // 54: vms.database.v1.iam.GetIdentityProviderResponse.identity_provider:type_name -> vms.database.v1.iam.IdentityProvider
-	83,  // 55: vms.database.v1.iam.ListIdentityProvidersRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 56: vms.database.v1.iam.ListIdentityProvidersRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	4,   // 57: vms.database.v1.iam.ListIdentityProvidersResponse.items:type_name -> vms.database.v1.iam.IdentityProvider
-	83,  // 58: vms.database.v1.iam.UpsertIdentityProviderRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 59: vms.database.v1.iam.UpsertIdentityProviderRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	5,   // 60: vms.database.v1.iam.UpsertIdentityProviderRequest.role_mappings:type_name -> vms.database.v1.iam.IdentityProviderRoleMapping
-	6,   // 61: vms.database.v1.iam.UpsertIdentityProviderRequest.required_claims:type_name -> vms.database.v1.iam.IdentityProviderRequiredClaim
-	4,   // 62: vms.database.v1.iam.UpsertIdentityProviderResponse.identity_provider:type_name -> vms.database.v1.iam.IdentityProvider
-	83,  // 63: vms.database.v1.iam.ListExternalIdentitiesRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 64: vms.database.v1.iam.ListExternalIdentitiesRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
-	7,   // 65: vms.database.v1.iam.ListExternalIdentitiesResponse.items:type_name -> vms.database.v1.iam.ExternalIdentity
-	2,   // 66: vms.database.v1.iam.ListExternalIdentitiesResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
-	83,  // 67: vms.database.v1.iam.GetExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
-	83,  // 68: vms.database.v1.iam.GetExternalIdentityByProviderSubjectRequest.context:type_name -> vms.common.v1.RequestContext
-	83,  // 69: vms.database.v1.iam.GetExternalIdentityByProviderUserRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 70: vms.database.v1.iam.GetExternalIdentityResponse.external_identity:type_name -> vms.database.v1.iam.ExternalIdentity
-	83,  // 71: vms.database.v1.iam.RebindExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 72: vms.database.v1.iam.RebindExternalIdentityResponse.external_identity:type_name -> vms.database.v1.iam.ExternalIdentity
-	83,  // 73: vms.database.v1.iam.DeleteExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
-	83,  // 74: vms.database.v1.iam.UpsertExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
-	82,  // 75: vms.database.v1.iam.UpsertExternalIdentityRequest.last_login_at:type_name -> google.protobuf.Timestamp
-	7,   // 76: vms.database.v1.iam.UpsertExternalIdentityResponse.external_identity:type_name -> vms.database.v1.iam.ExternalIdentity
-	83,  // 77: vms.database.v1.iam.ListRolesRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 78: vms.database.v1.iam.ListRolesRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
-	0,   // 79: vms.database.v1.iam.ListRolesRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	83,  // 80: vms.database.v1.iam.GetRoleRequest.context:type_name -> vms.common.v1.RequestContext
-	9,   // 81: vms.database.v1.iam.GetRoleResponse.role:type_name -> vms.database.v1.iam.Role
-	9,   // 82: vms.database.v1.iam.ListRolesResponse.items:type_name -> vms.database.v1.iam.Role
-	2,   // 83: vms.database.v1.iam.ListRolesResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
-	83,  // 84: vms.database.v1.iam.CreateRoleRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 85: vms.database.v1.iam.CreateRoleRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	9,   // 86: vms.database.v1.iam.CreateRoleResponse.role:type_name -> vms.database.v1.iam.Role
-	83,  // 87: vms.database.v1.iam.UpdateRoleRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 88: vms.database.v1.iam.UpdateRoleRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	9,   // 89: vms.database.v1.iam.UpdateRoleResponse.role:type_name -> vms.database.v1.iam.Role
-	83,  // 90: vms.database.v1.iam.DeleteRoleRequest.context:type_name -> vms.common.v1.RequestContext
-	83,  // 91: vms.database.v1.iam.ListPermissionsRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 92: vms.database.v1.iam.ListPermissionsRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
-	0,   // 93: vms.database.v1.iam.ListPermissionsRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	83,  // 94: vms.database.v1.iam.GetPermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	10,  // 95: vms.database.v1.iam.GetPermissionResponse.permission:type_name -> vms.database.v1.iam.Permission
-	10,  // 96: vms.database.v1.iam.ListPermissionsResponse.items:type_name -> vms.database.v1.iam.Permission
-	2,   // 97: vms.database.v1.iam.ListPermissionsResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
-	83,  // 98: vms.database.v1.iam.CreatePermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 99: vms.database.v1.iam.CreatePermissionRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	10,  // 100: vms.database.v1.iam.CreatePermissionResponse.permission:type_name -> vms.database.v1.iam.Permission
-	83,  // 101: vms.database.v1.iam.UpdatePermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 102: vms.database.v1.iam.UpdatePermissionRequest.status:type_name -> vms.database.v1.iam.EntityStatus
-	10,  // 103: vms.database.v1.iam.UpdatePermissionResponse.permission:type_name -> vms.database.v1.iam.Permission
-	83,  // 104: vms.database.v1.iam.DeletePermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	83,  // 105: vms.database.v1.iam.ListRolePermissionsRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 106: vms.database.v1.iam.ListRolePermissionsRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
-	83,  // 107: vms.database.v1.iam.GetRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	11,  // 108: vms.database.v1.iam.GetRolePermissionResponse.role_permission:type_name -> vms.database.v1.iam.RolePermission
-	11,  // 109: vms.database.v1.iam.ListRolePermissionsResponse.items:type_name -> vms.database.v1.iam.RolePermission
-	2,   // 110: vms.database.v1.iam.ListRolePermissionsResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
-	83,  // 111: vms.database.v1.iam.CreateRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	11,  // 112: vms.database.v1.iam.CreateRolePermissionResponse.role_permission:type_name -> vms.database.v1.iam.RolePermission
-	83,  // 113: vms.database.v1.iam.UpdateRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	11,  // 114: vms.database.v1.iam.UpdateRolePermissionResponse.role_permission:type_name -> vms.database.v1.iam.RolePermission
-	83,  // 115: vms.database.v1.iam.DeleteRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
-	12,  // 116: vms.database.v1.iam.VmsDatabaseIamService.ListUsers:input_type -> vms.database.v1.iam.ListUsersRequest
-	13,  // 117: vms.database.v1.iam.VmsDatabaseIamService.GetUser:input_type -> vms.database.v1.iam.GetUserRequest
-	16,  // 118: vms.database.v1.iam.VmsDatabaseIamService.CreateUser:input_type -> vms.database.v1.iam.CreateUserRequest
-	18,  // 119: vms.database.v1.iam.VmsDatabaseIamService.UpdateUser:input_type -> vms.database.v1.iam.UpdateUserRequest
-	20,  // 120: vms.database.v1.iam.VmsDatabaseIamService.DeleteUser:input_type -> vms.database.v1.iam.DeleteUserRequest
-	22,  // 121: vms.database.v1.iam.VmsDatabaseIamService.ListServiceAccounts:input_type -> vms.database.v1.iam.ListServiceAccountsRequest
-	24,  // 122: vms.database.v1.iam.VmsDatabaseIamService.GetServiceAccount:input_type -> vms.database.v1.iam.GetServiceAccountRequest
-	26,  // 123: vms.database.v1.iam.VmsDatabaseIamService.CreateServiceAccount:input_type -> vms.database.v1.iam.CreateServiceAccountRequest
-	28,  // 124: vms.database.v1.iam.VmsDatabaseIamService.UpdateServiceAccount:input_type -> vms.database.v1.iam.UpdateServiceAccountRequest
-	30,  // 125: vms.database.v1.iam.VmsDatabaseIamService.DeleteServiceAccount:input_type -> vms.database.v1.iam.DeleteServiceAccountRequest
-	32,  // 126: vms.database.v1.iam.VmsDatabaseIamService.RotateServiceAccountSecret:input_type -> vms.database.v1.iam.RotateServiceAccountSecretRequest
-	34,  // 127: vms.database.v1.iam.VmsDatabaseIamService.GetIdentityProviderByProviderKey:input_type -> vms.database.v1.iam.GetIdentityProviderByProviderKeyRequest
-	36,  // 128: vms.database.v1.iam.VmsDatabaseIamService.ListIdentityProviders:input_type -> vms.database.v1.iam.ListIdentityProvidersRequest
-	38,  // 129: vms.database.v1.iam.VmsDatabaseIamService.UpsertIdentityProvider:input_type -> vms.database.v1.iam.UpsertIdentityProviderRequest
-	40,  // 130: vms.database.v1.iam.VmsDatabaseIamService.ListExternalIdentities:input_type -> vms.database.v1.iam.ListExternalIdentitiesRequest
-	42,  // 131: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentity:input_type -> vms.database.v1.iam.GetExternalIdentityRequest
-	43,  // 132: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderSubject:input_type -> vms.database.v1.iam.GetExternalIdentityByProviderSubjectRequest
-	44,  // 133: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderUser:input_type -> vms.database.v1.iam.GetExternalIdentityByProviderUserRequest
-	46,  // 134: vms.database.v1.iam.VmsDatabaseIamService.RebindExternalIdentity:input_type -> vms.database.v1.iam.RebindExternalIdentityRequest
-	48,  // 135: vms.database.v1.iam.VmsDatabaseIamService.DeleteExternalIdentity:input_type -> vms.database.v1.iam.DeleteExternalIdentityRequest
-	50,  // 136: vms.database.v1.iam.VmsDatabaseIamService.UpsertExternalIdentity:input_type -> vms.database.v1.iam.UpsertExternalIdentityRequest
-	52,  // 137: vms.database.v1.iam.VmsDatabaseIamService.ListRoles:input_type -> vms.database.v1.iam.ListRolesRequest
-	53,  // 138: vms.database.v1.iam.VmsDatabaseIamService.GetRole:input_type -> vms.database.v1.iam.GetRoleRequest
-	56,  // 139: vms.database.v1.iam.VmsDatabaseIamService.CreateRole:input_type -> vms.database.v1.iam.CreateRoleRequest
-	58,  // 140: vms.database.v1.iam.VmsDatabaseIamService.UpdateRole:input_type -> vms.database.v1.iam.UpdateRoleRequest
-	60,  // 141: vms.database.v1.iam.VmsDatabaseIamService.DeleteRole:input_type -> vms.database.v1.iam.DeleteRoleRequest
-	62,  // 142: vms.database.v1.iam.VmsDatabaseIamService.ListPermissions:input_type -> vms.database.v1.iam.ListPermissionsRequest
-	63,  // 143: vms.database.v1.iam.VmsDatabaseIamService.GetPermission:input_type -> vms.database.v1.iam.GetPermissionRequest
-	66,  // 144: vms.database.v1.iam.VmsDatabaseIamService.CreatePermission:input_type -> vms.database.v1.iam.CreatePermissionRequest
-	68,  // 145: vms.database.v1.iam.VmsDatabaseIamService.UpdatePermission:input_type -> vms.database.v1.iam.UpdatePermissionRequest
-	70,  // 146: vms.database.v1.iam.VmsDatabaseIamService.DeletePermission:input_type -> vms.database.v1.iam.DeletePermissionRequest
-	72,  // 147: vms.database.v1.iam.VmsDatabaseIamService.ListRolePermissions:input_type -> vms.database.v1.iam.ListRolePermissionsRequest
-	73,  // 148: vms.database.v1.iam.VmsDatabaseIamService.GetRolePermission:input_type -> vms.database.v1.iam.GetRolePermissionRequest
-	76,  // 149: vms.database.v1.iam.VmsDatabaseIamService.CreateRolePermission:input_type -> vms.database.v1.iam.CreateRolePermissionRequest
-	78,  // 150: vms.database.v1.iam.VmsDatabaseIamService.UpdateRolePermission:input_type -> vms.database.v1.iam.UpdateRolePermissionRequest
-	80,  // 151: vms.database.v1.iam.VmsDatabaseIamService.DeleteRolePermission:input_type -> vms.database.v1.iam.DeleteRolePermissionRequest
-	15,  // 152: vms.database.v1.iam.VmsDatabaseIamService.ListUsers:output_type -> vms.database.v1.iam.ListUsersResponse
-	14,  // 153: vms.database.v1.iam.VmsDatabaseIamService.GetUser:output_type -> vms.database.v1.iam.GetUserResponse
-	17,  // 154: vms.database.v1.iam.VmsDatabaseIamService.CreateUser:output_type -> vms.database.v1.iam.CreateUserResponse
-	19,  // 155: vms.database.v1.iam.VmsDatabaseIamService.UpdateUser:output_type -> vms.database.v1.iam.UpdateUserResponse
-	21,  // 156: vms.database.v1.iam.VmsDatabaseIamService.DeleteUser:output_type -> vms.database.v1.iam.DeleteUserResponse
-	23,  // 157: vms.database.v1.iam.VmsDatabaseIamService.ListServiceAccounts:output_type -> vms.database.v1.iam.ListServiceAccountsResponse
-	25,  // 158: vms.database.v1.iam.VmsDatabaseIamService.GetServiceAccount:output_type -> vms.database.v1.iam.GetServiceAccountResponse
-	27,  // 159: vms.database.v1.iam.VmsDatabaseIamService.CreateServiceAccount:output_type -> vms.database.v1.iam.CreateServiceAccountResponse
-	29,  // 160: vms.database.v1.iam.VmsDatabaseIamService.UpdateServiceAccount:output_type -> vms.database.v1.iam.UpdateServiceAccountResponse
-	31,  // 161: vms.database.v1.iam.VmsDatabaseIamService.DeleteServiceAccount:output_type -> vms.database.v1.iam.DeleteServiceAccountResponse
-	33,  // 162: vms.database.v1.iam.VmsDatabaseIamService.RotateServiceAccountSecret:output_type -> vms.database.v1.iam.RotateServiceAccountSecretResponse
-	35,  // 163: vms.database.v1.iam.VmsDatabaseIamService.GetIdentityProviderByProviderKey:output_type -> vms.database.v1.iam.GetIdentityProviderResponse
-	37,  // 164: vms.database.v1.iam.VmsDatabaseIamService.ListIdentityProviders:output_type -> vms.database.v1.iam.ListIdentityProvidersResponse
-	39,  // 165: vms.database.v1.iam.VmsDatabaseIamService.UpsertIdentityProvider:output_type -> vms.database.v1.iam.UpsertIdentityProviderResponse
-	41,  // 166: vms.database.v1.iam.VmsDatabaseIamService.ListExternalIdentities:output_type -> vms.database.v1.iam.ListExternalIdentitiesResponse
-	45,  // 167: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentity:output_type -> vms.database.v1.iam.GetExternalIdentityResponse
-	45,  // 168: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderSubject:output_type -> vms.database.v1.iam.GetExternalIdentityResponse
-	45,  // 169: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderUser:output_type -> vms.database.v1.iam.GetExternalIdentityResponse
-	47,  // 170: vms.database.v1.iam.VmsDatabaseIamService.RebindExternalIdentity:output_type -> vms.database.v1.iam.RebindExternalIdentityResponse
-	49,  // 171: vms.database.v1.iam.VmsDatabaseIamService.DeleteExternalIdentity:output_type -> vms.database.v1.iam.DeleteExternalIdentityResponse
-	51,  // 172: vms.database.v1.iam.VmsDatabaseIamService.UpsertExternalIdentity:output_type -> vms.database.v1.iam.UpsertExternalIdentityResponse
-	55,  // 173: vms.database.v1.iam.VmsDatabaseIamService.ListRoles:output_type -> vms.database.v1.iam.ListRolesResponse
-	54,  // 174: vms.database.v1.iam.VmsDatabaseIamService.GetRole:output_type -> vms.database.v1.iam.GetRoleResponse
-	57,  // 175: vms.database.v1.iam.VmsDatabaseIamService.CreateRole:output_type -> vms.database.v1.iam.CreateRoleResponse
-	59,  // 176: vms.database.v1.iam.VmsDatabaseIamService.UpdateRole:output_type -> vms.database.v1.iam.UpdateRoleResponse
-	61,  // 177: vms.database.v1.iam.VmsDatabaseIamService.DeleteRole:output_type -> vms.database.v1.iam.DeleteRoleResponse
-	65,  // 178: vms.database.v1.iam.VmsDatabaseIamService.ListPermissions:output_type -> vms.database.v1.iam.ListPermissionsResponse
-	64,  // 179: vms.database.v1.iam.VmsDatabaseIamService.GetPermission:output_type -> vms.database.v1.iam.GetPermissionResponse
-	67,  // 180: vms.database.v1.iam.VmsDatabaseIamService.CreatePermission:output_type -> vms.database.v1.iam.CreatePermissionResponse
-	69,  // 181: vms.database.v1.iam.VmsDatabaseIamService.UpdatePermission:output_type -> vms.database.v1.iam.UpdatePermissionResponse
-	71,  // 182: vms.database.v1.iam.VmsDatabaseIamService.DeletePermission:output_type -> vms.database.v1.iam.DeletePermissionResponse
-	75,  // 183: vms.database.v1.iam.VmsDatabaseIamService.ListRolePermissions:output_type -> vms.database.v1.iam.ListRolePermissionsResponse
-	74,  // 184: vms.database.v1.iam.VmsDatabaseIamService.GetRolePermission:output_type -> vms.database.v1.iam.GetRolePermissionResponse
-	77,  // 185: vms.database.v1.iam.VmsDatabaseIamService.CreateRolePermission:output_type -> vms.database.v1.iam.CreateRolePermissionResponse
-	79,  // 186: vms.database.v1.iam.VmsDatabaseIamService.UpdateRolePermission:output_type -> vms.database.v1.iam.UpdateRolePermissionResponse
-	81,  // 187: vms.database.v1.iam.VmsDatabaseIamService.DeleteRolePermission:output_type -> vms.database.v1.iam.DeleteRolePermissionResponse
-	152, // [152:188] is the sub-list for method output_type
-	116, // [116:152] is the sub-list for method input_type
-	116, // [116:116] is the sub-list for extension type_name
-	116, // [116:116] is the sub-list for extension extendee
-	0,   // [0:116] is the sub-list for field type_name
+	88,  // 10: vms.database.v1.iam.IdentityProvider.last_test_at:type_name -> google.protobuf.Timestamp
+	88,  // 11: vms.database.v1.iam.ExternalIdentity.last_login_at:type_name -> google.protobuf.Timestamp
+	88,  // 12: vms.database.v1.iam.ExternalIdentity.created_at:type_name -> google.protobuf.Timestamp
+	88,  // 13: vms.database.v1.iam.ExternalIdentity.updated_at:type_name -> google.protobuf.Timestamp
+	0,   // 14: vms.database.v1.iam.ExternalIdentity.user_status:type_name -> vms.database.v1.iam.EntityStatus
+	0,   // 15: vms.database.v1.iam.ServiceAccount.status:type_name -> vms.database.v1.iam.EntityStatus
+	88,  // 16: vms.database.v1.iam.ServiceAccount.last_used_at:type_name -> google.protobuf.Timestamp
+	88,  // 17: vms.database.v1.iam.ServiceAccount.created_at:type_name -> google.protobuf.Timestamp
+	88,  // 18: vms.database.v1.iam.ServiceAccount.updated_at:type_name -> google.protobuf.Timestamp
+	0,   // 19: vms.database.v1.iam.Role.status:type_name -> vms.database.v1.iam.EntityStatus
+	88,  // 20: vms.database.v1.iam.Role.created_at:type_name -> google.protobuf.Timestamp
+	0,   // 21: vms.database.v1.iam.Permission.status:type_name -> vms.database.v1.iam.EntityStatus
+	88,  // 22: vms.database.v1.iam.Permission.created_at:type_name -> google.protobuf.Timestamp
+	88,  // 23: vms.database.v1.iam.RolePermission.created_at:type_name -> google.protobuf.Timestamp
+	89,  // 24: vms.database.v1.iam.ListUsersRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 25: vms.database.v1.iam.ListUsersRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
+	0,   // 26: vms.database.v1.iam.ListUsersRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	89,  // 27: vms.database.v1.iam.GetUserRequest.context:type_name -> vms.common.v1.RequestContext
+	3,   // 28: vms.database.v1.iam.GetUserResponse.user:type_name -> vms.database.v1.iam.User
+	3,   // 29: vms.database.v1.iam.ListUsersResponse.items:type_name -> vms.database.v1.iam.User
+	2,   // 30: vms.database.v1.iam.ListUsersResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
+	89,  // 31: vms.database.v1.iam.CreateUserRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 32: vms.database.v1.iam.CreateUserRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	3,   // 33: vms.database.v1.iam.CreateUserResponse.user:type_name -> vms.database.v1.iam.User
+	89,  // 34: vms.database.v1.iam.UpdateUserRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 35: vms.database.v1.iam.UpdateUserRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	3,   // 36: vms.database.v1.iam.UpdateUserResponse.user:type_name -> vms.database.v1.iam.User
+	89,  // 37: vms.database.v1.iam.DeleteUserRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 38: vms.database.v1.iam.ListServiceAccountsRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 39: vms.database.v1.iam.ListServiceAccountsRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
+	0,   // 40: vms.database.v1.iam.ListServiceAccountsRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	8,   // 41: vms.database.v1.iam.ListServiceAccountsResponse.items:type_name -> vms.database.v1.iam.ServiceAccount
+	2,   // 42: vms.database.v1.iam.ListServiceAccountsResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
+	89,  // 43: vms.database.v1.iam.GetServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 44: vms.database.v1.iam.GetServiceAccountResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
+	89,  // 45: vms.database.v1.iam.CreateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 46: vms.database.v1.iam.CreateServiceAccountRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	8,   // 47: vms.database.v1.iam.CreateServiceAccountResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
+	89,  // 48: vms.database.v1.iam.UpdateServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 49: vms.database.v1.iam.UpdateServiceAccountRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	8,   // 50: vms.database.v1.iam.UpdateServiceAccountResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
+	89,  // 51: vms.database.v1.iam.DeleteServiceAccountRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 52: vms.database.v1.iam.RotateServiceAccountSecretRequest.context:type_name -> vms.common.v1.RequestContext
+	8,   // 53: vms.database.v1.iam.RotateServiceAccountSecretResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
+	26,  // 54: vms.database.v1.iam.IssueServiceAccountSecretRequest.create:type_name -> vms.database.v1.iam.CreateServiceAccountRequest
+	32,  // 55: vms.database.v1.iam.IssueServiceAccountSecretRequest.rotate:type_name -> vms.database.v1.iam.RotateServiceAccountSecretRequest
+	8,   // 56: vms.database.v1.iam.IssueServiceAccountSecretResponse.service_account:type_name -> vms.database.v1.iam.ServiceAccount
+	89,  // 57: vms.database.v1.iam.GetIdentityProviderByProviderKeyRequest.context:type_name -> vms.common.v1.RequestContext
+	4,   // 58: vms.database.v1.iam.GetIdentityProviderResponse.identity_provider:type_name -> vms.database.v1.iam.IdentityProvider
+	89,  // 59: vms.database.v1.iam.ListIdentityProvidersRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 60: vms.database.v1.iam.ListIdentityProvidersRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	4,   // 61: vms.database.v1.iam.ListIdentityProvidersResponse.items:type_name -> vms.database.v1.iam.IdentityProvider
+	89,  // 62: vms.database.v1.iam.UpsertIdentityProviderRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 63: vms.database.v1.iam.UpsertIdentityProviderRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	5,   // 64: vms.database.v1.iam.UpsertIdentityProviderRequest.role_mappings:type_name -> vms.database.v1.iam.IdentityProviderRoleMapping
+	6,   // 65: vms.database.v1.iam.UpsertIdentityProviderRequest.required_claims:type_name -> vms.database.v1.iam.IdentityProviderRequiredClaim
+	4,   // 66: vms.database.v1.iam.UpsertIdentityProviderResponse.identity_provider:type_name -> vms.database.v1.iam.IdentityProvider
+	89,  // 67: vms.database.v1.iam.RecordIdentityProviderConnectionTestRequest.context:type_name -> vms.common.v1.RequestContext
+	88,  // 68: vms.database.v1.iam.RecordIdentityProviderConnectionTestRequest.tested_at:type_name -> google.protobuf.Timestamp
+	89,  // 69: vms.database.v1.iam.ListExternalIdentitiesRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 70: vms.database.v1.iam.ListExternalIdentitiesRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
+	7,   // 71: vms.database.v1.iam.ListExternalIdentitiesResponse.items:type_name -> vms.database.v1.iam.ExternalIdentity
+	2,   // 72: vms.database.v1.iam.ListExternalIdentitiesResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
+	89,  // 73: vms.database.v1.iam.GetExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 74: vms.database.v1.iam.GetExternalIdentityByProviderSubjectRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 75: vms.database.v1.iam.GetExternalIdentityByProviderUserRequest.context:type_name -> vms.common.v1.RequestContext
+	7,   // 76: vms.database.v1.iam.GetExternalIdentityResponse.external_identity:type_name -> vms.database.v1.iam.ExternalIdentity
+	89,  // 77: vms.database.v1.iam.RebindExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
+	7,   // 78: vms.database.v1.iam.RebindExternalIdentityResponse.external_identity:type_name -> vms.database.v1.iam.ExternalIdentity
+	89,  // 79: vms.database.v1.iam.DeleteExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 80: vms.database.v1.iam.UpsertExternalIdentityRequest.context:type_name -> vms.common.v1.RequestContext
+	88,  // 81: vms.database.v1.iam.UpsertExternalIdentityRequest.last_login_at:type_name -> google.protobuf.Timestamp
+	7,   // 82: vms.database.v1.iam.UpsertExternalIdentityResponse.external_identity:type_name -> vms.database.v1.iam.ExternalIdentity
+	89,  // 83: vms.database.v1.iam.ListRolesRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 84: vms.database.v1.iam.ListRolesRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
+	0,   // 85: vms.database.v1.iam.ListRolesRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	89,  // 86: vms.database.v1.iam.GetRoleRequest.context:type_name -> vms.common.v1.RequestContext
+	9,   // 87: vms.database.v1.iam.GetRoleResponse.role:type_name -> vms.database.v1.iam.Role
+	9,   // 88: vms.database.v1.iam.ListRolesResponse.items:type_name -> vms.database.v1.iam.Role
+	2,   // 89: vms.database.v1.iam.ListRolesResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
+	89,  // 90: vms.database.v1.iam.CreateRoleRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 91: vms.database.v1.iam.CreateRoleRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	9,   // 92: vms.database.v1.iam.CreateRoleResponse.role:type_name -> vms.database.v1.iam.Role
+	89,  // 93: vms.database.v1.iam.UpdateRoleRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 94: vms.database.v1.iam.UpdateRoleRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	9,   // 95: vms.database.v1.iam.UpdateRoleResponse.role:type_name -> vms.database.v1.iam.Role
+	89,  // 96: vms.database.v1.iam.DeleteRoleRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 97: vms.database.v1.iam.ListPermissionsRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 98: vms.database.v1.iam.ListPermissionsRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
+	0,   // 99: vms.database.v1.iam.ListPermissionsRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	89,  // 100: vms.database.v1.iam.GetPermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	10,  // 101: vms.database.v1.iam.GetPermissionResponse.permission:type_name -> vms.database.v1.iam.Permission
+	10,  // 102: vms.database.v1.iam.ListPermissionsResponse.items:type_name -> vms.database.v1.iam.Permission
+	2,   // 103: vms.database.v1.iam.ListPermissionsResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
+	89,  // 104: vms.database.v1.iam.CreatePermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 105: vms.database.v1.iam.CreatePermissionRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	10,  // 106: vms.database.v1.iam.CreatePermissionResponse.permission:type_name -> vms.database.v1.iam.Permission
+	89,  // 107: vms.database.v1.iam.UpdatePermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 108: vms.database.v1.iam.UpdatePermissionRequest.status:type_name -> vms.database.v1.iam.EntityStatus
+	10,  // 109: vms.database.v1.iam.UpdatePermissionResponse.permission:type_name -> vms.database.v1.iam.Permission
+	89,  // 110: vms.database.v1.iam.DeletePermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 111: vms.database.v1.iam.ListRolePermissionsRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 112: vms.database.v1.iam.ListRolePermissionsRequest.pagination:type_name -> vms.database.v1.iam.PaginationRequest
+	89,  // 113: vms.database.v1.iam.GetRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	11,  // 114: vms.database.v1.iam.GetRolePermissionResponse.role_permission:type_name -> vms.database.v1.iam.RolePermission
+	11,  // 115: vms.database.v1.iam.ListRolePermissionsResponse.items:type_name -> vms.database.v1.iam.RolePermission
+	2,   // 116: vms.database.v1.iam.ListRolePermissionsResponse.meta:type_name -> vms.database.v1.iam.PaginationMeta
+	89,  // 117: vms.database.v1.iam.ListActiveRolePermissionKeysRequest.context:type_name -> vms.common.v1.RequestContext
+	89,  // 118: vms.database.v1.iam.CreateRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	11,  // 119: vms.database.v1.iam.CreateRolePermissionResponse.role_permission:type_name -> vms.database.v1.iam.RolePermission
+	89,  // 120: vms.database.v1.iam.UpdateRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	11,  // 121: vms.database.v1.iam.UpdateRolePermissionResponse.role_permission:type_name -> vms.database.v1.iam.RolePermission
+	89,  // 122: vms.database.v1.iam.DeleteRolePermissionRequest.context:type_name -> vms.common.v1.RequestContext
+	12,  // 123: vms.database.v1.iam.VmsDatabaseIamService.ListUsers:input_type -> vms.database.v1.iam.ListUsersRequest
+	13,  // 124: vms.database.v1.iam.VmsDatabaseIamService.GetUser:input_type -> vms.database.v1.iam.GetUserRequest
+	16,  // 125: vms.database.v1.iam.VmsDatabaseIamService.CreateUser:input_type -> vms.database.v1.iam.CreateUserRequest
+	18,  // 126: vms.database.v1.iam.VmsDatabaseIamService.UpdateUser:input_type -> vms.database.v1.iam.UpdateUserRequest
+	20,  // 127: vms.database.v1.iam.VmsDatabaseIamService.DeleteUser:input_type -> vms.database.v1.iam.DeleteUserRequest
+	22,  // 128: vms.database.v1.iam.VmsDatabaseIamService.ListServiceAccounts:input_type -> vms.database.v1.iam.ListServiceAccountsRequest
+	24,  // 129: vms.database.v1.iam.VmsDatabaseIamService.GetServiceAccount:input_type -> vms.database.v1.iam.GetServiceAccountRequest
+	26,  // 130: vms.database.v1.iam.VmsDatabaseIamService.CreateServiceAccount:input_type -> vms.database.v1.iam.CreateServiceAccountRequest
+	28,  // 131: vms.database.v1.iam.VmsDatabaseIamService.UpdateServiceAccount:input_type -> vms.database.v1.iam.UpdateServiceAccountRequest
+	30,  // 132: vms.database.v1.iam.VmsDatabaseIamService.DeleteServiceAccount:input_type -> vms.database.v1.iam.DeleteServiceAccountRequest
+	32,  // 133: vms.database.v1.iam.VmsDatabaseIamService.RotateServiceAccountSecret:input_type -> vms.database.v1.iam.RotateServiceAccountSecretRequest
+	34,  // 134: vms.database.v1.iam.VmsDatabaseIamService.IssueServiceAccountSecret:input_type -> vms.database.v1.iam.IssueServiceAccountSecretRequest
+	36,  // 135: vms.database.v1.iam.VmsDatabaseIamService.GetIdentityProviderByProviderKey:input_type -> vms.database.v1.iam.GetIdentityProviderByProviderKeyRequest
+	38,  // 136: vms.database.v1.iam.VmsDatabaseIamService.ListIdentityProviders:input_type -> vms.database.v1.iam.ListIdentityProvidersRequest
+	40,  // 137: vms.database.v1.iam.VmsDatabaseIamService.UpsertIdentityProvider:input_type -> vms.database.v1.iam.UpsertIdentityProviderRequest
+	42,  // 138: vms.database.v1.iam.VmsDatabaseIamService.RecordIdentityProviderConnectionTest:input_type -> vms.database.v1.iam.RecordIdentityProviderConnectionTestRequest
+	44,  // 139: vms.database.v1.iam.VmsDatabaseIamService.ListExternalIdentities:input_type -> vms.database.v1.iam.ListExternalIdentitiesRequest
+	46,  // 140: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentity:input_type -> vms.database.v1.iam.GetExternalIdentityRequest
+	47,  // 141: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderSubject:input_type -> vms.database.v1.iam.GetExternalIdentityByProviderSubjectRequest
+	48,  // 142: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderUser:input_type -> vms.database.v1.iam.GetExternalIdentityByProviderUserRequest
+	50,  // 143: vms.database.v1.iam.VmsDatabaseIamService.RebindExternalIdentity:input_type -> vms.database.v1.iam.RebindExternalIdentityRequest
+	52,  // 144: vms.database.v1.iam.VmsDatabaseIamService.DeleteExternalIdentity:input_type -> vms.database.v1.iam.DeleteExternalIdentityRequest
+	54,  // 145: vms.database.v1.iam.VmsDatabaseIamService.UpsertExternalIdentity:input_type -> vms.database.v1.iam.UpsertExternalIdentityRequest
+	56,  // 146: vms.database.v1.iam.VmsDatabaseIamService.ListRoles:input_type -> vms.database.v1.iam.ListRolesRequest
+	57,  // 147: vms.database.v1.iam.VmsDatabaseIamService.GetRole:input_type -> vms.database.v1.iam.GetRoleRequest
+	60,  // 148: vms.database.v1.iam.VmsDatabaseIamService.CreateRole:input_type -> vms.database.v1.iam.CreateRoleRequest
+	62,  // 149: vms.database.v1.iam.VmsDatabaseIamService.UpdateRole:input_type -> vms.database.v1.iam.UpdateRoleRequest
+	64,  // 150: vms.database.v1.iam.VmsDatabaseIamService.DeleteRole:input_type -> vms.database.v1.iam.DeleteRoleRequest
+	66,  // 151: vms.database.v1.iam.VmsDatabaseIamService.ListPermissions:input_type -> vms.database.v1.iam.ListPermissionsRequest
+	67,  // 152: vms.database.v1.iam.VmsDatabaseIamService.GetPermission:input_type -> vms.database.v1.iam.GetPermissionRequest
+	70,  // 153: vms.database.v1.iam.VmsDatabaseIamService.CreatePermission:input_type -> vms.database.v1.iam.CreatePermissionRequest
+	72,  // 154: vms.database.v1.iam.VmsDatabaseIamService.UpdatePermission:input_type -> vms.database.v1.iam.UpdatePermissionRequest
+	74,  // 155: vms.database.v1.iam.VmsDatabaseIamService.DeletePermission:input_type -> vms.database.v1.iam.DeletePermissionRequest
+	76,  // 156: vms.database.v1.iam.VmsDatabaseIamService.ListRolePermissions:input_type -> vms.database.v1.iam.ListRolePermissionsRequest
+	80,  // 157: vms.database.v1.iam.VmsDatabaseIamService.ListActiveRolePermissionKeys:input_type -> vms.database.v1.iam.ListActiveRolePermissionKeysRequest
+	77,  // 158: vms.database.v1.iam.VmsDatabaseIamService.GetRolePermission:input_type -> vms.database.v1.iam.GetRolePermissionRequest
+	82,  // 159: vms.database.v1.iam.VmsDatabaseIamService.CreateRolePermission:input_type -> vms.database.v1.iam.CreateRolePermissionRequest
+	84,  // 160: vms.database.v1.iam.VmsDatabaseIamService.UpdateRolePermission:input_type -> vms.database.v1.iam.UpdateRolePermissionRequest
+	86,  // 161: vms.database.v1.iam.VmsDatabaseIamService.DeleteRolePermission:input_type -> vms.database.v1.iam.DeleteRolePermissionRequest
+	15,  // 162: vms.database.v1.iam.VmsDatabaseIamService.ListUsers:output_type -> vms.database.v1.iam.ListUsersResponse
+	14,  // 163: vms.database.v1.iam.VmsDatabaseIamService.GetUser:output_type -> vms.database.v1.iam.GetUserResponse
+	17,  // 164: vms.database.v1.iam.VmsDatabaseIamService.CreateUser:output_type -> vms.database.v1.iam.CreateUserResponse
+	19,  // 165: vms.database.v1.iam.VmsDatabaseIamService.UpdateUser:output_type -> vms.database.v1.iam.UpdateUserResponse
+	21,  // 166: vms.database.v1.iam.VmsDatabaseIamService.DeleteUser:output_type -> vms.database.v1.iam.DeleteUserResponse
+	23,  // 167: vms.database.v1.iam.VmsDatabaseIamService.ListServiceAccounts:output_type -> vms.database.v1.iam.ListServiceAccountsResponse
+	25,  // 168: vms.database.v1.iam.VmsDatabaseIamService.GetServiceAccount:output_type -> vms.database.v1.iam.GetServiceAccountResponse
+	27,  // 169: vms.database.v1.iam.VmsDatabaseIamService.CreateServiceAccount:output_type -> vms.database.v1.iam.CreateServiceAccountResponse
+	29,  // 170: vms.database.v1.iam.VmsDatabaseIamService.UpdateServiceAccount:output_type -> vms.database.v1.iam.UpdateServiceAccountResponse
+	31,  // 171: vms.database.v1.iam.VmsDatabaseIamService.DeleteServiceAccount:output_type -> vms.database.v1.iam.DeleteServiceAccountResponse
+	33,  // 172: vms.database.v1.iam.VmsDatabaseIamService.RotateServiceAccountSecret:output_type -> vms.database.v1.iam.RotateServiceAccountSecretResponse
+	35,  // 173: vms.database.v1.iam.VmsDatabaseIamService.IssueServiceAccountSecret:output_type -> vms.database.v1.iam.IssueServiceAccountSecretResponse
+	37,  // 174: vms.database.v1.iam.VmsDatabaseIamService.GetIdentityProviderByProviderKey:output_type -> vms.database.v1.iam.GetIdentityProviderResponse
+	39,  // 175: vms.database.v1.iam.VmsDatabaseIamService.ListIdentityProviders:output_type -> vms.database.v1.iam.ListIdentityProvidersResponse
+	41,  // 176: vms.database.v1.iam.VmsDatabaseIamService.UpsertIdentityProvider:output_type -> vms.database.v1.iam.UpsertIdentityProviderResponse
+	43,  // 177: vms.database.v1.iam.VmsDatabaseIamService.RecordIdentityProviderConnectionTest:output_type -> vms.database.v1.iam.RecordIdentityProviderConnectionTestResponse
+	45,  // 178: vms.database.v1.iam.VmsDatabaseIamService.ListExternalIdentities:output_type -> vms.database.v1.iam.ListExternalIdentitiesResponse
+	49,  // 179: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentity:output_type -> vms.database.v1.iam.GetExternalIdentityResponse
+	49,  // 180: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderSubject:output_type -> vms.database.v1.iam.GetExternalIdentityResponse
+	49,  // 181: vms.database.v1.iam.VmsDatabaseIamService.GetExternalIdentityByProviderUser:output_type -> vms.database.v1.iam.GetExternalIdentityResponse
+	51,  // 182: vms.database.v1.iam.VmsDatabaseIamService.RebindExternalIdentity:output_type -> vms.database.v1.iam.RebindExternalIdentityResponse
+	53,  // 183: vms.database.v1.iam.VmsDatabaseIamService.DeleteExternalIdentity:output_type -> vms.database.v1.iam.DeleteExternalIdentityResponse
+	55,  // 184: vms.database.v1.iam.VmsDatabaseIamService.UpsertExternalIdentity:output_type -> vms.database.v1.iam.UpsertExternalIdentityResponse
+	59,  // 185: vms.database.v1.iam.VmsDatabaseIamService.ListRoles:output_type -> vms.database.v1.iam.ListRolesResponse
+	58,  // 186: vms.database.v1.iam.VmsDatabaseIamService.GetRole:output_type -> vms.database.v1.iam.GetRoleResponse
+	61,  // 187: vms.database.v1.iam.VmsDatabaseIamService.CreateRole:output_type -> vms.database.v1.iam.CreateRoleResponse
+	63,  // 188: vms.database.v1.iam.VmsDatabaseIamService.UpdateRole:output_type -> vms.database.v1.iam.UpdateRoleResponse
+	65,  // 189: vms.database.v1.iam.VmsDatabaseIamService.DeleteRole:output_type -> vms.database.v1.iam.DeleteRoleResponse
+	69,  // 190: vms.database.v1.iam.VmsDatabaseIamService.ListPermissions:output_type -> vms.database.v1.iam.ListPermissionsResponse
+	68,  // 191: vms.database.v1.iam.VmsDatabaseIamService.GetPermission:output_type -> vms.database.v1.iam.GetPermissionResponse
+	71,  // 192: vms.database.v1.iam.VmsDatabaseIamService.CreatePermission:output_type -> vms.database.v1.iam.CreatePermissionResponse
+	73,  // 193: vms.database.v1.iam.VmsDatabaseIamService.UpdatePermission:output_type -> vms.database.v1.iam.UpdatePermissionResponse
+	75,  // 194: vms.database.v1.iam.VmsDatabaseIamService.DeletePermission:output_type -> vms.database.v1.iam.DeletePermissionResponse
+	79,  // 195: vms.database.v1.iam.VmsDatabaseIamService.ListRolePermissions:output_type -> vms.database.v1.iam.ListRolePermissionsResponse
+	81,  // 196: vms.database.v1.iam.VmsDatabaseIamService.ListActiveRolePermissionKeys:output_type -> vms.database.v1.iam.ListActiveRolePermissionKeysResponse
+	78,  // 197: vms.database.v1.iam.VmsDatabaseIamService.GetRolePermission:output_type -> vms.database.v1.iam.GetRolePermissionResponse
+	83,  // 198: vms.database.v1.iam.VmsDatabaseIamService.CreateRolePermission:output_type -> vms.database.v1.iam.CreateRolePermissionResponse
+	85,  // 199: vms.database.v1.iam.VmsDatabaseIamService.UpdateRolePermission:output_type -> vms.database.v1.iam.UpdateRolePermissionResponse
+	87,  // 200: vms.database.v1.iam.VmsDatabaseIamService.DeleteRolePermission:output_type -> vms.database.v1.iam.DeleteRolePermissionResponse
+	162, // [162:201] is the sub-list for method output_type
+	123, // [123:162] is the sub-list for method input_type
+	123, // [123:123] is the sub-list for extension type_name
+	123, // [123:123] is the sub-list for extension extendee
+	0,   // [0:123] is the sub-list for field type_name
 }
 
 func init() { file_database_iam_database_iam_proto_init() }
@@ -6185,17 +6754,21 @@ func file_database_iam_database_iam_proto_init() {
 	}
 	file_database_iam_database_iam_proto_msgTypes[17].OneofWrappers = []any{}
 	file_database_iam_database_iam_proto_msgTypes[27].OneofWrappers = []any{}
-	file_database_iam_database_iam_proto_msgTypes[37].OneofWrappers = []any{}
-	file_database_iam_database_iam_proto_msgTypes[57].OneofWrappers = []any{}
-	file_database_iam_database_iam_proto_msgTypes[67].OneofWrappers = []any{}
-	file_database_iam_database_iam_proto_msgTypes[77].OneofWrappers = []any{}
+	file_database_iam_database_iam_proto_msgTypes[33].OneofWrappers = []any{
+		(*IssueServiceAccountSecretRequest_Create)(nil),
+		(*IssueServiceAccountSecretRequest_Rotate)(nil),
+	}
+	file_database_iam_database_iam_proto_msgTypes[39].OneofWrappers = []any{}
+	file_database_iam_database_iam_proto_msgTypes[61].OneofWrappers = []any{}
+	file_database_iam_database_iam_proto_msgTypes[71].OneofWrappers = []any{}
+	file_database_iam_database_iam_proto_msgTypes[83].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_iam_database_iam_proto_rawDesc), len(file_database_iam_database_iam_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   81,
+			NumMessages:   87,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

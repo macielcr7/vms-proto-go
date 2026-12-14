@@ -7,7 +7,7 @@ Contratos Protocol Buffers e clientes gRPC em Go para os serviços de vídeo do 
 O módulo requer Go 1.25 ou superior.
 
 ```sh
-go get github.com/macielcr7/vms-proto-go@v0.1.0
+go get github.com/macielcr7/vms-proto-go@v0.3.0
 ```
 
 Os pacotes de mensagens e clientes ficam em [gen/](gen/). Os esquemas em [proto/](proto/) são a fonte para regenerar esses pacotes.

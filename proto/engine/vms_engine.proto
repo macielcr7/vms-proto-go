@@ -24,10 +24,13 @@ service VmsEngineService {
   rpc DiscoverDvrCatalog(DiscoverDvrCatalogRequest) returns (DiscoverDvrCatalogResponse);
   // Inicia a gravação de uma transmissão ao vivo de uma câmera DVR especificada.
   rpc StartRecord(StartRecordRequest) returns (StartRecordResponse);
+  rpc StartRecordContinuation(StartRecordContinuationRequest) returns (StartRecordContinuationResponse);
   // Encerra a gravação em andamento de uma transmissão ao vivo para uma câmera especificada.
   rpc StopRecord(StopRecordRequest) returns (StopRecordResponse);
   // Inicia o download de uma sessão de replay para uma câmera especificada.
   rpc DownloadReplay(DownloadReplayRequest) returns (DownloadReplayResponse);
+  // Starts a versioned recovery attempt. Older Engines reject the method before capturing.
+  rpc DownloadReplayAttempt(DownloadReplayAttemptRequest) returns (DownloadReplayAttemptResponse);
   // Atualiza a configuração global de conversão automática de mídia recebida do gateway.
   rpc UpdateMediaConversionConfig(UpdateMediaConversionConfigRequest) returns (UpdateMediaConversionConfigResponse);
 }
@@ -178,6 +181,7 @@ message StartRecordRequest {
   uint64 recording_id = 9;
   // Absolute end of a scheduled capture. Unset for ad hoc recordings.
   google.protobuf.Timestamp scheduled_end = 10;
+  uint64 continuation_generation = 11;
 }
 
 message StartRecordResponse {
@@ -185,6 +189,14 @@ message StartRecordResponse {
   string message = 2;
   uint64 recording_id = 3;
   OwnershipConflict ownership_conflict = 4;
+}
+
+message StartRecordContinuationRequest {
+  StartRecordRequest start = 1;
+}
+
+message StartRecordContinuationResponse {
+  StartRecordResponse result = 1;
 }
 
 message StopRecordRequest {
@@ -209,6 +221,7 @@ message DownloadReplayRequest {
   string file_path = 8;
   DvrRuntime dvr = 9;
   uint64 replay_session_id = 10;
+  uint64 capture_generation = 11;
 }
 
 message DownloadReplayResponse {
@@ -216,6 +229,14 @@ message DownloadReplayResponse {
   string message = 2;
   uint64 replay_session_id = 3;
   OwnershipConflict ownership_conflict = 4;
+}
+
+message DownloadReplayAttemptRequest {
+  DownloadReplayRequest download = 1;
+}
+
+message DownloadReplayAttemptResponse {
+  DownloadReplayResponse result = 1;
 }
 
 message OwnershipConflict {

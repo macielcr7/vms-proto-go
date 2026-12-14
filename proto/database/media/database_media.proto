@@ -11,6 +11,10 @@ option go_package = "github.com/macielcr7/vms-proto-go/gen/database/media;media"
 service VmsDatabaseMediaService {
   // CreateRecording creates a new recording entry in the database.
   rpc CreateRecording(CreateRecordingRequest) returns (CreateRecordingResponse);
+  // Reserves one replacement and one start claim for an interrupted recording.
+  rpc ReserveRecordingContinuation(ReserveRecordingContinuationRequest) returns (ReserveRecordingContinuationResponse);
+  // Commits the Engine's write-ahead start or applies a terminal callback from that start.
+  rpc UpdateRecordingContinuation(UpdateRecordingContinuationRequest) returns (UpdateRecordingContinuationResponse);
   // ListRecordings returns recordings using admin-facing pagination and filters.
   rpc ListRecordings(ListRecordingsRequest) returns (ListRecordingsResponse);
   // GetRecording gets a recording entry by id.
@@ -21,6 +25,10 @@ service VmsDatabaseMediaService {
   rpc DeleteRecording(DeleteRecordingRequest) returns (DeleteRecordingResponse);
   // CreateReplaySession creates a new replay session entry in the database.
   rpc CreateReplaySession(CreateReplaySessionRequest) returns (CreateReplaySessionResponse);
+  // Opens a new capture attempt if the observed replay is still eligible for recovery.
+  rpc ReserveReplayRecovery(ReserveReplayRecoveryRequest) returns (ReserveReplayRecoveryResponse);
+  // Applies a capture transition and reports whether the current attempt accepted it.
+  rpc UpdateReplayCapture(UpdateReplayCaptureRequest) returns (UpdateReplayCaptureResponse);
   // ListReplaySessions returns replay sessions using admin-facing pagination and filters.
   rpc ListReplaySessions(ListReplaySessionsRequest) returns (ListReplaySessionsResponse);
   // GetReplaySession gets a replay session entry by id.
@@ -31,6 +39,8 @@ service VmsDatabaseMediaService {
   rpc DeleteReplaySession(DeleteReplaySessionRequest) returns (DeleteReplaySessionResponse);
   // CreatePeriodRecording creates a delayed period recording request entry in the database.
   rpc CreatePeriodRecording(CreatePeriodRecordingRequest) returns (CreatePeriodRecordingResponse);
+  // CreateTimelineRecovery reserves a past, uncovered interval or returns its existing request.
+  rpc CreateTimelineRecovery(CreateTimelineRecoveryRequest) returns (CreateTimelineRecoveryResponse);
   // ListPeriodRecordings returns delayed period recording requests using admin-facing pagination and filters.
   rpc ListPeriodRecordings(ListPeriodRecordingsRequest) returns (ListPeriodRecordingsResponse);
   // GetPeriodRecording gets a delayed period recording request entry by id.
@@ -87,6 +97,12 @@ service VmsDatabaseMediaService {
   rpc UpsertRecordingPolicyBinding(UpsertRecordingPolicyBindingRequest) returns (UpsertRecordingPolicyBindingResponse);
   // DeleteRecordingPolicyBinding removes an explicit policy binding for a scope.
   rpc DeleteRecordingPolicyBinding(DeleteRecordingPolicyBindingRequest) returns (DeleteRecordingPolicyBindingResponse);
+  // Reports the selected policy and automatic recovery activity.
+  rpc GetRecordingRecovery(GetRecordingRecoveryRequest) returns (GetRecordingRecoveryResponse);
+  // Replaces an override if the target ancestry and revision still match.
+  rpc SetRecordingRecovery(SetRecordingRecoveryRequest) returns (SetRecordingRecoveryResponse);
+  // ListRecordingCoverage returns observations for scheduled occurrences.
+  rpc ListRecordingCoverage(ListRecordingCoverageRequest) returns (ListRecordingCoverageResponse);
   // ListRecordingSchedules returns admin-facing recording schedules.
   rpc ListRecordingSchedules(ListRecordingSchedulesRequest) returns (ListRecordingSchedulesResponse);
   // CreateRecordingSchedule creates a weekly recording schedule.
@@ -101,14 +117,18 @@ service VmsDatabaseMediaService {
   rpc UpdateRecordingScheduleRun(UpdateRecordingScheduleRunRequest) returns (UpdateRecordingScheduleRunResponse);
   // CreateBulkOperationJob persists a bulk operation job with its initial item set.
   rpc CreateBulkOperationJob(CreateBulkOperationJobRequest) returns (CreateBulkOperationJobResponse);
-  // GetBulkOperationJob returns a persisted bulk operation job with item details.
+  // GetBulkOperationJob returns a persisted job. Set summary_only to read its items separately.
   rpc GetBulkOperationJob(GetBulkOperationJobRequest) returns (GetBulkOperationJobResponse);
+  // ListBulkOperationJobItems returns item details in ascending item ID order.
+  rpc ListBulkOperationJobItems(ListBulkOperationJobItemsRequest) returns (ListBulkOperationJobItemsResponse);
   // ListBulkOperationJobs returns persisted bulk operation jobs using admin-facing pagination and filters.
   rpc ListBulkOperationJobs(ListBulkOperationJobsRequest) returns (ListBulkOperationJobsResponse);
   // UpdateBulkOperationJob updates aggregate job status and counters.
   rpc UpdateBulkOperationJob(UpdateBulkOperationJobRequest) returns (UpdateBulkOperationJobResponse);
   // UpdateBulkOperationJobItem updates the execution result of a single job item.
   rpc UpdateBulkOperationJobItem(UpdateBulkOperationJobItemRequest) returns (UpdateBulkOperationJobItemResponse);
+  // RecordBulkOperationJobProgress atomically records terminal item results and job counters.
+  rpc RecordBulkOperationJobProgress(RecordBulkOperationJobProgressRequest) returns (RecordBulkOperationJobProgressResponse);
   // CreateEvidenceArtifact persists a generated evidence artifact metadata record.
   rpc CreateEvidenceArtifact(CreateEvidenceArtifactRequest) returns (CreateEvidenceArtifactResponse);
   // GetEvidenceArtifact returns a single persisted evidence artifact by kind and id.
@@ -161,6 +181,52 @@ message Recording {
   uint32 retention_days = 23;
   uint64 conversion_generation = 24;
   string source_frame_rate = 25;
+  uint64 continuation_generation = 26;
+  // Elapsed capture time measured by the Engine. Absent for legacy recordings.
+  optional uint64 captured_duration_ms = 27;
+}
+
+message ListRecordingCoverageRequest {
+  vms.common.v1.RequestContext context = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+  uint64 condominium_id = 4;
+  uint64 dvr_id = 5;
+  uint64 camera_id = 6;
+  // Zero keeps the legacy all-or-truncated report. Paged requests use 1..500.
+  uint32 page_size = 7;
+  // Opaque continuation for the same time window, filters and scope.
+  string page_token = 8;
+}
+
+message RecordingCoverageGap {
+  google.protobuf.Timestamp start = 1;
+  google.protobuf.Timestamp end = 2;
+}
+
+message RecordingCoverageObservation {
+  uint64 schedule_id = 1;
+  uint64 condominium_id = 2;
+  string condominium_name = 3;
+  uint64 dvr_id = 4;
+  string dvr_name = 5;
+  uint64 camera_id = 6;
+  string camera_name = 7;
+  google.protobuf.Timestamp scheduled_start = 8;
+  google.protobuf.Timestamp scheduled_end = 9;
+  string state = 10;
+  google.protobuf.Timestamp observed_at = 11;
+  repeated RecordingCoverageGap gaps = 12;
+  string recovery_reason = 13;
+  google.protobuf.Timestamp recovery_checked_at = 14;
+  google.protobuf.Timestamp recovery_next_at = 15;
+}
+
+message ListRecordingCoverageResponse {
+  repeated RecordingCoverageObservation items = 1;
+  // A truncated report cannot be used for totals and has no continuation.
+  bool truncated = 2;
+  string next_page_token = 3;
 }
 
 message RecordingSchedule {
@@ -181,6 +247,16 @@ message RecordingSchedule {
   google.protobuf.Timestamp updated_at = 16;
   optional uint64 effective_profile_id = 17;
   optional uint32 effective_retention_days = 18;
+  repeated RecordingScheduleRun runs = 19;
+  bool runs_truncated = 20;
+}
+
+// Public occurrence summary. Never include lease or attempt credentials.
+message RecordingScheduleRun {
+  google.protobuf.Timestamp scheduled_start = 1;
+  optional uint64 recording_id = 2;
+  optional string outcome = 3;
+  optional string outcome_reason = 4;
 }
 
 message RecordingPolicy {
@@ -231,6 +307,8 @@ message ReplaySession {
   bool original_deleted = 17;
   uint64 conversion_generation = 18;
   string source_frame_rate = 19;
+  // Generation zero covers initial capture and legacy producers.
+  uint64 capture_generation = 20;
 }
 
 enum PeriodRecordingStatus {
@@ -256,6 +334,8 @@ message PeriodRecording {
   uint64 replay_session_id = 10;
   google.protobuf.Timestamp created_at = 11;
   google.protobuf.Timestamp updated_at = 12;
+  // Read-only current media outcome, independent of the request dispatch status.
+  string media_state = 13;
 }
 
 message LiveStreamSession {
@@ -372,6 +452,35 @@ message CreateRecordingResponse {
   Recording recording = 1;
 }
 
+message ReserveRecordingContinuationRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 recording_id = 2;
+  uint32 min_seconds = 3;
+}
+
+message ReserveRecordingContinuationResponse {
+  Recording recording = 1;
+  bool claimed = 2;
+  uint32 remaining_seconds = 3;
+  string message = 4;
+}
+
+message UpdateRecordingContinuationRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 recording_id = 2;
+  uint64 continuation_generation = 3;
+  string start_token = 4;
+  vms.common.v1.RecordingStatus status = 5;
+  string status_message = 6;
+  string source_frame_rate = 7;
+  optional uint64 captured_duration_ms = 8;
+}
+
+message UpdateRecordingContinuationResponse {
+  bool accepted = 1;
+  bool changed = 2;
+}
+
 message ListRecordingsRequest {
   vms.common.v1.RequestContext context = 1;
   uint32 page = 2;
@@ -382,6 +491,9 @@ message ListRecordingsRequest {
   uint64 dvr_id = 7;
   uint64 camera_id = 8;
   vms.common.v1.RecordingStatus status = 9;
+  // Optional overlap with [from, to). Requires both endpoints, camera_id and at most 24 hours.
+  google.protobuf.Timestamp from = 10;
+  google.protobuf.Timestamp to = 11;
 }
 
 message ListRecordingsResponse {
@@ -389,6 +501,8 @@ message ListRecordingsResponse {
   uint32 page = 2;
   uint32 per_page = 3;
   uint64 total = 4;
+  // Distinguishes a filtered page from an older server ignoring the interval.
+  bool time_window_applied = 5;
 }
 
 message GetRecordingRequest {
@@ -422,6 +536,7 @@ message UpdateRecordingRequest {
   optional google.protobuf.Timestamp expected_conversion_started_at = 19;
   optional uint64 expected_conversion_generation = 20;
   optional string source_frame_rate = 21;
+  optional uint64 captured_duration_ms = 22;
 }
 
 message UpdateRecordingResponse {
@@ -454,6 +569,32 @@ message CreateReplaySessionResponse {
   ReplaySession replay_session = 1;
 }
 
+message ReserveReplayRecoveryRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 replay_session_id = 2;
+  uint64 expected_capture_generation = 3;
+}
+
+message ReserveReplayRecoveryResponse {
+  ReplaySession replay_session = 1;
+  bool reserved = 2;
+}
+
+message UpdateReplayCaptureRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 replay_session_id = 2;
+  uint64 capture_generation = 3;
+  vms.common.v1.ReplayStatus status = 4;
+  string source_frame_rate = 5;
+  string error = 6;
+}
+
+message UpdateReplayCaptureResponse {
+  // A duplicate delivery in the same generation is accepted without another write.
+  bool accepted = 1;
+  bool changed = 2;
+}
+
 message ListReplaySessionsRequest {
   vms.common.v1.RequestContext context = 1;
   uint32 page = 2;
@@ -464,6 +605,9 @@ message ListReplaySessionsRequest {
   uint64 dvr_id = 7;
   uint64 camera_id = 8;
   vms.common.v1.ReplayStatus status = 9;
+  // Optional overlap with [from, to). Requires both endpoints, camera_id and at most 24 hours.
+  google.protobuf.Timestamp from = 10;
+  google.protobuf.Timestamp to = 11;
 }
 
 message ListReplaySessionsResponse {
@@ -471,6 +615,8 @@ message ListReplaySessionsResponse {
   uint32 page = 2;
   uint32 per_page = 3;
   uint64 total = 4;
+  // Distinguishes a filtered page from an older server ignoring the interval.
+  bool time_window_applied = 5;
 }
 
 message GetReplaySessionRequest {
@@ -531,6 +677,19 @@ message CreatePeriodRecordingResponse {
   PeriodRecording period_recording = 1;
 }
 
+message CreateTimelineRecoveryRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  uint64 camera_id = 3;
+  uint64 user_id = 4;
+  google.protobuf.Timestamp start_time = 5;
+  google.protobuf.Timestamp end_time = 6;
+}
+
+message CreateTimelineRecoveryResponse {
+  PeriodRecording period_recording = 1;
+}
+
 message ListPeriodRecordingsRequest {
   vms.common.v1.RequestContext context = 1;
   uint32 page = 2;
@@ -542,6 +701,8 @@ message ListPeriodRecordingsRequest {
   uint64 camera_id = 8;
   uint64 user_id = 9;
   PeriodRecordingStatus status = 10;
+  google.protobuf.Timestamp from = 11;
+  google.protobuf.Timestamp to = 12;
 }
 
 message ListPeriodRecordingsResponse {
@@ -549,6 +710,7 @@ message ListPeriodRecordingsResponse {
   uint32 page = 2;
   uint32 per_page = 3;
   uint64 total = 4;
+  bool time_window_applied = 5;
 }
 
 message GetPeriodRecordingRequest {
@@ -697,6 +859,7 @@ message CountActiveLiveStreamSessionsByCameraResponse {
 
 message ListExpiredLiveStreamSessionsRequest {
   vms.common.v1.RequestContext context = 1;
+  // Defaults to 100 and is capped at 500. The request condominium is applied before the limit.
   uint32 limit = 2;
 }
 
@@ -867,6 +1030,9 @@ message ListRecordingSchedulesRequest {
   optional bool enabled = 9;
   string status = 10;
   uint64 schedule_id = 11;
+  // Requests occurrences in [from, to) for the selected camera's schedule page.
+  google.protobuf.Timestamp from = 12;
+  google.protobuf.Timestamp to = 13;
 }
 
 message ListRecordingSchedulesResponse {
@@ -874,6 +1040,7 @@ message ListRecordingSchedulesResponse {
   uint32 page = 2;
   uint32 per_page = 3;
   uint64 total = 4;
+  bool time_window_applied = 5;
 }
 
 message CreateRecordingScheduleRequest {
@@ -925,6 +1092,7 @@ message DeleteRecordingScheduleResponse {
 message ListDueRecordingSchedulesRequest {
   vms.common.v1.RequestContext context = 1;
   google.protobuf.Timestamp now = 2;
+  // Defaults to 100 and is capped at 1000.
   uint32 limit = 3;
 }
 
@@ -954,9 +1122,13 @@ message CreateBulkOperationJobRequest {
   string operation_kind = 2;
   string scope_kind = 3;
   uint64 scope_id = 4;
+  // Request metadata is limited to 1 MiB.
   string request_payload_json = 5;
+  // At most 20,000 items may be created in one job.
   repeated CreateBulkOperationJobItem items = 6;
   uint64 created_by_user_id = 7;
+  // Return the job summary without fetching its initial items.
+  bool summary_only = 8;
 }
 
 message CreateBulkOperationJobResponse {
@@ -966,10 +1138,26 @@ message CreateBulkOperationJobResponse {
 message GetBulkOperationJobRequest {
   vms.common.v1.RequestContext context = 1;
   uint64 job_id = 2;
+  // Legacy full responses exceeding the inline budget require item pagination.
+  bool summary_only = 3;
 }
 
 message GetBulkOperationJobResponse {
   BulkOperationJob job = 1;
+}
+
+message ListBulkOperationJobItemsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 job_id = 2;
+  uint64 after_item_id = 3;
+  // Defaults to 25 and is capped at 50.
+  uint32 limit = 4;
+}
+
+message ListBulkOperationJobItemsResponse {
+  repeated BulkOperationJobItem items = 1;
+  // Use this cursor for the next page. Zero marks the final page.
+  uint64 next_after_item_id = 2;
 }
 
 message ListBulkOperationJobsRequest {
@@ -1004,6 +1192,8 @@ message UpdateBulkOperationJobRequest {
   optional uint32 failed_items = 8;
   optional google.protobuf.Timestamp started_at = 9;
   optional google.protobuf.Timestamp completed_at = 10;
+  // Large jobs require summary_only to update independently of item results.
+  bool summary_only = 11;
 }
 
 message UpdateBulkOperationJobResponse {
@@ -1022,6 +1212,35 @@ message UpdateBulkOperationJobItemRequest {
 
 message UpdateBulkOperationJobItemResponse {
   BulkOperationJobItem item = 1;
+}
+
+message BulkOperationJobItemResult {
+  string resource_kind = 1;
+  uint64 resource_id = 2;
+  // Supported terminal statuses are completed and failed.
+  string status = 3;
+  string result_message = 4;
+}
+
+message BulkOperationJobCompletion {
+  string status_message = 1;
+  google.protobuf.Timestamp completed_at = 2;
+}
+
+message RecordBulkOperationJobProgressRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 job_id = 2;
+  // Each request accepts up to 100 results and 512 KiB in total.
+  // An existing result with matching status and message is an idempotent replay.
+  repeated BulkOperationJobItemResult items = 3;
+  google.protobuf.Timestamp processed_at = 4;
+  // Completion requires every item to have a terminal result. The server derives the job status.
+  BulkOperationJobCompletion completion = 5;
+}
+
+message RecordBulkOperationJobProgressResponse {
+  // This summary omits items, which can be read with ListBulkOperationJobItems.
+  BulkOperationJob job = 1;
 }
 
 message CreateEvidenceArtifactRequest {
@@ -1082,6 +1301,7 @@ message ListEvidenceArtifactsResponse {
 message ListPendingConversionRecordingsRequest {
   vms.common.v1.RequestContext context = 1;
   repeated vms.common.v1.ConversionStatus conversion_statuses = 2;
+  // Defaults to 100 and is capped at 1000.
   uint32 limit = 3;
 }
 
@@ -1092,6 +1312,7 @@ message ListPendingConversionRecordingsResponse {
 message ListPendingConversionReplaySessionsRequest {
   vms.common.v1.RequestContext context = 1;
   repeated vms.common.v1.ConversionStatus conversion_statuses = 2;
+  // Defaults to 100 and is capped at 1000.
   uint32 limit = 3;
 }
 
@@ -1104,6 +1325,7 @@ message ListExpiredRecordingsRequest {
   google.protobuf.Timestamp created_before = 2;
   repeated vms.common.v1.RecordingStatus statuses = 3;
   repeated vms.common.v1.ConversionStatus conversion_statuses = 4;
+  // Defaults to 100 and is capped at 1000.
   uint32 limit = 5;
   google.protobuf.Timestamp reference_time = 6;
   uint32 default_retention_days = 7;
@@ -1118,6 +1340,7 @@ message ListExpiredReplaySessionsRequest {
   google.protobuf.Timestamp created_before = 2;
   repeated vms.common.v1.ReplayStatus statuses = 3;
   repeated vms.common.v1.ConversionStatus conversion_statuses = 4;
+  // Defaults to 100 and is capped at 1000.
   uint32 limit = 5;
 }
 
@@ -1229,4 +1452,64 @@ message FinishRetentionRequest {
 
 message FinishRetentionResponse {
   bool deleted = 1;
+}
+
+message GetRecordingRecoveryRequest {
+  vms.common.v1.RequestContext context = 1;
+  string scope = 2;
+  uint64 target_id = 3;
+}
+
+message SetRecordingRecoveryRequest {
+  vms.common.v1.RequestContext context = 1;
+  string scope = 2;
+  uint64 target_id = 3;
+  uint64 condominium_id = 4;
+  uint64 dvr_id = 5;
+  string mode = 6;
+  uint32 max_seconds = 7;
+  uint64 revision = 8;
+}
+
+message GetRecordingRecoveryResponse {
+  RecordingRecoveryResponse report = 1;
+}
+
+message SetRecordingRecoveryResponse {
+  RecordingRecoveryResponse report = 1;
+}
+
+// Policy, runtime ceilings and aggregate statistics for a validated scope.
+message RecordingRecoveryResponse {
+  string scope = 1;
+  uint64 target_id = 2;
+  string target_name = 3;
+  uint64 condominium_id = 4;
+  uint64 dvr_id = 5;
+  string mode = 6;
+  uint32 max_seconds = 7;
+  uint64 revision = 8;
+  string effective_mode = 9;
+  string effective_source = 10;
+  uint32 effective_max_seconds = 11;
+  bool runtime_known = 12;
+  uint32 scheduler_limit = 13;
+  uint32 scheduler_max_seconds = 14;
+  bool restricted = 15;
+  bool allowed = 16;
+  bool conversion_enabled = 17;
+  uint32 queued = 18;
+  uint32 running = 19;
+  uint32 attempts_24h = 20;
+  uint32 recovered_24h = 21;
+  uint32 failed_24h = 22;
+  uint32 avg_seconds_24h = 23;
+  uint32 available = 24;
+  bool capacity_visible = 25;
+  string storage_state = 26;
+  google.protobuf.Timestamp storage_observed_at = 27;
+  string last_conclusive_state = 28;
+  google.protobuf.Timestamp last_conclusive_observed_at = 29;
+  optional bool recovery_blocked = 30;
+  optional bool dvr_busy = 31;
 }

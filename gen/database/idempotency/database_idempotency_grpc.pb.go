@@ -19,10 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VmsDatabaseIdempotencyService_AcquireIdempotencyKey_FullMethodName  = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/AcquireIdempotencyKey"
-	VmsDatabaseIdempotencyService_CompleteIdempotencyKey_FullMethodName = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/CompleteIdempotencyKey"
-	VmsDatabaseIdempotencyService_FailIdempotencyKey_FullMethodName     = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/FailIdempotencyKey"
-	VmsDatabaseIdempotencyService_ReleaseIdempotencyKey_FullMethodName  = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/ReleaseIdempotencyKey"
+	VmsDatabaseIdempotencyService_AcquireIdempotencyKey_FullMethodName     = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/AcquireIdempotencyKey"
+	VmsDatabaseIdempotencyService_BeginIdempotencyExecution_FullMethodName = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/BeginIdempotencyExecution"
+	VmsDatabaseIdempotencyService_CompleteIdempotencyKey_FullMethodName    = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/CompleteIdempotencyKey"
+	VmsDatabaseIdempotencyService_FailIdempotencyKey_FullMethodName        = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/FailIdempotencyKey"
+	VmsDatabaseIdempotencyService_ReleaseIdempotencyKey_FullMethodName     = "/vms.database.v1.idempotency.VmsDatabaseIdempotencyService/ReleaseIdempotencyKey"
 )
 
 // VmsDatabaseIdempotencyServiceClient is the client API for VmsDatabaseIdempotencyService service.
@@ -30,11 +31,12 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // API de idempotência para gateway/scheduler (dedup por scope + idempotency_key).
-// O fencing de ownership do Acquire/Complete/Fail/Release é derivado de
+// O fencing de ownership do Acquire/Begin/Complete/Fail/Release é derivado de
 // RequestContext.request_id com fallback para RequestContext.correlation_id.
 // Cada RPC deste service exige pelo menos um desses IDs preenchido.
 type VmsDatabaseIdempotencyServiceClient interface {
 	AcquireIdempotencyKey(ctx context.Context, in *AcquireIdempotencyKeyRequest, opts ...grpc.CallOption) (*AcquireIdempotencyKeyResponse, error)
+	BeginIdempotencyExecution(ctx context.Context, in *BeginIdempotencyExecutionRequest, opts ...grpc.CallOption) (*BeginIdempotencyExecutionResponse, error)
 	CompleteIdempotencyKey(ctx context.Context, in *CompleteIdempotencyKeyRequest, opts ...grpc.CallOption) (*CompleteIdempotencyKeyResponse, error)
 	FailIdempotencyKey(ctx context.Context, in *FailIdempotencyKeyRequest, opts ...grpc.CallOption) (*FailIdempotencyKeyResponse, error)
 	ReleaseIdempotencyKey(ctx context.Context, in *ReleaseIdempotencyKeyRequest, opts ...grpc.CallOption) (*ReleaseIdempotencyKeyResponse, error)
@@ -52,6 +54,16 @@ func (c *vmsDatabaseIdempotencyServiceClient) AcquireIdempotencyKey(ctx context.
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AcquireIdempotencyKeyResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseIdempotencyService_AcquireIdempotencyKey_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseIdempotencyServiceClient) BeginIdempotencyExecution(ctx context.Context, in *BeginIdempotencyExecutionRequest, opts ...grpc.CallOption) (*BeginIdempotencyExecutionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BeginIdempotencyExecutionResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseIdempotencyService_BeginIdempotencyExecution_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -93,11 +105,12 @@ func (c *vmsDatabaseIdempotencyServiceClient) ReleaseIdempotencyKey(ctx context.
 // for forward compatibility.
 //
 // API de idempotência para gateway/scheduler (dedup por scope + idempotency_key).
-// O fencing de ownership do Acquire/Complete/Fail/Release é derivado de
+// O fencing de ownership do Acquire/Begin/Complete/Fail/Release é derivado de
 // RequestContext.request_id com fallback para RequestContext.correlation_id.
 // Cada RPC deste service exige pelo menos um desses IDs preenchido.
 type VmsDatabaseIdempotencyServiceServer interface {
 	AcquireIdempotencyKey(context.Context, *AcquireIdempotencyKeyRequest) (*AcquireIdempotencyKeyResponse, error)
+	BeginIdempotencyExecution(context.Context, *BeginIdempotencyExecutionRequest) (*BeginIdempotencyExecutionResponse, error)
 	CompleteIdempotencyKey(context.Context, *CompleteIdempotencyKeyRequest) (*CompleteIdempotencyKeyResponse, error)
 	FailIdempotencyKey(context.Context, *FailIdempotencyKeyRequest) (*FailIdempotencyKeyResponse, error)
 	ReleaseIdempotencyKey(context.Context, *ReleaseIdempotencyKeyRequest) (*ReleaseIdempotencyKeyResponse, error)
@@ -113,6 +126,9 @@ type UnimplementedVmsDatabaseIdempotencyServiceServer struct{}
 
 func (UnimplementedVmsDatabaseIdempotencyServiceServer) AcquireIdempotencyKey(context.Context, *AcquireIdempotencyKeyRequest) (*AcquireIdempotencyKeyResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AcquireIdempotencyKey not implemented")
+}
+func (UnimplementedVmsDatabaseIdempotencyServiceServer) BeginIdempotencyExecution(context.Context, *BeginIdempotencyExecutionRequest) (*BeginIdempotencyExecutionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BeginIdempotencyExecution not implemented")
 }
 func (UnimplementedVmsDatabaseIdempotencyServiceServer) CompleteIdempotencyKey(context.Context, *CompleteIdempotencyKeyRequest) (*CompleteIdempotencyKeyResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CompleteIdempotencyKey not implemented")
@@ -159,6 +175,24 @@ func _VmsDatabaseIdempotencyService_AcquireIdempotencyKey_Handler(srv interface{
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsDatabaseIdempotencyServiceServer).AcquireIdempotencyKey(ctx, req.(*AcquireIdempotencyKeyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseIdempotencyService_BeginIdempotencyExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BeginIdempotencyExecutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseIdempotencyServiceServer).BeginIdempotencyExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseIdempotencyService_BeginIdempotencyExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseIdempotencyServiceServer).BeginIdempotencyExecution(ctx, req.(*BeginIdempotencyExecutionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -227,6 +261,10 @@ var VmsDatabaseIdempotencyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AcquireIdempotencyKey",
 			Handler:    _VmsDatabaseIdempotencyService_AcquireIdempotencyKey_Handler,
+		},
+		{
+			MethodName: "BeginIdempotencyExecution",
+			Handler:    _VmsDatabaseIdempotencyService_BeginIdempotencyExecution_Handler,
 		},
 		{
 			MethodName: "CompleteIdempotencyKey",
