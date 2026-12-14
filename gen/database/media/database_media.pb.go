@@ -160,8 +160,11 @@ type Recording struct {
 	RetentionDays          uint32                  `protobuf:"varint,23,opt,name=retention_days,json=retentionDays,proto3" json:"retention_days,omitempty"`
 	ConversionGeneration   uint64                  `protobuf:"varint,24,opt,name=conversion_generation,json=conversionGeneration,proto3" json:"conversion_generation,omitempty"`
 	SourceFrameRate        string                  `protobuf:"bytes,25,opt,name=source_frame_rate,json=sourceFrameRate,proto3" json:"source_frame_rate,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	ContinuationGeneration uint64                  `protobuf:"varint,26,opt,name=continuation_generation,json=continuationGeneration,proto3" json:"continuation_generation,omitempty"`
+	// Elapsed capture time measured by the Engine. Absent for legacy recordings.
+	CapturedDurationMs *uint64 `protobuf:"varint,27,opt,name=captured_duration_ms,json=capturedDurationMs,proto3,oneof" json:"captured_duration_ms,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *Recording) Reset() {
@@ -369,31 +372,418 @@ func (x *Recording) GetSourceFrameRate() string {
 	return ""
 }
 
+func (x *Recording) GetContinuationGeneration() uint64 {
+	if x != nil {
+		return x.ContinuationGeneration
+	}
+	return 0
+}
+
+func (x *Recording) GetCapturedDurationMs() uint64 {
+	if x != nil && x.CapturedDurationMs != nil {
+		return *x.CapturedDurationMs
+	}
+	return 0
+}
+
+type ListRecordingCoverageRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	From          *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	CondominiumId uint64                 `protobuf:"varint,4,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	DvrId         uint64                 `protobuf:"varint,5,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	CameraId      uint64                 `protobuf:"varint,6,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	// Zero keeps the legacy all-or-truncated report. Paged requests use 1..500.
+	PageSize uint32 `protobuf:"varint,7,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Opaque continuation for the same time window, filters and scope.
+	PageToken     string `protobuf:"bytes,8,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRecordingCoverageRequest) Reset() {
+	*x = ListRecordingCoverageRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRecordingCoverageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRecordingCoverageRequest) ProtoMessage() {}
+
+func (x *ListRecordingCoverageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRecordingCoverageRequest.ProtoReflect.Descriptor instead.
+func (*ListRecordingCoverageRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListRecordingCoverageRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListRecordingCoverageRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *ListRecordingCoverageRequest) GetTo() *timestamppb.Timestamp {
+	if x != nil {
+		return x.To
+	}
+	return nil
+}
+
+func (x *ListRecordingCoverageRequest) GetCondominiumId() uint64 {
+	if x != nil {
+		return x.CondominiumId
+	}
+	return 0
+}
+
+func (x *ListRecordingCoverageRequest) GetDvrId() uint64 {
+	if x != nil {
+		return x.DvrId
+	}
+	return 0
+}
+
+func (x *ListRecordingCoverageRequest) GetCameraId() uint64 {
+	if x != nil {
+		return x.CameraId
+	}
+	return 0
+}
+
+func (x *ListRecordingCoverageRequest) GetPageSize() uint32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRecordingCoverageRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type RecordingCoverageGap struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Start         *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=start,proto3" json:"start,omitempty"`
+	End           *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=end,proto3" json:"end,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordingCoverageGap) Reset() {
+	*x = RecordingCoverageGap{}
+	mi := &file_database_media_database_media_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordingCoverageGap) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordingCoverageGap) ProtoMessage() {}
+
+func (x *RecordingCoverageGap) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordingCoverageGap.ProtoReflect.Descriptor instead.
+func (*RecordingCoverageGap) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *RecordingCoverageGap) GetStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Start
+	}
+	return nil
+}
+
+func (x *RecordingCoverageGap) GetEnd() *timestamppb.Timestamp {
+	if x != nil {
+		return x.End
+	}
+	return nil
+}
+
+type RecordingCoverageObservation struct {
+	state             protoimpl.MessageState  `protogen:"open.v1"`
+	ScheduleId        uint64                  `protobuf:"varint,1,opt,name=schedule_id,json=scheduleId,proto3" json:"schedule_id,omitempty"`
+	CondominiumId     uint64                  `protobuf:"varint,2,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	CondominiumName   string                  `protobuf:"bytes,3,opt,name=condominium_name,json=condominiumName,proto3" json:"condominium_name,omitempty"`
+	DvrId             uint64                  `protobuf:"varint,4,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	DvrName           string                  `protobuf:"bytes,5,opt,name=dvr_name,json=dvrName,proto3" json:"dvr_name,omitempty"`
+	CameraId          uint64                  `protobuf:"varint,6,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	CameraName        string                  `protobuf:"bytes,7,opt,name=camera_name,json=cameraName,proto3" json:"camera_name,omitempty"`
+	ScheduledStart    *timestamppb.Timestamp  `protobuf:"bytes,8,opt,name=scheduled_start,json=scheduledStart,proto3" json:"scheduled_start,omitempty"`
+	ScheduledEnd      *timestamppb.Timestamp  `protobuf:"bytes,9,opt,name=scheduled_end,json=scheduledEnd,proto3" json:"scheduled_end,omitempty"`
+	State             string                  `protobuf:"bytes,10,opt,name=state,proto3" json:"state,omitempty"`
+	ObservedAt        *timestamppb.Timestamp  `protobuf:"bytes,11,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	Gaps              []*RecordingCoverageGap `protobuf:"bytes,12,rep,name=gaps,proto3" json:"gaps,omitempty"`
+	RecoveryReason    string                  `protobuf:"bytes,13,opt,name=recovery_reason,json=recoveryReason,proto3" json:"recovery_reason,omitempty"`
+	RecoveryCheckedAt *timestamppb.Timestamp  `protobuf:"bytes,14,opt,name=recovery_checked_at,json=recoveryCheckedAt,proto3" json:"recovery_checked_at,omitempty"`
+	RecoveryNextAt    *timestamppb.Timestamp  `protobuf:"bytes,15,opt,name=recovery_next_at,json=recoveryNextAt,proto3" json:"recovery_next_at,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *RecordingCoverageObservation) Reset() {
+	*x = RecordingCoverageObservation{}
+	mi := &file_database_media_database_media_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordingCoverageObservation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordingCoverageObservation) ProtoMessage() {}
+
+func (x *RecordingCoverageObservation) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordingCoverageObservation.ProtoReflect.Descriptor instead.
+func (*RecordingCoverageObservation) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *RecordingCoverageObservation) GetScheduleId() uint64 {
+	if x != nil {
+		return x.ScheduleId
+	}
+	return 0
+}
+
+func (x *RecordingCoverageObservation) GetCondominiumId() uint64 {
+	if x != nil {
+		return x.CondominiumId
+	}
+	return 0
+}
+
+func (x *RecordingCoverageObservation) GetCondominiumName() string {
+	if x != nil {
+		return x.CondominiumName
+	}
+	return ""
+}
+
+func (x *RecordingCoverageObservation) GetDvrId() uint64 {
+	if x != nil {
+		return x.DvrId
+	}
+	return 0
+}
+
+func (x *RecordingCoverageObservation) GetDvrName() string {
+	if x != nil {
+		return x.DvrName
+	}
+	return ""
+}
+
+func (x *RecordingCoverageObservation) GetCameraId() uint64 {
+	if x != nil {
+		return x.CameraId
+	}
+	return 0
+}
+
+func (x *RecordingCoverageObservation) GetCameraName() string {
+	if x != nil {
+		return x.CameraName
+	}
+	return ""
+}
+
+func (x *RecordingCoverageObservation) GetScheduledStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ScheduledStart
+	}
+	return nil
+}
+
+func (x *RecordingCoverageObservation) GetScheduledEnd() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ScheduledEnd
+	}
+	return nil
+}
+
+func (x *RecordingCoverageObservation) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *RecordingCoverageObservation) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+func (x *RecordingCoverageObservation) GetGaps() []*RecordingCoverageGap {
+	if x != nil {
+		return x.Gaps
+	}
+	return nil
+}
+
+func (x *RecordingCoverageObservation) GetRecoveryReason() string {
+	if x != nil {
+		return x.RecoveryReason
+	}
+	return ""
+}
+
+func (x *RecordingCoverageObservation) GetRecoveryCheckedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RecoveryCheckedAt
+	}
+	return nil
+}
+
+func (x *RecordingCoverageObservation) GetRecoveryNextAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RecoveryNextAt
+	}
+	return nil
+}
+
+type ListRecordingCoverageResponse struct {
+	state protoimpl.MessageState          `protogen:"open.v1"`
+	Items []*RecordingCoverageObservation `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	// A truncated report cannot be used for totals and has no continuation.
+	Truncated     bool   `protobuf:"varint,2,opt,name=truncated,proto3" json:"truncated,omitempty"`
+	NextPageToken string `protobuf:"bytes,3,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRecordingCoverageResponse) Reset() {
+	*x = ListRecordingCoverageResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRecordingCoverageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRecordingCoverageResponse) ProtoMessage() {}
+
+func (x *ListRecordingCoverageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRecordingCoverageResponse.ProtoReflect.Descriptor instead.
+func (*ListRecordingCoverageResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ListRecordingCoverageResponse) GetItems() []*RecordingCoverageObservation {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListRecordingCoverageResponse) GetTruncated() bool {
+	if x != nil {
+		return x.Truncated
+	}
+	return false
+}
+
+func (x *ListRecordingCoverageResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
 type RecordingSchedule struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	Id                     uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	DvrId                  uint64                 `protobuf:"varint,2,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
-	CameraId               uint64                 `protobuf:"varint,3,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
-	UserId                 uint64                 `protobuf:"varint,4,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	ScheduleName           string                 `protobuf:"bytes,5,opt,name=schedule_name,json=scheduleName,proto3" json:"schedule_name,omitempty"`
-	Enabled                bool                   `protobuf:"varint,8,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	StartTime              string                 `protobuf:"bytes,9,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
-	EndTime                string                 `protobuf:"bytes,10,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
-	DaysOfWeek             []uint32               `protobuf:"varint,11,rep,packed,name=days_of_week,json=daysOfWeek,proto3" json:"days_of_week,omitempty"`
-	Status                 string                 `protobuf:"bytes,12,opt,name=status,proto3" json:"status,omitempty"`
-	LastRunTime            *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=last_run_time,json=lastRunTime,proto3" json:"last_run_time,omitempty"`
-	NextRunTime            *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=next_run_time,json=nextRunTime,proto3" json:"next_run_time,omitempty"`
-	CreatedAt              *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt              *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	EffectiveProfileId     *uint64                `protobuf:"varint,17,opt,name=effective_profile_id,json=effectiveProfileId,proto3,oneof" json:"effective_profile_id,omitempty"`
-	EffectiveRetentionDays *uint32                `protobuf:"varint,18,opt,name=effective_retention_days,json=effectiveRetentionDays,proto3,oneof" json:"effective_retention_days,omitempty"`
+	state                  protoimpl.MessageState  `protogen:"open.v1"`
+	Id                     uint64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	DvrId                  uint64                  `protobuf:"varint,2,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	CameraId               uint64                  `protobuf:"varint,3,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	UserId                 uint64                  `protobuf:"varint,4,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	ScheduleName           string                  `protobuf:"bytes,5,opt,name=schedule_name,json=scheduleName,proto3" json:"schedule_name,omitempty"`
+	Enabled                bool                    `protobuf:"varint,8,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	StartTime              string                  `protobuf:"bytes,9,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	EndTime                string                  `protobuf:"bytes,10,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	DaysOfWeek             []uint32                `protobuf:"varint,11,rep,packed,name=days_of_week,json=daysOfWeek,proto3" json:"days_of_week,omitempty"`
+	Status                 string                  `protobuf:"bytes,12,opt,name=status,proto3" json:"status,omitempty"`
+	LastRunTime            *timestamppb.Timestamp  `protobuf:"bytes,13,opt,name=last_run_time,json=lastRunTime,proto3" json:"last_run_time,omitempty"`
+	NextRunTime            *timestamppb.Timestamp  `protobuf:"bytes,14,opt,name=next_run_time,json=nextRunTime,proto3" json:"next_run_time,omitempty"`
+	CreatedAt              *timestamppb.Timestamp  `protobuf:"bytes,15,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt              *timestamppb.Timestamp  `protobuf:"bytes,16,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	EffectiveProfileId     *uint64                 `protobuf:"varint,17,opt,name=effective_profile_id,json=effectiveProfileId,proto3,oneof" json:"effective_profile_id,omitempty"`
+	EffectiveRetentionDays *uint32                 `protobuf:"varint,18,opt,name=effective_retention_days,json=effectiveRetentionDays,proto3,oneof" json:"effective_retention_days,omitempty"`
+	Runs                   []*RecordingScheduleRun `protobuf:"bytes,19,rep,name=runs,proto3" json:"runs,omitempty"`
+	RunsTruncated          bool                    `protobuf:"varint,20,opt,name=runs_truncated,json=runsTruncated,proto3" json:"runs_truncated,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
 
 func (x *RecordingSchedule) Reset() {
 	*x = RecordingSchedule{}
-	mi := &file_database_media_database_media_proto_msgTypes[1]
+	mi := &file_database_media_database_media_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -405,7 +795,7 @@ func (x *RecordingSchedule) String() string {
 func (*RecordingSchedule) ProtoMessage() {}
 
 func (x *RecordingSchedule) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[1]
+	mi := &file_database_media_database_media_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -418,7 +808,7 @@ func (x *RecordingSchedule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordingSchedule.ProtoReflect.Descriptor instead.
 func (*RecordingSchedule) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{1}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *RecordingSchedule) GetId() uint64 {
@@ -533,6 +923,89 @@ func (x *RecordingSchedule) GetEffectiveRetentionDays() uint32 {
 	return 0
 }
 
+func (x *RecordingSchedule) GetRuns() []*RecordingScheduleRun {
+	if x != nil {
+		return x.Runs
+	}
+	return nil
+}
+
+func (x *RecordingSchedule) GetRunsTruncated() bool {
+	if x != nil {
+		return x.RunsTruncated
+	}
+	return false
+}
+
+// Public occurrence summary. Never include lease or attempt credentials.
+type RecordingScheduleRun struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ScheduledStart *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=scheduled_start,json=scheduledStart,proto3" json:"scheduled_start,omitempty"`
+	RecordingId    *uint64                `protobuf:"varint,2,opt,name=recording_id,json=recordingId,proto3,oneof" json:"recording_id,omitempty"`
+	Outcome        *string                `protobuf:"bytes,3,opt,name=outcome,proto3,oneof" json:"outcome,omitempty"`
+	OutcomeReason  *string                `protobuf:"bytes,4,opt,name=outcome_reason,json=outcomeReason,proto3,oneof" json:"outcome_reason,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RecordingScheduleRun) Reset() {
+	*x = RecordingScheduleRun{}
+	mi := &file_database_media_database_media_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordingScheduleRun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordingScheduleRun) ProtoMessage() {}
+
+func (x *RecordingScheduleRun) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordingScheduleRun.ProtoReflect.Descriptor instead.
+func (*RecordingScheduleRun) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *RecordingScheduleRun) GetScheduledStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ScheduledStart
+	}
+	return nil
+}
+
+func (x *RecordingScheduleRun) GetRecordingId() uint64 {
+	if x != nil && x.RecordingId != nil {
+		return *x.RecordingId
+	}
+	return 0
+}
+
+func (x *RecordingScheduleRun) GetOutcome() string {
+	if x != nil && x.Outcome != nil {
+		return *x.Outcome
+	}
+	return ""
+}
+
+func (x *RecordingScheduleRun) GetOutcomeReason() string {
+	if x != nil && x.OutcomeReason != nil {
+		return *x.OutcomeReason
+	}
+	return ""
+}
+
 type RecordingPolicy struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -554,7 +1027,7 @@ type RecordingPolicy struct {
 
 func (x *RecordingPolicy) Reset() {
 	*x = RecordingPolicy{}
-	mi := &file_database_media_database_media_proto_msgTypes[2]
+	mi := &file_database_media_database_media_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -566,7 +1039,7 @@ func (x *RecordingPolicy) String() string {
 func (*RecordingPolicy) ProtoMessage() {}
 
 func (x *RecordingPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[2]
+	mi := &file_database_media_database_media_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -579,7 +1052,7 @@ func (x *RecordingPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordingPolicy.ProtoReflect.Descriptor instead.
 func (*RecordingPolicy) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{2}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *RecordingPolicy) GetId() uint64 {
@@ -690,7 +1163,7 @@ type RecordingPolicyBinding struct {
 
 func (x *RecordingPolicyBinding) Reset() {
 	*x = RecordingPolicyBinding{}
-	mi := &file_database_media_database_media_proto_msgTypes[3]
+	mi := &file_database_media_database_media_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -702,7 +1175,7 @@ func (x *RecordingPolicyBinding) String() string {
 func (*RecordingPolicyBinding) ProtoMessage() {}
 
 func (x *RecordingPolicyBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[3]
+	mi := &file_database_media_database_media_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -715,7 +1188,7 @@ func (x *RecordingPolicyBinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordingPolicyBinding.ProtoReflect.Descriptor instead.
 func (*RecordingPolicyBinding) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{3}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *RecordingPolicyBinding) GetId() uint64 {
@@ -802,13 +1275,15 @@ type ReplaySession struct {
 	OriginalDeleted      bool                    `protobuf:"varint,17,opt,name=original_deleted,json=originalDeleted,proto3" json:"original_deleted,omitempty"`
 	ConversionGeneration uint64                  `protobuf:"varint,18,opt,name=conversion_generation,json=conversionGeneration,proto3" json:"conversion_generation,omitempty"`
 	SourceFrameRate      string                  `protobuf:"bytes,19,opt,name=source_frame_rate,json=sourceFrameRate,proto3" json:"source_frame_rate,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// Generation zero covers initial capture and legacy producers.
+	CaptureGeneration uint64 `protobuf:"varint,20,opt,name=capture_generation,json=captureGeneration,proto3" json:"capture_generation,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ReplaySession) Reset() {
 	*x = ReplaySession{}
-	mi := &file_database_media_database_media_proto_msgTypes[4]
+	mi := &file_database_media_database_media_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -820,7 +1295,7 @@ func (x *ReplaySession) String() string {
 func (*ReplaySession) ProtoMessage() {}
 
 func (x *ReplaySession) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[4]
+	mi := &file_database_media_database_media_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -833,7 +1308,7 @@ func (x *ReplaySession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaySession.ProtoReflect.Descriptor instead.
 func (*ReplaySession) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{4}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ReplaySession) GetId() uint64 {
@@ -969,6 +1444,13 @@ func (x *ReplaySession) GetSourceFrameRate() string {
 	return ""
 }
 
+func (x *ReplaySession) GetCaptureGeneration() uint64 {
+	if x != nil {
+		return x.CaptureGeneration
+	}
+	return 0
+}
+
 type PeriodRecording struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -983,13 +1465,15 @@ type PeriodRecording struct {
 	ReplaySessionId uint64                 `protobuf:"varint,10,opt,name=replay_session_id,json=replaySessionId,proto3" json:"replay_session_id,omitempty"`
 	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt       *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Read-only current media outcome, independent of the request dispatch status.
+	MediaState    string `protobuf:"bytes,13,opt,name=media_state,json=mediaState,proto3" json:"media_state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PeriodRecording) Reset() {
 	*x = PeriodRecording{}
-	mi := &file_database_media_database_media_proto_msgTypes[5]
+	mi := &file_database_media_database_media_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1001,7 +1485,7 @@ func (x *PeriodRecording) String() string {
 func (*PeriodRecording) ProtoMessage() {}
 
 func (x *PeriodRecording) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[5]
+	mi := &file_database_media_database_media_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1014,7 +1498,7 @@ func (x *PeriodRecording) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeriodRecording.ProtoReflect.Descriptor instead.
 func (*PeriodRecording) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{5}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PeriodRecording) GetId() uint64 {
@@ -1101,6 +1585,13 @@ func (x *PeriodRecording) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *PeriodRecording) GetMediaState() string {
+	if x != nil {
+		return x.MediaState
+	}
+	return ""
+}
+
 type LiveStreamSession struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	SessionId           uint64                 `protobuf:"varint,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
@@ -1121,7 +1612,7 @@ type LiveStreamSession struct {
 
 func (x *LiveStreamSession) Reset() {
 	*x = LiveStreamSession{}
-	mi := &file_database_media_database_media_proto_msgTypes[6]
+	mi := &file_database_media_database_media_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1133,7 +1624,7 @@ func (x *LiveStreamSession) String() string {
 func (*LiveStreamSession) ProtoMessage() {}
 
 func (x *LiveStreamSession) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[6]
+	mi := &file_database_media_database_media_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1146,7 +1637,7 @@ func (x *LiveStreamSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveStreamSession.ProtoReflect.Descriptor instead.
 func (*LiveStreamSession) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{6}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *LiveStreamSession) GetSessionId() uint64 {
@@ -1251,7 +1742,7 @@ type LiveWallLayout struct {
 
 func (x *LiveWallLayout) Reset() {
 	*x = LiveWallLayout{}
-	mi := &file_database_media_database_media_proto_msgTypes[7]
+	mi := &file_database_media_database_media_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1263,7 +1754,7 @@ func (x *LiveWallLayout) String() string {
 func (*LiveWallLayout) ProtoMessage() {}
 
 func (x *LiveWallLayout) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[7]
+	mi := &file_database_media_database_media_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1276,7 +1767,7 @@ func (x *LiveWallLayout) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveWallLayout.ProtoReflect.Descriptor instead.
 func (*LiveWallLayout) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{7}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *LiveWallLayout) GetId() uint64 {
@@ -1368,7 +1859,7 @@ type CameraGroup struct {
 
 func (x *CameraGroup) Reset() {
 	*x = CameraGroup{}
-	mi := &file_database_media_database_media_proto_msgTypes[8]
+	mi := &file_database_media_database_media_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1380,7 +1871,7 @@ func (x *CameraGroup) String() string {
 func (*CameraGroup) ProtoMessage() {}
 
 func (x *CameraGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[8]
+	mi := &file_database_media_database_media_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1393,7 +1884,7 @@ func (x *CameraGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CameraGroup.ProtoReflect.Descriptor instead.
 func (*CameraGroup) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{8}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CameraGroup) GetId() uint64 {
@@ -1498,7 +1989,7 @@ type BulkOperationJob struct {
 
 func (x *BulkOperationJob) Reset() {
 	*x = BulkOperationJob{}
-	mi := &file_database_media_database_media_proto_msgTypes[9]
+	mi := &file_database_media_database_media_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1510,7 +2001,7 @@ func (x *BulkOperationJob) String() string {
 func (*BulkOperationJob) ProtoMessage() {}
 
 func (x *BulkOperationJob) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[9]
+	mi := &file_database_media_database_media_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1523,7 +2014,7 @@ func (x *BulkOperationJob) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BulkOperationJob.ProtoReflect.Descriptor instead.
 func (*BulkOperationJob) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{9}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *BulkOperationJob) GetId() uint64 {
@@ -1662,7 +2153,7 @@ type BulkOperationJobItem struct {
 
 func (x *BulkOperationJobItem) Reset() {
 	*x = BulkOperationJobItem{}
-	mi := &file_database_media_database_media_proto_msgTypes[10]
+	mi := &file_database_media_database_media_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1674,7 +2165,7 @@ func (x *BulkOperationJobItem) String() string {
 func (*BulkOperationJobItem) ProtoMessage() {}
 
 func (x *BulkOperationJobItem) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[10]
+	mi := &file_database_media_database_media_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1687,7 +2178,7 @@ func (x *BulkOperationJobItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BulkOperationJobItem.ProtoReflect.Descriptor instead.
 func (*BulkOperationJobItem) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{10}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BulkOperationJobItem) GetId() uint64 {
@@ -1779,7 +2270,7 @@ type EvidenceArtifact struct {
 
 func (x *EvidenceArtifact) Reset() {
 	*x = EvidenceArtifact{}
-	mi := &file_database_media_database_media_proto_msgTypes[11]
+	mi := &file_database_media_database_media_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1791,7 +2282,7 @@ func (x *EvidenceArtifact) String() string {
 func (*EvidenceArtifact) ProtoMessage() {}
 
 func (x *EvidenceArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[11]
+	mi := &file_database_media_database_media_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1804,7 +2295,7 @@ func (x *EvidenceArtifact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvidenceArtifact.ProtoReflect.Descriptor instead.
 func (*EvidenceArtifact) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{11}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *EvidenceArtifact) GetId() uint64 {
@@ -1953,7 +2444,7 @@ type CreateRecordingRequest struct {
 
 func (x *CreateRecordingRequest) Reset() {
 	*x = CreateRecordingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[12]
+	mi := &file_database_media_database_media_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1965,7 +2456,7 @@ func (x *CreateRecordingRequest) String() string {
 func (*CreateRecordingRequest) ProtoMessage() {}
 
 func (x *CreateRecordingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[12]
+	mi := &file_database_media_database_media_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1978,7 +2469,7 @@ func (x *CreateRecordingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRecordingRequest.ProtoReflect.Descriptor instead.
 func (*CreateRecordingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{12}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CreateRecordingRequest) GetContext() *common.RequestContext {
@@ -2074,7 +2565,7 @@ type CreateRecordingResponse struct {
 
 func (x *CreateRecordingResponse) Reset() {
 	*x = CreateRecordingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[13]
+	mi := &file_database_media_database_media_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2086,7 +2577,7 @@ func (x *CreateRecordingResponse) String() string {
 func (*CreateRecordingResponse) ProtoMessage() {}
 
 func (x *CreateRecordingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[13]
+	mi := &file_database_media_database_media_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2099,7 +2590,7 @@ func (x *CreateRecordingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRecordingResponse.ProtoReflect.Descriptor instead.
 func (*CreateRecordingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{13}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *CreateRecordingResponse) GetRecording() *Recording {
@@ -2109,24 +2600,307 @@ func (x *CreateRecordingResponse) GetRecording() *Recording {
 	return nil
 }
 
-type ListRecordingsRequest struct {
+type ReserveRecordingContinuationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PerPage       uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
-	Sort          string                 `protobuf:"bytes,4,opt,name=sort,proto3" json:"sort,omitempty"`
-	Order         string                 `protobuf:"bytes,5,opt,name=order,proto3" json:"order,omitempty"`
-	Query         string                 `protobuf:"bytes,6,opt,name=query,proto3" json:"query,omitempty"`
-	DvrId         uint64                 `protobuf:"varint,7,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
-	CameraId      uint64                 `protobuf:"varint,8,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
-	Status        common.RecordingStatus `protobuf:"varint,9,opt,name=status,proto3,enum=vms.common.v1.RecordingStatus" json:"status,omitempty"`
+	RecordingId   uint64                 `protobuf:"varint,2,opt,name=recording_id,json=recordingId,proto3" json:"recording_id,omitempty"`
+	MinSeconds    uint32                 `protobuf:"varint,3,opt,name=min_seconds,json=minSeconds,proto3" json:"min_seconds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveRecordingContinuationRequest) Reset() {
+	*x = ReserveRecordingContinuationRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveRecordingContinuationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveRecordingContinuationRequest) ProtoMessage() {}
+
+func (x *ReserveRecordingContinuationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveRecordingContinuationRequest.ProtoReflect.Descriptor instead.
+func (*ReserveRecordingContinuationRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ReserveRecordingContinuationRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ReserveRecordingContinuationRequest) GetRecordingId() uint64 {
+	if x != nil {
+		return x.RecordingId
+	}
+	return 0
+}
+
+func (x *ReserveRecordingContinuationRequest) GetMinSeconds() uint32 {
+	if x != nil {
+		return x.MinSeconds
+	}
+	return 0
+}
+
+type ReserveRecordingContinuationResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Recording        *Recording             `protobuf:"bytes,1,opt,name=recording,proto3" json:"recording,omitempty"`
+	Claimed          bool                   `protobuf:"varint,2,opt,name=claimed,proto3" json:"claimed,omitempty"`
+	RemainingSeconds uint32                 `protobuf:"varint,3,opt,name=remaining_seconds,json=remainingSeconds,proto3" json:"remaining_seconds,omitempty"`
+	Message          string                 `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReserveRecordingContinuationResponse) Reset() {
+	*x = ReserveRecordingContinuationResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveRecordingContinuationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveRecordingContinuationResponse) ProtoMessage() {}
+
+func (x *ReserveRecordingContinuationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveRecordingContinuationResponse.ProtoReflect.Descriptor instead.
+func (*ReserveRecordingContinuationResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ReserveRecordingContinuationResponse) GetRecording() *Recording {
+	if x != nil {
+		return x.Recording
+	}
+	return nil
+}
+
+func (x *ReserveRecordingContinuationResponse) GetClaimed() bool {
+	if x != nil {
+		return x.Claimed
+	}
+	return false
+}
+
+func (x *ReserveRecordingContinuationResponse) GetRemainingSeconds() uint32 {
+	if x != nil {
+		return x.RemainingSeconds
+	}
+	return 0
+}
+
+func (x *ReserveRecordingContinuationResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type UpdateRecordingContinuationRequest struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	Context                *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	RecordingId            uint64                 `protobuf:"varint,2,opt,name=recording_id,json=recordingId,proto3" json:"recording_id,omitempty"`
+	ContinuationGeneration uint64                 `protobuf:"varint,3,opt,name=continuation_generation,json=continuationGeneration,proto3" json:"continuation_generation,omitempty"`
+	StartToken             string                 `protobuf:"bytes,4,opt,name=start_token,json=startToken,proto3" json:"start_token,omitempty"`
+	Status                 common.RecordingStatus `protobuf:"varint,5,opt,name=status,proto3,enum=vms.common.v1.RecordingStatus" json:"status,omitempty"`
+	StatusMessage          string                 `protobuf:"bytes,6,opt,name=status_message,json=statusMessage,proto3" json:"status_message,omitempty"`
+	SourceFrameRate        string                 `protobuf:"bytes,7,opt,name=source_frame_rate,json=sourceFrameRate,proto3" json:"source_frame_rate,omitempty"`
+	CapturedDurationMs     *uint64                `protobuf:"varint,8,opt,name=captured_duration_ms,json=capturedDurationMs,proto3,oneof" json:"captured_duration_ms,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *UpdateRecordingContinuationRequest) Reset() {
+	*x = UpdateRecordingContinuationRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRecordingContinuationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRecordingContinuationRequest) ProtoMessage() {}
+
+func (x *UpdateRecordingContinuationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateRecordingContinuationRequest.ProtoReflect.Descriptor instead.
+func (*UpdateRecordingContinuationRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *UpdateRecordingContinuationRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *UpdateRecordingContinuationRequest) GetRecordingId() uint64 {
+	if x != nil {
+		return x.RecordingId
+	}
+	return 0
+}
+
+func (x *UpdateRecordingContinuationRequest) GetContinuationGeneration() uint64 {
+	if x != nil {
+		return x.ContinuationGeneration
+	}
+	return 0
+}
+
+func (x *UpdateRecordingContinuationRequest) GetStartToken() string {
+	if x != nil {
+		return x.StartToken
+	}
+	return ""
+}
+
+func (x *UpdateRecordingContinuationRequest) GetStatus() common.RecordingStatus {
+	if x != nil {
+		return x.Status
+	}
+	return common.RecordingStatus(0)
+}
+
+func (x *UpdateRecordingContinuationRequest) GetStatusMessage() string {
+	if x != nil {
+		return x.StatusMessage
+	}
+	return ""
+}
+
+func (x *UpdateRecordingContinuationRequest) GetSourceFrameRate() string {
+	if x != nil {
+		return x.SourceFrameRate
+	}
+	return ""
+}
+
+func (x *UpdateRecordingContinuationRequest) GetCapturedDurationMs() uint64 {
+	if x != nil && x.CapturedDurationMs != nil {
+		return *x.CapturedDurationMs
+	}
+	return 0
+}
+
+type UpdateRecordingContinuationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Accepted      bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	Changed       bool                   `protobuf:"varint,2,opt,name=changed,proto3" json:"changed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateRecordingContinuationResponse) Reset() {
+	*x = UpdateRecordingContinuationResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRecordingContinuationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRecordingContinuationResponse) ProtoMessage() {}
+
+func (x *UpdateRecordingContinuationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateRecordingContinuationResponse.ProtoReflect.Descriptor instead.
+func (*UpdateRecordingContinuationResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *UpdateRecordingContinuationResponse) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+func (x *UpdateRecordingContinuationResponse) GetChanged() bool {
+	if x != nil {
+		return x.Changed
+	}
+	return false
+}
+
+type ListRecordingsRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Context  *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Page     uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PerPage  uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	Sort     string                 `protobuf:"bytes,4,opt,name=sort,proto3" json:"sort,omitempty"`
+	Order    string                 `protobuf:"bytes,5,opt,name=order,proto3" json:"order,omitempty"`
+	Query    string                 `protobuf:"bytes,6,opt,name=query,proto3" json:"query,omitempty"`
+	DvrId    uint64                 `protobuf:"varint,7,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	CameraId uint64                 `protobuf:"varint,8,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	Status   common.RecordingStatus `protobuf:"varint,9,opt,name=status,proto3,enum=vms.common.v1.RecordingStatus" json:"status,omitempty"`
+	// Optional overlap with [from, to). Requires both endpoints, camera_id and at most 24 hours.
+	From          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=from,proto3" json:"from,omitempty"`
+	To            *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=to,proto3" json:"to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListRecordingsRequest) Reset() {
 	*x = ListRecordingsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[14]
+	mi := &file_database_media_database_media_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2138,7 +2912,7 @@ func (x *ListRecordingsRequest) String() string {
 func (*ListRecordingsRequest) ProtoMessage() {}
 
 func (x *ListRecordingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[14]
+	mi := &file_database_media_database_media_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2151,7 +2925,7 @@ func (x *ListRecordingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordingsRequest.ProtoReflect.Descriptor instead.
 func (*ListRecordingsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{14}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListRecordingsRequest) GetContext() *common.RequestContext {
@@ -2217,19 +2991,35 @@ func (x *ListRecordingsRequest) GetStatus() common.RecordingStatus {
 	return common.RecordingStatus(0)
 }
 
+func (x *ListRecordingsRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *ListRecordingsRequest) GetTo() *timestamppb.Timestamp {
+	if x != nil {
+		return x.To
+	}
+	return nil
+}
+
 type ListRecordingsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*Recording           `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PerPage       uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
-	Total         uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Items   []*Recording           `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Page    uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PerPage uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	Total   uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
+	// Distinguishes a filtered page from an older server ignoring the interval.
+	TimeWindowApplied bool `protobuf:"varint,5,opt,name=time_window_applied,json=timeWindowApplied,proto3" json:"time_window_applied,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ListRecordingsResponse) Reset() {
 	*x = ListRecordingsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[15]
+	mi := &file_database_media_database_media_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2241,7 +3031,7 @@ func (x *ListRecordingsResponse) String() string {
 func (*ListRecordingsResponse) ProtoMessage() {}
 
 func (x *ListRecordingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[15]
+	mi := &file_database_media_database_media_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2254,7 +3044,7 @@ func (x *ListRecordingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordingsResponse.ProtoReflect.Descriptor instead.
 func (*ListRecordingsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{15}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ListRecordingsResponse) GetItems() []*Recording {
@@ -2285,6 +3075,13 @@ func (x *ListRecordingsResponse) GetTotal() uint64 {
 	return 0
 }
 
+func (x *ListRecordingsResponse) GetTimeWindowApplied() bool {
+	if x != nil {
+		return x.TimeWindowApplied
+	}
+	return false
+}
+
 type GetRecordingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -2295,7 +3092,7 @@ type GetRecordingRequest struct {
 
 func (x *GetRecordingRequest) Reset() {
 	*x = GetRecordingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[16]
+	mi := &file_database_media_database_media_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2307,7 +3104,7 @@ func (x *GetRecordingRequest) String() string {
 func (*GetRecordingRequest) ProtoMessage() {}
 
 func (x *GetRecordingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[16]
+	mi := &file_database_media_database_media_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2320,7 +3117,7 @@ func (x *GetRecordingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRecordingRequest.ProtoReflect.Descriptor instead.
 func (*GetRecordingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{16}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetRecordingRequest) GetContext() *common.RequestContext {
@@ -2346,7 +3143,7 @@ type GetRecordingResponse struct {
 
 func (x *GetRecordingResponse) Reset() {
 	*x = GetRecordingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[17]
+	mi := &file_database_media_database_media_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2358,7 +3155,7 @@ func (x *GetRecordingResponse) String() string {
 func (*GetRecordingResponse) ProtoMessage() {}
 
 func (x *GetRecordingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[17]
+	mi := &file_database_media_database_media_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2371,7 +3168,7 @@ func (x *GetRecordingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRecordingResponse.ProtoReflect.Descriptor instead.
 func (*GetRecordingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{17}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetRecordingResponse) GetRecording() *Recording {
@@ -2404,13 +3201,14 @@ type UpdateRecordingRequest struct {
 	ExpectedConversionStartedAt  *timestamppb.Timestamp   `protobuf:"bytes,19,opt,name=expected_conversion_started_at,json=expectedConversionStartedAt,proto3,oneof" json:"expected_conversion_started_at,omitempty"`
 	ExpectedConversionGeneration *uint64                  `protobuf:"varint,20,opt,name=expected_conversion_generation,json=expectedConversionGeneration,proto3,oneof" json:"expected_conversion_generation,omitempty"`
 	SourceFrameRate              *string                  `protobuf:"bytes,21,opt,name=source_frame_rate,json=sourceFrameRate,proto3,oneof" json:"source_frame_rate,omitempty"`
+	CapturedDurationMs           *uint64                  `protobuf:"varint,22,opt,name=captured_duration_ms,json=capturedDurationMs,proto3,oneof" json:"captured_duration_ms,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
 
 func (x *UpdateRecordingRequest) Reset() {
 	*x = UpdateRecordingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[18]
+	mi := &file_database_media_database_media_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2422,7 +3220,7 @@ func (x *UpdateRecordingRequest) String() string {
 func (*UpdateRecordingRequest) ProtoMessage() {}
 
 func (x *UpdateRecordingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[18]
+	mi := &file_database_media_database_media_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2435,7 +3233,7 @@ func (x *UpdateRecordingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordingRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRecordingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{18}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UpdateRecordingRequest) GetContext() *common.RequestContext {
@@ -2585,6 +3383,13 @@ func (x *UpdateRecordingRequest) GetSourceFrameRate() string {
 	return ""
 }
 
+func (x *UpdateRecordingRequest) GetCapturedDurationMs() uint64 {
+	if x != nil && x.CapturedDurationMs != nil {
+		return *x.CapturedDurationMs
+	}
+	return 0
+}
+
 type UpdateRecordingResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Updated       bool                   `protobuf:"varint,1,opt,name=updated,proto3" json:"updated,omitempty"`
@@ -2595,7 +3400,7 @@ type UpdateRecordingResponse struct {
 
 func (x *UpdateRecordingResponse) Reset() {
 	*x = UpdateRecordingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[19]
+	mi := &file_database_media_database_media_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2607,7 +3412,7 @@ func (x *UpdateRecordingResponse) String() string {
 func (*UpdateRecordingResponse) ProtoMessage() {}
 
 func (x *UpdateRecordingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[19]
+	mi := &file_database_media_database_media_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2620,7 +3425,7 @@ func (x *UpdateRecordingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordingResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRecordingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{19}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *UpdateRecordingResponse) GetUpdated() bool {
@@ -2647,7 +3452,7 @@ type DeleteRecordingRequest struct {
 
 func (x *DeleteRecordingRequest) Reset() {
 	*x = DeleteRecordingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[20]
+	mi := &file_database_media_database_media_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2659,7 +3464,7 @@ func (x *DeleteRecordingRequest) String() string {
 func (*DeleteRecordingRequest) ProtoMessage() {}
 
 func (x *DeleteRecordingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[20]
+	mi := &file_database_media_database_media_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2672,7 +3477,7 @@ func (x *DeleteRecordingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRecordingRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRecordingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{20}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeleteRecordingRequest) GetContext() *common.RequestContext {
@@ -2699,7 +3504,7 @@ type DeleteRecordingResponse struct {
 
 func (x *DeleteRecordingResponse) Reset() {
 	*x = DeleteRecordingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[21]
+	mi := &file_database_media_database_media_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2711,7 +3516,7 @@ func (x *DeleteRecordingResponse) String() string {
 func (*DeleteRecordingResponse) ProtoMessage() {}
 
 func (x *DeleteRecordingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[21]
+	mi := &file_database_media_database_media_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2724,7 +3529,7 @@ func (x *DeleteRecordingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRecordingResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRecordingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{21}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *DeleteRecordingResponse) GetDeleted() bool {
@@ -2757,7 +3562,7 @@ type CreateReplaySessionRequest struct {
 
 func (x *CreateReplaySessionRequest) Reset() {
 	*x = CreateReplaySessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[22]
+	mi := &file_database_media_database_media_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2769,7 +3574,7 @@ func (x *CreateReplaySessionRequest) String() string {
 func (*CreateReplaySessionRequest) ProtoMessage() {}
 
 func (x *CreateReplaySessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[22]
+	mi := &file_database_media_database_media_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2782,7 +3587,7 @@ func (x *CreateReplaySessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateReplaySessionRequest.ProtoReflect.Descriptor instead.
 func (*CreateReplaySessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{22}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *CreateReplaySessionRequest) GetContext() *common.RequestContext {
@@ -2850,7 +3655,7 @@ type CreateReplaySessionResponse struct {
 
 func (x *CreateReplaySessionResponse) Reset() {
 	*x = CreateReplaySessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[23]
+	mi := &file_database_media_database_media_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2862,7 +3667,7 @@ func (x *CreateReplaySessionResponse) String() string {
 func (*CreateReplaySessionResponse) ProtoMessage() {}
 
 func (x *CreateReplaySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[23]
+	mi := &file_database_media_database_media_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2875,7 +3680,7 @@ func (x *CreateReplaySessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateReplaySessionResponse.ProtoReflect.Descriptor instead.
 func (*CreateReplaySessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{23}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CreateReplaySessionResponse) GetReplaySession() *ReplaySession {
@@ -2885,24 +3690,276 @@ func (x *CreateReplaySessionResponse) GetReplaySession() *ReplaySession {
 	return nil
 }
 
-type ListReplaySessionsRequest struct {
+type ReserveReplayRecoveryRequest struct {
+	state                     protoimpl.MessageState `protogen:"open.v1"`
+	Context                   *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	ReplaySessionId           uint64                 `protobuf:"varint,2,opt,name=replay_session_id,json=replaySessionId,proto3" json:"replay_session_id,omitempty"`
+	ExpectedCaptureGeneration uint64                 `protobuf:"varint,3,opt,name=expected_capture_generation,json=expectedCaptureGeneration,proto3" json:"expected_capture_generation,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *ReserveReplayRecoveryRequest) Reset() {
+	*x = ReserveReplayRecoveryRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveReplayRecoveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveReplayRecoveryRequest) ProtoMessage() {}
+
+func (x *ReserveReplayRecoveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveReplayRecoveryRequest.ProtoReflect.Descriptor instead.
+func (*ReserveReplayRecoveryRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ReserveReplayRecoveryRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ReserveReplayRecoveryRequest) GetReplaySessionId() uint64 {
+	if x != nil {
+		return x.ReplaySessionId
+	}
+	return 0
+}
+
+func (x *ReserveReplayRecoveryRequest) GetExpectedCaptureGeneration() uint64 {
+	if x != nil {
+		return x.ExpectedCaptureGeneration
+	}
+	return 0
+}
+
+type ReserveReplayRecoveryResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PerPage       uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
-	Sort          string                 `protobuf:"bytes,4,opt,name=sort,proto3" json:"sort,omitempty"`
-	Order         string                 `protobuf:"bytes,5,opt,name=order,proto3" json:"order,omitempty"`
-	Query         string                 `protobuf:"bytes,6,opt,name=query,proto3" json:"query,omitempty"`
-	DvrId         uint64                 `protobuf:"varint,7,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
-	CameraId      uint64                 `protobuf:"varint,8,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
-	Status        common.ReplayStatus    `protobuf:"varint,9,opt,name=status,proto3,enum=vms.common.v1.ReplayStatus" json:"status,omitempty"`
+	ReplaySession *ReplaySession         `protobuf:"bytes,1,opt,name=replay_session,json=replaySession,proto3" json:"replay_session,omitempty"`
+	Reserved      bool                   `protobuf:"varint,2,opt,name=reserved,proto3" json:"reserved,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveReplayRecoveryResponse) Reset() {
+	*x = ReserveReplayRecoveryResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveReplayRecoveryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveReplayRecoveryResponse) ProtoMessage() {}
+
+func (x *ReserveReplayRecoveryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveReplayRecoveryResponse.ProtoReflect.Descriptor instead.
+func (*ReserveReplayRecoveryResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ReserveReplayRecoveryResponse) GetReplaySession() *ReplaySession {
+	if x != nil {
+		return x.ReplaySession
+	}
+	return nil
+}
+
+func (x *ReserveReplayRecoveryResponse) GetReserved() bool {
+	if x != nil {
+		return x.Reserved
+	}
+	return false
+}
+
+type UpdateReplayCaptureRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Context           *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	ReplaySessionId   uint64                 `protobuf:"varint,2,opt,name=replay_session_id,json=replaySessionId,proto3" json:"replay_session_id,omitempty"`
+	CaptureGeneration uint64                 `protobuf:"varint,3,opt,name=capture_generation,json=captureGeneration,proto3" json:"capture_generation,omitempty"`
+	Status            common.ReplayStatus    `protobuf:"varint,4,opt,name=status,proto3,enum=vms.common.v1.ReplayStatus" json:"status,omitempty"`
+	SourceFrameRate   string                 `protobuf:"bytes,5,opt,name=source_frame_rate,json=sourceFrameRate,proto3" json:"source_frame_rate,omitempty"`
+	Error             string                 `protobuf:"bytes,6,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *UpdateReplayCaptureRequest) Reset() {
+	*x = UpdateReplayCaptureRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateReplayCaptureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateReplayCaptureRequest) ProtoMessage() {}
+
+func (x *UpdateReplayCaptureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateReplayCaptureRequest.ProtoReflect.Descriptor instead.
+func (*UpdateReplayCaptureRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *UpdateReplayCaptureRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *UpdateReplayCaptureRequest) GetReplaySessionId() uint64 {
+	if x != nil {
+		return x.ReplaySessionId
+	}
+	return 0
+}
+
+func (x *UpdateReplayCaptureRequest) GetCaptureGeneration() uint64 {
+	if x != nil {
+		return x.CaptureGeneration
+	}
+	return 0
+}
+
+func (x *UpdateReplayCaptureRequest) GetStatus() common.ReplayStatus {
+	if x != nil {
+		return x.Status
+	}
+	return common.ReplayStatus(0)
+}
+
+func (x *UpdateReplayCaptureRequest) GetSourceFrameRate() string {
+	if x != nil {
+		return x.SourceFrameRate
+	}
+	return ""
+}
+
+func (x *UpdateReplayCaptureRequest) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+type UpdateReplayCaptureResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// A duplicate delivery in the same generation is accepted without another write.
+	Accepted      bool `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	Changed       bool `protobuf:"varint,2,opt,name=changed,proto3" json:"changed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateReplayCaptureResponse) Reset() {
+	*x = UpdateReplayCaptureResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateReplayCaptureResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateReplayCaptureResponse) ProtoMessage() {}
+
+func (x *UpdateReplayCaptureResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateReplayCaptureResponse.ProtoReflect.Descriptor instead.
+func (*UpdateReplayCaptureResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *UpdateReplayCaptureResponse) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+func (x *UpdateReplayCaptureResponse) GetChanged() bool {
+	if x != nil {
+		return x.Changed
+	}
+	return false
+}
+
+type ListReplaySessionsRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Context  *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Page     uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PerPage  uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	Sort     string                 `protobuf:"bytes,4,opt,name=sort,proto3" json:"sort,omitempty"`
+	Order    string                 `protobuf:"bytes,5,opt,name=order,proto3" json:"order,omitempty"`
+	Query    string                 `protobuf:"bytes,6,opt,name=query,proto3" json:"query,omitempty"`
+	DvrId    uint64                 `protobuf:"varint,7,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	CameraId uint64                 `protobuf:"varint,8,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	Status   common.ReplayStatus    `protobuf:"varint,9,opt,name=status,proto3,enum=vms.common.v1.ReplayStatus" json:"status,omitempty"`
+	// Optional overlap with [from, to). Requires both endpoints, camera_id and at most 24 hours.
+	From          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=from,proto3" json:"from,omitempty"`
+	To            *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=to,proto3" json:"to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListReplaySessionsRequest) Reset() {
 	*x = ListReplaySessionsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[24]
+	mi := &file_database_media_database_media_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2914,7 +3971,7 @@ func (x *ListReplaySessionsRequest) String() string {
 func (*ListReplaySessionsRequest) ProtoMessage() {}
 
 func (x *ListReplaySessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[24]
+	mi := &file_database_media_database_media_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2927,7 +3984,7 @@ func (x *ListReplaySessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListReplaySessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListReplaySessionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{24}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListReplaySessionsRequest) GetContext() *common.RequestContext {
@@ -2993,19 +4050,35 @@ func (x *ListReplaySessionsRequest) GetStatus() common.ReplayStatus {
 	return common.ReplayStatus(0)
 }
 
+func (x *ListReplaySessionsRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *ListReplaySessionsRequest) GetTo() *timestamppb.Timestamp {
+	if x != nil {
+		return x.To
+	}
+	return nil
+}
+
 type ListReplaySessionsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*ReplaySession       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PerPage       uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
-	Total         uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Items   []*ReplaySession       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Page    uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PerPage uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	Total   uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
+	// Distinguishes a filtered page from an older server ignoring the interval.
+	TimeWindowApplied bool `protobuf:"varint,5,opt,name=time_window_applied,json=timeWindowApplied,proto3" json:"time_window_applied,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ListReplaySessionsResponse) Reset() {
 	*x = ListReplaySessionsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[25]
+	mi := &file_database_media_database_media_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3017,7 +4090,7 @@ func (x *ListReplaySessionsResponse) String() string {
 func (*ListReplaySessionsResponse) ProtoMessage() {}
 
 func (x *ListReplaySessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[25]
+	mi := &file_database_media_database_media_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3030,7 +4103,7 @@ func (x *ListReplaySessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListReplaySessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListReplaySessionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{25}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListReplaySessionsResponse) GetItems() []*ReplaySession {
@@ -3061,6 +4134,13 @@ func (x *ListReplaySessionsResponse) GetTotal() uint64 {
 	return 0
 }
 
+func (x *ListReplaySessionsResponse) GetTimeWindowApplied() bool {
+	if x != nil {
+		return x.TimeWindowApplied
+	}
+	return false
+}
+
 type GetReplaySessionRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Context         *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -3071,7 +4151,7 @@ type GetReplaySessionRequest struct {
 
 func (x *GetReplaySessionRequest) Reset() {
 	*x = GetReplaySessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[26]
+	mi := &file_database_media_database_media_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3083,7 +4163,7 @@ func (x *GetReplaySessionRequest) String() string {
 func (*GetReplaySessionRequest) ProtoMessage() {}
 
 func (x *GetReplaySessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[26]
+	mi := &file_database_media_database_media_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3096,7 +4176,7 @@ func (x *GetReplaySessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReplaySessionRequest.ProtoReflect.Descriptor instead.
 func (*GetReplaySessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{26}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetReplaySessionRequest) GetContext() *common.RequestContext {
@@ -3122,7 +4202,7 @@ type GetReplaySessionResponse struct {
 
 func (x *GetReplaySessionResponse) Reset() {
 	*x = GetReplaySessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[27]
+	mi := &file_database_media_database_media_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3134,7 +4214,7 @@ func (x *GetReplaySessionResponse) String() string {
 func (*GetReplaySessionResponse) ProtoMessage() {}
 
 func (x *GetReplaySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[27]
+	mi := &file_database_media_database_media_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3147,7 +4227,7 @@ func (x *GetReplaySessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReplaySessionResponse.ProtoReflect.Descriptor instead.
 func (*GetReplaySessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{27}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetReplaySessionResponse) GetReplaySession() *ReplaySession {
@@ -3182,7 +4262,7 @@ type UpdateReplaySessionRequest struct {
 
 func (x *UpdateReplaySessionRequest) Reset() {
 	*x = UpdateReplaySessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[28]
+	mi := &file_database_media_database_media_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3194,7 +4274,7 @@ func (x *UpdateReplaySessionRequest) String() string {
 func (*UpdateReplaySessionRequest) ProtoMessage() {}
 
 func (x *UpdateReplaySessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[28]
+	mi := &file_database_media_database_media_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3207,7 +4287,7 @@ func (x *UpdateReplaySessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateReplaySessionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateReplaySessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{28}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *UpdateReplaySessionRequest) GetContext() *common.RequestContext {
@@ -3339,7 +4419,7 @@ type UpdateReplaySessionResponse struct {
 
 func (x *UpdateReplaySessionResponse) Reset() {
 	*x = UpdateReplaySessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[29]
+	mi := &file_database_media_database_media_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3351,7 +4431,7 @@ func (x *UpdateReplaySessionResponse) String() string {
 func (*UpdateReplaySessionResponse) ProtoMessage() {}
 
 func (x *UpdateReplaySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[29]
+	mi := &file_database_media_database_media_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3364,7 +4444,7 @@ func (x *UpdateReplaySessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateReplaySessionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateReplaySessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{29}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *UpdateReplaySessionResponse) GetUpdated() bool {
@@ -3391,7 +4471,7 @@ type DeleteReplaySessionRequest struct {
 
 func (x *DeleteReplaySessionRequest) Reset() {
 	*x = DeleteReplaySessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[30]
+	mi := &file_database_media_database_media_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3403,7 +4483,7 @@ func (x *DeleteReplaySessionRequest) String() string {
 func (*DeleteReplaySessionRequest) ProtoMessage() {}
 
 func (x *DeleteReplaySessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[30]
+	mi := &file_database_media_database_media_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3416,7 +4496,7 @@ func (x *DeleteReplaySessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteReplaySessionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteReplaySessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{30}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *DeleteReplaySessionRequest) GetContext() *common.RequestContext {
@@ -3443,7 +4523,7 @@ type DeleteReplaySessionResponse struct {
 
 func (x *DeleteReplaySessionResponse) Reset() {
 	*x = DeleteReplaySessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[31]
+	mi := &file_database_media_database_media_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3455,7 +4535,7 @@ func (x *DeleteReplaySessionResponse) String() string {
 func (*DeleteReplaySessionResponse) ProtoMessage() {}
 
 func (x *DeleteReplaySessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[31]
+	mi := &file_database_media_database_media_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3468,7 +4548,7 @@ func (x *DeleteReplaySessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteReplaySessionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteReplaySessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{31}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *DeleteReplaySessionResponse) GetDeleted() bool {
@@ -3500,7 +4580,7 @@ type CreatePeriodRecordingRequest struct {
 
 func (x *CreatePeriodRecordingRequest) Reset() {
 	*x = CreatePeriodRecordingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[32]
+	mi := &file_database_media_database_media_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3512,7 +4592,7 @@ func (x *CreatePeriodRecordingRequest) String() string {
 func (*CreatePeriodRecordingRequest) ProtoMessage() {}
 
 func (x *CreatePeriodRecordingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[32]
+	mi := &file_database_media_database_media_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3525,7 +4605,7 @@ func (x *CreatePeriodRecordingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePeriodRecordingRequest.ProtoReflect.Descriptor instead.
 func (*CreatePeriodRecordingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{32}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *CreatePeriodRecordingRequest) GetContext() *common.RequestContext {
@@ -3586,7 +4666,7 @@ type CreatePeriodRecordingResponse struct {
 
 func (x *CreatePeriodRecordingResponse) Reset() {
 	*x = CreatePeriodRecordingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[33]
+	mi := &file_database_media_database_media_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3598,7 +4678,7 @@ func (x *CreatePeriodRecordingResponse) String() string {
 func (*CreatePeriodRecordingResponse) ProtoMessage() {}
 
 func (x *CreatePeriodRecordingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[33]
+	mi := &file_database_media_database_media_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3611,10 +4691,138 @@ func (x *CreatePeriodRecordingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePeriodRecordingResponse.ProtoReflect.Descriptor instead.
 func (*CreatePeriodRecordingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{33}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *CreatePeriodRecordingResponse) GetPeriodRecording() *PeriodRecording {
+	if x != nil {
+		return x.PeriodRecording
+	}
+	return nil
+}
+
+type CreateTimelineRecoveryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	DvrId         uint64                 `protobuf:"varint,2,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	CameraId      uint64                 `protobuf:"varint,3,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	UserId        uint64                 `protobuf:"varint,4,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	StartTime     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	EndTime       *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateTimelineRecoveryRequest) Reset() {
+	*x = CreateTimelineRecoveryRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTimelineRecoveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTimelineRecoveryRequest) ProtoMessage() {}
+
+func (x *CreateTimelineRecoveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTimelineRecoveryRequest.ProtoReflect.Descriptor instead.
+func (*CreateTimelineRecoveryRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *CreateTimelineRecoveryRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *CreateTimelineRecoveryRequest) GetDvrId() uint64 {
+	if x != nil {
+		return x.DvrId
+	}
+	return 0
+}
+
+func (x *CreateTimelineRecoveryRequest) GetCameraId() uint64 {
+	if x != nil {
+		return x.CameraId
+	}
+	return 0
+}
+
+func (x *CreateTimelineRecoveryRequest) GetUserId() uint64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *CreateTimelineRecoveryRequest) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *CreateTimelineRecoveryRequest) GetEndTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndTime
+	}
+	return nil
+}
+
+type CreateTimelineRecoveryResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PeriodRecording *PeriodRecording       `protobuf:"bytes,1,opt,name=period_recording,json=periodRecording,proto3" json:"period_recording,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CreateTimelineRecoveryResponse) Reset() {
+	*x = CreateTimelineRecoveryResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTimelineRecoveryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTimelineRecoveryResponse) ProtoMessage() {}
+
+func (x *CreateTimelineRecoveryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTimelineRecoveryResponse.ProtoReflect.Descriptor instead.
+func (*CreateTimelineRecoveryResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *CreateTimelineRecoveryResponse) GetPeriodRecording() *PeriodRecording {
 	if x != nil {
 		return x.PeriodRecording
 	}
@@ -3633,13 +4841,15 @@ type ListPeriodRecordingsRequest struct {
 	CameraId      uint64                 `protobuf:"varint,8,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
 	UserId        uint64                 `protobuf:"varint,9,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Status        PeriodRecordingStatus  `protobuf:"varint,10,opt,name=status,proto3,enum=vms.database.v1.media.PeriodRecordingStatus" json:"status,omitempty"`
+	From          *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=from,proto3" json:"from,omitempty"`
+	To            *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=to,proto3" json:"to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListPeriodRecordingsRequest) Reset() {
 	*x = ListPeriodRecordingsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[34]
+	mi := &file_database_media_database_media_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3651,7 +4861,7 @@ func (x *ListPeriodRecordingsRequest) String() string {
 func (*ListPeriodRecordingsRequest) ProtoMessage() {}
 
 func (x *ListPeriodRecordingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[34]
+	mi := &file_database_media_database_media_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3664,7 +4874,7 @@ func (x *ListPeriodRecordingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPeriodRecordingsRequest.ProtoReflect.Descriptor instead.
 func (*ListPeriodRecordingsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{34}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ListPeriodRecordingsRequest) GetContext() *common.RequestContext {
@@ -3737,19 +4947,34 @@ func (x *ListPeriodRecordingsRequest) GetStatus() PeriodRecordingStatus {
 	return PeriodRecordingStatus_PERIOD_RECORDING_STATUS_UNSPECIFIED
 }
 
+func (x *ListPeriodRecordingsRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *ListPeriodRecordingsRequest) GetTo() *timestamppb.Timestamp {
+	if x != nil {
+		return x.To
+	}
+	return nil
+}
+
 type ListPeriodRecordingsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*PeriodRecording     `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PerPage       uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
-	Total         uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Items             []*PeriodRecording     `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Page              uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PerPage           uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	Total             uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
+	TimeWindowApplied bool                   `protobuf:"varint,5,opt,name=time_window_applied,json=timeWindowApplied,proto3" json:"time_window_applied,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ListPeriodRecordingsResponse) Reset() {
 	*x = ListPeriodRecordingsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[35]
+	mi := &file_database_media_database_media_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3761,7 +4986,7 @@ func (x *ListPeriodRecordingsResponse) String() string {
 func (*ListPeriodRecordingsResponse) ProtoMessage() {}
 
 func (x *ListPeriodRecordingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[35]
+	mi := &file_database_media_database_media_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3774,7 +4999,7 @@ func (x *ListPeriodRecordingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPeriodRecordingsResponse.ProtoReflect.Descriptor instead.
 func (*ListPeriodRecordingsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{35}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListPeriodRecordingsResponse) GetItems() []*PeriodRecording {
@@ -3805,6 +5030,13 @@ func (x *ListPeriodRecordingsResponse) GetTotal() uint64 {
 	return 0
 }
 
+func (x *ListPeriodRecordingsResponse) GetTimeWindowApplied() bool {
+	if x != nil {
+		return x.TimeWindowApplied
+	}
+	return false
+}
+
 type GetPeriodRecordingRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Context           *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -3815,7 +5047,7 @@ type GetPeriodRecordingRequest struct {
 
 func (x *GetPeriodRecordingRequest) Reset() {
 	*x = GetPeriodRecordingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[36]
+	mi := &file_database_media_database_media_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3827,7 +5059,7 @@ func (x *GetPeriodRecordingRequest) String() string {
 func (*GetPeriodRecordingRequest) ProtoMessage() {}
 
 func (x *GetPeriodRecordingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[36]
+	mi := &file_database_media_database_media_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3840,7 +5072,7 @@ func (x *GetPeriodRecordingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPeriodRecordingRequest.ProtoReflect.Descriptor instead.
 func (*GetPeriodRecordingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{36}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetPeriodRecordingRequest) GetContext() *common.RequestContext {
@@ -3866,7 +5098,7 @@ type GetPeriodRecordingResponse struct {
 
 func (x *GetPeriodRecordingResponse) Reset() {
 	*x = GetPeriodRecordingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[37]
+	mi := &file_database_media_database_media_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3878,7 +5110,7 @@ func (x *GetPeriodRecordingResponse) String() string {
 func (*GetPeriodRecordingResponse) ProtoMessage() {}
 
 func (x *GetPeriodRecordingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[37]
+	mi := &file_database_media_database_media_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3891,7 +5123,7 @@ func (x *GetPeriodRecordingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPeriodRecordingResponse.ProtoReflect.Descriptor instead.
 func (*GetPeriodRecordingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{37}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetPeriodRecordingResponse) GetPeriodRecording() *PeriodRecording {
@@ -3914,7 +5146,7 @@ type UpdatePeriodRecordingStatusRequest struct {
 
 func (x *UpdatePeriodRecordingStatusRequest) Reset() {
 	*x = UpdatePeriodRecordingStatusRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[38]
+	mi := &file_database_media_database_media_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3926,7 +5158,7 @@ func (x *UpdatePeriodRecordingStatusRequest) String() string {
 func (*UpdatePeriodRecordingStatusRequest) ProtoMessage() {}
 
 func (x *UpdatePeriodRecordingStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[38]
+	mi := &file_database_media_database_media_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3939,7 +5171,7 @@ func (x *UpdatePeriodRecordingStatusRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdatePeriodRecordingStatusRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePeriodRecordingStatusRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{38}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *UpdatePeriodRecordingStatusRequest) GetContext() *common.RequestContext {
@@ -3987,7 +5219,7 @@ type UpdatePeriodRecordingStatusResponse struct {
 
 func (x *UpdatePeriodRecordingStatusResponse) Reset() {
 	*x = UpdatePeriodRecordingStatusResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[39]
+	mi := &file_database_media_database_media_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3999,7 +5231,7 @@ func (x *UpdatePeriodRecordingStatusResponse) String() string {
 func (*UpdatePeriodRecordingStatusResponse) ProtoMessage() {}
 
 func (x *UpdatePeriodRecordingStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[39]
+	mi := &file_database_media_database_media_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4012,7 +5244,7 @@ func (x *UpdatePeriodRecordingStatusResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpdatePeriodRecordingStatusResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePeriodRecordingStatusResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{39}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *UpdatePeriodRecordingStatusResponse) GetUpdated() bool {
@@ -4043,7 +5275,7 @@ type CreateLiveStreamSessionRequest struct {
 
 func (x *CreateLiveStreamSessionRequest) Reset() {
 	*x = CreateLiveStreamSessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[40]
+	mi := &file_database_media_database_media_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4055,7 +5287,7 @@ func (x *CreateLiveStreamSessionRequest) String() string {
 func (*CreateLiveStreamSessionRequest) ProtoMessage() {}
 
 func (x *CreateLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[40]
+	mi := &file_database_media_database_media_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4068,7 +5300,7 @@ func (x *CreateLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLiveStreamSessionRequest.ProtoReflect.Descriptor instead.
 func (*CreateLiveStreamSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{40}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *CreateLiveStreamSessionRequest) GetContext() *common.RequestContext {
@@ -4122,7 +5354,7 @@ type CreateLiveStreamSessionResponse struct {
 
 func (x *CreateLiveStreamSessionResponse) Reset() {
 	*x = CreateLiveStreamSessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[41]
+	mi := &file_database_media_database_media_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4134,7 +5366,7 @@ func (x *CreateLiveStreamSessionResponse) String() string {
 func (*CreateLiveStreamSessionResponse) ProtoMessage() {}
 
 func (x *CreateLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[41]
+	mi := &file_database_media_database_media_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4147,7 +5379,7 @@ func (x *CreateLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLiveStreamSessionResponse.ProtoReflect.Descriptor instead.
 func (*CreateLiveStreamSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{41}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *CreateLiveStreamSessionResponse) GetLiveStreamSession() *LiveStreamSession {
@@ -4171,7 +5403,7 @@ type ListLiveStreamSessionsRequest struct {
 
 func (x *ListLiveStreamSessionsRequest) Reset() {
 	*x = ListLiveStreamSessionsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[42]
+	mi := &file_database_media_database_media_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4183,7 +5415,7 @@ func (x *ListLiveStreamSessionsRequest) String() string {
 func (*ListLiveStreamSessionsRequest) ProtoMessage() {}
 
 func (x *ListLiveStreamSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[42]
+	mi := &file_database_media_database_media_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4196,7 +5428,7 @@ func (x *ListLiveStreamSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLiveStreamSessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListLiveStreamSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{42}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ListLiveStreamSessionsRequest) GetContext() *common.RequestContext {
@@ -4253,7 +5485,7 @@ type ListLiveStreamSessionsResponse struct {
 
 func (x *ListLiveStreamSessionsResponse) Reset() {
 	*x = ListLiveStreamSessionsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[43]
+	mi := &file_database_media_database_media_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4265,7 +5497,7 @@ func (x *ListLiveStreamSessionsResponse) String() string {
 func (*ListLiveStreamSessionsResponse) ProtoMessage() {}
 
 func (x *ListLiveStreamSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[43]
+	mi := &file_database_media_database_media_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4278,7 +5510,7 @@ func (x *ListLiveStreamSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLiveStreamSessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListLiveStreamSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{43}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ListLiveStreamSessionsResponse) GetItems() []*LiveStreamSession {
@@ -4319,7 +5551,7 @@ type GetLiveStreamSessionRequest struct {
 
 func (x *GetLiveStreamSessionRequest) Reset() {
 	*x = GetLiveStreamSessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[44]
+	mi := &file_database_media_database_media_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4331,7 +5563,7 @@ func (x *GetLiveStreamSessionRequest) String() string {
 func (*GetLiveStreamSessionRequest) ProtoMessage() {}
 
 func (x *GetLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[44]
+	mi := &file_database_media_database_media_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4344,7 +5576,7 @@ func (x *GetLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLiveStreamSessionRequest.ProtoReflect.Descriptor instead.
 func (*GetLiveStreamSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{44}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetLiveStreamSessionRequest) GetContext() *common.RequestContext {
@@ -4370,7 +5602,7 @@ type GetLiveStreamSessionResponse struct {
 
 func (x *GetLiveStreamSessionResponse) Reset() {
 	*x = GetLiveStreamSessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[45]
+	mi := &file_database_media_database_media_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4382,7 +5614,7 @@ func (x *GetLiveStreamSessionResponse) String() string {
 func (*GetLiveStreamSessionResponse) ProtoMessage() {}
 
 func (x *GetLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[45]
+	mi := &file_database_media_database_media_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4395,7 +5627,7 @@ func (x *GetLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLiveStreamSessionResponse.ProtoReflect.Descriptor instead.
 func (*GetLiveStreamSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{45}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *GetLiveStreamSessionResponse) GetLiveStreamSession() *LiveStreamSession {
@@ -4417,7 +5649,7 @@ type RenewLiveStreamSessionRequest struct {
 
 func (x *RenewLiveStreamSessionRequest) Reset() {
 	*x = RenewLiveStreamSessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[46]
+	mi := &file_database_media_database_media_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4429,7 +5661,7 @@ func (x *RenewLiveStreamSessionRequest) String() string {
 func (*RenewLiveStreamSessionRequest) ProtoMessage() {}
 
 func (x *RenewLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[46]
+	mi := &file_database_media_database_media_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4442,7 +5674,7 @@ func (x *RenewLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenewLiveStreamSessionRequest.ProtoReflect.Descriptor instead.
 func (*RenewLiveStreamSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{46}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *RenewLiveStreamSessionRequest) GetContext() *common.RequestContext {
@@ -4482,7 +5714,7 @@ type RenewLiveStreamSessionResponse struct {
 
 func (x *RenewLiveStreamSessionResponse) Reset() {
 	*x = RenewLiveStreamSessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[47]
+	mi := &file_database_media_database_media_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4494,7 +5726,7 @@ func (x *RenewLiveStreamSessionResponse) String() string {
 func (*RenewLiveStreamSessionResponse) ProtoMessage() {}
 
 func (x *RenewLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[47]
+	mi := &file_database_media_database_media_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4507,7 +5739,7 @@ func (x *RenewLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenewLiveStreamSessionResponse.ProtoReflect.Descriptor instead.
 func (*RenewLiveStreamSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{47}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *RenewLiveStreamSessionResponse) GetLiveStreamSession() *LiveStreamSession {
@@ -4531,7 +5763,7 @@ type UpdateLiveStreamSessionStreamStateRequest struct {
 
 func (x *UpdateLiveStreamSessionStreamStateRequest) Reset() {
 	*x = UpdateLiveStreamSessionStreamStateRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[48]
+	mi := &file_database_media_database_media_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4543,7 +5775,7 @@ func (x *UpdateLiveStreamSessionStreamStateRequest) String() string {
 func (*UpdateLiveStreamSessionStreamStateRequest) ProtoMessage() {}
 
 func (x *UpdateLiveStreamSessionStreamStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[48]
+	mi := &file_database_media_database_media_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4556,7 +5788,7 @@ func (x *UpdateLiveStreamSessionStreamStateRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpdateLiveStreamSessionStreamStateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateLiveStreamSessionStreamStateRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{48}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *UpdateLiveStreamSessionStreamStateRequest) GetContext() *common.RequestContext {
@@ -4610,7 +5842,7 @@ type UpdateLiveStreamSessionStreamStateResponse struct {
 
 func (x *UpdateLiveStreamSessionStreamStateResponse) Reset() {
 	*x = UpdateLiveStreamSessionStreamStateResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[49]
+	mi := &file_database_media_database_media_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4622,7 +5854,7 @@ func (x *UpdateLiveStreamSessionStreamStateResponse) String() string {
 func (*UpdateLiveStreamSessionStreamStateResponse) ProtoMessage() {}
 
 func (x *UpdateLiveStreamSessionStreamStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[49]
+	mi := &file_database_media_database_media_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4635,7 +5867,7 @@ func (x *UpdateLiveStreamSessionStreamStateResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use UpdateLiveStreamSessionStreamStateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateLiveStreamSessionStreamStateResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{49}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *UpdateLiveStreamSessionStreamStateResponse) GetLiveStreamSession() *LiveStreamSession {
@@ -4655,7 +5887,7 @@ type DeleteLiveStreamSessionRequest struct {
 
 func (x *DeleteLiveStreamSessionRequest) Reset() {
 	*x = DeleteLiveStreamSessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[50]
+	mi := &file_database_media_database_media_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4667,7 +5899,7 @@ func (x *DeleteLiveStreamSessionRequest) String() string {
 func (*DeleteLiveStreamSessionRequest) ProtoMessage() {}
 
 func (x *DeleteLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[50]
+	mi := &file_database_media_database_media_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4680,7 +5912,7 @@ func (x *DeleteLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteLiveStreamSessionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteLiveStreamSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{50}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *DeleteLiveStreamSessionRequest) GetContext() *common.RequestContext {
@@ -4708,7 +5940,7 @@ type DeleteLiveStreamSessionResponse struct {
 
 func (x *DeleteLiveStreamSessionResponse) Reset() {
 	*x = DeleteLiveStreamSessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[51]
+	mi := &file_database_media_database_media_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4720,7 +5952,7 @@ func (x *DeleteLiveStreamSessionResponse) String() string {
 func (*DeleteLiveStreamSessionResponse) ProtoMessage() {}
 
 func (x *DeleteLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[51]
+	mi := &file_database_media_database_media_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4733,7 +5965,7 @@ func (x *DeleteLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteLiveStreamSessionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteLiveStreamSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{51}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *DeleteLiveStreamSessionResponse) GetDeleted() bool {
@@ -4767,7 +5999,7 @@ type ExpireLiveStreamSessionRequest struct {
 
 func (x *ExpireLiveStreamSessionRequest) Reset() {
 	*x = ExpireLiveStreamSessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[52]
+	mi := &file_database_media_database_media_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4779,7 +6011,7 @@ func (x *ExpireLiveStreamSessionRequest) String() string {
 func (*ExpireLiveStreamSessionRequest) ProtoMessage() {}
 
 func (x *ExpireLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[52]
+	mi := &file_database_media_database_media_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4792,7 +6024,7 @@ func (x *ExpireLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireLiveStreamSessionRequest.ProtoReflect.Descriptor instead.
 func (*ExpireLiveStreamSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{52}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ExpireLiveStreamSessionRequest) GetContext() *common.RequestContext {
@@ -4819,7 +6051,7 @@ type ExpireLiveStreamSessionResponse struct {
 
 func (x *ExpireLiveStreamSessionResponse) Reset() {
 	*x = ExpireLiveStreamSessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[53]
+	mi := &file_database_media_database_media_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4831,7 +6063,7 @@ func (x *ExpireLiveStreamSessionResponse) String() string {
 func (*ExpireLiveStreamSessionResponse) ProtoMessage() {}
 
 func (x *ExpireLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[53]
+	mi := &file_database_media_database_media_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4844,7 +6076,7 @@ func (x *ExpireLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExpireLiveStreamSessionResponse.ProtoReflect.Descriptor instead.
 func (*ExpireLiveStreamSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{53}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ExpireLiveStreamSessionResponse) GetExpired() bool {
@@ -4871,7 +6103,7 @@ type DeleteExpiredLiveStreamSessionRequest struct {
 
 func (x *DeleteExpiredLiveStreamSessionRequest) Reset() {
 	*x = DeleteExpiredLiveStreamSessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[54]
+	mi := &file_database_media_database_media_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4883,7 +6115,7 @@ func (x *DeleteExpiredLiveStreamSessionRequest) String() string {
 func (*DeleteExpiredLiveStreamSessionRequest) ProtoMessage() {}
 
 func (x *DeleteExpiredLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[54]
+	mi := &file_database_media_database_media_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4896,7 +6128,7 @@ func (x *DeleteExpiredLiveStreamSessionRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DeleteExpiredLiveStreamSessionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteExpiredLiveStreamSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{54}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DeleteExpiredLiveStreamSessionRequest) GetContext() *common.RequestContext {
@@ -4923,7 +6155,7 @@ type DeleteExpiredLiveStreamSessionResponse struct {
 
 func (x *DeleteExpiredLiveStreamSessionResponse) Reset() {
 	*x = DeleteExpiredLiveStreamSessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[55]
+	mi := &file_database_media_database_media_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4935,7 +6167,7 @@ func (x *DeleteExpiredLiveStreamSessionResponse) String() string {
 func (*DeleteExpiredLiveStreamSessionResponse) ProtoMessage() {}
 
 func (x *DeleteExpiredLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[55]
+	mi := &file_database_media_database_media_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4948,7 +6180,7 @@ func (x *DeleteExpiredLiveStreamSessionResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use DeleteExpiredLiveStreamSessionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteExpiredLiveStreamSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{55}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *DeleteExpiredLiveStreamSessionResponse) GetDeleted() bool {
@@ -4975,7 +6207,7 @@ type DeferExpiredLiveStreamSessionRequest struct {
 
 func (x *DeferExpiredLiveStreamSessionRequest) Reset() {
 	*x = DeferExpiredLiveStreamSessionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[56]
+	mi := &file_database_media_database_media_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4987,7 +6219,7 @@ func (x *DeferExpiredLiveStreamSessionRequest) String() string {
 func (*DeferExpiredLiveStreamSessionRequest) ProtoMessage() {}
 
 func (x *DeferExpiredLiveStreamSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[56]
+	mi := &file_database_media_database_media_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5000,7 +6232,7 @@ func (x *DeferExpiredLiveStreamSessionRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DeferExpiredLiveStreamSessionRequest.ProtoReflect.Descriptor instead.
 func (*DeferExpiredLiveStreamSessionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{56}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *DeferExpiredLiveStreamSessionRequest) GetContext() *common.RequestContext {
@@ -5027,7 +6259,7 @@ type DeferExpiredLiveStreamSessionResponse struct {
 
 func (x *DeferExpiredLiveStreamSessionResponse) Reset() {
 	*x = DeferExpiredLiveStreamSessionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[57]
+	mi := &file_database_media_database_media_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5039,7 +6271,7 @@ func (x *DeferExpiredLiveStreamSessionResponse) String() string {
 func (*DeferExpiredLiveStreamSessionResponse) ProtoMessage() {}
 
 func (x *DeferExpiredLiveStreamSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[57]
+	mi := &file_database_media_database_media_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5052,7 +6284,7 @@ func (x *DeferExpiredLiveStreamSessionResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DeferExpiredLiveStreamSessionResponse.ProtoReflect.Descriptor instead.
 func (*DeferExpiredLiveStreamSessionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{57}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *DeferExpiredLiveStreamSessionResponse) GetDeferred() bool {
@@ -5080,7 +6312,7 @@ type CheckLiveStreamSessionActiveRequest struct {
 
 func (x *CheckLiveStreamSessionActiveRequest) Reset() {
 	*x = CheckLiveStreamSessionActiveRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[58]
+	mi := &file_database_media_database_media_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5092,7 +6324,7 @@ func (x *CheckLiveStreamSessionActiveRequest) String() string {
 func (*CheckLiveStreamSessionActiveRequest) ProtoMessage() {}
 
 func (x *CheckLiveStreamSessionActiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[58]
+	mi := &file_database_media_database_media_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5105,7 +6337,7 @@ func (x *CheckLiveStreamSessionActiveRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CheckLiveStreamSessionActiveRequest.ProtoReflect.Descriptor instead.
 func (*CheckLiveStreamSessionActiveRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{58}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *CheckLiveStreamSessionActiveRequest) GetContext() *common.RequestContext {
@@ -5138,7 +6370,7 @@ type CheckLiveStreamSessionActiveResponse struct {
 
 func (x *CheckLiveStreamSessionActiveResponse) Reset() {
 	*x = CheckLiveStreamSessionActiveResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[59]
+	mi := &file_database_media_database_media_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5150,7 +6382,7 @@ func (x *CheckLiveStreamSessionActiveResponse) String() string {
 func (*CheckLiveStreamSessionActiveResponse) ProtoMessage() {}
 
 func (x *CheckLiveStreamSessionActiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[59]
+	mi := &file_database_media_database_media_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5163,7 +6395,7 @@ func (x *CheckLiveStreamSessionActiveResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use CheckLiveStreamSessionActiveResponse.ProtoReflect.Descriptor instead.
 func (*CheckLiveStreamSessionActiveResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{59}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *CheckLiveStreamSessionActiveResponse) GetActive() bool {
@@ -5183,7 +6415,7 @@ type CountActiveLiveStreamSessionsByCameraRequest struct {
 
 func (x *CountActiveLiveStreamSessionsByCameraRequest) Reset() {
 	*x = CountActiveLiveStreamSessionsByCameraRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[60]
+	mi := &file_database_media_database_media_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5195,7 +6427,7 @@ func (x *CountActiveLiveStreamSessionsByCameraRequest) String() string {
 func (*CountActiveLiveStreamSessionsByCameraRequest) ProtoMessage() {}
 
 func (x *CountActiveLiveStreamSessionsByCameraRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[60]
+	mi := &file_database_media_database_media_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5208,7 +6440,7 @@ func (x *CountActiveLiveStreamSessionsByCameraRequest) ProtoReflect() protorefle
 
 // Deprecated: Use CountActiveLiveStreamSessionsByCameraRequest.ProtoReflect.Descriptor instead.
 func (*CountActiveLiveStreamSessionsByCameraRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{60}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *CountActiveLiveStreamSessionsByCameraRequest) GetContext() *common.RequestContext {
@@ -5234,7 +6466,7 @@ type CountActiveLiveStreamSessionsByCameraResponse struct {
 
 func (x *CountActiveLiveStreamSessionsByCameraResponse) Reset() {
 	*x = CountActiveLiveStreamSessionsByCameraResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[61]
+	mi := &file_database_media_database_media_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5246,7 +6478,7 @@ func (x *CountActiveLiveStreamSessionsByCameraResponse) String() string {
 func (*CountActiveLiveStreamSessionsByCameraResponse) ProtoMessage() {}
 
 func (x *CountActiveLiveStreamSessionsByCameraResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[61]
+	mi := &file_database_media_database_media_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5259,7 +6491,7 @@ func (x *CountActiveLiveStreamSessionsByCameraResponse) ProtoReflect() protorefl
 
 // Deprecated: Use CountActiveLiveStreamSessionsByCameraResponse.ProtoReflect.Descriptor instead.
 func (*CountActiveLiveStreamSessionsByCameraResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{61}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *CountActiveLiveStreamSessionsByCameraResponse) GetActiveSessions() uint32 {
@@ -5270,16 +6502,17 @@ func (x *CountActiveLiveStreamSessionsByCameraResponse) GetActiveSessions() uint
 }
 
 type ListExpiredLiveStreamSessionsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	Limit         uint32                 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	// Defaults to 100 and is capped at 500. The request condominium is applied before the limit.
+	Limit         uint32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListExpiredLiveStreamSessionsRequest) Reset() {
 	*x = ListExpiredLiveStreamSessionsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[62]
+	mi := &file_database_media_database_media_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5291,7 +6524,7 @@ func (x *ListExpiredLiveStreamSessionsRequest) String() string {
 func (*ListExpiredLiveStreamSessionsRequest) ProtoMessage() {}
 
 func (x *ListExpiredLiveStreamSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[62]
+	mi := &file_database_media_database_media_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5304,7 +6537,7 @@ func (x *ListExpiredLiveStreamSessionsRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListExpiredLiveStreamSessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListExpiredLiveStreamSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{62}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ListExpiredLiveStreamSessionsRequest) GetContext() *common.RequestContext {
@@ -5330,7 +6563,7 @@ type ListExpiredLiveStreamSessionsResponse struct {
 
 func (x *ListExpiredLiveStreamSessionsResponse) Reset() {
 	*x = ListExpiredLiveStreamSessionsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[63]
+	mi := &file_database_media_database_media_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5342,7 +6575,7 @@ func (x *ListExpiredLiveStreamSessionsResponse) String() string {
 func (*ListExpiredLiveStreamSessionsResponse) ProtoMessage() {}
 
 func (x *ListExpiredLiveStreamSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[63]
+	mi := &file_database_media_database_media_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5355,7 +6588,7 @@ func (x *ListExpiredLiveStreamSessionsResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListExpiredLiveStreamSessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListExpiredLiveStreamSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{63}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ListExpiredLiveStreamSessionsResponse) GetItems() []*LiveStreamSession {
@@ -5376,7 +6609,7 @@ type ListLiveWallLayoutsRequest struct {
 
 func (x *ListLiveWallLayoutsRequest) Reset() {
 	*x = ListLiveWallLayoutsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[64]
+	mi := &file_database_media_database_media_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5388,7 +6621,7 @@ func (x *ListLiveWallLayoutsRequest) String() string {
 func (*ListLiveWallLayoutsRequest) ProtoMessage() {}
 
 func (x *ListLiveWallLayoutsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[64]
+	mi := &file_database_media_database_media_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5401,7 +6634,7 @@ func (x *ListLiveWallLayoutsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLiveWallLayoutsRequest.ProtoReflect.Descriptor instead.
 func (*ListLiveWallLayoutsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{64}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ListLiveWallLayoutsRequest) GetContext() *common.RequestContext {
@@ -5434,7 +6667,7 @@ type ListLiveWallLayoutsResponse struct {
 
 func (x *ListLiveWallLayoutsResponse) Reset() {
 	*x = ListLiveWallLayoutsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[65]
+	mi := &file_database_media_database_media_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5446,7 +6679,7 @@ func (x *ListLiveWallLayoutsResponse) String() string {
 func (*ListLiveWallLayoutsResponse) ProtoMessage() {}
 
 func (x *ListLiveWallLayoutsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[65]
+	mi := &file_database_media_database_media_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5459,7 +6692,7 @@ func (x *ListLiveWallLayoutsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLiveWallLayoutsResponse.ProtoReflect.Descriptor instead.
 func (*ListLiveWallLayoutsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{65}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ListLiveWallLayoutsResponse) GetItems() []*LiveWallLayout {
@@ -5485,7 +6718,7 @@ type CreateLiveWallLayoutRequest struct {
 
 func (x *CreateLiveWallLayoutRequest) Reset() {
 	*x = CreateLiveWallLayoutRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[66]
+	mi := &file_database_media_database_media_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5497,7 +6730,7 @@ func (x *CreateLiveWallLayoutRequest) String() string {
 func (*CreateLiveWallLayoutRequest) ProtoMessage() {}
 
 func (x *CreateLiveWallLayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[66]
+	mi := &file_database_media_database_media_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5510,7 +6743,7 @@ func (x *CreateLiveWallLayoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLiveWallLayoutRequest.ProtoReflect.Descriptor instead.
 func (*CreateLiveWallLayoutRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{66}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *CreateLiveWallLayoutRequest) GetContext() *common.RequestContext {
@@ -5578,7 +6811,7 @@ type CreateLiveWallLayoutResponse struct {
 
 func (x *CreateLiveWallLayoutResponse) Reset() {
 	*x = CreateLiveWallLayoutResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[67]
+	mi := &file_database_media_database_media_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5590,7 +6823,7 @@ func (x *CreateLiveWallLayoutResponse) String() string {
 func (*CreateLiveWallLayoutResponse) ProtoMessage() {}
 
 func (x *CreateLiveWallLayoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[67]
+	mi := &file_database_media_database_media_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5603,7 +6836,7 @@ func (x *CreateLiveWallLayoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLiveWallLayoutResponse.ProtoReflect.Descriptor instead.
 func (*CreateLiveWallLayoutResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{67}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *CreateLiveWallLayoutResponse) GetLayout() *LiveWallLayout {
@@ -5630,7 +6863,7 @@ type UpdateLiveWallLayoutRequest struct {
 
 func (x *UpdateLiveWallLayoutRequest) Reset() {
 	*x = UpdateLiveWallLayoutRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[68]
+	mi := &file_database_media_database_media_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5642,7 +6875,7 @@ func (x *UpdateLiveWallLayoutRequest) String() string {
 func (*UpdateLiveWallLayoutRequest) ProtoMessage() {}
 
 func (x *UpdateLiveWallLayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[68]
+	mi := &file_database_media_database_media_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5655,7 +6888,7 @@ func (x *UpdateLiveWallLayoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateLiveWallLayoutRequest.ProtoReflect.Descriptor instead.
 func (*UpdateLiveWallLayoutRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{68}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *UpdateLiveWallLayoutRequest) GetContext() *common.RequestContext {
@@ -5730,7 +6963,7 @@ type UpdateLiveWallLayoutResponse struct {
 
 func (x *UpdateLiveWallLayoutResponse) Reset() {
 	*x = UpdateLiveWallLayoutResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[69]
+	mi := &file_database_media_database_media_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5742,7 +6975,7 @@ func (x *UpdateLiveWallLayoutResponse) String() string {
 func (*UpdateLiveWallLayoutResponse) ProtoMessage() {}
 
 func (x *UpdateLiveWallLayoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[69]
+	mi := &file_database_media_database_media_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5755,7 +6988,7 @@ func (x *UpdateLiveWallLayoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateLiveWallLayoutResponse.ProtoReflect.Descriptor instead.
 func (*UpdateLiveWallLayoutResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{69}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *UpdateLiveWallLayoutResponse) GetLayout() *LiveWallLayout {
@@ -5776,7 +7009,7 @@ type DeleteLiveWallLayoutRequest struct {
 
 func (x *DeleteLiveWallLayoutRequest) Reset() {
 	*x = DeleteLiveWallLayoutRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[70]
+	mi := &file_database_media_database_media_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5788,7 +7021,7 @@ func (x *DeleteLiveWallLayoutRequest) String() string {
 func (*DeleteLiveWallLayoutRequest) ProtoMessage() {}
 
 func (x *DeleteLiveWallLayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[70]
+	mi := &file_database_media_database_media_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5801,7 +7034,7 @@ func (x *DeleteLiveWallLayoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteLiveWallLayoutRequest.ProtoReflect.Descriptor instead.
 func (*DeleteLiveWallLayoutRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{70}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *DeleteLiveWallLayoutRequest) GetContext() *common.RequestContext {
@@ -5834,7 +7067,7 @@ type DeleteLiveWallLayoutResponse struct {
 
 func (x *DeleteLiveWallLayoutResponse) Reset() {
 	*x = DeleteLiveWallLayoutResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[71]
+	mi := &file_database_media_database_media_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5846,7 +7079,7 @@ func (x *DeleteLiveWallLayoutResponse) String() string {
 func (*DeleteLiveWallLayoutResponse) ProtoMessage() {}
 
 func (x *DeleteLiveWallLayoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[71]
+	mi := &file_database_media_database_media_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5859,7 +7092,7 @@ func (x *DeleteLiveWallLayoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteLiveWallLayoutResponse.ProtoReflect.Descriptor instead.
 func (*DeleteLiveWallLayoutResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{71}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *DeleteLiveWallLayoutResponse) GetDeleted() bool {
@@ -5880,7 +7113,7 @@ type ListCameraGroupsRequest struct {
 
 func (x *ListCameraGroupsRequest) Reset() {
 	*x = ListCameraGroupsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[72]
+	mi := &file_database_media_database_media_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5892,7 +7125,7 @@ func (x *ListCameraGroupsRequest) String() string {
 func (*ListCameraGroupsRequest) ProtoMessage() {}
 
 func (x *ListCameraGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[72]
+	mi := &file_database_media_database_media_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5905,7 +7138,7 @@ func (x *ListCameraGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCameraGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListCameraGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{72}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ListCameraGroupsRequest) GetContext() *common.RequestContext {
@@ -5938,7 +7171,7 @@ type ListCameraGroupsResponse struct {
 
 func (x *ListCameraGroupsResponse) Reset() {
 	*x = ListCameraGroupsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[73]
+	mi := &file_database_media_database_media_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5950,7 +7183,7 @@ func (x *ListCameraGroupsResponse) String() string {
 func (*ListCameraGroupsResponse) ProtoMessage() {}
 
 func (x *ListCameraGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[73]
+	mi := &file_database_media_database_media_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5963,7 +7196,7 @@ func (x *ListCameraGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCameraGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListCameraGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{73}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ListCameraGroupsResponse) GetItems() []*CameraGroup {
@@ -5988,7 +7221,7 @@ type CreateCameraGroupRequest struct {
 
 func (x *CreateCameraGroupRequest) Reset() {
 	*x = CreateCameraGroupRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[74]
+	mi := &file_database_media_database_media_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6000,7 +7233,7 @@ func (x *CreateCameraGroupRequest) String() string {
 func (*CreateCameraGroupRequest) ProtoMessage() {}
 
 func (x *CreateCameraGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[74]
+	mi := &file_database_media_database_media_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6013,7 +7246,7 @@ func (x *CreateCameraGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCameraGroupRequest.ProtoReflect.Descriptor instead.
 func (*CreateCameraGroupRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{74}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *CreateCameraGroupRequest) GetContext() *common.RequestContext {
@@ -6074,7 +7307,7 @@ type CreateCameraGroupResponse struct {
 
 func (x *CreateCameraGroupResponse) Reset() {
 	*x = CreateCameraGroupResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[75]
+	mi := &file_database_media_database_media_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6086,7 +7319,7 @@ func (x *CreateCameraGroupResponse) String() string {
 func (*CreateCameraGroupResponse) ProtoMessage() {}
 
 func (x *CreateCameraGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[75]
+	mi := &file_database_media_database_media_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6099,7 +7332,7 @@ func (x *CreateCameraGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCameraGroupResponse.ProtoReflect.Descriptor instead.
 func (*CreateCameraGroupResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{75}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *CreateCameraGroupResponse) GetGroup() *CameraGroup {
@@ -6125,7 +7358,7 @@ type UpdateCameraGroupRequest struct {
 
 func (x *UpdateCameraGroupRequest) Reset() {
 	*x = UpdateCameraGroupRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[76]
+	mi := &file_database_media_database_media_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6137,7 +7370,7 @@ func (x *UpdateCameraGroupRequest) String() string {
 func (*UpdateCameraGroupRequest) ProtoMessage() {}
 
 func (x *UpdateCameraGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[76]
+	mi := &file_database_media_database_media_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6150,7 +7383,7 @@ func (x *UpdateCameraGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateCameraGroupRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCameraGroupRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{76}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *UpdateCameraGroupRequest) GetContext() *common.RequestContext {
@@ -6218,7 +7451,7 @@ type UpdateCameraGroupResponse struct {
 
 func (x *UpdateCameraGroupResponse) Reset() {
 	*x = UpdateCameraGroupResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[77]
+	mi := &file_database_media_database_media_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6230,7 +7463,7 @@ func (x *UpdateCameraGroupResponse) String() string {
 func (*UpdateCameraGroupResponse) ProtoMessage() {}
 
 func (x *UpdateCameraGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[77]
+	mi := &file_database_media_database_media_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6243,7 +7476,7 @@ func (x *UpdateCameraGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateCameraGroupResponse.ProtoReflect.Descriptor instead.
 func (*UpdateCameraGroupResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{77}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *UpdateCameraGroupResponse) GetGroup() *CameraGroup {
@@ -6264,7 +7497,7 @@ type DeleteCameraGroupRequest struct {
 
 func (x *DeleteCameraGroupRequest) Reset() {
 	*x = DeleteCameraGroupRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[78]
+	mi := &file_database_media_database_media_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6276,7 +7509,7 @@ func (x *DeleteCameraGroupRequest) String() string {
 func (*DeleteCameraGroupRequest) ProtoMessage() {}
 
 func (x *DeleteCameraGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[78]
+	mi := &file_database_media_database_media_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6289,7 +7522,7 @@ func (x *DeleteCameraGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCameraGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteCameraGroupRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{78}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *DeleteCameraGroupRequest) GetContext() *common.RequestContext {
@@ -6322,7 +7555,7 @@ type DeleteCameraGroupResponse struct {
 
 func (x *DeleteCameraGroupResponse) Reset() {
 	*x = DeleteCameraGroupResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[79]
+	mi := &file_database_media_database_media_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6334,7 +7567,7 @@ func (x *DeleteCameraGroupResponse) String() string {
 func (*DeleteCameraGroupResponse) ProtoMessage() {}
 
 func (x *DeleteCameraGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[79]
+	mi := &file_database_media_database_media_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6347,7 +7580,7 @@ func (x *DeleteCameraGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCameraGroupResponse.ProtoReflect.Descriptor instead.
 func (*DeleteCameraGroupResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{79}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *DeleteCameraGroupResponse) GetDeleted() bool {
@@ -6366,7 +7599,7 @@ type ListRecordingPoliciesRequest struct {
 
 func (x *ListRecordingPoliciesRequest) Reset() {
 	*x = ListRecordingPoliciesRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[80]
+	mi := &file_database_media_database_media_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6378,7 +7611,7 @@ func (x *ListRecordingPoliciesRequest) String() string {
 func (*ListRecordingPoliciesRequest) ProtoMessage() {}
 
 func (x *ListRecordingPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[80]
+	mi := &file_database_media_database_media_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6391,7 +7624,7 @@ func (x *ListRecordingPoliciesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordingPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*ListRecordingPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{80}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ListRecordingPoliciesRequest) GetContext() *common.RequestContext {
@@ -6410,7 +7643,7 @@ type ListRecordingPoliciesResponse struct {
 
 func (x *ListRecordingPoliciesResponse) Reset() {
 	*x = ListRecordingPoliciesResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[81]
+	mi := &file_database_media_database_media_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6422,7 +7655,7 @@ func (x *ListRecordingPoliciesResponse) String() string {
 func (*ListRecordingPoliciesResponse) ProtoMessage() {}
 
 func (x *ListRecordingPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[81]
+	mi := &file_database_media_database_media_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6435,7 +7668,7 @@ func (x *ListRecordingPoliciesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordingPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*ListRecordingPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{81}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *ListRecordingPoliciesResponse) GetItems() []*RecordingPolicy {
@@ -6455,7 +7688,7 @@ type ReplaceRecordingPoliciesRequest struct {
 
 func (x *ReplaceRecordingPoliciesRequest) Reset() {
 	*x = ReplaceRecordingPoliciesRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[82]
+	mi := &file_database_media_database_media_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6467,7 +7700,7 @@ func (x *ReplaceRecordingPoliciesRequest) String() string {
 func (*ReplaceRecordingPoliciesRequest) ProtoMessage() {}
 
 func (x *ReplaceRecordingPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[82]
+	mi := &file_database_media_database_media_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6480,7 +7713,7 @@ func (x *ReplaceRecordingPoliciesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceRecordingPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceRecordingPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{82}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *ReplaceRecordingPoliciesRequest) GetContext() *common.RequestContext {
@@ -6506,7 +7739,7 @@ type ReplaceRecordingPoliciesResponse struct {
 
 func (x *ReplaceRecordingPoliciesResponse) Reset() {
 	*x = ReplaceRecordingPoliciesResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[83]
+	mi := &file_database_media_database_media_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6518,7 +7751,7 @@ func (x *ReplaceRecordingPoliciesResponse) String() string {
 func (*ReplaceRecordingPoliciesResponse) ProtoMessage() {}
 
 func (x *ReplaceRecordingPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[83]
+	mi := &file_database_media_database_media_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6531,7 +7764,7 @@ func (x *ReplaceRecordingPoliciesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceRecordingPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*ReplaceRecordingPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{83}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *ReplaceRecordingPoliciesResponse) GetItems() []*RecordingPolicy {
@@ -6552,7 +7785,7 @@ type ListRecordingPolicyBindingsRequest struct {
 
 func (x *ListRecordingPolicyBindingsRequest) Reset() {
 	*x = ListRecordingPolicyBindingsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[84]
+	mi := &file_database_media_database_media_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6564,7 +7797,7 @@ func (x *ListRecordingPolicyBindingsRequest) String() string {
 func (*ListRecordingPolicyBindingsRequest) ProtoMessage() {}
 
 func (x *ListRecordingPolicyBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[84]
+	mi := &file_database_media_database_media_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6577,7 +7810,7 @@ func (x *ListRecordingPolicyBindingsRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListRecordingPolicyBindingsRequest.ProtoReflect.Descriptor instead.
 func (*ListRecordingPolicyBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{84}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *ListRecordingPolicyBindingsRequest) GetContext() *common.RequestContext {
@@ -6610,7 +7843,7 @@ type ListRecordingPolicyBindingsResponse struct {
 
 func (x *ListRecordingPolicyBindingsResponse) Reset() {
 	*x = ListRecordingPolicyBindingsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[85]
+	mi := &file_database_media_database_media_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6622,7 +7855,7 @@ func (x *ListRecordingPolicyBindingsResponse) String() string {
 func (*ListRecordingPolicyBindingsResponse) ProtoMessage() {}
 
 func (x *ListRecordingPolicyBindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[85]
+	mi := &file_database_media_database_media_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6635,7 +7868,7 @@ func (x *ListRecordingPolicyBindingsResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListRecordingPolicyBindingsResponse.ProtoReflect.Descriptor instead.
 func (*ListRecordingPolicyBindingsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{85}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ListRecordingPolicyBindingsResponse) GetItems() []*RecordingPolicyBinding {
@@ -6660,7 +7893,7 @@ type UpsertRecordingPolicyBindingRequest struct {
 
 func (x *UpsertRecordingPolicyBindingRequest) Reset() {
 	*x = UpsertRecordingPolicyBindingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[86]
+	mi := &file_database_media_database_media_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6672,7 +7905,7 @@ func (x *UpsertRecordingPolicyBindingRequest) String() string {
 func (*UpsertRecordingPolicyBindingRequest) ProtoMessage() {}
 
 func (x *UpsertRecordingPolicyBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[86]
+	mi := &file_database_media_database_media_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6685,7 +7918,7 @@ func (x *UpsertRecordingPolicyBindingRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpsertRecordingPolicyBindingRequest.ProtoReflect.Descriptor instead.
 func (*UpsertRecordingPolicyBindingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{86}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *UpsertRecordingPolicyBindingRequest) GetContext() *common.RequestContext {
@@ -6746,7 +7979,7 @@ type UpsertRecordingPolicyBindingResponse struct {
 
 func (x *UpsertRecordingPolicyBindingResponse) Reset() {
 	*x = UpsertRecordingPolicyBindingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[87]
+	mi := &file_database_media_database_media_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6758,7 +7991,7 @@ func (x *UpsertRecordingPolicyBindingResponse) String() string {
 func (*UpsertRecordingPolicyBindingResponse) ProtoMessage() {}
 
 func (x *UpsertRecordingPolicyBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[87]
+	mi := &file_database_media_database_media_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6771,7 +8004,7 @@ func (x *UpsertRecordingPolicyBindingResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpsertRecordingPolicyBindingResponse.ProtoReflect.Descriptor instead.
 func (*UpsertRecordingPolicyBindingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{87}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *UpsertRecordingPolicyBindingResponse) GetBinding() *RecordingPolicyBinding {
@@ -6792,7 +8025,7 @@ type DeleteRecordingPolicyBindingRequest struct {
 
 func (x *DeleteRecordingPolicyBindingRequest) Reset() {
 	*x = DeleteRecordingPolicyBindingRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[88]
+	mi := &file_database_media_database_media_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6804,7 +8037,7 @@ func (x *DeleteRecordingPolicyBindingRequest) String() string {
 func (*DeleteRecordingPolicyBindingRequest) ProtoMessage() {}
 
 func (x *DeleteRecordingPolicyBindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[88]
+	mi := &file_database_media_database_media_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6817,7 +8050,7 @@ func (x *DeleteRecordingPolicyBindingRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DeleteRecordingPolicyBindingRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRecordingPolicyBindingRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{88}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *DeleteRecordingPolicyBindingRequest) GetContext() *common.RequestContext {
@@ -6850,7 +8083,7 @@ type DeleteRecordingPolicyBindingResponse struct {
 
 func (x *DeleteRecordingPolicyBindingResponse) Reset() {
 	*x = DeleteRecordingPolicyBindingResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[89]
+	mi := &file_database_media_database_media_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6862,7 +8095,7 @@ func (x *DeleteRecordingPolicyBindingResponse) String() string {
 func (*DeleteRecordingPolicyBindingResponse) ProtoMessage() {}
 
 func (x *DeleteRecordingPolicyBindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[89]
+	mi := &file_database_media_database_media_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6875,7 +8108,7 @@ func (x *DeleteRecordingPolicyBindingResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DeleteRecordingPolicyBindingResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRecordingPolicyBindingResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{89}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *DeleteRecordingPolicyBindingResponse) GetDeleted() bool {
@@ -6886,25 +8119,28 @@ func (x *DeleteRecordingPolicyBindingResponse) GetDeleted() bool {
 }
 
 type ListRecordingSchedulesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PerPage       uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
-	Sort          string                 `protobuf:"bytes,4,opt,name=sort,proto3" json:"sort,omitempty"`
-	Order         string                 `protobuf:"bytes,5,opt,name=order,proto3" json:"order,omitempty"`
-	Query         string                 `protobuf:"bytes,6,opt,name=query,proto3" json:"query,omitempty"`
-	DvrId         uint64                 `protobuf:"varint,7,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
-	CameraId      uint64                 `protobuf:"varint,8,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
-	Enabled       *bool                  `protobuf:"varint,9,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
-	Status        string                 `protobuf:"bytes,10,opt,name=status,proto3" json:"status,omitempty"`
-	ScheduleId    uint64                 `protobuf:"varint,11,opt,name=schedule_id,json=scheduleId,proto3" json:"schedule_id,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Context    *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Page       uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PerPage    uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	Sort       string                 `protobuf:"bytes,4,opt,name=sort,proto3" json:"sort,omitempty"`
+	Order      string                 `protobuf:"bytes,5,opt,name=order,proto3" json:"order,omitempty"`
+	Query      string                 `protobuf:"bytes,6,opt,name=query,proto3" json:"query,omitempty"`
+	DvrId      uint64                 `protobuf:"varint,7,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	CameraId   uint64                 `protobuf:"varint,8,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	Enabled    *bool                  `protobuf:"varint,9,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	Status     string                 `protobuf:"bytes,10,opt,name=status,proto3" json:"status,omitempty"`
+	ScheduleId uint64                 `protobuf:"varint,11,opt,name=schedule_id,json=scheduleId,proto3" json:"schedule_id,omitempty"`
+	// Requests occurrences in [from, to) for the selected camera's schedule page.
+	From          *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=from,proto3" json:"from,omitempty"`
+	To            *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=to,proto3" json:"to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListRecordingSchedulesRequest) Reset() {
 	*x = ListRecordingSchedulesRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[90]
+	mi := &file_database_media_database_media_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6916,7 +8152,7 @@ func (x *ListRecordingSchedulesRequest) String() string {
 func (*ListRecordingSchedulesRequest) ProtoMessage() {}
 
 func (x *ListRecordingSchedulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[90]
+	mi := &file_database_media_database_media_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6929,7 +8165,7 @@ func (x *ListRecordingSchedulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordingSchedulesRequest.ProtoReflect.Descriptor instead.
 func (*ListRecordingSchedulesRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{90}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ListRecordingSchedulesRequest) GetContext() *common.RequestContext {
@@ -7009,19 +8245,34 @@ func (x *ListRecordingSchedulesRequest) GetScheduleId() uint64 {
 	return 0
 }
 
+func (x *ListRecordingSchedulesRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *ListRecordingSchedulesRequest) GetTo() *timestamppb.Timestamp {
+	if x != nil {
+		return x.To
+	}
+	return nil
+}
+
 type ListRecordingSchedulesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*RecordingSchedule   `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PerPage       uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
-	Total         uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Items             []*RecordingSchedule   `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Page              uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PerPage           uint32                 `protobuf:"varint,3,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	Total             uint64                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
+	TimeWindowApplied bool                   `protobuf:"varint,5,opt,name=time_window_applied,json=timeWindowApplied,proto3" json:"time_window_applied,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ListRecordingSchedulesResponse) Reset() {
 	*x = ListRecordingSchedulesResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[91]
+	mi := &file_database_media_database_media_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7033,7 +8284,7 @@ func (x *ListRecordingSchedulesResponse) String() string {
 func (*ListRecordingSchedulesResponse) ProtoMessage() {}
 
 func (x *ListRecordingSchedulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[91]
+	mi := &file_database_media_database_media_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7046,7 +8297,7 @@ func (x *ListRecordingSchedulesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRecordingSchedulesResponse.ProtoReflect.Descriptor instead.
 func (*ListRecordingSchedulesResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{91}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *ListRecordingSchedulesResponse) GetItems() []*RecordingSchedule {
@@ -7077,6 +8328,13 @@ func (x *ListRecordingSchedulesResponse) GetTotal() uint64 {
 	return 0
 }
 
+func (x *ListRecordingSchedulesResponse) GetTimeWindowApplied() bool {
+	if x != nil {
+		return x.TimeWindowApplied
+	}
+	return false
+}
+
 type CreateRecordingScheduleRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -7095,7 +8353,7 @@ type CreateRecordingScheduleRequest struct {
 
 func (x *CreateRecordingScheduleRequest) Reset() {
 	*x = CreateRecordingScheduleRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[92]
+	mi := &file_database_media_database_media_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7107,7 +8365,7 @@ func (x *CreateRecordingScheduleRequest) String() string {
 func (*CreateRecordingScheduleRequest) ProtoMessage() {}
 
 func (x *CreateRecordingScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[92]
+	mi := &file_database_media_database_media_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7120,7 +8378,7 @@ func (x *CreateRecordingScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRecordingScheduleRequest.ProtoReflect.Descriptor instead.
 func (*CreateRecordingScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{92}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *CreateRecordingScheduleRequest) GetContext() *common.RequestContext {
@@ -7202,7 +8460,7 @@ type CreateRecordingScheduleResponse struct {
 
 func (x *CreateRecordingScheduleResponse) Reset() {
 	*x = CreateRecordingScheduleResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[93]
+	mi := &file_database_media_database_media_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7214,7 +8472,7 @@ func (x *CreateRecordingScheduleResponse) String() string {
 func (*CreateRecordingScheduleResponse) ProtoMessage() {}
 
 func (x *CreateRecordingScheduleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[93]
+	mi := &file_database_media_database_media_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7227,7 +8485,7 @@ func (x *CreateRecordingScheduleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRecordingScheduleResponse.ProtoReflect.Descriptor instead.
 func (*CreateRecordingScheduleResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{93}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *CreateRecordingScheduleResponse) GetRecordingSchedule() *RecordingSchedule {
@@ -7256,7 +8514,7 @@ type UpdateRecordingScheduleRequest struct {
 
 func (x *UpdateRecordingScheduleRequest) Reset() {
 	*x = UpdateRecordingScheduleRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[94]
+	mi := &file_database_media_database_media_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7268,7 +8526,7 @@ func (x *UpdateRecordingScheduleRequest) String() string {
 func (*UpdateRecordingScheduleRequest) ProtoMessage() {}
 
 func (x *UpdateRecordingScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[94]
+	mi := &file_database_media_database_media_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7281,7 +8539,7 @@ func (x *UpdateRecordingScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordingScheduleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRecordingScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{94}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *UpdateRecordingScheduleRequest) GetContext() *common.RequestContext {
@@ -7370,7 +8628,7 @@ type UpdateRecordingScheduleResponse struct {
 
 func (x *UpdateRecordingScheduleResponse) Reset() {
 	*x = UpdateRecordingScheduleResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[95]
+	mi := &file_database_media_database_media_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7382,7 +8640,7 @@ func (x *UpdateRecordingScheduleResponse) String() string {
 func (*UpdateRecordingScheduleResponse) ProtoMessage() {}
 
 func (x *UpdateRecordingScheduleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[95]
+	mi := &file_database_media_database_media_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7395,7 +8653,7 @@ func (x *UpdateRecordingScheduleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordingScheduleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRecordingScheduleResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{95}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *UpdateRecordingScheduleResponse) GetRecordingSchedule() *RecordingSchedule {
@@ -7415,7 +8673,7 @@ type DeleteRecordingScheduleRequest struct {
 
 func (x *DeleteRecordingScheduleRequest) Reset() {
 	*x = DeleteRecordingScheduleRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[96]
+	mi := &file_database_media_database_media_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7427,7 +8685,7 @@ func (x *DeleteRecordingScheduleRequest) String() string {
 func (*DeleteRecordingScheduleRequest) ProtoMessage() {}
 
 func (x *DeleteRecordingScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[96]
+	mi := &file_database_media_database_media_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7440,7 +8698,7 @@ func (x *DeleteRecordingScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRecordingScheduleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRecordingScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{96}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *DeleteRecordingScheduleRequest) GetContext() *common.RequestContext {
@@ -7466,7 +8724,7 @@ type DeleteRecordingScheduleResponse struct {
 
 func (x *DeleteRecordingScheduleResponse) Reset() {
 	*x = DeleteRecordingScheduleResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[97]
+	mi := &file_database_media_database_media_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7478,7 +8736,7 @@ func (x *DeleteRecordingScheduleResponse) String() string {
 func (*DeleteRecordingScheduleResponse) ProtoMessage() {}
 
 func (x *DeleteRecordingScheduleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[97]
+	mi := &file_database_media_database_media_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7491,7 +8749,7 @@ func (x *DeleteRecordingScheduleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRecordingScheduleResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRecordingScheduleResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{97}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *DeleteRecordingScheduleResponse) GetDeleted() bool {
@@ -7502,17 +8760,18 @@ func (x *DeleteRecordingScheduleResponse) GetDeleted() bool {
 }
 
 type ListDueRecordingSchedulesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	Now           *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=now,proto3" json:"now,omitempty"`
-	Limit         uint32                 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Now     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=now,proto3" json:"now,omitempty"`
+	// Defaults to 100 and is capped at 1000.
+	Limit         uint32 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListDueRecordingSchedulesRequest) Reset() {
 	*x = ListDueRecordingSchedulesRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[98]
+	mi := &file_database_media_database_media_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7524,7 +8783,7 @@ func (x *ListDueRecordingSchedulesRequest) String() string {
 func (*ListDueRecordingSchedulesRequest) ProtoMessage() {}
 
 func (x *ListDueRecordingSchedulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[98]
+	mi := &file_database_media_database_media_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7537,7 +8796,7 @@ func (x *ListDueRecordingSchedulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDueRecordingSchedulesRequest.ProtoReflect.Descriptor instead.
 func (*ListDueRecordingSchedulesRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{98}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ListDueRecordingSchedulesRequest) GetContext() *common.RequestContext {
@@ -7570,7 +8829,7 @@ type ListDueRecordingSchedulesResponse struct {
 
 func (x *ListDueRecordingSchedulesResponse) Reset() {
 	*x = ListDueRecordingSchedulesResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[99]
+	mi := &file_database_media_database_media_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7582,7 +8841,7 @@ func (x *ListDueRecordingSchedulesResponse) String() string {
 func (*ListDueRecordingSchedulesResponse) ProtoMessage() {}
 
 func (x *ListDueRecordingSchedulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[99]
+	mi := &file_database_media_database_media_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7595,7 +8854,7 @@ func (x *ListDueRecordingSchedulesResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListDueRecordingSchedulesResponse.ProtoReflect.Descriptor instead.
 func (*ListDueRecordingSchedulesResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{99}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *ListDueRecordingSchedulesResponse) GetItems() []*RecordingSchedule {
@@ -7617,7 +8876,7 @@ type UpdateRecordingScheduleRunRequest struct {
 
 func (x *UpdateRecordingScheduleRunRequest) Reset() {
 	*x = UpdateRecordingScheduleRunRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[100]
+	mi := &file_database_media_database_media_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7629,7 +8888,7 @@ func (x *UpdateRecordingScheduleRunRequest) String() string {
 func (*UpdateRecordingScheduleRunRequest) ProtoMessage() {}
 
 func (x *UpdateRecordingScheduleRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[100]
+	mi := &file_database_media_database_media_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7642,7 +8901,7 @@ func (x *UpdateRecordingScheduleRunRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateRecordingScheduleRunRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRecordingScheduleRunRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{100}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *UpdateRecordingScheduleRunRequest) GetContext() *common.RequestContext {
@@ -7683,7 +8942,7 @@ type UpdateRecordingScheduleRunResponse struct {
 
 func (x *UpdateRecordingScheduleRunResponse) Reset() {
 	*x = UpdateRecordingScheduleRunResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[101]
+	mi := &file_database_media_database_media_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7695,7 +8954,7 @@ func (x *UpdateRecordingScheduleRunResponse) String() string {
 func (*UpdateRecordingScheduleRunResponse) ProtoMessage() {}
 
 func (x *UpdateRecordingScheduleRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[101]
+	mi := &file_database_media_database_media_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7708,7 +8967,7 @@ func (x *UpdateRecordingScheduleRunResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateRecordingScheduleRunResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRecordingScheduleRunResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{101}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *UpdateRecordingScheduleRunResponse) GetUpdated() bool {
@@ -7735,7 +8994,7 @@ type CreateBulkOperationJobItem struct {
 
 func (x *CreateBulkOperationJobItem) Reset() {
 	*x = CreateBulkOperationJobItem{}
-	mi := &file_database_media_database_media_proto_msgTypes[102]
+	mi := &file_database_media_database_media_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7747,7 +9006,7 @@ func (x *CreateBulkOperationJobItem) String() string {
 func (*CreateBulkOperationJobItem) ProtoMessage() {}
 
 func (x *CreateBulkOperationJobItem) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[102]
+	mi := &file_database_media_database_media_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7760,7 +9019,7 @@ func (x *CreateBulkOperationJobItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBulkOperationJobItem.ProtoReflect.Descriptor instead.
 func (*CreateBulkOperationJobItem) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{102}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *CreateBulkOperationJobItem) GetResourceKind() string {
@@ -7778,21 +9037,25 @@ func (x *CreateBulkOperationJobItem) GetResourceId() uint64 {
 }
 
 type CreateBulkOperationJobRequest struct {
-	state              protoimpl.MessageState        `protogen:"open.v1"`
-	Context            *common.RequestContext        `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	OperationKind      string                        `protobuf:"bytes,2,opt,name=operation_kind,json=operationKind,proto3" json:"operation_kind,omitempty"`
-	ScopeKind          string                        `protobuf:"bytes,3,opt,name=scope_kind,json=scopeKind,proto3" json:"scope_kind,omitempty"`
-	ScopeId            uint64                        `protobuf:"varint,4,opt,name=scope_id,json=scopeId,proto3" json:"scope_id,omitempty"`
-	RequestPayloadJson string                        `protobuf:"bytes,5,opt,name=request_payload_json,json=requestPayloadJson,proto3" json:"request_payload_json,omitempty"`
-	Items              []*CreateBulkOperationJobItem `protobuf:"bytes,6,rep,name=items,proto3" json:"items,omitempty"`
-	CreatedByUserId    uint64                        `protobuf:"varint,7,opt,name=created_by_user_id,json=createdByUserId,proto3" json:"created_by_user_id,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	OperationKind string                 `protobuf:"bytes,2,opt,name=operation_kind,json=operationKind,proto3" json:"operation_kind,omitempty"`
+	ScopeKind     string                 `protobuf:"bytes,3,opt,name=scope_kind,json=scopeKind,proto3" json:"scope_kind,omitempty"`
+	ScopeId       uint64                 `protobuf:"varint,4,opt,name=scope_id,json=scopeId,proto3" json:"scope_id,omitempty"`
+	// Request metadata is limited to 1 MiB.
+	RequestPayloadJson string `protobuf:"bytes,5,opt,name=request_payload_json,json=requestPayloadJson,proto3" json:"request_payload_json,omitempty"`
+	// At most 20,000 items may be created in one job.
+	Items           []*CreateBulkOperationJobItem `protobuf:"bytes,6,rep,name=items,proto3" json:"items,omitempty"`
+	CreatedByUserId uint64                        `protobuf:"varint,7,opt,name=created_by_user_id,json=createdByUserId,proto3" json:"created_by_user_id,omitempty"`
+	// Return the job summary without fetching its initial items.
+	SummaryOnly   bool `protobuf:"varint,8,opt,name=summary_only,json=summaryOnly,proto3" json:"summary_only,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateBulkOperationJobRequest) Reset() {
 	*x = CreateBulkOperationJobRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[103]
+	mi := &file_database_media_database_media_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7804,7 +9067,7 @@ func (x *CreateBulkOperationJobRequest) String() string {
 func (*CreateBulkOperationJobRequest) ProtoMessage() {}
 
 func (x *CreateBulkOperationJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[103]
+	mi := &file_database_media_database_media_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7817,7 +9080,7 @@ func (x *CreateBulkOperationJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBulkOperationJobRequest.ProtoReflect.Descriptor instead.
 func (*CreateBulkOperationJobRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{103}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *CreateBulkOperationJobRequest) GetContext() *common.RequestContext {
@@ -7869,6 +9132,13 @@ func (x *CreateBulkOperationJobRequest) GetCreatedByUserId() uint64 {
 	return 0
 }
 
+func (x *CreateBulkOperationJobRequest) GetSummaryOnly() bool {
+	if x != nil {
+		return x.SummaryOnly
+	}
+	return false
+}
+
 type CreateBulkOperationJobResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Job           *BulkOperationJob      `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
@@ -7878,7 +9148,7 @@ type CreateBulkOperationJobResponse struct {
 
 func (x *CreateBulkOperationJobResponse) Reset() {
 	*x = CreateBulkOperationJobResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[104]
+	mi := &file_database_media_database_media_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7890,7 +9160,7 @@ func (x *CreateBulkOperationJobResponse) String() string {
 func (*CreateBulkOperationJobResponse) ProtoMessage() {}
 
 func (x *CreateBulkOperationJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[104]
+	mi := &file_database_media_database_media_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7903,7 +9173,7 @@ func (x *CreateBulkOperationJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBulkOperationJobResponse.ProtoReflect.Descriptor instead.
 func (*CreateBulkOperationJobResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{104}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *CreateBulkOperationJobResponse) GetJob() *BulkOperationJob {
@@ -7914,16 +9184,18 @@ func (x *CreateBulkOperationJobResponse) GetJob() *BulkOperationJob {
 }
 
 type GetBulkOperationJobRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	JobId         uint64                 `protobuf:"varint,2,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	JobId   uint64                 `protobuf:"varint,2,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	// Legacy full responses exceeding the inline budget require item pagination.
+	SummaryOnly   bool `protobuf:"varint,3,opt,name=summary_only,json=summaryOnly,proto3" json:"summary_only,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetBulkOperationJobRequest) Reset() {
 	*x = GetBulkOperationJobRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[105]
+	mi := &file_database_media_database_media_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7935,7 +9207,7 @@ func (x *GetBulkOperationJobRequest) String() string {
 func (*GetBulkOperationJobRequest) ProtoMessage() {}
 
 func (x *GetBulkOperationJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[105]
+	mi := &file_database_media_database_media_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7948,7 +9220,7 @@ func (x *GetBulkOperationJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBulkOperationJobRequest.ProtoReflect.Descriptor instead.
 func (*GetBulkOperationJobRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{105}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *GetBulkOperationJobRequest) GetContext() *common.RequestContext {
@@ -7965,6 +9237,13 @@ func (x *GetBulkOperationJobRequest) GetJobId() uint64 {
 	return 0
 }
 
+func (x *GetBulkOperationJobRequest) GetSummaryOnly() bool {
+	if x != nil {
+		return x.SummaryOnly
+	}
+	return false
+}
+
 type GetBulkOperationJobResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Job           *BulkOperationJob      `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
@@ -7974,7 +9253,7 @@ type GetBulkOperationJobResponse struct {
 
 func (x *GetBulkOperationJobResponse) Reset() {
 	*x = GetBulkOperationJobResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[106]
+	mi := &file_database_media_database_media_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7986,7 +9265,7 @@ func (x *GetBulkOperationJobResponse) String() string {
 func (*GetBulkOperationJobResponse) ProtoMessage() {}
 
 func (x *GetBulkOperationJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[106]
+	mi := &file_database_media_database_media_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7999,7 +9278,7 @@ func (x *GetBulkOperationJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBulkOperationJobResponse.ProtoReflect.Descriptor instead.
 func (*GetBulkOperationJobResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{106}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *GetBulkOperationJobResponse) GetJob() *BulkOperationJob {
@@ -8007,6 +9286,128 @@ func (x *GetBulkOperationJobResponse) GetJob() *BulkOperationJob {
 		return x.Job
 	}
 	return nil
+}
+
+type ListBulkOperationJobItemsRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Context     *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	JobId       uint64                 `protobuf:"varint,2,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	AfterItemId uint64                 `protobuf:"varint,3,opt,name=after_item_id,json=afterItemId,proto3" json:"after_item_id,omitempty"`
+	// Defaults to 25 and is capped at 50.
+	Limit         uint32 `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBulkOperationJobItemsRequest) Reset() {
+	*x = ListBulkOperationJobItemsRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[122]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBulkOperationJobItemsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBulkOperationJobItemsRequest) ProtoMessage() {}
+
+func (x *ListBulkOperationJobItemsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[122]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBulkOperationJobItemsRequest.ProtoReflect.Descriptor instead.
+func (*ListBulkOperationJobItemsRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{122}
+}
+
+func (x *ListBulkOperationJobItemsRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListBulkOperationJobItemsRequest) GetJobId() uint64 {
+	if x != nil {
+		return x.JobId
+	}
+	return 0
+}
+
+func (x *ListBulkOperationJobItemsRequest) GetAfterItemId() uint64 {
+	if x != nil {
+		return x.AfterItemId
+	}
+	return 0
+}
+
+func (x *ListBulkOperationJobItemsRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListBulkOperationJobItemsResponse struct {
+	state protoimpl.MessageState  `protogen:"open.v1"`
+	Items []*BulkOperationJobItem `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	// Use this cursor for the next page. Zero marks the final page.
+	NextAfterItemId uint64 `protobuf:"varint,2,opt,name=next_after_item_id,json=nextAfterItemId,proto3" json:"next_after_item_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListBulkOperationJobItemsResponse) Reset() {
+	*x = ListBulkOperationJobItemsResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBulkOperationJobItemsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBulkOperationJobItemsResponse) ProtoMessage() {}
+
+func (x *ListBulkOperationJobItemsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBulkOperationJobItemsResponse.ProtoReflect.Descriptor instead.
+func (*ListBulkOperationJobItemsResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{123}
+}
+
+func (x *ListBulkOperationJobItemsResponse) GetItems() []*BulkOperationJobItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListBulkOperationJobItemsResponse) GetNextAfterItemId() uint64 {
+	if x != nil {
+		return x.NextAfterItemId
+	}
+	return 0
 }
 
 type ListBulkOperationJobsRequest struct {
@@ -8028,7 +9429,7 @@ type ListBulkOperationJobsRequest struct {
 
 func (x *ListBulkOperationJobsRequest) Reset() {
 	*x = ListBulkOperationJobsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[107]
+	mi := &file_database_media_database_media_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8040,7 +9441,7 @@ func (x *ListBulkOperationJobsRequest) String() string {
 func (*ListBulkOperationJobsRequest) ProtoMessage() {}
 
 func (x *ListBulkOperationJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[107]
+	mi := &file_database_media_database_media_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8053,7 +9454,7 @@ func (x *ListBulkOperationJobsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBulkOperationJobsRequest.ProtoReflect.Descriptor instead.
 func (*ListBulkOperationJobsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{107}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *ListBulkOperationJobsRequest) GetContext() *common.RequestContext {
@@ -8145,7 +9546,7 @@ type ListBulkOperationJobsResponse struct {
 
 func (x *ListBulkOperationJobsResponse) Reset() {
 	*x = ListBulkOperationJobsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[108]
+	mi := &file_database_media_database_media_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8157,7 +9558,7 @@ func (x *ListBulkOperationJobsResponse) String() string {
 func (*ListBulkOperationJobsResponse) ProtoMessage() {}
 
 func (x *ListBulkOperationJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[108]
+	mi := &file_database_media_database_media_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8170,7 +9571,7 @@ func (x *ListBulkOperationJobsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBulkOperationJobsResponse.ProtoReflect.Descriptor instead.
 func (*ListBulkOperationJobsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{108}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *ListBulkOperationJobsResponse) GetItems() []*BulkOperationJob {
@@ -8213,13 +9614,15 @@ type UpdateBulkOperationJobRequest struct {
 	FailedItems    *uint32                `protobuf:"varint,8,opt,name=failed_items,json=failedItems,proto3,oneof" json:"failed_items,omitempty"`
 	StartedAt      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=started_at,json=startedAt,proto3,oneof" json:"started_at,omitempty"`
 	CompletedAt    *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=completed_at,json=completedAt,proto3,oneof" json:"completed_at,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Large jobs require summary_only to update independently of item results.
+	SummaryOnly   bool `protobuf:"varint,11,opt,name=summary_only,json=summaryOnly,proto3" json:"summary_only,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateBulkOperationJobRequest) Reset() {
 	*x = UpdateBulkOperationJobRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[109]
+	mi := &file_database_media_database_media_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8231,7 +9634,7 @@ func (x *UpdateBulkOperationJobRequest) String() string {
 func (*UpdateBulkOperationJobRequest) ProtoMessage() {}
 
 func (x *UpdateBulkOperationJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[109]
+	mi := &file_database_media_database_media_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8244,7 +9647,7 @@ func (x *UpdateBulkOperationJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateBulkOperationJobRequest.ProtoReflect.Descriptor instead.
 func (*UpdateBulkOperationJobRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{109}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *UpdateBulkOperationJobRequest) GetContext() *common.RequestContext {
@@ -8317,6 +9720,13 @@ func (x *UpdateBulkOperationJobRequest) GetCompletedAt() *timestamppb.Timestamp 
 	return nil
 }
 
+func (x *UpdateBulkOperationJobRequest) GetSummaryOnly() bool {
+	if x != nil {
+		return x.SummaryOnly
+	}
+	return false
+}
+
 type UpdateBulkOperationJobResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Job           *BulkOperationJob      `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
@@ -8326,7 +9736,7 @@ type UpdateBulkOperationJobResponse struct {
 
 func (x *UpdateBulkOperationJobResponse) Reset() {
 	*x = UpdateBulkOperationJobResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[110]
+	mi := &file_database_media_database_media_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8338,7 +9748,7 @@ func (x *UpdateBulkOperationJobResponse) String() string {
 func (*UpdateBulkOperationJobResponse) ProtoMessage() {}
 
 func (x *UpdateBulkOperationJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[110]
+	mi := &file_database_media_database_media_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8351,7 +9761,7 @@ func (x *UpdateBulkOperationJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateBulkOperationJobResponse.ProtoReflect.Descriptor instead.
 func (*UpdateBulkOperationJobResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{110}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *UpdateBulkOperationJobResponse) GetJob() *BulkOperationJob {
@@ -8376,7 +9786,7 @@ type UpdateBulkOperationJobItemRequest struct {
 
 func (x *UpdateBulkOperationJobItemRequest) Reset() {
 	*x = UpdateBulkOperationJobItemRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[111]
+	mi := &file_database_media_database_media_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8388,7 +9798,7 @@ func (x *UpdateBulkOperationJobItemRequest) String() string {
 func (*UpdateBulkOperationJobItemRequest) ProtoMessage() {}
 
 func (x *UpdateBulkOperationJobItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[111]
+	mi := &file_database_media_database_media_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8401,7 +9811,7 @@ func (x *UpdateBulkOperationJobItemRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateBulkOperationJobItemRequest.ProtoReflect.Descriptor instead.
 func (*UpdateBulkOperationJobItemRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{111}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *UpdateBulkOperationJobItemRequest) GetContext() *common.RequestContext {
@@ -8462,7 +9872,7 @@ type UpdateBulkOperationJobItemResponse struct {
 
 func (x *UpdateBulkOperationJobItemResponse) Reset() {
 	*x = UpdateBulkOperationJobItemResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[112]
+	mi := &file_database_media_database_media_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8474,7 +9884,7 @@ func (x *UpdateBulkOperationJobItemResponse) String() string {
 func (*UpdateBulkOperationJobItemResponse) ProtoMessage() {}
 
 func (x *UpdateBulkOperationJobItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[112]
+	mi := &file_database_media_database_media_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8487,12 +9897,257 @@ func (x *UpdateBulkOperationJobItemResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateBulkOperationJobItemResponse.ProtoReflect.Descriptor instead.
 func (*UpdateBulkOperationJobItemResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{112}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *UpdateBulkOperationJobItemResponse) GetItem() *BulkOperationJobItem {
 	if x != nil {
 		return x.Item
+	}
+	return nil
+}
+
+type BulkOperationJobItemResult struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	ResourceKind string                 `protobuf:"bytes,1,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
+	ResourceId   uint64                 `protobuf:"varint,2,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	// Supported terminal statuses are completed and failed.
+	Status        string `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	ResultMessage string `protobuf:"bytes,4,opt,name=result_message,json=resultMessage,proto3" json:"result_message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BulkOperationJobItemResult) Reset() {
+	*x = BulkOperationJobItemResult{}
+	mi := &file_database_media_database_media_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BulkOperationJobItemResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BulkOperationJobItemResult) ProtoMessage() {}
+
+func (x *BulkOperationJobItemResult) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BulkOperationJobItemResult.ProtoReflect.Descriptor instead.
+func (*BulkOperationJobItemResult) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{130}
+}
+
+func (x *BulkOperationJobItemResult) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *BulkOperationJobItemResult) GetResourceId() uint64 {
+	if x != nil {
+		return x.ResourceId
+	}
+	return 0
+}
+
+func (x *BulkOperationJobItemResult) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *BulkOperationJobItemResult) GetResultMessage() string {
+	if x != nil {
+		return x.ResultMessage
+	}
+	return ""
+}
+
+type BulkOperationJobCompletion struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StatusMessage string                 `protobuf:"bytes,1,opt,name=status_message,json=statusMessage,proto3" json:"status_message,omitempty"`
+	CompletedAt   *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BulkOperationJobCompletion) Reset() {
+	*x = BulkOperationJobCompletion{}
+	mi := &file_database_media_database_media_proto_msgTypes[131]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BulkOperationJobCompletion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BulkOperationJobCompletion) ProtoMessage() {}
+
+func (x *BulkOperationJobCompletion) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[131]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BulkOperationJobCompletion.ProtoReflect.Descriptor instead.
+func (*BulkOperationJobCompletion) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{131}
+}
+
+func (x *BulkOperationJobCompletion) GetStatusMessage() string {
+	if x != nil {
+		return x.StatusMessage
+	}
+	return ""
+}
+
+func (x *BulkOperationJobCompletion) GetCompletedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CompletedAt
+	}
+	return nil
+}
+
+type RecordBulkOperationJobProgressRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	JobId   uint64                 `protobuf:"varint,2,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	// Each request accepts up to 100 results and 512 KiB in total.
+	// An existing result with matching status and message is an idempotent replay.
+	Items       []*BulkOperationJobItemResult `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
+	ProcessedAt *timestamppb.Timestamp        `protobuf:"bytes,4,opt,name=processed_at,json=processedAt,proto3" json:"processed_at,omitempty"`
+	// Completion requires every item to have a terminal result. The server derives the job status.
+	Completion    *BulkOperationJobCompletion `protobuf:"bytes,5,opt,name=completion,proto3" json:"completion,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordBulkOperationJobProgressRequest) Reset() {
+	*x = RecordBulkOperationJobProgressRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[132]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordBulkOperationJobProgressRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordBulkOperationJobProgressRequest) ProtoMessage() {}
+
+func (x *RecordBulkOperationJobProgressRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[132]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordBulkOperationJobProgressRequest.ProtoReflect.Descriptor instead.
+func (*RecordBulkOperationJobProgressRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{132}
+}
+
+func (x *RecordBulkOperationJobProgressRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *RecordBulkOperationJobProgressRequest) GetJobId() uint64 {
+	if x != nil {
+		return x.JobId
+	}
+	return 0
+}
+
+func (x *RecordBulkOperationJobProgressRequest) GetItems() []*BulkOperationJobItemResult {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *RecordBulkOperationJobProgressRequest) GetProcessedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ProcessedAt
+	}
+	return nil
+}
+
+func (x *RecordBulkOperationJobProgressRequest) GetCompletion() *BulkOperationJobCompletion {
+	if x != nil {
+		return x.Completion
+	}
+	return nil
+}
+
+type RecordBulkOperationJobProgressResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// This summary omits items, which can be read with ListBulkOperationJobItems.
+	Job           *BulkOperationJob `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordBulkOperationJobProgressResponse) Reset() {
+	*x = RecordBulkOperationJobProgressResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[133]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordBulkOperationJobProgressResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordBulkOperationJobProgressResponse) ProtoMessage() {}
+
+func (x *RecordBulkOperationJobProgressResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[133]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordBulkOperationJobProgressResponse.ProtoReflect.Descriptor instead.
+func (*RecordBulkOperationJobProgressResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{133}
+}
+
+func (x *RecordBulkOperationJobProgressResponse) GetJob() *BulkOperationJob {
+	if x != nil {
+		return x.Job
 	}
 	return nil
 }
@@ -8521,7 +10176,7 @@ type CreateEvidenceArtifactRequest struct {
 
 func (x *CreateEvidenceArtifactRequest) Reset() {
 	*x = CreateEvidenceArtifactRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[113]
+	mi := &file_database_media_database_media_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8533,7 +10188,7 @@ func (x *CreateEvidenceArtifactRequest) String() string {
 func (*CreateEvidenceArtifactRequest) ProtoMessage() {}
 
 func (x *CreateEvidenceArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[113]
+	mi := &file_database_media_database_media_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8546,7 +10201,7 @@ func (x *CreateEvidenceArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEvidenceArtifactRequest.ProtoReflect.Descriptor instead.
 func (*CreateEvidenceArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{113}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *CreateEvidenceArtifactRequest) GetContext() *common.RequestContext {
@@ -8670,7 +10325,7 @@ type CreateEvidenceArtifactResponse struct {
 
 func (x *CreateEvidenceArtifactResponse) Reset() {
 	*x = CreateEvidenceArtifactResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[114]
+	mi := &file_database_media_database_media_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8682,7 +10337,7 @@ func (x *CreateEvidenceArtifactResponse) String() string {
 func (*CreateEvidenceArtifactResponse) ProtoMessage() {}
 
 func (x *CreateEvidenceArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[114]
+	mi := &file_database_media_database_media_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8695,7 +10350,7 @@ func (x *CreateEvidenceArtifactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEvidenceArtifactResponse.ProtoReflect.Descriptor instead.
 func (*CreateEvidenceArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{114}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *CreateEvidenceArtifactResponse) GetArtifact() *EvidenceArtifact {
@@ -8716,7 +10371,7 @@ type GetEvidenceArtifactRequest struct {
 
 func (x *GetEvidenceArtifactRequest) Reset() {
 	*x = GetEvidenceArtifactRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[115]
+	mi := &file_database_media_database_media_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8728,7 +10383,7 @@ func (x *GetEvidenceArtifactRequest) String() string {
 func (*GetEvidenceArtifactRequest) ProtoMessage() {}
 
 func (x *GetEvidenceArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[115]
+	mi := &file_database_media_database_media_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8741,7 +10396,7 @@ func (x *GetEvidenceArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEvidenceArtifactRequest.ProtoReflect.Descriptor instead.
 func (*GetEvidenceArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{115}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *GetEvidenceArtifactRequest) GetContext() *common.RequestContext {
@@ -8774,7 +10429,7 @@ type GetEvidenceArtifactResponse struct {
 
 func (x *GetEvidenceArtifactResponse) Reset() {
 	*x = GetEvidenceArtifactResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[116]
+	mi := &file_database_media_database_media_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8786,7 +10441,7 @@ func (x *GetEvidenceArtifactResponse) String() string {
 func (*GetEvidenceArtifactResponse) ProtoMessage() {}
 
 func (x *GetEvidenceArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[116]
+	mi := &file_database_media_database_media_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8799,7 +10454,7 @@ func (x *GetEvidenceArtifactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEvidenceArtifactResponse.ProtoReflect.Descriptor instead.
 func (*GetEvidenceArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{116}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *GetEvidenceArtifactResponse) GetArtifact() *EvidenceArtifact {
@@ -8829,7 +10484,7 @@ type ListEvidenceArtifactsRequest struct {
 
 func (x *ListEvidenceArtifactsRequest) Reset() {
 	*x = ListEvidenceArtifactsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[117]
+	mi := &file_database_media_database_media_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8841,7 +10496,7 @@ func (x *ListEvidenceArtifactsRequest) String() string {
 func (*ListEvidenceArtifactsRequest) ProtoMessage() {}
 
 func (x *ListEvidenceArtifactsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[117]
+	mi := &file_database_media_database_media_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8854,7 +10509,7 @@ func (x *ListEvidenceArtifactsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEvidenceArtifactsRequest.ProtoReflect.Descriptor instead.
 func (*ListEvidenceArtifactsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{117}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *ListEvidenceArtifactsRequest) GetContext() *common.RequestContext {
@@ -8953,7 +10608,7 @@ type ListEvidenceArtifactsResponse struct {
 
 func (x *ListEvidenceArtifactsResponse) Reset() {
 	*x = ListEvidenceArtifactsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[118]
+	mi := &file_database_media_database_media_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8965,7 +10620,7 @@ func (x *ListEvidenceArtifactsResponse) String() string {
 func (*ListEvidenceArtifactsResponse) ProtoMessage() {}
 
 func (x *ListEvidenceArtifactsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[118]
+	mi := &file_database_media_database_media_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8978,7 +10633,7 @@ func (x *ListEvidenceArtifactsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEvidenceArtifactsResponse.ProtoReflect.Descriptor instead.
 func (*ListEvidenceArtifactsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{118}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *ListEvidenceArtifactsResponse) GetItems() []*EvidenceArtifact {
@@ -9013,14 +10668,15 @@ type ListPendingConversionRecordingsRequest struct {
 	state              protoimpl.MessageState    `protogen:"open.v1"`
 	Context            *common.RequestContext    `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
 	ConversionStatuses []common.ConversionStatus `protobuf:"varint,2,rep,packed,name=conversion_statuses,json=conversionStatuses,proto3,enum=vms.common.v1.ConversionStatus" json:"conversion_statuses,omitempty"`
-	Limit              uint32                    `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Defaults to 100 and is capped at 1000.
+	Limit         uint32 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListPendingConversionRecordingsRequest) Reset() {
 	*x = ListPendingConversionRecordingsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[119]
+	mi := &file_database_media_database_media_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9032,7 +10688,7 @@ func (x *ListPendingConversionRecordingsRequest) String() string {
 func (*ListPendingConversionRecordingsRequest) ProtoMessage() {}
 
 func (x *ListPendingConversionRecordingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[119]
+	mi := &file_database_media_database_media_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9045,7 +10701,7 @@ func (x *ListPendingConversionRecordingsRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListPendingConversionRecordingsRequest.ProtoReflect.Descriptor instead.
 func (*ListPendingConversionRecordingsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{119}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *ListPendingConversionRecordingsRequest) GetContext() *common.RequestContext {
@@ -9078,7 +10734,7 @@ type ListPendingConversionRecordingsResponse struct {
 
 func (x *ListPendingConversionRecordingsResponse) Reset() {
 	*x = ListPendingConversionRecordingsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[120]
+	mi := &file_database_media_database_media_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9090,7 +10746,7 @@ func (x *ListPendingConversionRecordingsResponse) String() string {
 func (*ListPendingConversionRecordingsResponse) ProtoMessage() {}
 
 func (x *ListPendingConversionRecordingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[120]
+	mi := &file_database_media_database_media_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9103,7 +10759,7 @@ func (x *ListPendingConversionRecordingsResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ListPendingConversionRecordingsResponse.ProtoReflect.Descriptor instead.
 func (*ListPendingConversionRecordingsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{120}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *ListPendingConversionRecordingsResponse) GetItems() []*Recording {
@@ -9117,14 +10773,15 @@ type ListPendingConversionReplaySessionsRequest struct {
 	state              protoimpl.MessageState    `protogen:"open.v1"`
 	Context            *common.RequestContext    `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
 	ConversionStatuses []common.ConversionStatus `protobuf:"varint,2,rep,packed,name=conversion_statuses,json=conversionStatuses,proto3,enum=vms.common.v1.ConversionStatus" json:"conversion_statuses,omitempty"`
-	Limit              uint32                    `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Defaults to 100 and is capped at 1000.
+	Limit         uint32 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListPendingConversionReplaySessionsRequest) Reset() {
 	*x = ListPendingConversionReplaySessionsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[121]
+	mi := &file_database_media_database_media_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9136,7 +10793,7 @@ func (x *ListPendingConversionReplaySessionsRequest) String() string {
 func (*ListPendingConversionReplaySessionsRequest) ProtoMessage() {}
 
 func (x *ListPendingConversionReplaySessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[121]
+	mi := &file_database_media_database_media_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9149,7 +10806,7 @@ func (x *ListPendingConversionReplaySessionsRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use ListPendingConversionReplaySessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListPendingConversionReplaySessionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{121}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *ListPendingConversionReplaySessionsRequest) GetContext() *common.RequestContext {
@@ -9182,7 +10839,7 @@ type ListPendingConversionReplaySessionsResponse struct {
 
 func (x *ListPendingConversionReplaySessionsResponse) Reset() {
 	*x = ListPendingConversionReplaySessionsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[122]
+	mi := &file_database_media_database_media_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9194,7 +10851,7 @@ func (x *ListPendingConversionReplaySessionsResponse) String() string {
 func (*ListPendingConversionReplaySessionsResponse) ProtoMessage() {}
 
 func (x *ListPendingConversionReplaySessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[122]
+	mi := &file_database_media_database_media_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9207,7 +10864,7 @@ func (x *ListPendingConversionReplaySessionsResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use ListPendingConversionReplaySessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPendingConversionReplaySessionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{122}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *ListPendingConversionReplaySessionsResponse) GetItems() []*ReplaySession {
@@ -9218,21 +10875,22 @@ func (x *ListPendingConversionReplaySessionsResponse) GetItems() []*ReplaySessio
 }
 
 type ListExpiredRecordingsRequest struct {
-	state                protoimpl.MessageState    `protogen:"open.v1"`
-	Context              *common.RequestContext    `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
-	CreatedBefore        *timestamppb.Timestamp    `protobuf:"bytes,2,opt,name=created_before,json=createdBefore,proto3" json:"created_before,omitempty"`
-	Statuses             []common.RecordingStatus  `protobuf:"varint,3,rep,packed,name=statuses,proto3,enum=vms.common.v1.RecordingStatus" json:"statuses,omitempty"`
-	ConversionStatuses   []common.ConversionStatus `protobuf:"varint,4,rep,packed,name=conversion_statuses,json=conversionStatuses,proto3,enum=vms.common.v1.ConversionStatus" json:"conversion_statuses,omitempty"`
-	Limit                uint32                    `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
-	ReferenceTime        *timestamppb.Timestamp    `protobuf:"bytes,6,opt,name=reference_time,json=referenceTime,proto3" json:"reference_time,omitempty"`
-	DefaultRetentionDays uint32                    `protobuf:"varint,7,opt,name=default_retention_days,json=defaultRetentionDays,proto3" json:"default_retention_days,omitempty"`
+	state              protoimpl.MessageState    `protogen:"open.v1"`
+	Context            *common.RequestContext    `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	CreatedBefore      *timestamppb.Timestamp    `protobuf:"bytes,2,opt,name=created_before,json=createdBefore,proto3" json:"created_before,omitempty"`
+	Statuses           []common.RecordingStatus  `protobuf:"varint,3,rep,packed,name=statuses,proto3,enum=vms.common.v1.RecordingStatus" json:"statuses,omitempty"`
+	ConversionStatuses []common.ConversionStatus `protobuf:"varint,4,rep,packed,name=conversion_statuses,json=conversionStatuses,proto3,enum=vms.common.v1.ConversionStatus" json:"conversion_statuses,omitempty"`
+	// Defaults to 100 and is capped at 1000.
+	Limit                uint32                 `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	ReferenceTime        *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=reference_time,json=referenceTime,proto3" json:"reference_time,omitempty"`
+	DefaultRetentionDays uint32                 `protobuf:"varint,7,opt,name=default_retention_days,json=defaultRetentionDays,proto3" json:"default_retention_days,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ListExpiredRecordingsRequest) Reset() {
 	*x = ListExpiredRecordingsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[123]
+	mi := &file_database_media_database_media_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9244,7 +10902,7 @@ func (x *ListExpiredRecordingsRequest) String() string {
 func (*ListExpiredRecordingsRequest) ProtoMessage() {}
 
 func (x *ListExpiredRecordingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[123]
+	mi := &file_database_media_database_media_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9257,7 +10915,7 @@ func (x *ListExpiredRecordingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExpiredRecordingsRequest.ProtoReflect.Descriptor instead.
 func (*ListExpiredRecordingsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{123}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *ListExpiredRecordingsRequest) GetContext() *common.RequestContext {
@@ -9318,7 +10976,7 @@ type ListExpiredRecordingsResponse struct {
 
 func (x *ListExpiredRecordingsResponse) Reset() {
 	*x = ListExpiredRecordingsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[124]
+	mi := &file_database_media_database_media_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9330,7 +10988,7 @@ func (x *ListExpiredRecordingsResponse) String() string {
 func (*ListExpiredRecordingsResponse) ProtoMessage() {}
 
 func (x *ListExpiredRecordingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[124]
+	mi := &file_database_media_database_media_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9343,7 +11001,7 @@ func (x *ListExpiredRecordingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExpiredRecordingsResponse.ProtoReflect.Descriptor instead.
 func (*ListExpiredRecordingsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{124}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *ListExpiredRecordingsResponse) GetItems() []*Recording {
@@ -9359,14 +11017,15 @@ type ListExpiredReplaySessionsRequest struct {
 	CreatedBefore      *timestamppb.Timestamp    `protobuf:"bytes,2,opt,name=created_before,json=createdBefore,proto3" json:"created_before,omitempty"`
 	Statuses           []common.ReplayStatus     `protobuf:"varint,3,rep,packed,name=statuses,proto3,enum=vms.common.v1.ReplayStatus" json:"statuses,omitempty"`
 	ConversionStatuses []common.ConversionStatus `protobuf:"varint,4,rep,packed,name=conversion_statuses,json=conversionStatuses,proto3,enum=vms.common.v1.ConversionStatus" json:"conversion_statuses,omitempty"`
-	Limit              uint32                    `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Defaults to 100 and is capped at 1000.
+	Limit         uint32 `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListExpiredReplaySessionsRequest) Reset() {
 	*x = ListExpiredReplaySessionsRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[125]
+	mi := &file_database_media_database_media_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9378,7 +11037,7 @@ func (x *ListExpiredReplaySessionsRequest) String() string {
 func (*ListExpiredReplaySessionsRequest) ProtoMessage() {}
 
 func (x *ListExpiredReplaySessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[125]
+	mi := &file_database_media_database_media_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9391,7 +11050,7 @@ func (x *ListExpiredReplaySessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListExpiredReplaySessionsRequest.ProtoReflect.Descriptor instead.
 func (*ListExpiredReplaySessionsRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{125}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *ListExpiredReplaySessionsRequest) GetContext() *common.RequestContext {
@@ -9438,7 +11097,7 @@ type ListExpiredReplaySessionsResponse struct {
 
 func (x *ListExpiredReplaySessionsResponse) Reset() {
 	*x = ListExpiredReplaySessionsResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[126]
+	mi := &file_database_media_database_media_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9450,7 +11109,7 @@ func (x *ListExpiredReplaySessionsResponse) String() string {
 func (*ListExpiredReplaySessionsResponse) ProtoMessage() {}
 
 func (x *ListExpiredReplaySessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[126]
+	mi := &file_database_media_database_media_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9463,7 +11122,7 @@ func (x *ListExpiredReplaySessionsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListExpiredReplaySessionsResponse.ProtoReflect.Descriptor instead.
 func (*ListExpiredReplaySessionsResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{126}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *ListExpiredReplaySessionsResponse) GetItems() []*ReplaySession {
@@ -9489,7 +11148,7 @@ type ListConversionReconcileCandidatesRequest struct {
 
 func (x *ListConversionReconcileCandidatesRequest) Reset() {
 	*x = ListConversionReconcileCandidatesRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[127]
+	mi := &file_database_media_database_media_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9501,7 +11160,7 @@ func (x *ListConversionReconcileCandidatesRequest) String() string {
 func (*ListConversionReconcileCandidatesRequest) ProtoMessage() {}
 
 func (x *ListConversionReconcileCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[127]
+	mi := &file_database_media_database_media_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9514,7 +11173,7 @@ func (x *ListConversionReconcileCandidatesRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ListConversionReconcileCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*ListConversionReconcileCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{127}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *ListConversionReconcileCandidatesRequest) GetContext() *common.RequestContext {
@@ -9572,7 +11231,7 @@ type ConversionReconcileObservation struct {
 
 func (x *ConversionReconcileObservation) Reset() {
 	*x = ConversionReconcileObservation{}
-	mi := &file_database_media_database_media_proto_msgTypes[128]
+	mi := &file_database_media_database_media_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9584,7 +11243,7 @@ func (x *ConversionReconcileObservation) String() string {
 func (*ConversionReconcileObservation) ProtoMessage() {}
 
 func (x *ConversionReconcileObservation) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[128]
+	mi := &file_database_media_database_media_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9597,7 +11256,7 @@ func (x *ConversionReconcileObservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConversionReconcileObservation.ProtoReflect.Descriptor instead.
 func (*ConversionReconcileObservation) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{128}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *ConversionReconcileObservation) GetMediaId() uint64 {
@@ -9647,7 +11306,7 @@ type ConversionReconcileCandidate struct {
 
 func (x *ConversionReconcileCandidate) Reset() {
 	*x = ConversionReconcileCandidate{}
-	mi := &file_database_media_database_media_proto_msgTypes[129]
+	mi := &file_database_media_database_media_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9659,7 +11318,7 @@ func (x *ConversionReconcileCandidate) String() string {
 func (*ConversionReconcileCandidate) ProtoMessage() {}
 
 func (x *ConversionReconcileCandidate) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[129]
+	mi := &file_database_media_database_media_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9672,7 +11331,7 @@ func (x *ConversionReconcileCandidate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConversionReconcileCandidate.ProtoReflect.Descriptor instead.
 func (*ConversionReconcileCandidate) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{129}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *ConversionReconcileCandidate) GetObservation() *ConversionReconcileObservation {
@@ -9715,7 +11374,7 @@ type ListConversionReconcileCandidatesResponse struct {
 
 func (x *ListConversionReconcileCandidatesResponse) Reset() {
 	*x = ListConversionReconcileCandidatesResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[130]
+	mi := &file_database_media_database_media_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9727,7 +11386,7 @@ func (x *ListConversionReconcileCandidatesResponse) String() string {
 func (*ListConversionReconcileCandidatesResponse) ProtoMessage() {}
 
 func (x *ListConversionReconcileCandidatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[130]
+	mi := &file_database_media_database_media_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9740,7 +11399,7 @@ func (x *ListConversionReconcileCandidatesResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use ListConversionReconcileCandidatesResponse.ProtoReflect.Descriptor instead.
 func (*ListConversionReconcileCandidatesResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{130}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *ListConversionReconcileCandidatesResponse) GetItems() []*ConversionReconcileCandidate {
@@ -9770,7 +11429,7 @@ type PrepareConversionReconcileRequest struct {
 
 func (x *PrepareConversionReconcileRequest) Reset() {
 	*x = PrepareConversionReconcileRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[131]
+	mi := &file_database_media_database_media_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9782,7 +11441,7 @@ func (x *PrepareConversionReconcileRequest) String() string {
 func (*PrepareConversionReconcileRequest) ProtoMessage() {}
 
 func (x *PrepareConversionReconcileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[131]
+	mi := &file_database_media_database_media_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9795,7 +11454,7 @@ func (x *PrepareConversionReconcileRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PrepareConversionReconcileRequest.ProtoReflect.Descriptor instead.
 func (*PrepareConversionReconcileRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{131}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *PrepareConversionReconcileRequest) GetContext() *common.RequestContext {
@@ -9836,7 +11495,7 @@ type PrepareConversionReconcileResponse struct {
 
 func (x *PrepareConversionReconcileResponse) Reset() {
 	*x = PrepareConversionReconcileResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[132]
+	mi := &file_database_media_database_media_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9848,7 +11507,7 @@ func (x *PrepareConversionReconcileResponse) String() string {
 func (*PrepareConversionReconcileResponse) ProtoMessage() {}
 
 func (x *PrepareConversionReconcileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[132]
+	mi := &file_database_media_database_media_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9861,7 +11520,7 @@ func (x *PrepareConversionReconcileResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PrepareConversionReconcileResponse.ProtoReflect.Descriptor instead.
 func (*PrepareConversionReconcileResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{132}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *PrepareConversionReconcileResponse) GetApplied() bool {
@@ -9892,7 +11551,7 @@ type ListRetentionCandidatesRequest struct {
 
 func (x *ListRetentionCandidatesRequest) Reset() {
 	*x = ListRetentionCandidatesRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[133]
+	mi := &file_database_media_database_media_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9904,7 +11563,7 @@ func (x *ListRetentionCandidatesRequest) String() string {
 func (*ListRetentionCandidatesRequest) ProtoMessage() {}
 
 func (x *ListRetentionCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[133]
+	mi := &file_database_media_database_media_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9917,7 +11576,7 @@ func (x *ListRetentionCandidatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRetentionCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*ListRetentionCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{133}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *ListRetentionCandidatesRequest) GetContext() *common.RequestContext {
@@ -9975,7 +11634,7 @@ type RetentionCandidate struct {
 
 func (x *RetentionCandidate) Reset() {
 	*x = RetentionCandidate{}
-	mi := &file_database_media_database_media_proto_msgTypes[134]
+	mi := &file_database_media_database_media_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9987,7 +11646,7 @@ func (x *RetentionCandidate) String() string {
 func (*RetentionCandidate) ProtoMessage() {}
 
 func (x *RetentionCandidate) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[134]
+	mi := &file_database_media_database_media_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10000,7 +11659,7 @@ func (x *RetentionCandidate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetentionCandidate.ProtoReflect.Descriptor instead.
 func (*RetentionCandidate) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{134}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *RetentionCandidate) GetMediaId() uint64 {
@@ -10050,7 +11709,7 @@ type ListRetentionCandidatesResponse struct {
 
 func (x *ListRetentionCandidatesResponse) Reset() {
 	*x = ListRetentionCandidatesResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[135]
+	mi := &file_database_media_database_media_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10062,7 +11721,7 @@ func (x *ListRetentionCandidatesResponse) String() string {
 func (*ListRetentionCandidatesResponse) ProtoMessage() {}
 
 func (x *ListRetentionCandidatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[135]
+	mi := &file_database_media_database_media_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10075,7 +11734,7 @@ func (x *ListRetentionCandidatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRetentionCandidatesResponse.ProtoReflect.Descriptor instead.
 func (*ListRetentionCandidatesResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{135}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *ListRetentionCandidatesResponse) GetItems() []*RetentionCandidate {
@@ -10104,7 +11763,7 @@ type ReserveRetentionRequest struct {
 
 func (x *ReserveRetentionRequest) Reset() {
 	*x = ReserveRetentionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[136]
+	mi := &file_database_media_database_media_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10116,7 +11775,7 @@ func (x *ReserveRetentionRequest) String() string {
 func (*ReserveRetentionRequest) ProtoMessage() {}
 
 func (x *ReserveRetentionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[136]
+	mi := &file_database_media_database_media_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10129,7 +11788,7 @@ func (x *ReserveRetentionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveRetentionRequest.ProtoReflect.Descriptor instead.
 func (*ReserveRetentionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{136}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *ReserveRetentionRequest) GetContext() *common.RequestContext {
@@ -10171,7 +11830,7 @@ type RetentionReservation struct {
 
 func (x *RetentionReservation) Reset() {
 	*x = RetentionReservation{}
-	mi := &file_database_media_database_media_proto_msgTypes[137]
+	mi := &file_database_media_database_media_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10183,7 +11842,7 @@ func (x *RetentionReservation) String() string {
 func (*RetentionReservation) ProtoMessage() {}
 
 func (x *RetentionReservation) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[137]
+	mi := &file_database_media_database_media_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10196,7 +11855,7 @@ func (x *RetentionReservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetentionReservation.ProtoReflect.Descriptor instead.
 func (*RetentionReservation) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{137}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *RetentionReservation) GetAttempt() uint64 {
@@ -10230,7 +11889,7 @@ type ReserveRetentionResponse struct {
 
 func (x *ReserveRetentionResponse) Reset() {
 	*x = ReserveRetentionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[138]
+	mi := &file_database_media_database_media_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10242,7 +11901,7 @@ func (x *ReserveRetentionResponse) String() string {
 func (*ReserveRetentionResponse) ProtoMessage() {}
 
 func (x *ReserveRetentionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[138]
+	mi := &file_database_media_database_media_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10255,7 +11914,7 @@ func (x *ReserveRetentionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveRetentionResponse.ProtoReflect.Descriptor instead.
 func (*ReserveRetentionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{138}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *ReserveRetentionResponse) GetReservation() *RetentionReservation {
@@ -10277,7 +11936,7 @@ type FinishRetentionRequest struct {
 
 func (x *FinishRetentionRequest) Reset() {
 	*x = FinishRetentionRequest{}
-	mi := &file_database_media_database_media_proto_msgTypes[139]
+	mi := &file_database_media_database_media_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10289,7 +11948,7 @@ func (x *FinishRetentionRequest) String() string {
 func (*FinishRetentionRequest) ProtoMessage() {}
 
 func (x *FinishRetentionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[139]
+	mi := &file_database_media_database_media_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10302,7 +11961,7 @@ func (x *FinishRetentionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishRetentionRequest.ProtoReflect.Descriptor instead.
 func (*FinishRetentionRequest) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{139}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *FinishRetentionRequest) GetContext() *common.RequestContext {
@@ -10342,7 +12001,7 @@ type FinishRetentionResponse struct {
 
 func (x *FinishRetentionResponse) Reset() {
 	*x = FinishRetentionResponse{}
-	mi := &file_database_media_database_media_proto_msgTypes[140]
+	mi := &file_database_media_database_media_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10354,7 +12013,7 @@ func (x *FinishRetentionResponse) String() string {
 func (*FinishRetentionResponse) ProtoMessage() {}
 
 func (x *FinishRetentionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_media_database_media_proto_msgTypes[140]
+	mi := &file_database_media_database_media_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10367,7 +12026,7 @@ func (x *FinishRetentionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishRetentionResponse.ProtoReflect.Descriptor instead.
 func (*FinishRetentionResponse) Descriptor() ([]byte, []int) {
-	return file_database_media_database_media_proto_rawDescGZIP(), []int{140}
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *FinishRetentionResponse) GetDeleted() bool {
@@ -10377,11 +12036,544 @@ func (x *FinishRetentionResponse) GetDeleted() bool {
 	return false
 }
 
+type GetRecordingRecoveryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Scope         string                 `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	TargetId      uint64                 `protobuf:"varint,3,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRecordingRecoveryRequest) Reset() {
+	*x = GetRecordingRecoveryRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[162]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRecordingRecoveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRecordingRecoveryRequest) ProtoMessage() {}
+
+func (x *GetRecordingRecoveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[162]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRecordingRecoveryRequest.ProtoReflect.Descriptor instead.
+func (*GetRecordingRecoveryRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{162}
+}
+
+func (x *GetRecordingRecoveryRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *GetRecordingRecoveryRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *GetRecordingRecoveryRequest) GetTargetId() uint64 {
+	if x != nil {
+		return x.TargetId
+	}
+	return 0
+}
+
+type SetRecordingRecoveryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Scope         string                 `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	TargetId      uint64                 `protobuf:"varint,3,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
+	CondominiumId uint64                 `protobuf:"varint,4,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	DvrId         uint64                 `protobuf:"varint,5,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	Mode          string                 `protobuf:"bytes,6,opt,name=mode,proto3" json:"mode,omitempty"`
+	MaxSeconds    uint32                 `protobuf:"varint,7,opt,name=max_seconds,json=maxSeconds,proto3" json:"max_seconds,omitempty"`
+	Revision      uint64                 `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetRecordingRecoveryRequest) Reset() {
+	*x = SetRecordingRecoveryRequest{}
+	mi := &file_database_media_database_media_proto_msgTypes[163]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetRecordingRecoveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetRecordingRecoveryRequest) ProtoMessage() {}
+
+func (x *SetRecordingRecoveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[163]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetRecordingRecoveryRequest.ProtoReflect.Descriptor instead.
+func (*SetRecordingRecoveryRequest) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{163}
+}
+
+func (x *SetRecordingRecoveryRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *SetRecordingRecoveryRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *SetRecordingRecoveryRequest) GetTargetId() uint64 {
+	if x != nil {
+		return x.TargetId
+	}
+	return 0
+}
+
+func (x *SetRecordingRecoveryRequest) GetCondominiumId() uint64 {
+	if x != nil {
+		return x.CondominiumId
+	}
+	return 0
+}
+
+func (x *SetRecordingRecoveryRequest) GetDvrId() uint64 {
+	if x != nil {
+		return x.DvrId
+	}
+	return 0
+}
+
+func (x *SetRecordingRecoveryRequest) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *SetRecordingRecoveryRequest) GetMaxSeconds() uint32 {
+	if x != nil {
+		return x.MaxSeconds
+	}
+	return 0
+}
+
+func (x *SetRecordingRecoveryRequest) GetRevision() uint64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type GetRecordingRecoveryResponse struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Report        *RecordingRecoveryResponse `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRecordingRecoveryResponse) Reset() {
+	*x = GetRecordingRecoveryResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[164]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRecordingRecoveryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRecordingRecoveryResponse) ProtoMessage() {}
+
+func (x *GetRecordingRecoveryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[164]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRecordingRecoveryResponse.ProtoReflect.Descriptor instead.
+func (*GetRecordingRecoveryResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{164}
+}
+
+func (x *GetRecordingRecoveryResponse) GetReport() *RecordingRecoveryResponse {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+type SetRecordingRecoveryResponse struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Report        *RecordingRecoveryResponse `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetRecordingRecoveryResponse) Reset() {
+	*x = SetRecordingRecoveryResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[165]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetRecordingRecoveryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetRecordingRecoveryResponse) ProtoMessage() {}
+
+func (x *SetRecordingRecoveryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[165]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetRecordingRecoveryResponse.ProtoReflect.Descriptor instead.
+func (*SetRecordingRecoveryResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{165}
+}
+
+func (x *SetRecordingRecoveryResponse) GetReport() *RecordingRecoveryResponse {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+// Policy, runtime ceilings and aggregate statistics for a validated scope.
+type RecordingRecoveryResponse struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Scope                    string                 `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	TargetId                 uint64                 `protobuf:"varint,2,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
+	TargetName               string                 `protobuf:"bytes,3,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
+	CondominiumId            uint64                 `protobuf:"varint,4,opt,name=condominium_id,json=condominiumId,proto3" json:"condominium_id,omitempty"`
+	DvrId                    uint64                 `protobuf:"varint,5,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
+	Mode                     string                 `protobuf:"bytes,6,opt,name=mode,proto3" json:"mode,omitempty"`
+	MaxSeconds               uint32                 `protobuf:"varint,7,opt,name=max_seconds,json=maxSeconds,proto3" json:"max_seconds,omitempty"`
+	Revision                 uint64                 `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
+	EffectiveMode            string                 `protobuf:"bytes,9,opt,name=effective_mode,json=effectiveMode,proto3" json:"effective_mode,omitempty"`
+	EffectiveSource          string                 `protobuf:"bytes,10,opt,name=effective_source,json=effectiveSource,proto3" json:"effective_source,omitempty"`
+	EffectiveMaxSeconds      uint32                 `protobuf:"varint,11,opt,name=effective_max_seconds,json=effectiveMaxSeconds,proto3" json:"effective_max_seconds,omitempty"`
+	RuntimeKnown             bool                   `protobuf:"varint,12,opt,name=runtime_known,json=runtimeKnown,proto3" json:"runtime_known,omitempty"`
+	SchedulerLimit           uint32                 `protobuf:"varint,13,opt,name=scheduler_limit,json=schedulerLimit,proto3" json:"scheduler_limit,omitempty"`
+	SchedulerMaxSeconds      uint32                 `protobuf:"varint,14,opt,name=scheduler_max_seconds,json=schedulerMaxSeconds,proto3" json:"scheduler_max_seconds,omitempty"`
+	Restricted               bool                   `protobuf:"varint,15,opt,name=restricted,proto3" json:"restricted,omitempty"`
+	Allowed                  bool                   `protobuf:"varint,16,opt,name=allowed,proto3" json:"allowed,omitempty"`
+	ConversionEnabled        bool                   `protobuf:"varint,17,opt,name=conversion_enabled,json=conversionEnabled,proto3" json:"conversion_enabled,omitempty"`
+	Queued                   uint32                 `protobuf:"varint,18,opt,name=queued,proto3" json:"queued,omitempty"`
+	Running                  uint32                 `protobuf:"varint,19,opt,name=running,proto3" json:"running,omitempty"`
+	Attempts_24H             uint32                 `protobuf:"varint,20,opt,name=attempts_24h,json=attempts24h,proto3" json:"attempts_24h,omitempty"`
+	Recovered_24H            uint32                 `protobuf:"varint,21,opt,name=recovered_24h,json=recovered24h,proto3" json:"recovered_24h,omitempty"`
+	Failed_24H               uint32                 `protobuf:"varint,22,opt,name=failed_24h,json=failed24h,proto3" json:"failed_24h,omitempty"`
+	AvgSeconds_24H           uint32                 `protobuf:"varint,23,opt,name=avg_seconds_24h,json=avgSeconds24h,proto3" json:"avg_seconds_24h,omitempty"`
+	Available                uint32                 `protobuf:"varint,24,opt,name=available,proto3" json:"available,omitempty"`
+	CapacityVisible          bool                   `protobuf:"varint,25,opt,name=capacity_visible,json=capacityVisible,proto3" json:"capacity_visible,omitempty"`
+	StorageState             string                 `protobuf:"bytes,26,opt,name=storage_state,json=storageState,proto3" json:"storage_state,omitempty"`
+	StorageObservedAt        *timestamppb.Timestamp `protobuf:"bytes,27,opt,name=storage_observed_at,json=storageObservedAt,proto3" json:"storage_observed_at,omitempty"`
+	LastConclusiveState      string                 `protobuf:"bytes,28,opt,name=last_conclusive_state,json=lastConclusiveState,proto3" json:"last_conclusive_state,omitempty"`
+	LastConclusiveObservedAt *timestamppb.Timestamp `protobuf:"bytes,29,opt,name=last_conclusive_observed_at,json=lastConclusiveObservedAt,proto3" json:"last_conclusive_observed_at,omitempty"`
+	RecoveryBlocked          *bool                  `protobuf:"varint,30,opt,name=recovery_blocked,json=recoveryBlocked,proto3,oneof" json:"recovery_blocked,omitempty"`
+	DvrBusy                  *bool                  `protobuf:"varint,31,opt,name=dvr_busy,json=dvrBusy,proto3,oneof" json:"dvr_busy,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *RecordingRecoveryResponse) Reset() {
+	*x = RecordingRecoveryResponse{}
+	mi := &file_database_media_database_media_proto_msgTypes[166]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordingRecoveryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordingRecoveryResponse) ProtoMessage() {}
+
+func (x *RecordingRecoveryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_media_database_media_proto_msgTypes[166]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordingRecoveryResponse.ProtoReflect.Descriptor instead.
+func (*RecordingRecoveryResponse) Descriptor() ([]byte, []int) {
+	return file_database_media_database_media_proto_rawDescGZIP(), []int{166}
+}
+
+func (x *RecordingRecoveryResponse) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *RecordingRecoveryResponse) GetTargetId() uint64 {
+	if x != nil {
+		return x.TargetId
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetTargetName() string {
+	if x != nil {
+		return x.TargetName
+	}
+	return ""
+}
+
+func (x *RecordingRecoveryResponse) GetCondominiumId() uint64 {
+	if x != nil {
+		return x.CondominiumId
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetDvrId() uint64 {
+	if x != nil {
+		return x.DvrId
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *RecordingRecoveryResponse) GetMaxSeconds() uint32 {
+	if x != nil {
+		return x.MaxSeconds
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetRevision() uint64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetEffectiveMode() string {
+	if x != nil {
+		return x.EffectiveMode
+	}
+	return ""
+}
+
+func (x *RecordingRecoveryResponse) GetEffectiveSource() string {
+	if x != nil {
+		return x.EffectiveSource
+	}
+	return ""
+}
+
+func (x *RecordingRecoveryResponse) GetEffectiveMaxSeconds() uint32 {
+	if x != nil {
+		return x.EffectiveMaxSeconds
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetRuntimeKnown() bool {
+	if x != nil {
+		return x.RuntimeKnown
+	}
+	return false
+}
+
+func (x *RecordingRecoveryResponse) GetSchedulerLimit() uint32 {
+	if x != nil {
+		return x.SchedulerLimit
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetSchedulerMaxSeconds() uint32 {
+	if x != nil {
+		return x.SchedulerMaxSeconds
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetRestricted() bool {
+	if x != nil {
+		return x.Restricted
+	}
+	return false
+}
+
+func (x *RecordingRecoveryResponse) GetAllowed() bool {
+	if x != nil {
+		return x.Allowed
+	}
+	return false
+}
+
+func (x *RecordingRecoveryResponse) GetConversionEnabled() bool {
+	if x != nil {
+		return x.ConversionEnabled
+	}
+	return false
+}
+
+func (x *RecordingRecoveryResponse) GetQueued() uint32 {
+	if x != nil {
+		return x.Queued
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetRunning() uint32 {
+	if x != nil {
+		return x.Running
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetAttempts_24H() uint32 {
+	if x != nil {
+		return x.Attempts_24H
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetRecovered_24H() uint32 {
+	if x != nil {
+		return x.Recovered_24H
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetFailed_24H() uint32 {
+	if x != nil {
+		return x.Failed_24H
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetAvgSeconds_24H() uint32 {
+	if x != nil {
+		return x.AvgSeconds_24H
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetAvailable() uint32 {
+	if x != nil {
+		return x.Available
+	}
+	return 0
+}
+
+func (x *RecordingRecoveryResponse) GetCapacityVisible() bool {
+	if x != nil {
+		return x.CapacityVisible
+	}
+	return false
+}
+
+func (x *RecordingRecoveryResponse) GetStorageState() string {
+	if x != nil {
+		return x.StorageState
+	}
+	return ""
+}
+
+func (x *RecordingRecoveryResponse) GetStorageObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StorageObservedAt
+	}
+	return nil
+}
+
+func (x *RecordingRecoveryResponse) GetLastConclusiveState() string {
+	if x != nil {
+		return x.LastConclusiveState
+	}
+	return ""
+}
+
+func (x *RecordingRecoveryResponse) GetLastConclusiveObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastConclusiveObservedAt
+	}
+	return nil
+}
+
+func (x *RecordingRecoveryResponse) GetRecoveryBlocked() bool {
+	if x != nil && x.RecoveryBlocked != nil {
+		return *x.RecoveryBlocked
+	}
+	return false
+}
+
+func (x *RecordingRecoveryResponse) GetDvrBusy() bool {
+	if x != nil && x.DvrBusy != nil {
+		return *x.DvrBusy
+	}
+	return false
+}
+
 var File_database_media_database_media_proto protoreflect.FileDescriptor
 
 const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
-	"#database/media/database_media.proto\x12\x15vms.database.v1.media\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13common/common.proto\"\xd5\b\n" +
+	"#database/media/database_media.proto\x12\x15vms.database.v1.media\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13common/common.proto\"\xde\t\n" +
 	"\tRecording\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -10409,7 +12601,47 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x10original_deleted\x18\x16 \x01(\bR\x0foriginalDeleted\x12%\n" +
 	"\x0eretention_days\x18\x17 \x01(\rR\rretentionDays\x123\n" +
 	"\x15conversion_generation\x18\x18 \x01(\x04R\x14conversionGeneration\x12*\n" +
-	"\x11source_frame_rate\x18\x19 \x01(\tR\x0fsourceFrameRate\"\xd1\x05\n" +
+	"\x11source_frame_rate\x18\x19 \x01(\tR\x0fsourceFrameRate\x127\n" +
+	"\x17continuation_generation\x18\x1a \x01(\x04R\x16continuationGeneration\x125\n" +
+	"\x14captured_duration_ms\x18\x1b \x01(\x04H\x00R\x12capturedDurationMs\x88\x01\x01B\x17\n" +
+	"\x15_captured_duration_ms\"\xca\x02\n" +
+	"\x1cListRecordingCoverageRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12.\n" +
+	"\x04from\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
+	"\x02to\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x02to\x12%\n" +
+	"\x0econdominium_id\x18\x04 \x01(\x04R\rcondominiumId\x12\x15\n" +
+	"\x06dvr_id\x18\x05 \x01(\x04R\x05dvrId\x12\x1b\n" +
+	"\tcamera_id\x18\x06 \x01(\x04R\bcameraId\x12\x1b\n" +
+	"\tpage_size\x18\a \x01(\rR\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\b \x01(\tR\tpageToken\"v\n" +
+	"\x14RecordingCoverageGap\x120\n" +
+	"\x05start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x05start\x12,\n" +
+	"\x03end\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x03end\"\xd6\x05\n" +
+	"\x1cRecordingCoverageObservation\x12\x1f\n" +
+	"\vschedule_id\x18\x01 \x01(\x04R\n" +
+	"scheduleId\x12%\n" +
+	"\x0econdominium_id\x18\x02 \x01(\x04R\rcondominiumId\x12)\n" +
+	"\x10condominium_name\x18\x03 \x01(\tR\x0fcondominiumName\x12\x15\n" +
+	"\x06dvr_id\x18\x04 \x01(\x04R\x05dvrId\x12\x19\n" +
+	"\bdvr_name\x18\x05 \x01(\tR\advrName\x12\x1b\n" +
+	"\tcamera_id\x18\x06 \x01(\x04R\bcameraId\x12\x1f\n" +
+	"\vcamera_name\x18\a \x01(\tR\n" +
+	"cameraName\x12C\n" +
+	"\x0fscheduled_start\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\x0escheduledStart\x12?\n" +
+	"\rscheduled_end\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\fscheduledEnd\x12\x14\n" +
+	"\x05state\x18\n" +
+	" \x01(\tR\x05state\x12;\n" +
+	"\vobserved_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\x12?\n" +
+	"\x04gaps\x18\f \x03(\v2+.vms.database.v1.media.RecordingCoverageGapR\x04gaps\x12'\n" +
+	"\x0frecovery_reason\x18\r \x01(\tR\x0erecoveryReason\x12J\n" +
+	"\x13recovery_checked_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\x11recoveryCheckedAt\x12D\n" +
+	"\x10recovery_next_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\x0erecoveryNextAt\"\xb0\x01\n" +
+	"\x1dListRecordingCoverageResponse\x12I\n" +
+	"\x05items\x18\x01 \x03(\v23.vms.database.v1.media.RecordingCoverageObservationR\x05items\x12\x1c\n" +
+	"\ttruncated\x18\x02 \x01(\bR\ttruncated\x12&\n" +
+	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageToken\"\xb9\x06\n" +
 	"\x11RecordingSchedule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -10431,9 +12663,20 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x125\n" +
 	"\x14effective_profile_id\x18\x11 \x01(\x04H\x00R\x12effectiveProfileId\x88\x01\x01\x12=\n" +
-	"\x18effective_retention_days\x18\x12 \x01(\rH\x01R\x16effectiveRetentionDays\x88\x01\x01B\x17\n" +
+	"\x18effective_retention_days\x18\x12 \x01(\rH\x01R\x16effectiveRetentionDays\x88\x01\x01\x12?\n" +
+	"\x04runs\x18\x13 \x03(\v2+.vms.database.v1.media.RecordingScheduleRunR\x04runs\x12%\n" +
+	"\x0eruns_truncated\x18\x14 \x01(\bR\rrunsTruncatedB\x17\n" +
 	"\x15_effective_profile_idB\x1b\n" +
-	"\x19_effective_retention_daysJ\x04\b\x06\x10\aJ\x04\b\a\x10\b\"\xdc\x03\n" +
+	"\x19_effective_retention_daysJ\x04\b\x06\x10\aJ\x04\b\a\x10\b\"\xfe\x01\n" +
+	"\x14RecordingScheduleRun\x12C\n" +
+	"\x0fscheduled_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x0escheduledStart\x12&\n" +
+	"\frecording_id\x18\x02 \x01(\x04H\x00R\vrecordingId\x88\x01\x01\x12\x1d\n" +
+	"\aoutcome\x18\x03 \x01(\tH\x01R\aoutcome\x88\x01\x01\x12*\n" +
+	"\x0eoutcome_reason\x18\x04 \x01(\tH\x02R\routcomeReason\x88\x01\x01B\x0f\n" +
+	"\r_recording_idB\n" +
+	"\n" +
+	"\b_outcomeB\x11\n" +
+	"\x0f_outcome_reason\"\xdc\x03\n" +
 	"\x0fRecordingPolicy\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
@@ -10465,7 +12708,7 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xb2\x06\n" +
+	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xe1\x06\n" +
 	"\rReplaySession\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -10487,7 +12730,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x15conversion_started_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\x13conversionStartedAt\x12)\n" +
 	"\x10original_deleted\x18\x11 \x01(\bR\x0foriginalDeleted\x123\n" +
 	"\x15conversion_generation\x18\x12 \x01(\x04R\x14conversionGeneration\x12*\n" +
-	"\x11source_frame_rate\x18\x13 \x01(\tR\x0fsourceFrameRate\"\xaa\x04\n" +
+	"\x11source_frame_rate\x18\x13 \x01(\tR\x0fsourceFrameRate\x12-\n" +
+	"\x12capture_generation\x18\x14 \x01(\x04R\x11captureGeneration\"\xcb\x04\n" +
 	"\x0fPeriodRecording\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -10505,7 +12749,9 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xe7\x04\n" +
+	"updated_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1f\n" +
+	"\vmedia_state\x18\r \x01(\tR\n" +
+	"mediaState\"\xe7\x04\n" +
 	"\x11LiveStreamSession\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\x04R\tsessionId\x12\x15\n" +
@@ -10638,7 +12884,31 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\f_schedule_idB\x11\n" +
 	"\x0f_retention_days\"Y\n" +
 	"\x17CreateRecordingResponse\x12>\n" +
-	"\trecording\x18\x01 \x01(\v2 .vms.database.v1.media.RecordingR\trecording\"\xab\x02\n" +
+	"\trecording\x18\x01 \x01(\v2 .vms.database.v1.media.RecordingR\trecording\"\xa2\x01\n" +
+	"#ReserveRecordingContinuationRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
+	"\frecording_id\x18\x02 \x01(\x04R\vrecordingId\x12\x1f\n" +
+	"\vmin_seconds\x18\x03 \x01(\rR\n" +
+	"minSeconds\"\xc7\x01\n" +
+	"$ReserveRecordingContinuationResponse\x12>\n" +
+	"\trecording\x18\x01 \x01(\v2 .vms.database.v1.media.RecordingR\trecording\x12\x18\n" +
+	"\aclaimed\x18\x02 \x01(\bR\aclaimed\x12+\n" +
+	"\x11remaining_seconds\x18\x03 \x01(\rR\x10remainingSeconds\x12\x18\n" +
+	"\amessage\x18\x04 \x01(\tR\amessage\"\xb5\x03\n" +
+	"\"UpdateRecordingContinuationRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
+	"\frecording_id\x18\x02 \x01(\x04R\vrecordingId\x127\n" +
+	"\x17continuation_generation\x18\x03 \x01(\x04R\x16continuationGeneration\x12\x1f\n" +
+	"\vstart_token\x18\x04 \x01(\tR\n" +
+	"startToken\x126\n" +
+	"\x06status\x18\x05 \x01(\x0e2\x1e.vms.common.v1.RecordingStatusR\x06status\x12%\n" +
+	"\x0estatus_message\x18\x06 \x01(\tR\rstatusMessage\x12*\n" +
+	"\x11source_frame_rate\x18\a \x01(\tR\x0fsourceFrameRate\x125\n" +
+	"\x14captured_duration_ms\x18\b \x01(\x04H\x00R\x12capturedDurationMs\x88\x01\x01B\x17\n" +
+	"\x15_captured_duration_ms\"[\n" +
+	"#UpdateRecordingContinuationResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\baccepted\x12\x18\n" +
+	"\achanged\x18\x02 \x01(\bR\achanged\"\x87\x03\n" +
 	"\x15ListRecordingsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
@@ -10648,17 +12918,21 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x05query\x18\x06 \x01(\tR\x05query\x12\x15\n" +
 	"\x06dvr_id\x18\a \x01(\x04R\x05dvrId\x12\x1b\n" +
 	"\tcamera_id\x18\b \x01(\x04R\bcameraId\x126\n" +
-	"\x06status\x18\t \x01(\x0e2\x1e.vms.common.v1.RecordingStatusR\x06status\"\x95\x01\n" +
+	"\x06status\x18\t \x01(\x0e2\x1e.vms.common.v1.RecordingStatusR\x06status\x12.\n" +
+	"\x04from\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
+	"\x02to\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\x02to\"\xc5\x01\n" +
 	"\x16ListRecordingsResponse\x126\n" +
 	"\x05items\x18\x01 \x03(\v2 .vms.database.v1.media.RecordingR\x05items\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
 	"\bper_page\x18\x03 \x01(\rR\aperPage\x12\x14\n" +
-	"\x05total\x18\x04 \x01(\x04R\x05total\"q\n" +
+	"\x05total\x18\x04 \x01(\x04R\x05total\x12.\n" +
+	"\x13time_window_applied\x18\x05 \x01(\bR\x11timeWindowApplied\"q\n" +
 	"\x13GetRecordingRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
 	"\frecording_id\x18\x02 \x01(\x04R\vrecordingId\"V\n" +
 	"\x14GetRecordingResponse\x12>\n" +
-	"\trecording\x18\x01 \x01(\v2 .vms.database.v1.media.RecordingR\trecording\"\xac\r\n" +
+	"\trecording\x18\x01 \x01(\v2 .vms.database.v1.media.RecordingR\trecording\"\xfc\r\n" +
 	"\x16UpdateRecordingRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
 	"\frecording_id\x18\x02 \x01(\x04R\vrecordingId\x12 \n" +
@@ -10682,7 +12956,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x1aexpected_conversion_status\x18\x12 \x01(\x0e2\x1f.vms.common.v1.ConversionStatusH\x0fR\x18expectedConversionStatus\x88\x01\x01\x12d\n" +
 	"\x1eexpected_conversion_started_at\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampH\x10R\x1bexpectedConversionStartedAt\x88\x01\x01\x12I\n" +
 	"\x1eexpected_conversion_generation\x18\x14 \x01(\x04H\x11R\x1cexpectedConversionGeneration\x88\x01\x01\x12/\n" +
-	"\x11source_frame_rate\x18\x15 \x01(\tH\x12R\x0fsourceFrameRate\x88\x01\x01B\f\n" +
+	"\x11source_frame_rate\x18\x15 \x01(\tH\x12R\x0fsourceFrameRate\x88\x01\x01\x125\n" +
+	"\x14captured_duration_ms\x18\x16 \x01(\x04H\x13R\x12capturedDurationMs\x88\x01\x01B\f\n" +
 	"\n" +
 	"_file_sizeB\x13\n" +
 	"\x11_duration_secondsB\t\n" +
@@ -10702,7 +12977,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x1b_expected_conversion_statusB!\n" +
 	"\x1f_expected_conversion_started_atB!\n" +
 	"\x1f_expected_conversion_generationB\x14\n" +
-	"\x12_source_frame_rate\"M\n" +
+	"\x12_source_frame_rateB\x17\n" +
+	"\x15_captured_duration_ms\"M\n" +
 	"\x17UpdateRecordingResponse\x12\x18\n" +
 	"\aupdated\x18\x01 \x01(\bR\aupdated\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\"t\n" +
@@ -10723,7 +12999,24 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\tfile_name\x18\a \x01(\tR\bfileName\x12\x1b\n" +
 	"\tfile_path\x18\b \x01(\tR\bfilePath\"j\n" +
 	"\x1bCreateReplaySessionResponse\x12K\n" +
-	"\x0ereplay_session\x18\x01 \x01(\v2$.vms.database.v1.media.ReplaySessionR\rreplaySession\"\xac\x02\n" +
+	"\x0ereplay_session\x18\x01 \x01(\v2$.vms.database.v1.media.ReplaySessionR\rreplaySession\"\xc3\x01\n" +
+	"\x1cReserveReplayRecoveryRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12*\n" +
+	"\x11replay_session_id\x18\x02 \x01(\x04R\x0freplaySessionId\x12>\n" +
+	"\x1bexpected_capture_generation\x18\x03 \x01(\x04R\x19expectedCaptureGeneration\"\x88\x01\n" +
+	"\x1dReserveReplayRecoveryResponse\x12K\n" +
+	"\x0ereplay_session\x18\x01 \x01(\v2$.vms.database.v1.media.ReplaySessionR\rreplaySession\x12\x1a\n" +
+	"\breserved\x18\x02 \x01(\bR\breserved\"\xa7\x02\n" +
+	"\x1aUpdateReplayCaptureRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12*\n" +
+	"\x11replay_session_id\x18\x02 \x01(\x04R\x0freplaySessionId\x12-\n" +
+	"\x12capture_generation\x18\x03 \x01(\x04R\x11captureGeneration\x123\n" +
+	"\x06status\x18\x04 \x01(\x0e2\x1b.vms.common.v1.ReplayStatusR\x06status\x12*\n" +
+	"\x11source_frame_rate\x18\x05 \x01(\tR\x0fsourceFrameRate\x12\x14\n" +
+	"\x05error\x18\x06 \x01(\tR\x05error\"S\n" +
+	"\x1bUpdateReplayCaptureResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\baccepted\x12\x18\n" +
+	"\achanged\x18\x02 \x01(\bR\achanged\"\x88\x03\n" +
 	"\x19ListReplaySessionsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
@@ -10733,12 +13026,16 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x05query\x18\x06 \x01(\tR\x05query\x12\x15\n" +
 	"\x06dvr_id\x18\a \x01(\x04R\x05dvrId\x12\x1b\n" +
 	"\tcamera_id\x18\b \x01(\x04R\bcameraId\x123\n" +
-	"\x06status\x18\t \x01(\x0e2\x1b.vms.common.v1.ReplayStatusR\x06status\"\x9d\x01\n" +
+	"\x06status\x18\t \x01(\x0e2\x1b.vms.common.v1.ReplayStatusR\x06status\x12.\n" +
+	"\x04from\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
+	"\x02to\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\x02to\"\xcd\x01\n" +
 	"\x1aListReplaySessionsResponse\x12:\n" +
 	"\x05items\x18\x01 \x03(\v2$.vms.database.v1.media.ReplaySessionR\x05items\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
 	"\bper_page\x18\x03 \x01(\rR\aperPage\x12\x14\n" +
-	"\x05total\x18\x04 \x01(\x04R\x05total\"~\n" +
+	"\x05total\x18\x04 \x01(\x04R\x05total\x12.\n" +
+	"\x13time_window_applied\x18\x05 \x01(\bR\x11timeWindowApplied\"~\n" +
 	"\x17GetReplaySessionRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12*\n" +
 	"\x11replay_session_id\x18\x02 \x01(\x04R\x0freplaySessionId\"g\n" +
@@ -10800,7 +13097,17 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
 	"release_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\treleaseAt\"r\n" +
 	"\x1dCreatePeriodRecordingResponse\x12Q\n" +
-	"\x10period_recording\x18\x01 \x01(\v2&.vms.database.v1.media.PeriodRecordingR\x0fperiodRecording\"\xd8\x02\n" +
+	"\x10period_recording\x18\x01 \x01(\v2&.vms.database.v1.media.PeriodRecordingR\x0fperiodRecording\"\x97\x02\n" +
+	"\x1dCreateTimelineRecoveryRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
+	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
+	"\tcamera_id\x18\x03 \x01(\x04R\bcameraId\x12\x17\n" +
+	"\auser_id\x18\x04 \x01(\x04R\x06userId\x129\n" +
+	"\n" +
+	"start_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x125\n" +
+	"\bend_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\aendTime\"s\n" +
+	"\x1eCreateTimelineRecoveryResponse\x12Q\n" +
+	"\x10period_recording\x18\x01 \x01(\v2&.vms.database.v1.media.PeriodRecordingR\x0fperiodRecording\"\xb4\x03\n" +
 	"\x1bListPeriodRecordingsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
@@ -10812,12 +13119,15 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\tcamera_id\x18\b \x01(\x04R\bcameraId\x12\x17\n" +
 	"\auser_id\x18\t \x01(\x04R\x06userId\x12D\n" +
 	"\x06status\x18\n" +
-	" \x01(\x0e2,.vms.database.v1.media.PeriodRecordingStatusR\x06status\"\xa1\x01\n" +
+	" \x01(\x0e2,.vms.database.v1.media.PeriodRecordingStatusR\x06status\x12.\n" +
+	"\x04from\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
+	"\x02to\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\x02to\"\xd1\x01\n" +
 	"\x1cListPeriodRecordingsResponse\x12<\n" +
 	"\x05items\x18\x01 \x03(\v2&.vms.database.v1.media.PeriodRecordingR\x05items\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
 	"\bper_page\x18\x03 \x01(\rR\aperPage\x12\x14\n" +
-	"\x05total\x18\x04 \x01(\x04R\x05total\"\x84\x01\n" +
+	"\x05total\x18\x04 \x01(\x04R\x05total\x12.\n" +
+	"\x13time_window_applied\x18\x05 \x01(\bR\x11timeWindowApplied\"\x84\x01\n" +
 	"\x19GetPeriodRecordingRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12.\n" +
 	"\x13period_recording_id\x18\x02 \x01(\x04R\x11periodRecordingId\"o\n" +
@@ -11042,7 +13352,7 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"scope_kind\x18\x02 \x01(\tR\tscopeKind\x12\x19\n" +
 	"\bscope_id\x18\x03 \x01(\x04R\ascopeId\"@\n" +
 	"$DeleteRecordingPolicyBindingResponse\x12\x18\n" +
-	"\adeleted\x18\x01 \x01(\bR\adeleted\"\xdf\x02\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted\"\xbb\x03\n" +
 	"\x1dListRecordingSchedulesRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
@@ -11056,14 +13366,17 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x06status\x18\n" +
 	" \x01(\tR\x06status\x12\x1f\n" +
 	"\vschedule_id\x18\v \x01(\x04R\n" +
-	"scheduleIdB\n" +
+	"scheduleId\x12.\n" +
+	"\x04from\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
+	"\x02to\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\x02toB\n" +
 	"\n" +
-	"\b_enabled\"\xa5\x01\n" +
+	"\b_enabled\"\xd5\x01\n" +
 	"\x1eListRecordingSchedulesResponse\x12>\n" +
 	"\x05items\x18\x01 \x03(\v2(.vms.database.v1.media.RecordingScheduleR\x05items\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
 	"\bper_page\x18\x03 \x01(\rR\aperPage\x12\x14\n" +
-	"\x05total\x18\x04 \x01(\x04R\x05total\"\xe5\x02\n" +
+	"\x05total\x18\x04 \x01(\x04R\x05total\x12.\n" +
+	"\x13time_window_applied\x18\x05 \x01(\bR\x11timeWindowApplied\"\xe5\x02\n" +
 	"\x1eCreateRecordingScheduleRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x1b\n" +
@@ -11122,7 +13435,7 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x1aCreateBulkOperationJobItem\x12#\n" +
 	"\rresource_kind\x18\x01 \x01(\tR\fresourceKind\x12\x1f\n" +
 	"\vresource_id\x18\x02 \x01(\x04R\n" +
-	"resourceId\"\xe1\x02\n" +
+	"resourceId\"\x84\x03\n" +
 	"\x1dCreateBulkOperationJobRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12%\n" +
 	"\x0eoperation_kind\x18\x02 \x01(\tR\roperationKind\x12\x1d\n" +
@@ -11131,14 +13444,24 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\bscope_id\x18\x04 \x01(\x04R\ascopeId\x120\n" +
 	"\x14request_payload_json\x18\x05 \x01(\tR\x12requestPayloadJson\x12G\n" +
 	"\x05items\x18\x06 \x03(\v21.vms.database.v1.media.CreateBulkOperationJobItemR\x05items\x12+\n" +
-	"\x12created_by_user_id\x18\a \x01(\x04R\x0fcreatedByUserId\"[\n" +
+	"\x12created_by_user_id\x18\a \x01(\x04R\x0fcreatedByUserId\x12!\n" +
+	"\fsummary_only\x18\b \x01(\bR\vsummaryOnly\"[\n" +
 	"\x1eCreateBulkOperationJobResponse\x129\n" +
-	"\x03job\x18\x01 \x01(\v2'.vms.database.v1.media.BulkOperationJobR\x03job\"l\n" +
+	"\x03job\x18\x01 \x01(\v2'.vms.database.v1.media.BulkOperationJobR\x03job\"\x8f\x01\n" +
 	"\x1aGetBulkOperationJobRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
-	"\x06job_id\x18\x02 \x01(\x04R\x05jobId\"X\n" +
+	"\x06job_id\x18\x02 \x01(\x04R\x05jobId\x12!\n" +
+	"\fsummary_only\x18\x03 \x01(\bR\vsummaryOnly\"X\n" +
 	"\x1bGetBulkOperationJobResponse\x129\n" +
-	"\x03job\x18\x01 \x01(\v2'.vms.database.v1.media.BulkOperationJobR\x03job\"\xec\x02\n" +
+	"\x03job\x18\x01 \x01(\v2'.vms.database.v1.media.BulkOperationJobR\x03job\"\xac\x01\n" +
+	" ListBulkOperationJobItemsRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
+	"\x06job_id\x18\x02 \x01(\x04R\x05jobId\x12\"\n" +
+	"\rafter_item_id\x18\x03 \x01(\x04R\vafterItemId\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\rR\x05limit\"\x93\x01\n" +
+	"!ListBulkOperationJobItemsResponse\x12A\n" +
+	"\x05items\x18\x01 \x03(\v2+.vms.database.v1.media.BulkOperationJobItemR\x05items\x12+\n" +
+	"\x12next_after_item_id\x18\x02 \x01(\x04R\x0fnextAfterItemId\"\xec\x02\n" +
 	"\x1cListBulkOperationJobsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
@@ -11157,7 +13480,7 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x05items\x18\x01 \x03(\v2'.vms.database.v1.media.BulkOperationJobR\x05items\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\rR\x04page\x12\x19\n" +
 	"\bper_page\x18\x03 \x01(\rR\aperPage\x12\x14\n" +
-	"\x05total\x18\x04 \x01(\x04R\x05total\"\xed\x04\n" +
+	"\x05total\x18\x04 \x01(\x04R\x05total\"\x90\x05\n" +
 	"\x1dUpdateBulkOperationJobRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
 	"\x06job_id\x18\x02 \x01(\x04R\x05jobId\x12\x1b\n" +
@@ -11171,7 +13494,8 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\n" +
 	"started_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampH\x06R\tstartedAt\x88\x01\x01\x12B\n" +
 	"\fcompleted_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampH\aR\vcompletedAt\x88\x01\x01B\t\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampH\aR\vcompletedAt\x88\x01\x01\x12!\n" +
+	"\fsummary_only\x18\v \x01(\bR\vsummaryOnlyB\t\n" +
 	"\a_statusB\x11\n" +
 	"\x0f_status_messageB\x0e\n" +
 	"\f_total_itemsB\x12\n" +
@@ -11193,7 +13517,26 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\fprocessed_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampH\x00R\vprocessedAt\x88\x01\x01B\x0f\n" +
 	"\r_processed_at\"e\n" +
 	"\"UpdateBulkOperationJobItemResponse\x12?\n" +
-	"\x04item\x18\x01 \x01(\v2+.vms.database.v1.media.BulkOperationJobItemR\x04item\"\xb4\x04\n" +
+	"\x04item\x18\x01 \x01(\v2+.vms.database.v1.media.BulkOperationJobItemR\x04item\"\xa1\x01\n" +
+	"\x1aBulkOperationJobItemResult\x12#\n" +
+	"\rresource_kind\x18\x01 \x01(\tR\fresourceKind\x12\x1f\n" +
+	"\vresource_id\x18\x02 \x01(\x04R\n" +
+	"resourceId\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12%\n" +
+	"\x0eresult_message\x18\x04 \x01(\tR\rresultMessage\"\x82\x01\n" +
+	"\x1aBulkOperationJobCompletion\x12%\n" +
+	"\x0estatus_message\x18\x01 \x01(\tR\rstatusMessage\x12=\n" +
+	"\fcompleted_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\vcompletedAt\"\xd2\x02\n" +
+	"%RecordBulkOperationJobProgressRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
+	"\x06job_id\x18\x02 \x01(\x04R\x05jobId\x12G\n" +
+	"\x05items\x18\x03 \x03(\v21.vms.database.v1.media.BulkOperationJobItemResultR\x05items\x12=\n" +
+	"\fprocessed_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\vprocessedAt\x12Q\n" +
+	"\n" +
+	"completion\x18\x05 \x01(\v21.vms.database.v1.media.BulkOperationJobCompletionR\n" +
+	"completion\"c\n" +
+	"&RecordBulkOperationJobProgressResponse\x129\n" +
+	"\x03job\x18\x01 \x01(\v2'.vms.database.v1.media.BulkOperationJobR\x03job\"\xb4\x04\n" +
 	"\x1dCreateEvidenceArtifactRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x1d\n" +
@@ -11333,7 +13676,65 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\bmedia_id\x18\x03 \x01(\x04R\amediaId\x12\x18\n" +
 	"\aattempt\x18\x04 \x01(\x04R\aattempt\"3\n" +
 	"\x17FinishRetentionResponse\x12\x18\n" +
-	"\adeleted\x18\x01 \x01(\bR\adeleted*\xa5\x02\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted\"\x89\x01\n" +
+	"\x1bGetRecordingRecoveryRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x14\n" +
+	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x1b\n" +
+	"\ttarget_id\x18\x03 \x01(\x04R\btargetId\"\x98\x02\n" +
+	"\x1bSetRecordingRecoveryRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x14\n" +
+	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x1b\n" +
+	"\ttarget_id\x18\x03 \x01(\x04R\btargetId\x12%\n" +
+	"\x0econdominium_id\x18\x04 \x01(\x04R\rcondominiumId\x12\x15\n" +
+	"\x06dvr_id\x18\x05 \x01(\x04R\x05dvrId\x12\x12\n" +
+	"\x04mode\x18\x06 \x01(\tR\x04mode\x12\x1f\n" +
+	"\vmax_seconds\x18\a \x01(\rR\n" +
+	"maxSeconds\x12\x1a\n" +
+	"\brevision\x18\b \x01(\x04R\brevision\"h\n" +
+	"\x1cGetRecordingRecoveryResponse\x12H\n" +
+	"\x06report\x18\x01 \x01(\v20.vms.database.v1.media.RecordingRecoveryResponseR\x06report\"h\n" +
+	"\x1cSetRecordingRecoveryResponse\x12H\n" +
+	"\x06report\x18\x01 \x01(\v20.vms.database.v1.media.RecordingRecoveryResponseR\x06report\"\xeb\t\n" +
+	"\x19RecordingRecoveryResponse\x12\x14\n" +
+	"\x05scope\x18\x01 \x01(\tR\x05scope\x12\x1b\n" +
+	"\ttarget_id\x18\x02 \x01(\x04R\btargetId\x12\x1f\n" +
+	"\vtarget_name\x18\x03 \x01(\tR\n" +
+	"targetName\x12%\n" +
+	"\x0econdominium_id\x18\x04 \x01(\x04R\rcondominiumId\x12\x15\n" +
+	"\x06dvr_id\x18\x05 \x01(\x04R\x05dvrId\x12\x12\n" +
+	"\x04mode\x18\x06 \x01(\tR\x04mode\x12\x1f\n" +
+	"\vmax_seconds\x18\a \x01(\rR\n" +
+	"maxSeconds\x12\x1a\n" +
+	"\brevision\x18\b \x01(\x04R\brevision\x12%\n" +
+	"\x0eeffective_mode\x18\t \x01(\tR\reffectiveMode\x12)\n" +
+	"\x10effective_source\x18\n" +
+	" \x01(\tR\x0feffectiveSource\x122\n" +
+	"\x15effective_max_seconds\x18\v \x01(\rR\x13effectiveMaxSeconds\x12#\n" +
+	"\rruntime_known\x18\f \x01(\bR\fruntimeKnown\x12'\n" +
+	"\x0fscheduler_limit\x18\r \x01(\rR\x0eschedulerLimit\x122\n" +
+	"\x15scheduler_max_seconds\x18\x0e \x01(\rR\x13schedulerMaxSeconds\x12\x1e\n" +
+	"\n" +
+	"restricted\x18\x0f \x01(\bR\n" +
+	"restricted\x12\x18\n" +
+	"\aallowed\x18\x10 \x01(\bR\aallowed\x12-\n" +
+	"\x12conversion_enabled\x18\x11 \x01(\bR\x11conversionEnabled\x12\x16\n" +
+	"\x06queued\x18\x12 \x01(\rR\x06queued\x12\x18\n" +
+	"\arunning\x18\x13 \x01(\rR\arunning\x12!\n" +
+	"\fattempts_24h\x18\x14 \x01(\rR\vattempts24h\x12#\n" +
+	"\rrecovered_24h\x18\x15 \x01(\rR\frecovered24h\x12\x1d\n" +
+	"\n" +
+	"failed_24h\x18\x16 \x01(\rR\tfailed24h\x12&\n" +
+	"\x0favg_seconds_24h\x18\x17 \x01(\rR\ravgSeconds24h\x12\x1c\n" +
+	"\tavailable\x18\x18 \x01(\rR\tavailable\x12)\n" +
+	"\x10capacity_visible\x18\x19 \x01(\bR\x0fcapacityVisible\x12#\n" +
+	"\rstorage_state\x18\x1a \x01(\tR\fstorageState\x12J\n" +
+	"\x13storage_observed_at\x18\x1b \x01(\v2\x1a.google.protobuf.TimestampR\x11storageObservedAt\x122\n" +
+	"\x15last_conclusive_state\x18\x1c \x01(\tR\x13lastConclusiveState\x12Y\n" +
+	"\x1blast_conclusive_observed_at\x18\x1d \x01(\v2\x1a.google.protobuf.TimestampR\x18lastConclusiveObservedAt\x12.\n" +
+	"\x10recovery_blocked\x18\x1e \x01(\bH\x00R\x0frecoveryBlocked\x88\x01\x01\x12\x1e\n" +
+	"\bdvr_busy\x18\x1f \x01(\bH\x01R\advrBusy\x88\x01\x01B\x13\n" +
+	"\x11_recovery_blockedB\v\n" +
+	"\t_dvr_busy*\xa5\x02\n" +
 	"\x15PeriodRecordingStatus\x12'\n" +
 	"#PERIOD_RECORDING_STATUS_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fPERIOD_RECORDING_STATUS_PENDING\x10\x01\x12&\n" +
@@ -11345,19 +13746,24 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x14MaintenanceMediaKind\x12&\n" +
 	"\"MAINTENANCE_MEDIA_KIND_UNSPECIFIED\x10\x00\x12$\n" +
 	" MAINTENANCE_MEDIA_KIND_RECORDING\x10\x01\x12!\n" +
-	"\x1dMAINTENANCE_MEDIA_KIND_REPLAY\x10\x022\xa3B\n" +
+	"\x1dMAINTENANCE_MEDIA_KIND_REPLAY\x10\x022\x97M\n" +
 	"\x17VmsDatabaseMediaService\x12p\n" +
-	"\x0fCreateRecording\x12-.vms.database.v1.media.CreateRecordingRequest\x1a..vms.database.v1.media.CreateRecordingResponse\x12m\n" +
+	"\x0fCreateRecording\x12-.vms.database.v1.media.CreateRecordingRequest\x1a..vms.database.v1.media.CreateRecordingResponse\x12\x97\x01\n" +
+	"\x1cReserveRecordingContinuation\x12:.vms.database.v1.media.ReserveRecordingContinuationRequest\x1a;.vms.database.v1.media.ReserveRecordingContinuationResponse\x12\x94\x01\n" +
+	"\x1bUpdateRecordingContinuation\x129.vms.database.v1.media.UpdateRecordingContinuationRequest\x1a:.vms.database.v1.media.UpdateRecordingContinuationResponse\x12m\n" +
 	"\x0eListRecordings\x12,.vms.database.v1.media.ListRecordingsRequest\x1a-.vms.database.v1.media.ListRecordingsResponse\x12g\n" +
 	"\fGetRecording\x12*.vms.database.v1.media.GetRecordingRequest\x1a+.vms.database.v1.media.GetRecordingResponse\x12p\n" +
 	"\x0fUpdateRecording\x12-.vms.database.v1.media.UpdateRecordingRequest\x1a..vms.database.v1.media.UpdateRecordingResponse\x12p\n" +
 	"\x0fDeleteRecording\x12-.vms.database.v1.media.DeleteRecordingRequest\x1a..vms.database.v1.media.DeleteRecordingResponse\x12|\n" +
-	"\x13CreateReplaySession\x121.vms.database.v1.media.CreateReplaySessionRequest\x1a2.vms.database.v1.media.CreateReplaySessionResponse\x12y\n" +
+	"\x13CreateReplaySession\x121.vms.database.v1.media.CreateReplaySessionRequest\x1a2.vms.database.v1.media.CreateReplaySessionResponse\x12\x82\x01\n" +
+	"\x15ReserveReplayRecovery\x123.vms.database.v1.media.ReserveReplayRecoveryRequest\x1a4.vms.database.v1.media.ReserveReplayRecoveryResponse\x12|\n" +
+	"\x13UpdateReplayCapture\x121.vms.database.v1.media.UpdateReplayCaptureRequest\x1a2.vms.database.v1.media.UpdateReplayCaptureResponse\x12y\n" +
 	"\x12ListReplaySessions\x120.vms.database.v1.media.ListReplaySessionsRequest\x1a1.vms.database.v1.media.ListReplaySessionsResponse\x12s\n" +
 	"\x10GetReplaySession\x12..vms.database.v1.media.GetReplaySessionRequest\x1a/.vms.database.v1.media.GetReplaySessionResponse\x12|\n" +
 	"\x13UpdateReplaySession\x121.vms.database.v1.media.UpdateReplaySessionRequest\x1a2.vms.database.v1.media.UpdateReplaySessionResponse\x12|\n" +
 	"\x13DeleteReplaySession\x121.vms.database.v1.media.DeleteReplaySessionRequest\x1a2.vms.database.v1.media.DeleteReplaySessionResponse\x12\x82\x01\n" +
-	"\x15CreatePeriodRecording\x123.vms.database.v1.media.CreatePeriodRecordingRequest\x1a4.vms.database.v1.media.CreatePeriodRecordingResponse\x12\x7f\n" +
+	"\x15CreatePeriodRecording\x123.vms.database.v1.media.CreatePeriodRecordingRequest\x1a4.vms.database.v1.media.CreatePeriodRecordingResponse\x12\x85\x01\n" +
+	"\x16CreateTimelineRecovery\x124.vms.database.v1.media.CreateTimelineRecoveryRequest\x1a5.vms.database.v1.media.CreateTimelineRecoveryResponse\x12\x7f\n" +
 	"\x14ListPeriodRecordings\x122.vms.database.v1.media.ListPeriodRecordingsRequest\x1a3.vms.database.v1.media.ListPeriodRecordingsResponse\x12y\n" +
 	"\x12GetPeriodRecording\x120.vms.database.v1.media.GetPeriodRecordingRequest\x1a1.vms.database.v1.media.GetPeriodRecordingResponse\x12\x94\x01\n" +
 	"\x1bUpdatePeriodRecordingStatus\x129.vms.database.v1.media.UpdatePeriodRecordingStatusRequest\x1a:.vms.database.v1.media.UpdatePeriodRecordingStatusResponse\x12\x88\x01\n" +
@@ -11385,7 +13791,10 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x18ReplaceRecordingPolicies\x126.vms.database.v1.media.ReplaceRecordingPoliciesRequest\x1a7.vms.database.v1.media.ReplaceRecordingPoliciesResponse\x12\x94\x01\n" +
 	"\x1bListRecordingPolicyBindings\x129.vms.database.v1.media.ListRecordingPolicyBindingsRequest\x1a:.vms.database.v1.media.ListRecordingPolicyBindingsResponse\x12\x97\x01\n" +
 	"\x1cUpsertRecordingPolicyBinding\x12:.vms.database.v1.media.UpsertRecordingPolicyBindingRequest\x1a;.vms.database.v1.media.UpsertRecordingPolicyBindingResponse\x12\x97\x01\n" +
-	"\x1cDeleteRecordingPolicyBinding\x12:.vms.database.v1.media.DeleteRecordingPolicyBindingRequest\x1a;.vms.database.v1.media.DeleteRecordingPolicyBindingResponse\x12\x85\x01\n" +
+	"\x1cDeleteRecordingPolicyBinding\x12:.vms.database.v1.media.DeleteRecordingPolicyBindingRequest\x1a;.vms.database.v1.media.DeleteRecordingPolicyBindingResponse\x12\x7f\n" +
+	"\x14GetRecordingRecovery\x122.vms.database.v1.media.GetRecordingRecoveryRequest\x1a3.vms.database.v1.media.GetRecordingRecoveryResponse\x12\x7f\n" +
+	"\x14SetRecordingRecovery\x122.vms.database.v1.media.SetRecordingRecoveryRequest\x1a3.vms.database.v1.media.SetRecordingRecoveryResponse\x12\x82\x01\n" +
+	"\x15ListRecordingCoverage\x123.vms.database.v1.media.ListRecordingCoverageRequest\x1a4.vms.database.v1.media.ListRecordingCoverageResponse\x12\x85\x01\n" +
 	"\x16ListRecordingSchedules\x124.vms.database.v1.media.ListRecordingSchedulesRequest\x1a5.vms.database.v1.media.ListRecordingSchedulesResponse\x12\x88\x01\n" +
 	"\x17CreateRecordingSchedule\x125.vms.database.v1.media.CreateRecordingScheduleRequest\x1a6.vms.database.v1.media.CreateRecordingScheduleResponse\x12\x88\x01\n" +
 	"\x17UpdateRecordingSchedule\x125.vms.database.v1.media.UpdateRecordingScheduleRequest\x1a6.vms.database.v1.media.UpdateRecordingScheduleResponse\x12\x88\x01\n" +
@@ -11393,10 +13802,12 @@ const file_database_media_database_media_proto_rawDesc = "" +
 	"\x19ListDueRecordingSchedules\x127.vms.database.v1.media.ListDueRecordingSchedulesRequest\x1a8.vms.database.v1.media.ListDueRecordingSchedulesResponse\x12\x91\x01\n" +
 	"\x1aUpdateRecordingScheduleRun\x128.vms.database.v1.media.UpdateRecordingScheduleRunRequest\x1a9.vms.database.v1.media.UpdateRecordingScheduleRunResponse\x12\x85\x01\n" +
 	"\x16CreateBulkOperationJob\x124.vms.database.v1.media.CreateBulkOperationJobRequest\x1a5.vms.database.v1.media.CreateBulkOperationJobResponse\x12|\n" +
-	"\x13GetBulkOperationJob\x121.vms.database.v1.media.GetBulkOperationJobRequest\x1a2.vms.database.v1.media.GetBulkOperationJobResponse\x12\x82\x01\n" +
+	"\x13GetBulkOperationJob\x121.vms.database.v1.media.GetBulkOperationJobRequest\x1a2.vms.database.v1.media.GetBulkOperationJobResponse\x12\x8e\x01\n" +
+	"\x19ListBulkOperationJobItems\x127.vms.database.v1.media.ListBulkOperationJobItemsRequest\x1a8.vms.database.v1.media.ListBulkOperationJobItemsResponse\x12\x82\x01\n" +
 	"\x15ListBulkOperationJobs\x123.vms.database.v1.media.ListBulkOperationJobsRequest\x1a4.vms.database.v1.media.ListBulkOperationJobsResponse\x12\x85\x01\n" +
 	"\x16UpdateBulkOperationJob\x124.vms.database.v1.media.UpdateBulkOperationJobRequest\x1a5.vms.database.v1.media.UpdateBulkOperationJobResponse\x12\x91\x01\n" +
-	"\x1aUpdateBulkOperationJobItem\x128.vms.database.v1.media.UpdateBulkOperationJobItemRequest\x1a9.vms.database.v1.media.UpdateBulkOperationJobItemResponse\x12\x85\x01\n" +
+	"\x1aUpdateBulkOperationJobItem\x128.vms.database.v1.media.UpdateBulkOperationJobItemRequest\x1a9.vms.database.v1.media.UpdateBulkOperationJobItemResponse\x12\x9d\x01\n" +
+	"\x1eRecordBulkOperationJobProgress\x12<.vms.database.v1.media.RecordBulkOperationJobProgressRequest\x1a=.vms.database.v1.media.RecordBulkOperationJobProgressResponse\x12\x85\x01\n" +
 	"\x16CreateEvidenceArtifact\x124.vms.database.v1.media.CreateEvidenceArtifactRequest\x1a5.vms.database.v1.media.CreateEvidenceArtifactResponse\x12|\n" +
 	"\x13GetEvidenceArtifact\x121.vms.database.v1.media.GetEvidenceArtifactRequest\x1a2.vms.database.v1.media.GetEvidenceArtifactResponse\x12\x82\x01\n" +
 	"\x15ListEvidenceArtifacts\x123.vms.database.v1.media.ListEvidenceArtifactsRequest\x1a4.vms.database.v1.media.ListEvidenceArtifactsResponse\x12\xa0\x01\n" +
@@ -11423,499 +13834,593 @@ func file_database_media_database_media_proto_rawDescGZIP() []byte {
 }
 
 var file_database_media_database_media_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_database_media_database_media_proto_msgTypes = make([]protoimpl.MessageInfo, 141)
+var file_database_media_database_media_proto_msgTypes = make([]protoimpl.MessageInfo, 167)
 var file_database_media_database_media_proto_goTypes = []any{
 	(PeriodRecordingStatus)(0),                            // 0: vms.database.v1.media.PeriodRecordingStatus
 	(MaintenanceMediaKind)(0),                             // 1: vms.database.v1.media.MaintenanceMediaKind
 	(*Recording)(nil),                                     // 2: vms.database.v1.media.Recording
-	(*RecordingSchedule)(nil),                             // 3: vms.database.v1.media.RecordingSchedule
-	(*RecordingPolicy)(nil),                               // 4: vms.database.v1.media.RecordingPolicy
-	(*RecordingPolicyBinding)(nil),                        // 5: vms.database.v1.media.RecordingPolicyBinding
-	(*ReplaySession)(nil),                                 // 6: vms.database.v1.media.ReplaySession
-	(*PeriodRecording)(nil),                               // 7: vms.database.v1.media.PeriodRecording
-	(*LiveStreamSession)(nil),                             // 8: vms.database.v1.media.LiveStreamSession
-	(*LiveWallLayout)(nil),                                // 9: vms.database.v1.media.LiveWallLayout
-	(*CameraGroup)(nil),                                   // 10: vms.database.v1.media.CameraGroup
-	(*BulkOperationJob)(nil),                              // 11: vms.database.v1.media.BulkOperationJob
-	(*BulkOperationJobItem)(nil),                          // 12: vms.database.v1.media.BulkOperationJobItem
-	(*EvidenceArtifact)(nil),                              // 13: vms.database.v1.media.EvidenceArtifact
-	(*CreateRecordingRequest)(nil),                        // 14: vms.database.v1.media.CreateRecordingRequest
-	(*CreateRecordingResponse)(nil),                       // 15: vms.database.v1.media.CreateRecordingResponse
-	(*ListRecordingsRequest)(nil),                         // 16: vms.database.v1.media.ListRecordingsRequest
-	(*ListRecordingsResponse)(nil),                        // 17: vms.database.v1.media.ListRecordingsResponse
-	(*GetRecordingRequest)(nil),                           // 18: vms.database.v1.media.GetRecordingRequest
-	(*GetRecordingResponse)(nil),                          // 19: vms.database.v1.media.GetRecordingResponse
-	(*UpdateRecordingRequest)(nil),                        // 20: vms.database.v1.media.UpdateRecordingRequest
-	(*UpdateRecordingResponse)(nil),                       // 21: vms.database.v1.media.UpdateRecordingResponse
-	(*DeleteRecordingRequest)(nil),                        // 22: vms.database.v1.media.DeleteRecordingRequest
-	(*DeleteRecordingResponse)(nil),                       // 23: vms.database.v1.media.DeleteRecordingResponse
-	(*CreateReplaySessionRequest)(nil),                    // 24: vms.database.v1.media.CreateReplaySessionRequest
-	(*CreateReplaySessionResponse)(nil),                   // 25: vms.database.v1.media.CreateReplaySessionResponse
-	(*ListReplaySessionsRequest)(nil),                     // 26: vms.database.v1.media.ListReplaySessionsRequest
-	(*ListReplaySessionsResponse)(nil),                    // 27: vms.database.v1.media.ListReplaySessionsResponse
-	(*GetReplaySessionRequest)(nil),                       // 28: vms.database.v1.media.GetReplaySessionRequest
-	(*GetReplaySessionResponse)(nil),                      // 29: vms.database.v1.media.GetReplaySessionResponse
-	(*UpdateReplaySessionRequest)(nil),                    // 30: vms.database.v1.media.UpdateReplaySessionRequest
-	(*UpdateReplaySessionResponse)(nil),                   // 31: vms.database.v1.media.UpdateReplaySessionResponse
-	(*DeleteReplaySessionRequest)(nil),                    // 32: vms.database.v1.media.DeleteReplaySessionRequest
-	(*DeleteReplaySessionResponse)(nil),                   // 33: vms.database.v1.media.DeleteReplaySessionResponse
-	(*CreatePeriodRecordingRequest)(nil),                  // 34: vms.database.v1.media.CreatePeriodRecordingRequest
-	(*CreatePeriodRecordingResponse)(nil),                 // 35: vms.database.v1.media.CreatePeriodRecordingResponse
-	(*ListPeriodRecordingsRequest)(nil),                   // 36: vms.database.v1.media.ListPeriodRecordingsRequest
-	(*ListPeriodRecordingsResponse)(nil),                  // 37: vms.database.v1.media.ListPeriodRecordingsResponse
-	(*GetPeriodRecordingRequest)(nil),                     // 38: vms.database.v1.media.GetPeriodRecordingRequest
-	(*GetPeriodRecordingResponse)(nil),                    // 39: vms.database.v1.media.GetPeriodRecordingResponse
-	(*UpdatePeriodRecordingStatusRequest)(nil),            // 40: vms.database.v1.media.UpdatePeriodRecordingStatusRequest
-	(*UpdatePeriodRecordingStatusResponse)(nil),           // 41: vms.database.v1.media.UpdatePeriodRecordingStatusResponse
-	(*CreateLiveStreamSessionRequest)(nil),                // 42: vms.database.v1.media.CreateLiveStreamSessionRequest
-	(*CreateLiveStreamSessionResponse)(nil),               // 43: vms.database.v1.media.CreateLiveStreamSessionResponse
-	(*ListLiveStreamSessionsRequest)(nil),                 // 44: vms.database.v1.media.ListLiveStreamSessionsRequest
-	(*ListLiveStreamSessionsResponse)(nil),                // 45: vms.database.v1.media.ListLiveStreamSessionsResponse
-	(*GetLiveStreamSessionRequest)(nil),                   // 46: vms.database.v1.media.GetLiveStreamSessionRequest
-	(*GetLiveStreamSessionResponse)(nil),                  // 47: vms.database.v1.media.GetLiveStreamSessionResponse
-	(*RenewLiveStreamSessionRequest)(nil),                 // 48: vms.database.v1.media.RenewLiveStreamSessionRequest
-	(*RenewLiveStreamSessionResponse)(nil),                // 49: vms.database.v1.media.RenewLiveStreamSessionResponse
-	(*UpdateLiveStreamSessionStreamStateRequest)(nil),     // 50: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
-	(*UpdateLiveStreamSessionStreamStateResponse)(nil),    // 51: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
-	(*DeleteLiveStreamSessionRequest)(nil),                // 52: vms.database.v1.media.DeleteLiveStreamSessionRequest
-	(*DeleteLiveStreamSessionResponse)(nil),               // 53: vms.database.v1.media.DeleteLiveStreamSessionResponse
-	(*ExpireLiveStreamSessionRequest)(nil),                // 54: vms.database.v1.media.ExpireLiveStreamSessionRequest
-	(*ExpireLiveStreamSessionResponse)(nil),               // 55: vms.database.v1.media.ExpireLiveStreamSessionResponse
-	(*DeleteExpiredLiveStreamSessionRequest)(nil),         // 56: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
-	(*DeleteExpiredLiveStreamSessionResponse)(nil),        // 57: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
-	(*DeferExpiredLiveStreamSessionRequest)(nil),          // 58: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
-	(*DeferExpiredLiveStreamSessionResponse)(nil),         // 59: vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
-	(*CheckLiveStreamSessionActiveRequest)(nil),           // 60: vms.database.v1.media.CheckLiveStreamSessionActiveRequest
-	(*CheckLiveStreamSessionActiveResponse)(nil),          // 61: vms.database.v1.media.CheckLiveStreamSessionActiveResponse
-	(*CountActiveLiveStreamSessionsByCameraRequest)(nil),  // 62: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
-	(*CountActiveLiveStreamSessionsByCameraResponse)(nil), // 63: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
-	(*ListExpiredLiveStreamSessionsRequest)(nil),          // 64: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
-	(*ListExpiredLiveStreamSessionsResponse)(nil),         // 65: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
-	(*ListLiveWallLayoutsRequest)(nil),                    // 66: vms.database.v1.media.ListLiveWallLayoutsRequest
-	(*ListLiveWallLayoutsResponse)(nil),                   // 67: vms.database.v1.media.ListLiveWallLayoutsResponse
-	(*CreateLiveWallLayoutRequest)(nil),                   // 68: vms.database.v1.media.CreateLiveWallLayoutRequest
-	(*CreateLiveWallLayoutResponse)(nil),                  // 69: vms.database.v1.media.CreateLiveWallLayoutResponse
-	(*UpdateLiveWallLayoutRequest)(nil),                   // 70: vms.database.v1.media.UpdateLiveWallLayoutRequest
-	(*UpdateLiveWallLayoutResponse)(nil),                  // 71: vms.database.v1.media.UpdateLiveWallLayoutResponse
-	(*DeleteLiveWallLayoutRequest)(nil),                   // 72: vms.database.v1.media.DeleteLiveWallLayoutRequest
-	(*DeleteLiveWallLayoutResponse)(nil),                  // 73: vms.database.v1.media.DeleteLiveWallLayoutResponse
-	(*ListCameraGroupsRequest)(nil),                       // 74: vms.database.v1.media.ListCameraGroupsRequest
-	(*ListCameraGroupsResponse)(nil),                      // 75: vms.database.v1.media.ListCameraGroupsResponse
-	(*CreateCameraGroupRequest)(nil),                      // 76: vms.database.v1.media.CreateCameraGroupRequest
-	(*CreateCameraGroupResponse)(nil),                     // 77: vms.database.v1.media.CreateCameraGroupResponse
-	(*UpdateCameraGroupRequest)(nil),                      // 78: vms.database.v1.media.UpdateCameraGroupRequest
-	(*UpdateCameraGroupResponse)(nil),                     // 79: vms.database.v1.media.UpdateCameraGroupResponse
-	(*DeleteCameraGroupRequest)(nil),                      // 80: vms.database.v1.media.DeleteCameraGroupRequest
-	(*DeleteCameraGroupResponse)(nil),                     // 81: vms.database.v1.media.DeleteCameraGroupResponse
-	(*ListRecordingPoliciesRequest)(nil),                  // 82: vms.database.v1.media.ListRecordingPoliciesRequest
-	(*ListRecordingPoliciesResponse)(nil),                 // 83: vms.database.v1.media.ListRecordingPoliciesResponse
-	(*ReplaceRecordingPoliciesRequest)(nil),               // 84: vms.database.v1.media.ReplaceRecordingPoliciesRequest
-	(*ReplaceRecordingPoliciesResponse)(nil),              // 85: vms.database.v1.media.ReplaceRecordingPoliciesResponse
-	(*ListRecordingPolicyBindingsRequest)(nil),            // 86: vms.database.v1.media.ListRecordingPolicyBindingsRequest
-	(*ListRecordingPolicyBindingsResponse)(nil),           // 87: vms.database.v1.media.ListRecordingPolicyBindingsResponse
-	(*UpsertRecordingPolicyBindingRequest)(nil),           // 88: vms.database.v1.media.UpsertRecordingPolicyBindingRequest
-	(*UpsertRecordingPolicyBindingResponse)(nil),          // 89: vms.database.v1.media.UpsertRecordingPolicyBindingResponse
-	(*DeleteRecordingPolicyBindingRequest)(nil),           // 90: vms.database.v1.media.DeleteRecordingPolicyBindingRequest
-	(*DeleteRecordingPolicyBindingResponse)(nil),          // 91: vms.database.v1.media.DeleteRecordingPolicyBindingResponse
-	(*ListRecordingSchedulesRequest)(nil),                 // 92: vms.database.v1.media.ListRecordingSchedulesRequest
-	(*ListRecordingSchedulesResponse)(nil),                // 93: vms.database.v1.media.ListRecordingSchedulesResponse
-	(*CreateRecordingScheduleRequest)(nil),                // 94: vms.database.v1.media.CreateRecordingScheduleRequest
-	(*CreateRecordingScheduleResponse)(nil),               // 95: vms.database.v1.media.CreateRecordingScheduleResponse
-	(*UpdateRecordingScheduleRequest)(nil),                // 96: vms.database.v1.media.UpdateRecordingScheduleRequest
-	(*UpdateRecordingScheduleResponse)(nil),               // 97: vms.database.v1.media.UpdateRecordingScheduleResponse
-	(*DeleteRecordingScheduleRequest)(nil),                // 98: vms.database.v1.media.DeleteRecordingScheduleRequest
-	(*DeleteRecordingScheduleResponse)(nil),               // 99: vms.database.v1.media.DeleteRecordingScheduleResponse
-	(*ListDueRecordingSchedulesRequest)(nil),              // 100: vms.database.v1.media.ListDueRecordingSchedulesRequest
-	(*ListDueRecordingSchedulesResponse)(nil),             // 101: vms.database.v1.media.ListDueRecordingSchedulesResponse
-	(*UpdateRecordingScheduleRunRequest)(nil),             // 102: vms.database.v1.media.UpdateRecordingScheduleRunRequest
-	(*UpdateRecordingScheduleRunResponse)(nil),            // 103: vms.database.v1.media.UpdateRecordingScheduleRunResponse
-	(*CreateBulkOperationJobItem)(nil),                    // 104: vms.database.v1.media.CreateBulkOperationJobItem
-	(*CreateBulkOperationJobRequest)(nil),                 // 105: vms.database.v1.media.CreateBulkOperationJobRequest
-	(*CreateBulkOperationJobResponse)(nil),                // 106: vms.database.v1.media.CreateBulkOperationJobResponse
-	(*GetBulkOperationJobRequest)(nil),                    // 107: vms.database.v1.media.GetBulkOperationJobRequest
-	(*GetBulkOperationJobResponse)(nil),                   // 108: vms.database.v1.media.GetBulkOperationJobResponse
-	(*ListBulkOperationJobsRequest)(nil),                  // 109: vms.database.v1.media.ListBulkOperationJobsRequest
-	(*ListBulkOperationJobsResponse)(nil),                 // 110: vms.database.v1.media.ListBulkOperationJobsResponse
-	(*UpdateBulkOperationJobRequest)(nil),                 // 111: vms.database.v1.media.UpdateBulkOperationJobRequest
-	(*UpdateBulkOperationJobResponse)(nil),                // 112: vms.database.v1.media.UpdateBulkOperationJobResponse
-	(*UpdateBulkOperationJobItemRequest)(nil),             // 113: vms.database.v1.media.UpdateBulkOperationJobItemRequest
-	(*UpdateBulkOperationJobItemResponse)(nil),            // 114: vms.database.v1.media.UpdateBulkOperationJobItemResponse
-	(*CreateEvidenceArtifactRequest)(nil),                 // 115: vms.database.v1.media.CreateEvidenceArtifactRequest
-	(*CreateEvidenceArtifactResponse)(nil),                // 116: vms.database.v1.media.CreateEvidenceArtifactResponse
-	(*GetEvidenceArtifactRequest)(nil),                    // 117: vms.database.v1.media.GetEvidenceArtifactRequest
-	(*GetEvidenceArtifactResponse)(nil),                   // 118: vms.database.v1.media.GetEvidenceArtifactResponse
-	(*ListEvidenceArtifactsRequest)(nil),                  // 119: vms.database.v1.media.ListEvidenceArtifactsRequest
-	(*ListEvidenceArtifactsResponse)(nil),                 // 120: vms.database.v1.media.ListEvidenceArtifactsResponse
-	(*ListPendingConversionRecordingsRequest)(nil),        // 121: vms.database.v1.media.ListPendingConversionRecordingsRequest
-	(*ListPendingConversionRecordingsResponse)(nil),       // 122: vms.database.v1.media.ListPendingConversionRecordingsResponse
-	(*ListPendingConversionReplaySessionsRequest)(nil),    // 123: vms.database.v1.media.ListPendingConversionReplaySessionsRequest
-	(*ListPendingConversionReplaySessionsResponse)(nil),   // 124: vms.database.v1.media.ListPendingConversionReplaySessionsResponse
-	(*ListExpiredRecordingsRequest)(nil),                  // 125: vms.database.v1.media.ListExpiredRecordingsRequest
-	(*ListExpiredRecordingsResponse)(nil),                 // 126: vms.database.v1.media.ListExpiredRecordingsResponse
-	(*ListExpiredReplaySessionsRequest)(nil),              // 127: vms.database.v1.media.ListExpiredReplaySessionsRequest
-	(*ListExpiredReplaySessionsResponse)(nil),             // 128: vms.database.v1.media.ListExpiredReplaySessionsResponse
-	(*ListConversionReconcileCandidatesRequest)(nil),      // 129: vms.database.v1.media.ListConversionReconcileCandidatesRequest
-	(*ConversionReconcileObservation)(nil),                // 130: vms.database.v1.media.ConversionReconcileObservation
-	(*ConversionReconcileCandidate)(nil),                  // 131: vms.database.v1.media.ConversionReconcileCandidate
-	(*ListConversionReconcileCandidatesResponse)(nil),     // 132: vms.database.v1.media.ListConversionReconcileCandidatesResponse
-	(*PrepareConversionReconcileRequest)(nil),             // 133: vms.database.v1.media.PrepareConversionReconcileRequest
-	(*PrepareConversionReconcileResponse)(nil),            // 134: vms.database.v1.media.PrepareConversionReconcileResponse
-	(*ListRetentionCandidatesRequest)(nil),                // 135: vms.database.v1.media.ListRetentionCandidatesRequest
-	(*RetentionCandidate)(nil),                            // 136: vms.database.v1.media.RetentionCandidate
-	(*ListRetentionCandidatesResponse)(nil),               // 137: vms.database.v1.media.ListRetentionCandidatesResponse
-	(*ReserveRetentionRequest)(nil),                       // 138: vms.database.v1.media.ReserveRetentionRequest
-	(*RetentionReservation)(nil),                          // 139: vms.database.v1.media.RetentionReservation
-	(*ReserveRetentionResponse)(nil),                      // 140: vms.database.v1.media.ReserveRetentionResponse
-	(*FinishRetentionRequest)(nil),                        // 141: vms.database.v1.media.FinishRetentionRequest
-	(*FinishRetentionResponse)(nil),                       // 142: vms.database.v1.media.FinishRetentionResponse
-	(*timestamppb.Timestamp)(nil),                         // 143: google.protobuf.Timestamp
-	(common.RecordingType)(0),                             // 144: vms.common.v1.RecordingType
-	(common.RecordingStatus)(0),                           // 145: vms.common.v1.RecordingStatus
-	(common.ConversionStatus)(0),                          // 146: vms.common.v1.ConversionStatus
-	(common.ReplayStatus)(0),                              // 147: vms.common.v1.ReplayStatus
-	(common.StreamType)(0),                                // 148: vms.common.v1.StreamType
-	(*common.RequestContext)(nil),                         // 149: vms.common.v1.RequestContext
+	(*ListRecordingCoverageRequest)(nil),                  // 3: vms.database.v1.media.ListRecordingCoverageRequest
+	(*RecordingCoverageGap)(nil),                          // 4: vms.database.v1.media.RecordingCoverageGap
+	(*RecordingCoverageObservation)(nil),                  // 5: vms.database.v1.media.RecordingCoverageObservation
+	(*ListRecordingCoverageResponse)(nil),                 // 6: vms.database.v1.media.ListRecordingCoverageResponse
+	(*RecordingSchedule)(nil),                             // 7: vms.database.v1.media.RecordingSchedule
+	(*RecordingScheduleRun)(nil),                          // 8: vms.database.v1.media.RecordingScheduleRun
+	(*RecordingPolicy)(nil),                               // 9: vms.database.v1.media.RecordingPolicy
+	(*RecordingPolicyBinding)(nil),                        // 10: vms.database.v1.media.RecordingPolicyBinding
+	(*ReplaySession)(nil),                                 // 11: vms.database.v1.media.ReplaySession
+	(*PeriodRecording)(nil),                               // 12: vms.database.v1.media.PeriodRecording
+	(*LiveStreamSession)(nil),                             // 13: vms.database.v1.media.LiveStreamSession
+	(*LiveWallLayout)(nil),                                // 14: vms.database.v1.media.LiveWallLayout
+	(*CameraGroup)(nil),                                   // 15: vms.database.v1.media.CameraGroup
+	(*BulkOperationJob)(nil),                              // 16: vms.database.v1.media.BulkOperationJob
+	(*BulkOperationJobItem)(nil),                          // 17: vms.database.v1.media.BulkOperationJobItem
+	(*EvidenceArtifact)(nil),                              // 18: vms.database.v1.media.EvidenceArtifact
+	(*CreateRecordingRequest)(nil),                        // 19: vms.database.v1.media.CreateRecordingRequest
+	(*CreateRecordingResponse)(nil),                       // 20: vms.database.v1.media.CreateRecordingResponse
+	(*ReserveRecordingContinuationRequest)(nil),           // 21: vms.database.v1.media.ReserveRecordingContinuationRequest
+	(*ReserveRecordingContinuationResponse)(nil),          // 22: vms.database.v1.media.ReserveRecordingContinuationResponse
+	(*UpdateRecordingContinuationRequest)(nil),            // 23: vms.database.v1.media.UpdateRecordingContinuationRequest
+	(*UpdateRecordingContinuationResponse)(nil),           // 24: vms.database.v1.media.UpdateRecordingContinuationResponse
+	(*ListRecordingsRequest)(nil),                         // 25: vms.database.v1.media.ListRecordingsRequest
+	(*ListRecordingsResponse)(nil),                        // 26: vms.database.v1.media.ListRecordingsResponse
+	(*GetRecordingRequest)(nil),                           // 27: vms.database.v1.media.GetRecordingRequest
+	(*GetRecordingResponse)(nil),                          // 28: vms.database.v1.media.GetRecordingResponse
+	(*UpdateRecordingRequest)(nil),                        // 29: vms.database.v1.media.UpdateRecordingRequest
+	(*UpdateRecordingResponse)(nil),                       // 30: vms.database.v1.media.UpdateRecordingResponse
+	(*DeleteRecordingRequest)(nil),                        // 31: vms.database.v1.media.DeleteRecordingRequest
+	(*DeleteRecordingResponse)(nil),                       // 32: vms.database.v1.media.DeleteRecordingResponse
+	(*CreateReplaySessionRequest)(nil),                    // 33: vms.database.v1.media.CreateReplaySessionRequest
+	(*CreateReplaySessionResponse)(nil),                   // 34: vms.database.v1.media.CreateReplaySessionResponse
+	(*ReserveReplayRecoveryRequest)(nil),                  // 35: vms.database.v1.media.ReserveReplayRecoveryRequest
+	(*ReserveReplayRecoveryResponse)(nil),                 // 36: vms.database.v1.media.ReserveReplayRecoveryResponse
+	(*UpdateReplayCaptureRequest)(nil),                    // 37: vms.database.v1.media.UpdateReplayCaptureRequest
+	(*UpdateReplayCaptureResponse)(nil),                   // 38: vms.database.v1.media.UpdateReplayCaptureResponse
+	(*ListReplaySessionsRequest)(nil),                     // 39: vms.database.v1.media.ListReplaySessionsRequest
+	(*ListReplaySessionsResponse)(nil),                    // 40: vms.database.v1.media.ListReplaySessionsResponse
+	(*GetReplaySessionRequest)(nil),                       // 41: vms.database.v1.media.GetReplaySessionRequest
+	(*GetReplaySessionResponse)(nil),                      // 42: vms.database.v1.media.GetReplaySessionResponse
+	(*UpdateReplaySessionRequest)(nil),                    // 43: vms.database.v1.media.UpdateReplaySessionRequest
+	(*UpdateReplaySessionResponse)(nil),                   // 44: vms.database.v1.media.UpdateReplaySessionResponse
+	(*DeleteReplaySessionRequest)(nil),                    // 45: vms.database.v1.media.DeleteReplaySessionRequest
+	(*DeleteReplaySessionResponse)(nil),                   // 46: vms.database.v1.media.DeleteReplaySessionResponse
+	(*CreatePeriodRecordingRequest)(nil),                  // 47: vms.database.v1.media.CreatePeriodRecordingRequest
+	(*CreatePeriodRecordingResponse)(nil),                 // 48: vms.database.v1.media.CreatePeriodRecordingResponse
+	(*CreateTimelineRecoveryRequest)(nil),                 // 49: vms.database.v1.media.CreateTimelineRecoveryRequest
+	(*CreateTimelineRecoveryResponse)(nil),                // 50: vms.database.v1.media.CreateTimelineRecoveryResponse
+	(*ListPeriodRecordingsRequest)(nil),                   // 51: vms.database.v1.media.ListPeriodRecordingsRequest
+	(*ListPeriodRecordingsResponse)(nil),                  // 52: vms.database.v1.media.ListPeriodRecordingsResponse
+	(*GetPeriodRecordingRequest)(nil),                     // 53: vms.database.v1.media.GetPeriodRecordingRequest
+	(*GetPeriodRecordingResponse)(nil),                    // 54: vms.database.v1.media.GetPeriodRecordingResponse
+	(*UpdatePeriodRecordingStatusRequest)(nil),            // 55: vms.database.v1.media.UpdatePeriodRecordingStatusRequest
+	(*UpdatePeriodRecordingStatusResponse)(nil),           // 56: vms.database.v1.media.UpdatePeriodRecordingStatusResponse
+	(*CreateLiveStreamSessionRequest)(nil),                // 57: vms.database.v1.media.CreateLiveStreamSessionRequest
+	(*CreateLiveStreamSessionResponse)(nil),               // 58: vms.database.v1.media.CreateLiveStreamSessionResponse
+	(*ListLiveStreamSessionsRequest)(nil),                 // 59: vms.database.v1.media.ListLiveStreamSessionsRequest
+	(*ListLiveStreamSessionsResponse)(nil),                // 60: vms.database.v1.media.ListLiveStreamSessionsResponse
+	(*GetLiveStreamSessionRequest)(nil),                   // 61: vms.database.v1.media.GetLiveStreamSessionRequest
+	(*GetLiveStreamSessionResponse)(nil),                  // 62: vms.database.v1.media.GetLiveStreamSessionResponse
+	(*RenewLiveStreamSessionRequest)(nil),                 // 63: vms.database.v1.media.RenewLiveStreamSessionRequest
+	(*RenewLiveStreamSessionResponse)(nil),                // 64: vms.database.v1.media.RenewLiveStreamSessionResponse
+	(*UpdateLiveStreamSessionStreamStateRequest)(nil),     // 65: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
+	(*UpdateLiveStreamSessionStreamStateResponse)(nil),    // 66: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
+	(*DeleteLiveStreamSessionRequest)(nil),                // 67: vms.database.v1.media.DeleteLiveStreamSessionRequest
+	(*DeleteLiveStreamSessionResponse)(nil),               // 68: vms.database.v1.media.DeleteLiveStreamSessionResponse
+	(*ExpireLiveStreamSessionRequest)(nil),                // 69: vms.database.v1.media.ExpireLiveStreamSessionRequest
+	(*ExpireLiveStreamSessionResponse)(nil),               // 70: vms.database.v1.media.ExpireLiveStreamSessionResponse
+	(*DeleteExpiredLiveStreamSessionRequest)(nil),         // 71: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
+	(*DeleteExpiredLiveStreamSessionResponse)(nil),        // 72: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
+	(*DeferExpiredLiveStreamSessionRequest)(nil),          // 73: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
+	(*DeferExpiredLiveStreamSessionResponse)(nil),         // 74: vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
+	(*CheckLiveStreamSessionActiveRequest)(nil),           // 75: vms.database.v1.media.CheckLiveStreamSessionActiveRequest
+	(*CheckLiveStreamSessionActiveResponse)(nil),          // 76: vms.database.v1.media.CheckLiveStreamSessionActiveResponse
+	(*CountActiveLiveStreamSessionsByCameraRequest)(nil),  // 77: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
+	(*CountActiveLiveStreamSessionsByCameraResponse)(nil), // 78: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
+	(*ListExpiredLiveStreamSessionsRequest)(nil),          // 79: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
+	(*ListExpiredLiveStreamSessionsResponse)(nil),         // 80: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
+	(*ListLiveWallLayoutsRequest)(nil),                    // 81: vms.database.v1.media.ListLiveWallLayoutsRequest
+	(*ListLiveWallLayoutsResponse)(nil),                   // 82: vms.database.v1.media.ListLiveWallLayoutsResponse
+	(*CreateLiveWallLayoutRequest)(nil),                   // 83: vms.database.v1.media.CreateLiveWallLayoutRequest
+	(*CreateLiveWallLayoutResponse)(nil),                  // 84: vms.database.v1.media.CreateLiveWallLayoutResponse
+	(*UpdateLiveWallLayoutRequest)(nil),                   // 85: vms.database.v1.media.UpdateLiveWallLayoutRequest
+	(*UpdateLiveWallLayoutResponse)(nil),                  // 86: vms.database.v1.media.UpdateLiveWallLayoutResponse
+	(*DeleteLiveWallLayoutRequest)(nil),                   // 87: vms.database.v1.media.DeleteLiveWallLayoutRequest
+	(*DeleteLiveWallLayoutResponse)(nil),                  // 88: vms.database.v1.media.DeleteLiveWallLayoutResponse
+	(*ListCameraGroupsRequest)(nil),                       // 89: vms.database.v1.media.ListCameraGroupsRequest
+	(*ListCameraGroupsResponse)(nil),                      // 90: vms.database.v1.media.ListCameraGroupsResponse
+	(*CreateCameraGroupRequest)(nil),                      // 91: vms.database.v1.media.CreateCameraGroupRequest
+	(*CreateCameraGroupResponse)(nil),                     // 92: vms.database.v1.media.CreateCameraGroupResponse
+	(*UpdateCameraGroupRequest)(nil),                      // 93: vms.database.v1.media.UpdateCameraGroupRequest
+	(*UpdateCameraGroupResponse)(nil),                     // 94: vms.database.v1.media.UpdateCameraGroupResponse
+	(*DeleteCameraGroupRequest)(nil),                      // 95: vms.database.v1.media.DeleteCameraGroupRequest
+	(*DeleteCameraGroupResponse)(nil),                     // 96: vms.database.v1.media.DeleteCameraGroupResponse
+	(*ListRecordingPoliciesRequest)(nil),                  // 97: vms.database.v1.media.ListRecordingPoliciesRequest
+	(*ListRecordingPoliciesResponse)(nil),                 // 98: vms.database.v1.media.ListRecordingPoliciesResponse
+	(*ReplaceRecordingPoliciesRequest)(nil),               // 99: vms.database.v1.media.ReplaceRecordingPoliciesRequest
+	(*ReplaceRecordingPoliciesResponse)(nil),              // 100: vms.database.v1.media.ReplaceRecordingPoliciesResponse
+	(*ListRecordingPolicyBindingsRequest)(nil),            // 101: vms.database.v1.media.ListRecordingPolicyBindingsRequest
+	(*ListRecordingPolicyBindingsResponse)(nil),           // 102: vms.database.v1.media.ListRecordingPolicyBindingsResponse
+	(*UpsertRecordingPolicyBindingRequest)(nil),           // 103: vms.database.v1.media.UpsertRecordingPolicyBindingRequest
+	(*UpsertRecordingPolicyBindingResponse)(nil),          // 104: vms.database.v1.media.UpsertRecordingPolicyBindingResponse
+	(*DeleteRecordingPolicyBindingRequest)(nil),           // 105: vms.database.v1.media.DeleteRecordingPolicyBindingRequest
+	(*DeleteRecordingPolicyBindingResponse)(nil),          // 106: vms.database.v1.media.DeleteRecordingPolicyBindingResponse
+	(*ListRecordingSchedulesRequest)(nil),                 // 107: vms.database.v1.media.ListRecordingSchedulesRequest
+	(*ListRecordingSchedulesResponse)(nil),                // 108: vms.database.v1.media.ListRecordingSchedulesResponse
+	(*CreateRecordingScheduleRequest)(nil),                // 109: vms.database.v1.media.CreateRecordingScheduleRequest
+	(*CreateRecordingScheduleResponse)(nil),               // 110: vms.database.v1.media.CreateRecordingScheduleResponse
+	(*UpdateRecordingScheduleRequest)(nil),                // 111: vms.database.v1.media.UpdateRecordingScheduleRequest
+	(*UpdateRecordingScheduleResponse)(nil),               // 112: vms.database.v1.media.UpdateRecordingScheduleResponse
+	(*DeleteRecordingScheduleRequest)(nil),                // 113: vms.database.v1.media.DeleteRecordingScheduleRequest
+	(*DeleteRecordingScheduleResponse)(nil),               // 114: vms.database.v1.media.DeleteRecordingScheduleResponse
+	(*ListDueRecordingSchedulesRequest)(nil),              // 115: vms.database.v1.media.ListDueRecordingSchedulesRequest
+	(*ListDueRecordingSchedulesResponse)(nil),             // 116: vms.database.v1.media.ListDueRecordingSchedulesResponse
+	(*UpdateRecordingScheduleRunRequest)(nil),             // 117: vms.database.v1.media.UpdateRecordingScheduleRunRequest
+	(*UpdateRecordingScheduleRunResponse)(nil),            // 118: vms.database.v1.media.UpdateRecordingScheduleRunResponse
+	(*CreateBulkOperationJobItem)(nil),                    // 119: vms.database.v1.media.CreateBulkOperationJobItem
+	(*CreateBulkOperationJobRequest)(nil),                 // 120: vms.database.v1.media.CreateBulkOperationJobRequest
+	(*CreateBulkOperationJobResponse)(nil),                // 121: vms.database.v1.media.CreateBulkOperationJobResponse
+	(*GetBulkOperationJobRequest)(nil),                    // 122: vms.database.v1.media.GetBulkOperationJobRequest
+	(*GetBulkOperationJobResponse)(nil),                   // 123: vms.database.v1.media.GetBulkOperationJobResponse
+	(*ListBulkOperationJobItemsRequest)(nil),              // 124: vms.database.v1.media.ListBulkOperationJobItemsRequest
+	(*ListBulkOperationJobItemsResponse)(nil),             // 125: vms.database.v1.media.ListBulkOperationJobItemsResponse
+	(*ListBulkOperationJobsRequest)(nil),                  // 126: vms.database.v1.media.ListBulkOperationJobsRequest
+	(*ListBulkOperationJobsResponse)(nil),                 // 127: vms.database.v1.media.ListBulkOperationJobsResponse
+	(*UpdateBulkOperationJobRequest)(nil),                 // 128: vms.database.v1.media.UpdateBulkOperationJobRequest
+	(*UpdateBulkOperationJobResponse)(nil),                // 129: vms.database.v1.media.UpdateBulkOperationJobResponse
+	(*UpdateBulkOperationJobItemRequest)(nil),             // 130: vms.database.v1.media.UpdateBulkOperationJobItemRequest
+	(*UpdateBulkOperationJobItemResponse)(nil),            // 131: vms.database.v1.media.UpdateBulkOperationJobItemResponse
+	(*BulkOperationJobItemResult)(nil),                    // 132: vms.database.v1.media.BulkOperationJobItemResult
+	(*BulkOperationJobCompletion)(nil),                    // 133: vms.database.v1.media.BulkOperationJobCompletion
+	(*RecordBulkOperationJobProgressRequest)(nil),         // 134: vms.database.v1.media.RecordBulkOperationJobProgressRequest
+	(*RecordBulkOperationJobProgressResponse)(nil),        // 135: vms.database.v1.media.RecordBulkOperationJobProgressResponse
+	(*CreateEvidenceArtifactRequest)(nil),                 // 136: vms.database.v1.media.CreateEvidenceArtifactRequest
+	(*CreateEvidenceArtifactResponse)(nil),                // 137: vms.database.v1.media.CreateEvidenceArtifactResponse
+	(*GetEvidenceArtifactRequest)(nil),                    // 138: vms.database.v1.media.GetEvidenceArtifactRequest
+	(*GetEvidenceArtifactResponse)(nil),                   // 139: vms.database.v1.media.GetEvidenceArtifactResponse
+	(*ListEvidenceArtifactsRequest)(nil),                  // 140: vms.database.v1.media.ListEvidenceArtifactsRequest
+	(*ListEvidenceArtifactsResponse)(nil),                 // 141: vms.database.v1.media.ListEvidenceArtifactsResponse
+	(*ListPendingConversionRecordingsRequest)(nil),        // 142: vms.database.v1.media.ListPendingConversionRecordingsRequest
+	(*ListPendingConversionRecordingsResponse)(nil),       // 143: vms.database.v1.media.ListPendingConversionRecordingsResponse
+	(*ListPendingConversionReplaySessionsRequest)(nil),    // 144: vms.database.v1.media.ListPendingConversionReplaySessionsRequest
+	(*ListPendingConversionReplaySessionsResponse)(nil),   // 145: vms.database.v1.media.ListPendingConversionReplaySessionsResponse
+	(*ListExpiredRecordingsRequest)(nil),                  // 146: vms.database.v1.media.ListExpiredRecordingsRequest
+	(*ListExpiredRecordingsResponse)(nil),                 // 147: vms.database.v1.media.ListExpiredRecordingsResponse
+	(*ListExpiredReplaySessionsRequest)(nil),              // 148: vms.database.v1.media.ListExpiredReplaySessionsRequest
+	(*ListExpiredReplaySessionsResponse)(nil),             // 149: vms.database.v1.media.ListExpiredReplaySessionsResponse
+	(*ListConversionReconcileCandidatesRequest)(nil),      // 150: vms.database.v1.media.ListConversionReconcileCandidatesRequest
+	(*ConversionReconcileObservation)(nil),                // 151: vms.database.v1.media.ConversionReconcileObservation
+	(*ConversionReconcileCandidate)(nil),                  // 152: vms.database.v1.media.ConversionReconcileCandidate
+	(*ListConversionReconcileCandidatesResponse)(nil),     // 153: vms.database.v1.media.ListConversionReconcileCandidatesResponse
+	(*PrepareConversionReconcileRequest)(nil),             // 154: vms.database.v1.media.PrepareConversionReconcileRequest
+	(*PrepareConversionReconcileResponse)(nil),            // 155: vms.database.v1.media.PrepareConversionReconcileResponse
+	(*ListRetentionCandidatesRequest)(nil),                // 156: vms.database.v1.media.ListRetentionCandidatesRequest
+	(*RetentionCandidate)(nil),                            // 157: vms.database.v1.media.RetentionCandidate
+	(*ListRetentionCandidatesResponse)(nil),               // 158: vms.database.v1.media.ListRetentionCandidatesResponse
+	(*ReserveRetentionRequest)(nil),                       // 159: vms.database.v1.media.ReserveRetentionRequest
+	(*RetentionReservation)(nil),                          // 160: vms.database.v1.media.RetentionReservation
+	(*ReserveRetentionResponse)(nil),                      // 161: vms.database.v1.media.ReserveRetentionResponse
+	(*FinishRetentionRequest)(nil),                        // 162: vms.database.v1.media.FinishRetentionRequest
+	(*FinishRetentionResponse)(nil),                       // 163: vms.database.v1.media.FinishRetentionResponse
+	(*GetRecordingRecoveryRequest)(nil),                   // 164: vms.database.v1.media.GetRecordingRecoveryRequest
+	(*SetRecordingRecoveryRequest)(nil),                   // 165: vms.database.v1.media.SetRecordingRecoveryRequest
+	(*GetRecordingRecoveryResponse)(nil),                  // 166: vms.database.v1.media.GetRecordingRecoveryResponse
+	(*SetRecordingRecoveryResponse)(nil),                  // 167: vms.database.v1.media.SetRecordingRecoveryResponse
+	(*RecordingRecoveryResponse)(nil),                     // 168: vms.database.v1.media.RecordingRecoveryResponse
+	(*timestamppb.Timestamp)(nil),                         // 169: google.protobuf.Timestamp
+	(common.RecordingType)(0),                             // 170: vms.common.v1.RecordingType
+	(common.RecordingStatus)(0),                           // 171: vms.common.v1.RecordingStatus
+	(common.ConversionStatus)(0),                          // 172: vms.common.v1.ConversionStatus
+	(*common.RequestContext)(nil),                         // 173: vms.common.v1.RequestContext
+	(common.ReplayStatus)(0),                              // 174: vms.common.v1.ReplayStatus
+	(common.StreamType)(0),                                // 175: vms.common.v1.StreamType
 }
 var file_database_media_database_media_proto_depIdxs = []int32{
-	143, // 0: vms.database.v1.media.Recording.start_time:type_name -> google.protobuf.Timestamp
-	143, // 1: vms.database.v1.media.Recording.end_time:type_name -> google.protobuf.Timestamp
-	144, // 2: vms.database.v1.media.Recording.recording_type:type_name -> vms.common.v1.RecordingType
-	145, // 3: vms.database.v1.media.Recording.status:type_name -> vms.common.v1.RecordingStatus
-	146, // 4: vms.database.v1.media.Recording.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	143, // 5: vms.database.v1.media.Recording.conversion_started_at:type_name -> google.protobuf.Timestamp
-	143, // 6: vms.database.v1.media.RecordingSchedule.last_run_time:type_name -> google.protobuf.Timestamp
-	143, // 7: vms.database.v1.media.RecordingSchedule.next_run_time:type_name -> google.protobuf.Timestamp
-	143, // 8: vms.database.v1.media.RecordingSchedule.created_at:type_name -> google.protobuf.Timestamp
-	143, // 9: vms.database.v1.media.RecordingSchedule.updated_at:type_name -> google.protobuf.Timestamp
-	143, // 10: vms.database.v1.media.RecordingPolicy.created_at:type_name -> google.protobuf.Timestamp
-	143, // 11: vms.database.v1.media.RecordingPolicy.updated_at:type_name -> google.protobuf.Timestamp
-	143, // 12: vms.database.v1.media.RecordingPolicyBinding.created_at:type_name -> google.protobuf.Timestamp
-	143, // 13: vms.database.v1.media.RecordingPolicyBinding.updated_at:type_name -> google.protobuf.Timestamp
-	143, // 14: vms.database.v1.media.ReplaySession.start_time:type_name -> google.protobuf.Timestamp
-	143, // 15: vms.database.v1.media.ReplaySession.end_time:type_name -> google.protobuf.Timestamp
-	147, // 16: vms.database.v1.media.ReplaySession.status:type_name -> vms.common.v1.ReplayStatus
-	146, // 17: vms.database.v1.media.ReplaySession.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	143, // 18: vms.database.v1.media.ReplaySession.conversion_started_at:type_name -> google.protobuf.Timestamp
-	143, // 19: vms.database.v1.media.PeriodRecording.start_time:type_name -> google.protobuf.Timestamp
-	143, // 20: vms.database.v1.media.PeriodRecording.end_time:type_name -> google.protobuf.Timestamp
-	143, // 21: vms.database.v1.media.PeriodRecording.release_at:type_name -> google.protobuf.Timestamp
-	0,   // 22: vms.database.v1.media.PeriodRecording.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
-	143, // 23: vms.database.v1.media.PeriodRecording.created_at:type_name -> google.protobuf.Timestamp
-	143, // 24: vms.database.v1.media.PeriodRecording.updated_at:type_name -> google.protobuf.Timestamp
-	143, // 25: vms.database.v1.media.LiveStreamSession.expires_at:type_name -> google.protobuf.Timestamp
-	143, // 26: vms.database.v1.media.LiveStreamSession.created_at:type_name -> google.protobuf.Timestamp
-	143, // 27: vms.database.v1.media.LiveStreamSession.updated_at:type_name -> google.protobuf.Timestamp
-	148, // 28: vms.database.v1.media.LiveStreamSession.requested_stream_type:type_name -> vms.common.v1.StreamType
-	148, // 29: vms.database.v1.media.LiveStreamSession.effective_stream_type:type_name -> vms.common.v1.StreamType
-	143, // 30: vms.database.v1.media.LiveStreamSession.stream_switched_at:type_name -> google.protobuf.Timestamp
-	143, // 31: vms.database.v1.media.LiveWallLayout.created_at:type_name -> google.protobuf.Timestamp
-	143, // 32: vms.database.v1.media.LiveWallLayout.updated_at:type_name -> google.protobuf.Timestamp
-	143, // 33: vms.database.v1.media.CameraGroup.created_at:type_name -> google.protobuf.Timestamp
-	143, // 34: vms.database.v1.media.CameraGroup.updated_at:type_name -> google.protobuf.Timestamp
-	143, // 35: vms.database.v1.media.BulkOperationJob.started_at:type_name -> google.protobuf.Timestamp
-	143, // 36: vms.database.v1.media.BulkOperationJob.completed_at:type_name -> google.protobuf.Timestamp
-	143, // 37: vms.database.v1.media.BulkOperationJob.created_at:type_name -> google.protobuf.Timestamp
-	143, // 38: vms.database.v1.media.BulkOperationJob.updated_at:type_name -> google.protobuf.Timestamp
-	12,  // 39: vms.database.v1.media.BulkOperationJob.items:type_name -> vms.database.v1.media.BulkOperationJobItem
-	143, // 40: vms.database.v1.media.BulkOperationJobItem.processed_at:type_name -> google.protobuf.Timestamp
-	143, // 41: vms.database.v1.media.BulkOperationJobItem.created_at:type_name -> google.protobuf.Timestamp
-	143, // 42: vms.database.v1.media.BulkOperationJobItem.updated_at:type_name -> google.protobuf.Timestamp
-	143, // 43: vms.database.v1.media.EvidenceArtifact.created_at:type_name -> google.protobuf.Timestamp
-	143, // 44: vms.database.v1.media.EvidenceArtifact.updated_at:type_name -> google.protobuf.Timestamp
-	149, // 45: vms.database.v1.media.CreateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	144, // 46: vms.database.v1.media.CreateRecordingRequest.recording_type:type_name -> vms.common.v1.RecordingType
-	143, // 47: vms.database.v1.media.CreateRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
-	143, // 48: vms.database.v1.media.CreateRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
-	2,   // 49: vms.database.v1.media.CreateRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
-	149, // 50: vms.database.v1.media.ListRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
-	145, // 51: vms.database.v1.media.ListRecordingsRequest.status:type_name -> vms.common.v1.RecordingStatus
-	2,   // 52: vms.database.v1.media.ListRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
-	149, // 53: vms.database.v1.media.GetRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	2,   // 54: vms.database.v1.media.GetRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
-	149, // 55: vms.database.v1.media.UpdateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	145, // 56: vms.database.v1.media.UpdateRecordingRequest.status:type_name -> vms.common.v1.RecordingStatus
-	146, // 57: vms.database.v1.media.UpdateRecordingRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	143, // 58: vms.database.v1.media.UpdateRecordingRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
-	143, // 59: vms.database.v1.media.UpdateRecordingRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
-	146, // 60: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
-	143, // 61: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
-	149, // 62: vms.database.v1.media.DeleteRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 63: vms.database.v1.media.CreateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 64: vms.database.v1.media.CreateReplaySessionRequest.start_time:type_name -> google.protobuf.Timestamp
-	143, // 65: vms.database.v1.media.CreateReplaySessionRequest.end_time:type_name -> google.protobuf.Timestamp
-	6,   // 66: vms.database.v1.media.CreateReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
-	149, // 67: vms.database.v1.media.ListReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	147, // 68: vms.database.v1.media.ListReplaySessionsRequest.status:type_name -> vms.common.v1.ReplayStatus
-	6,   // 69: vms.database.v1.media.ListReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
-	149, // 70: vms.database.v1.media.GetReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	6,   // 71: vms.database.v1.media.GetReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
-	149, // 72: vms.database.v1.media.UpdateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	147, // 73: vms.database.v1.media.UpdateReplaySessionRequest.status:type_name -> vms.common.v1.ReplayStatus
-	146, // 74: vms.database.v1.media.UpdateReplaySessionRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	143, // 75: vms.database.v1.media.UpdateReplaySessionRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
-	143, // 76: vms.database.v1.media.UpdateReplaySessionRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
-	146, // 77: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
-	143, // 78: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
-	149, // 79: vms.database.v1.media.DeleteReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 80: vms.database.v1.media.CreatePeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 81: vms.database.v1.media.CreatePeriodRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
-	143, // 82: vms.database.v1.media.CreatePeriodRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
-	143, // 83: vms.database.v1.media.CreatePeriodRecordingRequest.release_at:type_name -> google.protobuf.Timestamp
-	7,   // 84: vms.database.v1.media.CreatePeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
-	149, // 85: vms.database.v1.media.ListPeriodRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 86: vms.database.v1.media.ListPeriodRecordingsRequest.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
-	7,   // 87: vms.database.v1.media.ListPeriodRecordingsResponse.items:type_name -> vms.database.v1.media.PeriodRecording
-	149, // 88: vms.database.v1.media.GetPeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
-	7,   // 89: vms.database.v1.media.GetPeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
-	149, // 90: vms.database.v1.media.UpdatePeriodRecordingStatusRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 91: vms.database.v1.media.UpdatePeriodRecordingStatusRequest.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
-	149, // 92: vms.database.v1.media.CreateLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 93: vms.database.v1.media.CreateLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 94: vms.database.v1.media.ListLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 95: vms.database.v1.media.ListLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 96: vms.database.v1.media.GetLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 97: vms.database.v1.media.GetLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 98: vms.database.v1.media.RenewLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 99: vms.database.v1.media.RenewLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 100: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.context:type_name -> vms.common.v1.RequestContext
-	148, // 101: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.requested_stream_type:type_name -> vms.common.v1.StreamType
-	148, // 102: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.effective_stream_type:type_name -> vms.common.v1.StreamType
-	143, // 103: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.switched_at:type_name -> google.protobuf.Timestamp
-	8,   // 104: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 105: vms.database.v1.media.DeleteLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 106: vms.database.v1.media.DeleteLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 107: vms.database.v1.media.ExpireLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 108: vms.database.v1.media.ExpireLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 109: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 110: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 111: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 112: vms.database.v1.media.CheckLiveStreamSessionActiveRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 113: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 114: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	8,   // 115: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
-	149, // 116: vms.database.v1.media.ListLiveWallLayoutsRequest.context:type_name -> vms.common.v1.RequestContext
-	9,   // 117: vms.database.v1.media.ListLiveWallLayoutsResponse.items:type_name -> vms.database.v1.media.LiveWallLayout
-	149, // 118: vms.database.v1.media.CreateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
-	9,   // 119: vms.database.v1.media.CreateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
-	149, // 120: vms.database.v1.media.UpdateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
-	9,   // 121: vms.database.v1.media.UpdateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
-	149, // 122: vms.database.v1.media.DeleteLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 123: vms.database.v1.media.ListCameraGroupsRequest.context:type_name -> vms.common.v1.RequestContext
-	10,  // 124: vms.database.v1.media.ListCameraGroupsResponse.items:type_name -> vms.database.v1.media.CameraGroup
-	149, // 125: vms.database.v1.media.CreateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
-	10,  // 126: vms.database.v1.media.CreateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
-	149, // 127: vms.database.v1.media.UpdateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
-	10,  // 128: vms.database.v1.media.UpdateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
-	149, // 129: vms.database.v1.media.DeleteCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 130: vms.database.v1.media.ListRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
-	4,   // 131: vms.database.v1.media.ListRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
-	149, // 132: vms.database.v1.media.ReplaceRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
-	4,   // 133: vms.database.v1.media.ReplaceRecordingPoliciesRequest.items:type_name -> vms.database.v1.media.RecordingPolicy
-	4,   // 134: vms.database.v1.media.ReplaceRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
-	149, // 135: vms.database.v1.media.ListRecordingPolicyBindingsRequest.context:type_name -> vms.common.v1.RequestContext
-	5,   // 136: vms.database.v1.media.ListRecordingPolicyBindingsResponse.items:type_name -> vms.database.v1.media.RecordingPolicyBinding
-	149, // 137: vms.database.v1.media.UpsertRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
-	5,   // 138: vms.database.v1.media.UpsertRecordingPolicyBindingResponse.binding:type_name -> vms.database.v1.media.RecordingPolicyBinding
-	149, // 139: vms.database.v1.media.DeleteRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 140: vms.database.v1.media.ListRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
-	3,   // 141: vms.database.v1.media.ListRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
-	149, // 142: vms.database.v1.media.CreateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
-	3,   // 143: vms.database.v1.media.CreateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
-	149, // 144: vms.database.v1.media.UpdateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
-	3,   // 145: vms.database.v1.media.UpdateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
-	149, // 146: vms.database.v1.media.DeleteRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
-	149, // 147: vms.database.v1.media.ListDueRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 148: vms.database.v1.media.ListDueRecordingSchedulesRequest.now:type_name -> google.protobuf.Timestamp
-	3,   // 149: vms.database.v1.media.ListDueRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
-	149, // 150: vms.database.v1.media.UpdateRecordingScheduleRunRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 151: vms.database.v1.media.UpdateRecordingScheduleRunRequest.last_run_time:type_name -> google.protobuf.Timestamp
-	143, // 152: vms.database.v1.media.UpdateRecordingScheduleRunRequest.next_run_time:type_name -> google.protobuf.Timestamp
-	149, // 153: vms.database.v1.media.CreateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
-	104, // 154: vms.database.v1.media.CreateBulkOperationJobRequest.items:type_name -> vms.database.v1.media.CreateBulkOperationJobItem
-	11,  // 155: vms.database.v1.media.CreateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
-	149, // 156: vms.database.v1.media.GetBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
-	11,  // 157: vms.database.v1.media.GetBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
-	149, // 158: vms.database.v1.media.ListBulkOperationJobsRequest.context:type_name -> vms.common.v1.RequestContext
-	11,  // 159: vms.database.v1.media.ListBulkOperationJobsResponse.items:type_name -> vms.database.v1.media.BulkOperationJob
-	149, // 160: vms.database.v1.media.UpdateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 161: vms.database.v1.media.UpdateBulkOperationJobRequest.started_at:type_name -> google.protobuf.Timestamp
-	143, // 162: vms.database.v1.media.UpdateBulkOperationJobRequest.completed_at:type_name -> google.protobuf.Timestamp
-	11,  // 163: vms.database.v1.media.UpdateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
-	149, // 164: vms.database.v1.media.UpdateBulkOperationJobItemRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 165: vms.database.v1.media.UpdateBulkOperationJobItemRequest.processed_at:type_name -> google.protobuf.Timestamp
-	12,  // 166: vms.database.v1.media.UpdateBulkOperationJobItemResponse.item:type_name -> vms.database.v1.media.BulkOperationJobItem
-	149, // 167: vms.database.v1.media.CreateEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
-	13,  // 168: vms.database.v1.media.CreateEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
-	149, // 169: vms.database.v1.media.GetEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
-	13,  // 170: vms.database.v1.media.GetEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
-	149, // 171: vms.database.v1.media.ListEvidenceArtifactsRequest.context:type_name -> vms.common.v1.RequestContext
-	13,  // 172: vms.database.v1.media.ListEvidenceArtifactsResponse.items:type_name -> vms.database.v1.media.EvidenceArtifact
-	149, // 173: vms.database.v1.media.ListPendingConversionRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
-	146, // 174: vms.database.v1.media.ListPendingConversionRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	2,   // 175: vms.database.v1.media.ListPendingConversionRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
-	149, // 176: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	146, // 177: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	6,   // 178: vms.database.v1.media.ListPendingConversionReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
-	149, // 179: vms.database.v1.media.ListExpiredRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 180: vms.database.v1.media.ListExpiredRecordingsRequest.created_before:type_name -> google.protobuf.Timestamp
-	145, // 181: vms.database.v1.media.ListExpiredRecordingsRequest.statuses:type_name -> vms.common.v1.RecordingStatus
-	146, // 182: vms.database.v1.media.ListExpiredRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	143, // 183: vms.database.v1.media.ListExpiredRecordingsRequest.reference_time:type_name -> google.protobuf.Timestamp
-	2,   // 184: vms.database.v1.media.ListExpiredRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
-	149, // 185: vms.database.v1.media.ListExpiredReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
-	143, // 186: vms.database.v1.media.ListExpiredReplaySessionsRequest.created_before:type_name -> google.protobuf.Timestamp
-	147, // 187: vms.database.v1.media.ListExpiredReplaySessionsRequest.statuses:type_name -> vms.common.v1.ReplayStatus
-	146, // 188: vms.database.v1.media.ListExpiredReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
-	6,   // 189: vms.database.v1.media.ListExpiredReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
-	149, // 190: vms.database.v1.media.ListConversionReconcileCandidatesRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 191: vms.database.v1.media.ListConversionReconcileCandidatesRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
-	146, // 192: vms.database.v1.media.ConversionReconcileObservation.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	143, // 193: vms.database.v1.media.ConversionReconcileObservation.conversion_started_at:type_name -> google.protobuf.Timestamp
-	143, // 194: vms.database.v1.media.ConversionReconcileObservation.conversion_lease_expires_at:type_name -> google.protobuf.Timestamp
-	130, // 195: vms.database.v1.media.ConversionReconcileCandidate.observation:type_name -> vms.database.v1.media.ConversionReconcileObservation
-	131, // 196: vms.database.v1.media.ListConversionReconcileCandidatesResponse.items:type_name -> vms.database.v1.media.ConversionReconcileCandidate
-	149, // 197: vms.database.v1.media.PrepareConversionReconcileRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 198: vms.database.v1.media.PrepareConversionReconcileRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
-	130, // 199: vms.database.v1.media.PrepareConversionReconcileRequest.observation:type_name -> vms.database.v1.media.ConversionReconcileObservation
-	149, // 200: vms.database.v1.media.ListRetentionCandidatesRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 201: vms.database.v1.media.ListRetentionCandidatesRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
-	146, // 202: vms.database.v1.media.RetentionCandidate.conversion_status:type_name -> vms.common.v1.ConversionStatus
-	136, // 203: vms.database.v1.media.ListRetentionCandidatesResponse.items:type_name -> vms.database.v1.media.RetentionCandidate
-	149, // 204: vms.database.v1.media.ReserveRetentionRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 205: vms.database.v1.media.ReserveRetentionRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
-	136, // 206: vms.database.v1.media.ReserveRetentionRequest.candidate:type_name -> vms.database.v1.media.RetentionCandidate
-	139, // 207: vms.database.v1.media.ReserveRetentionResponse.reservation:type_name -> vms.database.v1.media.RetentionReservation
-	149, // 208: vms.database.v1.media.FinishRetentionRequest.context:type_name -> vms.common.v1.RequestContext
-	1,   // 209: vms.database.v1.media.FinishRetentionRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
-	14,  // 210: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:input_type -> vms.database.v1.media.CreateRecordingRequest
-	16,  // 211: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:input_type -> vms.database.v1.media.ListRecordingsRequest
-	18,  // 212: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:input_type -> vms.database.v1.media.GetRecordingRequest
-	20,  // 213: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:input_type -> vms.database.v1.media.UpdateRecordingRequest
-	22,  // 214: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:input_type -> vms.database.v1.media.DeleteRecordingRequest
-	24,  // 215: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:input_type -> vms.database.v1.media.CreateReplaySessionRequest
-	26,  // 216: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:input_type -> vms.database.v1.media.ListReplaySessionsRequest
-	28,  // 217: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:input_type -> vms.database.v1.media.GetReplaySessionRequest
-	30,  // 218: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:input_type -> vms.database.v1.media.UpdateReplaySessionRequest
-	32,  // 219: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:input_type -> vms.database.v1.media.DeleteReplaySessionRequest
-	34,  // 220: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:input_type -> vms.database.v1.media.CreatePeriodRecordingRequest
-	36,  // 221: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:input_type -> vms.database.v1.media.ListPeriodRecordingsRequest
-	38,  // 222: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:input_type -> vms.database.v1.media.GetPeriodRecordingRequest
-	40,  // 223: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:input_type -> vms.database.v1.media.UpdatePeriodRecordingStatusRequest
-	42,  // 224: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:input_type -> vms.database.v1.media.CreateLiveStreamSessionRequest
-	44,  // 225: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:input_type -> vms.database.v1.media.ListLiveStreamSessionsRequest
-	46,  // 226: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:input_type -> vms.database.v1.media.GetLiveStreamSessionRequest
-	48,  // 227: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:input_type -> vms.database.v1.media.RenewLiveStreamSessionRequest
-	50,  // 228: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:input_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
-	52,  // 229: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:input_type -> vms.database.v1.media.DeleteLiveStreamSessionRequest
-	54,  // 230: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:input_type -> vms.database.v1.media.ExpireLiveStreamSessionRequest
-	56,  // 231: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
-	58,  // 232: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
-	60,  // 233: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:input_type -> vms.database.v1.media.CheckLiveStreamSessionActiveRequest
-	62,  // 234: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:input_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
-	64,  // 235: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:input_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
-	66,  // 236: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:input_type -> vms.database.v1.media.ListLiveWallLayoutsRequest
-	68,  // 237: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:input_type -> vms.database.v1.media.CreateLiveWallLayoutRequest
-	70,  // 238: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:input_type -> vms.database.v1.media.UpdateLiveWallLayoutRequest
-	72,  // 239: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:input_type -> vms.database.v1.media.DeleteLiveWallLayoutRequest
-	74,  // 240: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:input_type -> vms.database.v1.media.ListCameraGroupsRequest
-	76,  // 241: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:input_type -> vms.database.v1.media.CreateCameraGroupRequest
-	78,  // 242: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:input_type -> vms.database.v1.media.UpdateCameraGroupRequest
-	80,  // 243: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:input_type -> vms.database.v1.media.DeleteCameraGroupRequest
-	82,  // 244: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:input_type -> vms.database.v1.media.ListRecordingPoliciesRequest
-	84,  // 245: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:input_type -> vms.database.v1.media.ReplaceRecordingPoliciesRequest
-	86,  // 246: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:input_type -> vms.database.v1.media.ListRecordingPolicyBindingsRequest
-	88,  // 247: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:input_type -> vms.database.v1.media.UpsertRecordingPolicyBindingRequest
-	90,  // 248: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:input_type -> vms.database.v1.media.DeleteRecordingPolicyBindingRequest
-	92,  // 249: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:input_type -> vms.database.v1.media.ListRecordingSchedulesRequest
-	94,  // 250: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:input_type -> vms.database.v1.media.CreateRecordingScheduleRequest
-	96,  // 251: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:input_type -> vms.database.v1.media.UpdateRecordingScheduleRequest
-	98,  // 252: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:input_type -> vms.database.v1.media.DeleteRecordingScheduleRequest
-	100, // 253: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:input_type -> vms.database.v1.media.ListDueRecordingSchedulesRequest
-	102, // 254: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:input_type -> vms.database.v1.media.UpdateRecordingScheduleRunRequest
-	105, // 255: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:input_type -> vms.database.v1.media.CreateBulkOperationJobRequest
-	107, // 256: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:input_type -> vms.database.v1.media.GetBulkOperationJobRequest
-	109, // 257: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:input_type -> vms.database.v1.media.ListBulkOperationJobsRequest
-	111, // 258: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:input_type -> vms.database.v1.media.UpdateBulkOperationJobRequest
-	113, // 259: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:input_type -> vms.database.v1.media.UpdateBulkOperationJobItemRequest
-	115, // 260: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:input_type -> vms.database.v1.media.CreateEvidenceArtifactRequest
-	117, // 261: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:input_type -> vms.database.v1.media.GetEvidenceArtifactRequest
-	119, // 262: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:input_type -> vms.database.v1.media.ListEvidenceArtifactsRequest
-	121, // 263: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:input_type -> vms.database.v1.media.ListPendingConversionRecordingsRequest
-	123, // 264: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:input_type -> vms.database.v1.media.ListPendingConversionReplaySessionsRequest
-	125, // 265: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:input_type -> vms.database.v1.media.ListExpiredRecordingsRequest
-	127, // 266: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:input_type -> vms.database.v1.media.ListExpiredReplaySessionsRequest
-	129, // 267: vms.database.v1.media.VmsDatabaseMediaService.ListConversionReconcileCandidates:input_type -> vms.database.v1.media.ListConversionReconcileCandidatesRequest
-	133, // 268: vms.database.v1.media.VmsDatabaseMediaService.PrepareConversionReconcile:input_type -> vms.database.v1.media.PrepareConversionReconcileRequest
-	135, // 269: vms.database.v1.media.VmsDatabaseMediaService.ListRetentionCandidates:input_type -> vms.database.v1.media.ListRetentionCandidatesRequest
-	138, // 270: vms.database.v1.media.VmsDatabaseMediaService.ReserveRetention:input_type -> vms.database.v1.media.ReserveRetentionRequest
-	141, // 271: vms.database.v1.media.VmsDatabaseMediaService.FinishRetention:input_type -> vms.database.v1.media.FinishRetentionRequest
-	15,  // 272: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:output_type -> vms.database.v1.media.CreateRecordingResponse
-	17,  // 273: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:output_type -> vms.database.v1.media.ListRecordingsResponse
-	19,  // 274: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:output_type -> vms.database.v1.media.GetRecordingResponse
-	21,  // 275: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:output_type -> vms.database.v1.media.UpdateRecordingResponse
-	23,  // 276: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:output_type -> vms.database.v1.media.DeleteRecordingResponse
-	25,  // 277: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:output_type -> vms.database.v1.media.CreateReplaySessionResponse
-	27,  // 278: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:output_type -> vms.database.v1.media.ListReplaySessionsResponse
-	29,  // 279: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:output_type -> vms.database.v1.media.GetReplaySessionResponse
-	31,  // 280: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:output_type -> vms.database.v1.media.UpdateReplaySessionResponse
-	33,  // 281: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:output_type -> vms.database.v1.media.DeleteReplaySessionResponse
-	35,  // 282: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:output_type -> vms.database.v1.media.CreatePeriodRecordingResponse
-	37,  // 283: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:output_type -> vms.database.v1.media.ListPeriodRecordingsResponse
-	39,  // 284: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:output_type -> vms.database.v1.media.GetPeriodRecordingResponse
-	41,  // 285: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:output_type -> vms.database.v1.media.UpdatePeriodRecordingStatusResponse
-	43,  // 286: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:output_type -> vms.database.v1.media.CreateLiveStreamSessionResponse
-	45,  // 287: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:output_type -> vms.database.v1.media.ListLiveStreamSessionsResponse
-	47,  // 288: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:output_type -> vms.database.v1.media.GetLiveStreamSessionResponse
-	49,  // 289: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:output_type -> vms.database.v1.media.RenewLiveStreamSessionResponse
-	51,  // 290: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:output_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
-	53,  // 291: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:output_type -> vms.database.v1.media.DeleteLiveStreamSessionResponse
-	55,  // 292: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:output_type -> vms.database.v1.media.ExpireLiveStreamSessionResponse
-	57,  // 293: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
-	59,  // 294: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
-	61,  // 295: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:output_type -> vms.database.v1.media.CheckLiveStreamSessionActiveResponse
-	63,  // 296: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:output_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
-	65,  // 297: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:output_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
-	67,  // 298: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:output_type -> vms.database.v1.media.ListLiveWallLayoutsResponse
-	69,  // 299: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:output_type -> vms.database.v1.media.CreateLiveWallLayoutResponse
-	71,  // 300: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:output_type -> vms.database.v1.media.UpdateLiveWallLayoutResponse
-	73,  // 301: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:output_type -> vms.database.v1.media.DeleteLiveWallLayoutResponse
-	75,  // 302: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:output_type -> vms.database.v1.media.ListCameraGroupsResponse
-	77,  // 303: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:output_type -> vms.database.v1.media.CreateCameraGroupResponse
-	79,  // 304: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:output_type -> vms.database.v1.media.UpdateCameraGroupResponse
-	81,  // 305: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:output_type -> vms.database.v1.media.DeleteCameraGroupResponse
-	83,  // 306: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:output_type -> vms.database.v1.media.ListRecordingPoliciesResponse
-	85,  // 307: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:output_type -> vms.database.v1.media.ReplaceRecordingPoliciesResponse
-	87,  // 308: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:output_type -> vms.database.v1.media.ListRecordingPolicyBindingsResponse
-	89,  // 309: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:output_type -> vms.database.v1.media.UpsertRecordingPolicyBindingResponse
-	91,  // 310: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:output_type -> vms.database.v1.media.DeleteRecordingPolicyBindingResponse
-	93,  // 311: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:output_type -> vms.database.v1.media.ListRecordingSchedulesResponse
-	95,  // 312: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:output_type -> vms.database.v1.media.CreateRecordingScheduleResponse
-	97,  // 313: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:output_type -> vms.database.v1.media.UpdateRecordingScheduleResponse
-	99,  // 314: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:output_type -> vms.database.v1.media.DeleteRecordingScheduleResponse
-	101, // 315: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:output_type -> vms.database.v1.media.ListDueRecordingSchedulesResponse
-	103, // 316: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:output_type -> vms.database.v1.media.UpdateRecordingScheduleRunResponse
-	106, // 317: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:output_type -> vms.database.v1.media.CreateBulkOperationJobResponse
-	108, // 318: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:output_type -> vms.database.v1.media.GetBulkOperationJobResponse
-	110, // 319: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:output_type -> vms.database.v1.media.ListBulkOperationJobsResponse
-	112, // 320: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:output_type -> vms.database.v1.media.UpdateBulkOperationJobResponse
-	114, // 321: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:output_type -> vms.database.v1.media.UpdateBulkOperationJobItemResponse
-	116, // 322: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:output_type -> vms.database.v1.media.CreateEvidenceArtifactResponse
-	118, // 323: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:output_type -> vms.database.v1.media.GetEvidenceArtifactResponse
-	120, // 324: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:output_type -> vms.database.v1.media.ListEvidenceArtifactsResponse
-	122, // 325: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:output_type -> vms.database.v1.media.ListPendingConversionRecordingsResponse
-	124, // 326: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:output_type -> vms.database.v1.media.ListPendingConversionReplaySessionsResponse
-	126, // 327: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:output_type -> vms.database.v1.media.ListExpiredRecordingsResponse
-	128, // 328: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:output_type -> vms.database.v1.media.ListExpiredReplaySessionsResponse
-	132, // 329: vms.database.v1.media.VmsDatabaseMediaService.ListConversionReconcileCandidates:output_type -> vms.database.v1.media.ListConversionReconcileCandidatesResponse
-	134, // 330: vms.database.v1.media.VmsDatabaseMediaService.PrepareConversionReconcile:output_type -> vms.database.v1.media.PrepareConversionReconcileResponse
-	137, // 331: vms.database.v1.media.VmsDatabaseMediaService.ListRetentionCandidates:output_type -> vms.database.v1.media.ListRetentionCandidatesResponse
-	140, // 332: vms.database.v1.media.VmsDatabaseMediaService.ReserveRetention:output_type -> vms.database.v1.media.ReserveRetentionResponse
-	142, // 333: vms.database.v1.media.VmsDatabaseMediaService.FinishRetention:output_type -> vms.database.v1.media.FinishRetentionResponse
-	272, // [272:334] is the sub-list for method output_type
-	210, // [210:272] is the sub-list for method input_type
-	210, // [210:210] is the sub-list for extension type_name
-	210, // [210:210] is the sub-list for extension extendee
-	0,   // [0:210] is the sub-list for field type_name
+	169, // 0: vms.database.v1.media.Recording.start_time:type_name -> google.protobuf.Timestamp
+	169, // 1: vms.database.v1.media.Recording.end_time:type_name -> google.protobuf.Timestamp
+	170, // 2: vms.database.v1.media.Recording.recording_type:type_name -> vms.common.v1.RecordingType
+	171, // 3: vms.database.v1.media.Recording.status:type_name -> vms.common.v1.RecordingStatus
+	172, // 4: vms.database.v1.media.Recording.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	169, // 5: vms.database.v1.media.Recording.conversion_started_at:type_name -> google.protobuf.Timestamp
+	173, // 6: vms.database.v1.media.ListRecordingCoverageRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 7: vms.database.v1.media.ListRecordingCoverageRequest.from:type_name -> google.protobuf.Timestamp
+	169, // 8: vms.database.v1.media.ListRecordingCoverageRequest.to:type_name -> google.protobuf.Timestamp
+	169, // 9: vms.database.v1.media.RecordingCoverageGap.start:type_name -> google.protobuf.Timestamp
+	169, // 10: vms.database.v1.media.RecordingCoverageGap.end:type_name -> google.protobuf.Timestamp
+	169, // 11: vms.database.v1.media.RecordingCoverageObservation.scheduled_start:type_name -> google.protobuf.Timestamp
+	169, // 12: vms.database.v1.media.RecordingCoverageObservation.scheduled_end:type_name -> google.protobuf.Timestamp
+	169, // 13: vms.database.v1.media.RecordingCoverageObservation.observed_at:type_name -> google.protobuf.Timestamp
+	4,   // 14: vms.database.v1.media.RecordingCoverageObservation.gaps:type_name -> vms.database.v1.media.RecordingCoverageGap
+	169, // 15: vms.database.v1.media.RecordingCoverageObservation.recovery_checked_at:type_name -> google.protobuf.Timestamp
+	169, // 16: vms.database.v1.media.RecordingCoverageObservation.recovery_next_at:type_name -> google.protobuf.Timestamp
+	5,   // 17: vms.database.v1.media.ListRecordingCoverageResponse.items:type_name -> vms.database.v1.media.RecordingCoverageObservation
+	169, // 18: vms.database.v1.media.RecordingSchedule.last_run_time:type_name -> google.protobuf.Timestamp
+	169, // 19: vms.database.v1.media.RecordingSchedule.next_run_time:type_name -> google.protobuf.Timestamp
+	169, // 20: vms.database.v1.media.RecordingSchedule.created_at:type_name -> google.protobuf.Timestamp
+	169, // 21: vms.database.v1.media.RecordingSchedule.updated_at:type_name -> google.protobuf.Timestamp
+	8,   // 22: vms.database.v1.media.RecordingSchedule.runs:type_name -> vms.database.v1.media.RecordingScheduleRun
+	169, // 23: vms.database.v1.media.RecordingScheduleRun.scheduled_start:type_name -> google.protobuf.Timestamp
+	169, // 24: vms.database.v1.media.RecordingPolicy.created_at:type_name -> google.protobuf.Timestamp
+	169, // 25: vms.database.v1.media.RecordingPolicy.updated_at:type_name -> google.protobuf.Timestamp
+	169, // 26: vms.database.v1.media.RecordingPolicyBinding.created_at:type_name -> google.protobuf.Timestamp
+	169, // 27: vms.database.v1.media.RecordingPolicyBinding.updated_at:type_name -> google.protobuf.Timestamp
+	169, // 28: vms.database.v1.media.ReplaySession.start_time:type_name -> google.protobuf.Timestamp
+	169, // 29: vms.database.v1.media.ReplaySession.end_time:type_name -> google.protobuf.Timestamp
+	174, // 30: vms.database.v1.media.ReplaySession.status:type_name -> vms.common.v1.ReplayStatus
+	172, // 31: vms.database.v1.media.ReplaySession.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	169, // 32: vms.database.v1.media.ReplaySession.conversion_started_at:type_name -> google.protobuf.Timestamp
+	169, // 33: vms.database.v1.media.PeriodRecording.start_time:type_name -> google.protobuf.Timestamp
+	169, // 34: vms.database.v1.media.PeriodRecording.end_time:type_name -> google.protobuf.Timestamp
+	169, // 35: vms.database.v1.media.PeriodRecording.release_at:type_name -> google.protobuf.Timestamp
+	0,   // 36: vms.database.v1.media.PeriodRecording.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
+	169, // 37: vms.database.v1.media.PeriodRecording.created_at:type_name -> google.protobuf.Timestamp
+	169, // 38: vms.database.v1.media.PeriodRecording.updated_at:type_name -> google.protobuf.Timestamp
+	169, // 39: vms.database.v1.media.LiveStreamSession.expires_at:type_name -> google.protobuf.Timestamp
+	169, // 40: vms.database.v1.media.LiveStreamSession.created_at:type_name -> google.protobuf.Timestamp
+	169, // 41: vms.database.v1.media.LiveStreamSession.updated_at:type_name -> google.protobuf.Timestamp
+	175, // 42: vms.database.v1.media.LiveStreamSession.requested_stream_type:type_name -> vms.common.v1.StreamType
+	175, // 43: vms.database.v1.media.LiveStreamSession.effective_stream_type:type_name -> vms.common.v1.StreamType
+	169, // 44: vms.database.v1.media.LiveStreamSession.stream_switched_at:type_name -> google.protobuf.Timestamp
+	169, // 45: vms.database.v1.media.LiveWallLayout.created_at:type_name -> google.protobuf.Timestamp
+	169, // 46: vms.database.v1.media.LiveWallLayout.updated_at:type_name -> google.protobuf.Timestamp
+	169, // 47: vms.database.v1.media.CameraGroup.created_at:type_name -> google.protobuf.Timestamp
+	169, // 48: vms.database.v1.media.CameraGroup.updated_at:type_name -> google.protobuf.Timestamp
+	169, // 49: vms.database.v1.media.BulkOperationJob.started_at:type_name -> google.protobuf.Timestamp
+	169, // 50: vms.database.v1.media.BulkOperationJob.completed_at:type_name -> google.protobuf.Timestamp
+	169, // 51: vms.database.v1.media.BulkOperationJob.created_at:type_name -> google.protobuf.Timestamp
+	169, // 52: vms.database.v1.media.BulkOperationJob.updated_at:type_name -> google.protobuf.Timestamp
+	17,  // 53: vms.database.v1.media.BulkOperationJob.items:type_name -> vms.database.v1.media.BulkOperationJobItem
+	169, // 54: vms.database.v1.media.BulkOperationJobItem.processed_at:type_name -> google.protobuf.Timestamp
+	169, // 55: vms.database.v1.media.BulkOperationJobItem.created_at:type_name -> google.protobuf.Timestamp
+	169, // 56: vms.database.v1.media.BulkOperationJobItem.updated_at:type_name -> google.protobuf.Timestamp
+	169, // 57: vms.database.v1.media.EvidenceArtifact.created_at:type_name -> google.protobuf.Timestamp
+	169, // 58: vms.database.v1.media.EvidenceArtifact.updated_at:type_name -> google.protobuf.Timestamp
+	173, // 59: vms.database.v1.media.CreateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	170, // 60: vms.database.v1.media.CreateRecordingRequest.recording_type:type_name -> vms.common.v1.RecordingType
+	169, // 61: vms.database.v1.media.CreateRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
+	169, // 62: vms.database.v1.media.CreateRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
+	2,   // 63: vms.database.v1.media.CreateRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
+	173, // 64: vms.database.v1.media.ReserveRecordingContinuationRequest.context:type_name -> vms.common.v1.RequestContext
+	2,   // 65: vms.database.v1.media.ReserveRecordingContinuationResponse.recording:type_name -> vms.database.v1.media.Recording
+	173, // 66: vms.database.v1.media.UpdateRecordingContinuationRequest.context:type_name -> vms.common.v1.RequestContext
+	171, // 67: vms.database.v1.media.UpdateRecordingContinuationRequest.status:type_name -> vms.common.v1.RecordingStatus
+	173, // 68: vms.database.v1.media.ListRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	171, // 69: vms.database.v1.media.ListRecordingsRequest.status:type_name -> vms.common.v1.RecordingStatus
+	169, // 70: vms.database.v1.media.ListRecordingsRequest.from:type_name -> google.protobuf.Timestamp
+	169, // 71: vms.database.v1.media.ListRecordingsRequest.to:type_name -> google.protobuf.Timestamp
+	2,   // 72: vms.database.v1.media.ListRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
+	173, // 73: vms.database.v1.media.GetRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	2,   // 74: vms.database.v1.media.GetRecordingResponse.recording:type_name -> vms.database.v1.media.Recording
+	173, // 75: vms.database.v1.media.UpdateRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	171, // 76: vms.database.v1.media.UpdateRecordingRequest.status:type_name -> vms.common.v1.RecordingStatus
+	172, // 77: vms.database.v1.media.UpdateRecordingRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	169, // 78: vms.database.v1.media.UpdateRecordingRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
+	169, // 79: vms.database.v1.media.UpdateRecordingRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
+	172, // 80: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
+	169, // 81: vms.database.v1.media.UpdateRecordingRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
+	173, // 82: vms.database.v1.media.DeleteRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 83: vms.database.v1.media.CreateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 84: vms.database.v1.media.CreateReplaySessionRequest.start_time:type_name -> google.protobuf.Timestamp
+	169, // 85: vms.database.v1.media.CreateReplaySessionRequest.end_time:type_name -> google.protobuf.Timestamp
+	11,  // 86: vms.database.v1.media.CreateReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
+	173, // 87: vms.database.v1.media.ReserveReplayRecoveryRequest.context:type_name -> vms.common.v1.RequestContext
+	11,  // 88: vms.database.v1.media.ReserveReplayRecoveryResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
+	173, // 89: vms.database.v1.media.UpdateReplayCaptureRequest.context:type_name -> vms.common.v1.RequestContext
+	174, // 90: vms.database.v1.media.UpdateReplayCaptureRequest.status:type_name -> vms.common.v1.ReplayStatus
+	173, // 91: vms.database.v1.media.ListReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	174, // 92: vms.database.v1.media.ListReplaySessionsRequest.status:type_name -> vms.common.v1.ReplayStatus
+	169, // 93: vms.database.v1.media.ListReplaySessionsRequest.from:type_name -> google.protobuf.Timestamp
+	169, // 94: vms.database.v1.media.ListReplaySessionsRequest.to:type_name -> google.protobuf.Timestamp
+	11,  // 95: vms.database.v1.media.ListReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
+	173, // 96: vms.database.v1.media.GetReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	11,  // 97: vms.database.v1.media.GetReplaySessionResponse.replay_session:type_name -> vms.database.v1.media.ReplaySession
+	173, // 98: vms.database.v1.media.UpdateReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	174, // 99: vms.database.v1.media.UpdateReplaySessionRequest.status:type_name -> vms.common.v1.ReplayStatus
+	172, // 100: vms.database.v1.media.UpdateReplaySessionRequest.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	169, // 101: vms.database.v1.media.UpdateReplaySessionRequest.conversion_started_at:type_name -> google.protobuf.Timestamp
+	169, // 102: vms.database.v1.media.UpdateReplaySessionRequest.conversion_completed_at:type_name -> google.protobuf.Timestamp
+	172, // 103: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_status:type_name -> vms.common.v1.ConversionStatus
+	169, // 104: vms.database.v1.media.UpdateReplaySessionRequest.expected_conversion_started_at:type_name -> google.protobuf.Timestamp
+	173, // 105: vms.database.v1.media.DeleteReplaySessionRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 106: vms.database.v1.media.CreatePeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 107: vms.database.v1.media.CreatePeriodRecordingRequest.start_time:type_name -> google.protobuf.Timestamp
+	169, // 108: vms.database.v1.media.CreatePeriodRecordingRequest.end_time:type_name -> google.protobuf.Timestamp
+	169, // 109: vms.database.v1.media.CreatePeriodRecordingRequest.release_at:type_name -> google.protobuf.Timestamp
+	12,  // 110: vms.database.v1.media.CreatePeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
+	173, // 111: vms.database.v1.media.CreateTimelineRecoveryRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 112: vms.database.v1.media.CreateTimelineRecoveryRequest.start_time:type_name -> google.protobuf.Timestamp
+	169, // 113: vms.database.v1.media.CreateTimelineRecoveryRequest.end_time:type_name -> google.protobuf.Timestamp
+	12,  // 114: vms.database.v1.media.CreateTimelineRecoveryResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
+	173, // 115: vms.database.v1.media.ListPeriodRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 116: vms.database.v1.media.ListPeriodRecordingsRequest.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
+	169, // 117: vms.database.v1.media.ListPeriodRecordingsRequest.from:type_name -> google.protobuf.Timestamp
+	169, // 118: vms.database.v1.media.ListPeriodRecordingsRequest.to:type_name -> google.protobuf.Timestamp
+	12,  // 119: vms.database.v1.media.ListPeriodRecordingsResponse.items:type_name -> vms.database.v1.media.PeriodRecording
+	173, // 120: vms.database.v1.media.GetPeriodRecordingRequest.context:type_name -> vms.common.v1.RequestContext
+	12,  // 121: vms.database.v1.media.GetPeriodRecordingResponse.period_recording:type_name -> vms.database.v1.media.PeriodRecording
+	173, // 122: vms.database.v1.media.UpdatePeriodRecordingStatusRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 123: vms.database.v1.media.UpdatePeriodRecordingStatusRequest.status:type_name -> vms.database.v1.media.PeriodRecordingStatus
+	173, // 124: vms.database.v1.media.CreateLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 125: vms.database.v1.media.CreateLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 126: vms.database.v1.media.ListLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 127: vms.database.v1.media.ListLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 128: vms.database.v1.media.GetLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 129: vms.database.v1.media.GetLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 130: vms.database.v1.media.RenewLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 131: vms.database.v1.media.RenewLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 132: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.context:type_name -> vms.common.v1.RequestContext
+	175, // 133: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.requested_stream_type:type_name -> vms.common.v1.StreamType
+	175, // 134: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.effective_stream_type:type_name -> vms.common.v1.StreamType
+	169, // 135: vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest.switched_at:type_name -> google.protobuf.Timestamp
+	13,  // 136: vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 137: vms.database.v1.media.DeleteLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 138: vms.database.v1.media.DeleteLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 139: vms.database.v1.media.ExpireLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 140: vms.database.v1.media.ExpireLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 141: vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 142: vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse.live_stream_session:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 143: vms.database.v1.media.DeferExpiredLiveStreamSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 144: vms.database.v1.media.CheckLiveStreamSessionActiveRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 145: vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 146: vms.database.v1.media.ListExpiredLiveStreamSessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	13,  // 147: vms.database.v1.media.ListExpiredLiveStreamSessionsResponse.items:type_name -> vms.database.v1.media.LiveStreamSession
+	173, // 148: vms.database.v1.media.ListLiveWallLayoutsRequest.context:type_name -> vms.common.v1.RequestContext
+	14,  // 149: vms.database.v1.media.ListLiveWallLayoutsResponse.items:type_name -> vms.database.v1.media.LiveWallLayout
+	173, // 150: vms.database.v1.media.CreateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
+	14,  // 151: vms.database.v1.media.CreateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
+	173, // 152: vms.database.v1.media.UpdateLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
+	14,  // 153: vms.database.v1.media.UpdateLiveWallLayoutResponse.layout:type_name -> vms.database.v1.media.LiveWallLayout
+	173, // 154: vms.database.v1.media.DeleteLiveWallLayoutRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 155: vms.database.v1.media.ListCameraGroupsRequest.context:type_name -> vms.common.v1.RequestContext
+	15,  // 156: vms.database.v1.media.ListCameraGroupsResponse.items:type_name -> vms.database.v1.media.CameraGroup
+	173, // 157: vms.database.v1.media.CreateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
+	15,  // 158: vms.database.v1.media.CreateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
+	173, // 159: vms.database.v1.media.UpdateCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
+	15,  // 160: vms.database.v1.media.UpdateCameraGroupResponse.group:type_name -> vms.database.v1.media.CameraGroup
+	173, // 161: vms.database.v1.media.DeleteCameraGroupRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 162: vms.database.v1.media.ListRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
+	9,   // 163: vms.database.v1.media.ListRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
+	173, // 164: vms.database.v1.media.ReplaceRecordingPoliciesRequest.context:type_name -> vms.common.v1.RequestContext
+	9,   // 165: vms.database.v1.media.ReplaceRecordingPoliciesRequest.items:type_name -> vms.database.v1.media.RecordingPolicy
+	9,   // 166: vms.database.v1.media.ReplaceRecordingPoliciesResponse.items:type_name -> vms.database.v1.media.RecordingPolicy
+	173, // 167: vms.database.v1.media.ListRecordingPolicyBindingsRequest.context:type_name -> vms.common.v1.RequestContext
+	10,  // 168: vms.database.v1.media.ListRecordingPolicyBindingsResponse.items:type_name -> vms.database.v1.media.RecordingPolicyBinding
+	173, // 169: vms.database.v1.media.UpsertRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
+	10,  // 170: vms.database.v1.media.UpsertRecordingPolicyBindingResponse.binding:type_name -> vms.database.v1.media.RecordingPolicyBinding
+	173, // 171: vms.database.v1.media.DeleteRecordingPolicyBindingRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 172: vms.database.v1.media.ListRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 173: vms.database.v1.media.ListRecordingSchedulesRequest.from:type_name -> google.protobuf.Timestamp
+	169, // 174: vms.database.v1.media.ListRecordingSchedulesRequest.to:type_name -> google.protobuf.Timestamp
+	7,   // 175: vms.database.v1.media.ListRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
+	173, // 176: vms.database.v1.media.CreateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
+	7,   // 177: vms.database.v1.media.CreateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
+	173, // 178: vms.database.v1.media.UpdateRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
+	7,   // 179: vms.database.v1.media.UpdateRecordingScheduleResponse.recording_schedule:type_name -> vms.database.v1.media.RecordingSchedule
+	173, // 180: vms.database.v1.media.DeleteRecordingScheduleRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 181: vms.database.v1.media.ListDueRecordingSchedulesRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 182: vms.database.v1.media.ListDueRecordingSchedulesRequest.now:type_name -> google.protobuf.Timestamp
+	7,   // 183: vms.database.v1.media.ListDueRecordingSchedulesResponse.items:type_name -> vms.database.v1.media.RecordingSchedule
+	173, // 184: vms.database.v1.media.UpdateRecordingScheduleRunRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 185: vms.database.v1.media.UpdateRecordingScheduleRunRequest.last_run_time:type_name -> google.protobuf.Timestamp
+	169, // 186: vms.database.v1.media.UpdateRecordingScheduleRunRequest.next_run_time:type_name -> google.protobuf.Timestamp
+	173, // 187: vms.database.v1.media.CreateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
+	119, // 188: vms.database.v1.media.CreateBulkOperationJobRequest.items:type_name -> vms.database.v1.media.CreateBulkOperationJobItem
+	16,  // 189: vms.database.v1.media.CreateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
+	173, // 190: vms.database.v1.media.GetBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
+	16,  // 191: vms.database.v1.media.GetBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
+	173, // 192: vms.database.v1.media.ListBulkOperationJobItemsRequest.context:type_name -> vms.common.v1.RequestContext
+	17,  // 193: vms.database.v1.media.ListBulkOperationJobItemsResponse.items:type_name -> vms.database.v1.media.BulkOperationJobItem
+	173, // 194: vms.database.v1.media.ListBulkOperationJobsRequest.context:type_name -> vms.common.v1.RequestContext
+	16,  // 195: vms.database.v1.media.ListBulkOperationJobsResponse.items:type_name -> vms.database.v1.media.BulkOperationJob
+	173, // 196: vms.database.v1.media.UpdateBulkOperationJobRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 197: vms.database.v1.media.UpdateBulkOperationJobRequest.started_at:type_name -> google.protobuf.Timestamp
+	169, // 198: vms.database.v1.media.UpdateBulkOperationJobRequest.completed_at:type_name -> google.protobuf.Timestamp
+	16,  // 199: vms.database.v1.media.UpdateBulkOperationJobResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
+	173, // 200: vms.database.v1.media.UpdateBulkOperationJobItemRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 201: vms.database.v1.media.UpdateBulkOperationJobItemRequest.processed_at:type_name -> google.protobuf.Timestamp
+	17,  // 202: vms.database.v1.media.UpdateBulkOperationJobItemResponse.item:type_name -> vms.database.v1.media.BulkOperationJobItem
+	169, // 203: vms.database.v1.media.BulkOperationJobCompletion.completed_at:type_name -> google.protobuf.Timestamp
+	173, // 204: vms.database.v1.media.RecordBulkOperationJobProgressRequest.context:type_name -> vms.common.v1.RequestContext
+	132, // 205: vms.database.v1.media.RecordBulkOperationJobProgressRequest.items:type_name -> vms.database.v1.media.BulkOperationJobItemResult
+	169, // 206: vms.database.v1.media.RecordBulkOperationJobProgressRequest.processed_at:type_name -> google.protobuf.Timestamp
+	133, // 207: vms.database.v1.media.RecordBulkOperationJobProgressRequest.completion:type_name -> vms.database.v1.media.BulkOperationJobCompletion
+	16,  // 208: vms.database.v1.media.RecordBulkOperationJobProgressResponse.job:type_name -> vms.database.v1.media.BulkOperationJob
+	173, // 209: vms.database.v1.media.CreateEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
+	18,  // 210: vms.database.v1.media.CreateEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
+	173, // 211: vms.database.v1.media.GetEvidenceArtifactRequest.context:type_name -> vms.common.v1.RequestContext
+	18,  // 212: vms.database.v1.media.GetEvidenceArtifactResponse.artifact:type_name -> vms.database.v1.media.EvidenceArtifact
+	173, // 213: vms.database.v1.media.ListEvidenceArtifactsRequest.context:type_name -> vms.common.v1.RequestContext
+	18,  // 214: vms.database.v1.media.ListEvidenceArtifactsResponse.items:type_name -> vms.database.v1.media.EvidenceArtifact
+	173, // 215: vms.database.v1.media.ListPendingConversionRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	172, // 216: vms.database.v1.media.ListPendingConversionRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	2,   // 217: vms.database.v1.media.ListPendingConversionRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
+	173, // 218: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	172, // 219: vms.database.v1.media.ListPendingConversionReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	11,  // 220: vms.database.v1.media.ListPendingConversionReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
+	173, // 221: vms.database.v1.media.ListExpiredRecordingsRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 222: vms.database.v1.media.ListExpiredRecordingsRequest.created_before:type_name -> google.protobuf.Timestamp
+	171, // 223: vms.database.v1.media.ListExpiredRecordingsRequest.statuses:type_name -> vms.common.v1.RecordingStatus
+	172, // 224: vms.database.v1.media.ListExpiredRecordingsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	169, // 225: vms.database.v1.media.ListExpiredRecordingsRequest.reference_time:type_name -> google.protobuf.Timestamp
+	2,   // 226: vms.database.v1.media.ListExpiredRecordingsResponse.items:type_name -> vms.database.v1.media.Recording
+	173, // 227: vms.database.v1.media.ListExpiredReplaySessionsRequest.context:type_name -> vms.common.v1.RequestContext
+	169, // 228: vms.database.v1.media.ListExpiredReplaySessionsRequest.created_before:type_name -> google.protobuf.Timestamp
+	174, // 229: vms.database.v1.media.ListExpiredReplaySessionsRequest.statuses:type_name -> vms.common.v1.ReplayStatus
+	172, // 230: vms.database.v1.media.ListExpiredReplaySessionsRequest.conversion_statuses:type_name -> vms.common.v1.ConversionStatus
+	11,  // 231: vms.database.v1.media.ListExpiredReplaySessionsResponse.items:type_name -> vms.database.v1.media.ReplaySession
+	173, // 232: vms.database.v1.media.ListConversionReconcileCandidatesRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 233: vms.database.v1.media.ListConversionReconcileCandidatesRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	172, // 234: vms.database.v1.media.ConversionReconcileObservation.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	169, // 235: vms.database.v1.media.ConversionReconcileObservation.conversion_started_at:type_name -> google.protobuf.Timestamp
+	169, // 236: vms.database.v1.media.ConversionReconcileObservation.conversion_lease_expires_at:type_name -> google.protobuf.Timestamp
+	151, // 237: vms.database.v1.media.ConversionReconcileCandidate.observation:type_name -> vms.database.v1.media.ConversionReconcileObservation
+	152, // 238: vms.database.v1.media.ListConversionReconcileCandidatesResponse.items:type_name -> vms.database.v1.media.ConversionReconcileCandidate
+	173, // 239: vms.database.v1.media.PrepareConversionReconcileRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 240: vms.database.v1.media.PrepareConversionReconcileRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	151, // 241: vms.database.v1.media.PrepareConversionReconcileRequest.observation:type_name -> vms.database.v1.media.ConversionReconcileObservation
+	173, // 242: vms.database.v1.media.ListRetentionCandidatesRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 243: vms.database.v1.media.ListRetentionCandidatesRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	172, // 244: vms.database.v1.media.RetentionCandidate.conversion_status:type_name -> vms.common.v1.ConversionStatus
+	157, // 245: vms.database.v1.media.ListRetentionCandidatesResponse.items:type_name -> vms.database.v1.media.RetentionCandidate
+	173, // 246: vms.database.v1.media.ReserveRetentionRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 247: vms.database.v1.media.ReserveRetentionRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	157, // 248: vms.database.v1.media.ReserveRetentionRequest.candidate:type_name -> vms.database.v1.media.RetentionCandidate
+	160, // 249: vms.database.v1.media.ReserveRetentionResponse.reservation:type_name -> vms.database.v1.media.RetentionReservation
+	173, // 250: vms.database.v1.media.FinishRetentionRequest.context:type_name -> vms.common.v1.RequestContext
+	1,   // 251: vms.database.v1.media.FinishRetentionRequest.kind:type_name -> vms.database.v1.media.MaintenanceMediaKind
+	173, // 252: vms.database.v1.media.GetRecordingRecoveryRequest.context:type_name -> vms.common.v1.RequestContext
+	173, // 253: vms.database.v1.media.SetRecordingRecoveryRequest.context:type_name -> vms.common.v1.RequestContext
+	168, // 254: vms.database.v1.media.GetRecordingRecoveryResponse.report:type_name -> vms.database.v1.media.RecordingRecoveryResponse
+	168, // 255: vms.database.v1.media.SetRecordingRecoveryResponse.report:type_name -> vms.database.v1.media.RecordingRecoveryResponse
+	169, // 256: vms.database.v1.media.RecordingRecoveryResponse.storage_observed_at:type_name -> google.protobuf.Timestamp
+	169, // 257: vms.database.v1.media.RecordingRecoveryResponse.last_conclusive_observed_at:type_name -> google.protobuf.Timestamp
+	19,  // 258: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:input_type -> vms.database.v1.media.CreateRecordingRequest
+	21,  // 259: vms.database.v1.media.VmsDatabaseMediaService.ReserveRecordingContinuation:input_type -> vms.database.v1.media.ReserveRecordingContinuationRequest
+	23,  // 260: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingContinuation:input_type -> vms.database.v1.media.UpdateRecordingContinuationRequest
+	25,  // 261: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:input_type -> vms.database.v1.media.ListRecordingsRequest
+	27,  // 262: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:input_type -> vms.database.v1.media.GetRecordingRequest
+	29,  // 263: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:input_type -> vms.database.v1.media.UpdateRecordingRequest
+	31,  // 264: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:input_type -> vms.database.v1.media.DeleteRecordingRequest
+	33,  // 265: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:input_type -> vms.database.v1.media.CreateReplaySessionRequest
+	35,  // 266: vms.database.v1.media.VmsDatabaseMediaService.ReserveReplayRecovery:input_type -> vms.database.v1.media.ReserveReplayRecoveryRequest
+	37,  // 267: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplayCapture:input_type -> vms.database.v1.media.UpdateReplayCaptureRequest
+	39,  // 268: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:input_type -> vms.database.v1.media.ListReplaySessionsRequest
+	41,  // 269: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:input_type -> vms.database.v1.media.GetReplaySessionRequest
+	43,  // 270: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:input_type -> vms.database.v1.media.UpdateReplaySessionRequest
+	45,  // 271: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:input_type -> vms.database.v1.media.DeleteReplaySessionRequest
+	47,  // 272: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:input_type -> vms.database.v1.media.CreatePeriodRecordingRequest
+	49,  // 273: vms.database.v1.media.VmsDatabaseMediaService.CreateTimelineRecovery:input_type -> vms.database.v1.media.CreateTimelineRecoveryRequest
+	51,  // 274: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:input_type -> vms.database.v1.media.ListPeriodRecordingsRequest
+	53,  // 275: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:input_type -> vms.database.v1.media.GetPeriodRecordingRequest
+	55,  // 276: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:input_type -> vms.database.v1.media.UpdatePeriodRecordingStatusRequest
+	57,  // 277: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:input_type -> vms.database.v1.media.CreateLiveStreamSessionRequest
+	59,  // 278: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:input_type -> vms.database.v1.media.ListLiveStreamSessionsRequest
+	61,  // 279: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:input_type -> vms.database.v1.media.GetLiveStreamSessionRequest
+	63,  // 280: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:input_type -> vms.database.v1.media.RenewLiveStreamSessionRequest
+	65,  // 281: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:input_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateRequest
+	67,  // 282: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:input_type -> vms.database.v1.media.DeleteLiveStreamSessionRequest
+	69,  // 283: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:input_type -> vms.database.v1.media.ExpireLiveStreamSessionRequest
+	71,  // 284: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionRequest
+	73,  // 285: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:input_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionRequest
+	75,  // 286: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:input_type -> vms.database.v1.media.CheckLiveStreamSessionActiveRequest
+	77,  // 287: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:input_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraRequest
+	79,  // 288: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:input_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsRequest
+	81,  // 289: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:input_type -> vms.database.v1.media.ListLiveWallLayoutsRequest
+	83,  // 290: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:input_type -> vms.database.v1.media.CreateLiveWallLayoutRequest
+	85,  // 291: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:input_type -> vms.database.v1.media.UpdateLiveWallLayoutRequest
+	87,  // 292: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:input_type -> vms.database.v1.media.DeleteLiveWallLayoutRequest
+	89,  // 293: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:input_type -> vms.database.v1.media.ListCameraGroupsRequest
+	91,  // 294: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:input_type -> vms.database.v1.media.CreateCameraGroupRequest
+	93,  // 295: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:input_type -> vms.database.v1.media.UpdateCameraGroupRequest
+	95,  // 296: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:input_type -> vms.database.v1.media.DeleteCameraGroupRequest
+	97,  // 297: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:input_type -> vms.database.v1.media.ListRecordingPoliciesRequest
+	99,  // 298: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:input_type -> vms.database.v1.media.ReplaceRecordingPoliciesRequest
+	101, // 299: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:input_type -> vms.database.v1.media.ListRecordingPolicyBindingsRequest
+	103, // 300: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:input_type -> vms.database.v1.media.UpsertRecordingPolicyBindingRequest
+	105, // 301: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:input_type -> vms.database.v1.media.DeleteRecordingPolicyBindingRequest
+	164, // 302: vms.database.v1.media.VmsDatabaseMediaService.GetRecordingRecovery:input_type -> vms.database.v1.media.GetRecordingRecoveryRequest
+	165, // 303: vms.database.v1.media.VmsDatabaseMediaService.SetRecordingRecovery:input_type -> vms.database.v1.media.SetRecordingRecoveryRequest
+	3,   // 304: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingCoverage:input_type -> vms.database.v1.media.ListRecordingCoverageRequest
+	107, // 305: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:input_type -> vms.database.v1.media.ListRecordingSchedulesRequest
+	109, // 306: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:input_type -> vms.database.v1.media.CreateRecordingScheduleRequest
+	111, // 307: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:input_type -> vms.database.v1.media.UpdateRecordingScheduleRequest
+	113, // 308: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:input_type -> vms.database.v1.media.DeleteRecordingScheduleRequest
+	115, // 309: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:input_type -> vms.database.v1.media.ListDueRecordingSchedulesRequest
+	117, // 310: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:input_type -> vms.database.v1.media.UpdateRecordingScheduleRunRequest
+	120, // 311: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:input_type -> vms.database.v1.media.CreateBulkOperationJobRequest
+	122, // 312: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:input_type -> vms.database.v1.media.GetBulkOperationJobRequest
+	124, // 313: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobItems:input_type -> vms.database.v1.media.ListBulkOperationJobItemsRequest
+	126, // 314: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:input_type -> vms.database.v1.media.ListBulkOperationJobsRequest
+	128, // 315: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:input_type -> vms.database.v1.media.UpdateBulkOperationJobRequest
+	130, // 316: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:input_type -> vms.database.v1.media.UpdateBulkOperationJobItemRequest
+	134, // 317: vms.database.v1.media.VmsDatabaseMediaService.RecordBulkOperationJobProgress:input_type -> vms.database.v1.media.RecordBulkOperationJobProgressRequest
+	136, // 318: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:input_type -> vms.database.v1.media.CreateEvidenceArtifactRequest
+	138, // 319: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:input_type -> vms.database.v1.media.GetEvidenceArtifactRequest
+	140, // 320: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:input_type -> vms.database.v1.media.ListEvidenceArtifactsRequest
+	142, // 321: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:input_type -> vms.database.v1.media.ListPendingConversionRecordingsRequest
+	144, // 322: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:input_type -> vms.database.v1.media.ListPendingConversionReplaySessionsRequest
+	146, // 323: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:input_type -> vms.database.v1.media.ListExpiredRecordingsRequest
+	148, // 324: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:input_type -> vms.database.v1.media.ListExpiredReplaySessionsRequest
+	150, // 325: vms.database.v1.media.VmsDatabaseMediaService.ListConversionReconcileCandidates:input_type -> vms.database.v1.media.ListConversionReconcileCandidatesRequest
+	154, // 326: vms.database.v1.media.VmsDatabaseMediaService.PrepareConversionReconcile:input_type -> vms.database.v1.media.PrepareConversionReconcileRequest
+	156, // 327: vms.database.v1.media.VmsDatabaseMediaService.ListRetentionCandidates:input_type -> vms.database.v1.media.ListRetentionCandidatesRequest
+	159, // 328: vms.database.v1.media.VmsDatabaseMediaService.ReserveRetention:input_type -> vms.database.v1.media.ReserveRetentionRequest
+	162, // 329: vms.database.v1.media.VmsDatabaseMediaService.FinishRetention:input_type -> vms.database.v1.media.FinishRetentionRequest
+	20,  // 330: vms.database.v1.media.VmsDatabaseMediaService.CreateRecording:output_type -> vms.database.v1.media.CreateRecordingResponse
+	22,  // 331: vms.database.v1.media.VmsDatabaseMediaService.ReserveRecordingContinuation:output_type -> vms.database.v1.media.ReserveRecordingContinuationResponse
+	24,  // 332: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingContinuation:output_type -> vms.database.v1.media.UpdateRecordingContinuationResponse
+	26,  // 333: vms.database.v1.media.VmsDatabaseMediaService.ListRecordings:output_type -> vms.database.v1.media.ListRecordingsResponse
+	28,  // 334: vms.database.v1.media.VmsDatabaseMediaService.GetRecording:output_type -> vms.database.v1.media.GetRecordingResponse
+	30,  // 335: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecording:output_type -> vms.database.v1.media.UpdateRecordingResponse
+	32,  // 336: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecording:output_type -> vms.database.v1.media.DeleteRecordingResponse
+	34,  // 337: vms.database.v1.media.VmsDatabaseMediaService.CreateReplaySession:output_type -> vms.database.v1.media.CreateReplaySessionResponse
+	36,  // 338: vms.database.v1.media.VmsDatabaseMediaService.ReserveReplayRecovery:output_type -> vms.database.v1.media.ReserveReplayRecoveryResponse
+	38,  // 339: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplayCapture:output_type -> vms.database.v1.media.UpdateReplayCaptureResponse
+	40,  // 340: vms.database.v1.media.VmsDatabaseMediaService.ListReplaySessions:output_type -> vms.database.v1.media.ListReplaySessionsResponse
+	42,  // 341: vms.database.v1.media.VmsDatabaseMediaService.GetReplaySession:output_type -> vms.database.v1.media.GetReplaySessionResponse
+	44,  // 342: vms.database.v1.media.VmsDatabaseMediaService.UpdateReplaySession:output_type -> vms.database.v1.media.UpdateReplaySessionResponse
+	46,  // 343: vms.database.v1.media.VmsDatabaseMediaService.DeleteReplaySession:output_type -> vms.database.v1.media.DeleteReplaySessionResponse
+	48,  // 344: vms.database.v1.media.VmsDatabaseMediaService.CreatePeriodRecording:output_type -> vms.database.v1.media.CreatePeriodRecordingResponse
+	50,  // 345: vms.database.v1.media.VmsDatabaseMediaService.CreateTimelineRecovery:output_type -> vms.database.v1.media.CreateTimelineRecoveryResponse
+	52,  // 346: vms.database.v1.media.VmsDatabaseMediaService.ListPeriodRecordings:output_type -> vms.database.v1.media.ListPeriodRecordingsResponse
+	54,  // 347: vms.database.v1.media.VmsDatabaseMediaService.GetPeriodRecording:output_type -> vms.database.v1.media.GetPeriodRecordingResponse
+	56,  // 348: vms.database.v1.media.VmsDatabaseMediaService.UpdatePeriodRecordingStatus:output_type -> vms.database.v1.media.UpdatePeriodRecordingStatusResponse
+	58,  // 349: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveStreamSession:output_type -> vms.database.v1.media.CreateLiveStreamSessionResponse
+	60,  // 350: vms.database.v1.media.VmsDatabaseMediaService.ListLiveStreamSessions:output_type -> vms.database.v1.media.ListLiveStreamSessionsResponse
+	62,  // 351: vms.database.v1.media.VmsDatabaseMediaService.GetLiveStreamSession:output_type -> vms.database.v1.media.GetLiveStreamSessionResponse
+	64,  // 352: vms.database.v1.media.VmsDatabaseMediaService.RenewLiveStreamSession:output_type -> vms.database.v1.media.RenewLiveStreamSessionResponse
+	66,  // 353: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveStreamSessionStreamState:output_type -> vms.database.v1.media.UpdateLiveStreamSessionStreamStateResponse
+	68,  // 354: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveStreamSession:output_type -> vms.database.v1.media.DeleteLiveStreamSessionResponse
+	70,  // 355: vms.database.v1.media.VmsDatabaseMediaService.ExpireLiveStreamSession:output_type -> vms.database.v1.media.ExpireLiveStreamSessionResponse
+	72,  // 356: vms.database.v1.media.VmsDatabaseMediaService.DeleteExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeleteExpiredLiveStreamSessionResponse
+	74,  // 357: vms.database.v1.media.VmsDatabaseMediaService.DeferExpiredLiveStreamSession:output_type -> vms.database.v1.media.DeferExpiredLiveStreamSessionResponse
+	76,  // 358: vms.database.v1.media.VmsDatabaseMediaService.CheckLiveStreamSessionActive:output_type -> vms.database.v1.media.CheckLiveStreamSessionActiveResponse
+	78,  // 359: vms.database.v1.media.VmsDatabaseMediaService.CountActiveLiveStreamSessionsByCamera:output_type -> vms.database.v1.media.CountActiveLiveStreamSessionsByCameraResponse
+	80,  // 360: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredLiveStreamSessions:output_type -> vms.database.v1.media.ListExpiredLiveStreamSessionsResponse
+	82,  // 361: vms.database.v1.media.VmsDatabaseMediaService.ListLiveWallLayouts:output_type -> vms.database.v1.media.ListLiveWallLayoutsResponse
+	84,  // 362: vms.database.v1.media.VmsDatabaseMediaService.CreateLiveWallLayout:output_type -> vms.database.v1.media.CreateLiveWallLayoutResponse
+	86,  // 363: vms.database.v1.media.VmsDatabaseMediaService.UpdateLiveWallLayout:output_type -> vms.database.v1.media.UpdateLiveWallLayoutResponse
+	88,  // 364: vms.database.v1.media.VmsDatabaseMediaService.DeleteLiveWallLayout:output_type -> vms.database.v1.media.DeleteLiveWallLayoutResponse
+	90,  // 365: vms.database.v1.media.VmsDatabaseMediaService.ListCameraGroups:output_type -> vms.database.v1.media.ListCameraGroupsResponse
+	92,  // 366: vms.database.v1.media.VmsDatabaseMediaService.CreateCameraGroup:output_type -> vms.database.v1.media.CreateCameraGroupResponse
+	94,  // 367: vms.database.v1.media.VmsDatabaseMediaService.UpdateCameraGroup:output_type -> vms.database.v1.media.UpdateCameraGroupResponse
+	96,  // 368: vms.database.v1.media.VmsDatabaseMediaService.DeleteCameraGroup:output_type -> vms.database.v1.media.DeleteCameraGroupResponse
+	98,  // 369: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicies:output_type -> vms.database.v1.media.ListRecordingPoliciesResponse
+	100, // 370: vms.database.v1.media.VmsDatabaseMediaService.ReplaceRecordingPolicies:output_type -> vms.database.v1.media.ReplaceRecordingPoliciesResponse
+	102, // 371: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingPolicyBindings:output_type -> vms.database.v1.media.ListRecordingPolicyBindingsResponse
+	104, // 372: vms.database.v1.media.VmsDatabaseMediaService.UpsertRecordingPolicyBinding:output_type -> vms.database.v1.media.UpsertRecordingPolicyBindingResponse
+	106, // 373: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingPolicyBinding:output_type -> vms.database.v1.media.DeleteRecordingPolicyBindingResponse
+	166, // 374: vms.database.v1.media.VmsDatabaseMediaService.GetRecordingRecovery:output_type -> vms.database.v1.media.GetRecordingRecoveryResponse
+	167, // 375: vms.database.v1.media.VmsDatabaseMediaService.SetRecordingRecovery:output_type -> vms.database.v1.media.SetRecordingRecoveryResponse
+	6,   // 376: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingCoverage:output_type -> vms.database.v1.media.ListRecordingCoverageResponse
+	108, // 377: vms.database.v1.media.VmsDatabaseMediaService.ListRecordingSchedules:output_type -> vms.database.v1.media.ListRecordingSchedulesResponse
+	110, // 378: vms.database.v1.media.VmsDatabaseMediaService.CreateRecordingSchedule:output_type -> vms.database.v1.media.CreateRecordingScheduleResponse
+	112, // 379: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingSchedule:output_type -> vms.database.v1.media.UpdateRecordingScheduleResponse
+	114, // 380: vms.database.v1.media.VmsDatabaseMediaService.DeleteRecordingSchedule:output_type -> vms.database.v1.media.DeleteRecordingScheduleResponse
+	116, // 381: vms.database.v1.media.VmsDatabaseMediaService.ListDueRecordingSchedules:output_type -> vms.database.v1.media.ListDueRecordingSchedulesResponse
+	118, // 382: vms.database.v1.media.VmsDatabaseMediaService.UpdateRecordingScheduleRun:output_type -> vms.database.v1.media.UpdateRecordingScheduleRunResponse
+	121, // 383: vms.database.v1.media.VmsDatabaseMediaService.CreateBulkOperationJob:output_type -> vms.database.v1.media.CreateBulkOperationJobResponse
+	123, // 384: vms.database.v1.media.VmsDatabaseMediaService.GetBulkOperationJob:output_type -> vms.database.v1.media.GetBulkOperationJobResponse
+	125, // 385: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobItems:output_type -> vms.database.v1.media.ListBulkOperationJobItemsResponse
+	127, // 386: vms.database.v1.media.VmsDatabaseMediaService.ListBulkOperationJobs:output_type -> vms.database.v1.media.ListBulkOperationJobsResponse
+	129, // 387: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJob:output_type -> vms.database.v1.media.UpdateBulkOperationJobResponse
+	131, // 388: vms.database.v1.media.VmsDatabaseMediaService.UpdateBulkOperationJobItem:output_type -> vms.database.v1.media.UpdateBulkOperationJobItemResponse
+	135, // 389: vms.database.v1.media.VmsDatabaseMediaService.RecordBulkOperationJobProgress:output_type -> vms.database.v1.media.RecordBulkOperationJobProgressResponse
+	137, // 390: vms.database.v1.media.VmsDatabaseMediaService.CreateEvidenceArtifact:output_type -> vms.database.v1.media.CreateEvidenceArtifactResponse
+	139, // 391: vms.database.v1.media.VmsDatabaseMediaService.GetEvidenceArtifact:output_type -> vms.database.v1.media.GetEvidenceArtifactResponse
+	141, // 392: vms.database.v1.media.VmsDatabaseMediaService.ListEvidenceArtifacts:output_type -> vms.database.v1.media.ListEvidenceArtifactsResponse
+	143, // 393: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionRecordings:output_type -> vms.database.v1.media.ListPendingConversionRecordingsResponse
+	145, // 394: vms.database.v1.media.VmsDatabaseMediaService.ListPendingConversionReplaySessions:output_type -> vms.database.v1.media.ListPendingConversionReplaySessionsResponse
+	147, // 395: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredRecordings:output_type -> vms.database.v1.media.ListExpiredRecordingsResponse
+	149, // 396: vms.database.v1.media.VmsDatabaseMediaService.ListExpiredReplaySessions:output_type -> vms.database.v1.media.ListExpiredReplaySessionsResponse
+	153, // 397: vms.database.v1.media.VmsDatabaseMediaService.ListConversionReconcileCandidates:output_type -> vms.database.v1.media.ListConversionReconcileCandidatesResponse
+	155, // 398: vms.database.v1.media.VmsDatabaseMediaService.PrepareConversionReconcile:output_type -> vms.database.v1.media.PrepareConversionReconcileResponse
+	158, // 399: vms.database.v1.media.VmsDatabaseMediaService.ListRetentionCandidates:output_type -> vms.database.v1.media.ListRetentionCandidatesResponse
+	161, // 400: vms.database.v1.media.VmsDatabaseMediaService.ReserveRetention:output_type -> vms.database.v1.media.ReserveRetentionResponse
+	163, // 401: vms.database.v1.media.VmsDatabaseMediaService.FinishRetention:output_type -> vms.database.v1.media.FinishRetentionResponse
+	330, // [330:402] is the sub-list for method output_type
+	258, // [258:330] is the sub-list for method input_type
+	258, // [258:258] is the sub-list for extension type_name
+	258, // [258:258] is the sub-list for extension extendee
+	0,   // [0:258] is the sub-list for field type_name
 }
 
 func init() { file_database_media_database_media_proto_init() }
@@ -11923,26 +14428,30 @@ func file_database_media_database_media_proto_init() {
 	if File_database_media_database_media_proto != nil {
 		return
 	}
-	file_database_media_database_media_proto_msgTypes[1].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[7].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[8].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[0].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[5].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[6].OneofWrappers = []any{}
 	file_database_media_database_media_proto_msgTypes[12].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[18].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[28].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[38].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[40].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[46].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[86].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[90].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[109].OneofWrappers = []any{}
-	file_database_media_database_media_proto_msgTypes[111].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[13].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[17].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[21].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[27].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[41].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[53].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[55].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[61].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[101].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[105].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[126].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[128].OneofWrappers = []any{}
+	file_database_media_database_media_proto_msgTypes[166].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_media_database_media_proto_rawDesc), len(file_database_media_database_media_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   141,
+			NumMessages:   167,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

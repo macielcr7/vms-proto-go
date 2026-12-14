@@ -16,6 +16,10 @@ service VmsDatabaseSystemService {
   rpc SetSystemConfigValue(SetSystemConfigValueRequest) returns (SetSystemConfigValueResponse);
   // Cria ou atualiza (dedup) um alerta operacional aberto.
   rpc UpsertSystemAlert(UpsertSystemAlertRequest) returns (UpsertSystemAlertResponse);
+  // Reconciles due schedule occurrences without requesting media from the DVR.
+  rpc ReconcileRecordingCoverage(ReconcileRecordingCoverageRequest) returns (ReconcileRecordingCoverageResponse);
+  rpc ListStorageIncidents(ListStorageIncidentsRequest) returns (ListStorageIncidentsResponse);
+  rpc UpdateStorageIncident(UpdateStorageIncidentRequest) returns (UpdateStorageIncidentResponse);
   // Lista alertas operacionais.
   rpc ListSystemAlerts(ListSystemAlertsRequest) returns (ListSystemAlertsResponse);
   // Conta alertas operacionais sem carregar a lista.
@@ -36,8 +40,18 @@ service VmsDatabaseSystemService {
   rpc ResolveSystemEvent(ResolveSystemEventRequest) returns (ResolveSystemEventResponse);
   // Lista a timeline de health persistida por dispositivo.
   rpc ListSystemDeviceHealthEvents(ListSystemDeviceHealthEventsRequest) returns (ListSystemDeviceHealthEventsResponse);
+  // Confirma um login recente do SDK ou vídeo efetivo de uma câmera vinculada.
+  rpc ReportDeviceConnectivity(ReportDeviceConnectivityRequest) returns (ReportDeviceConnectivityResponse);
+  // RPC separado para que um servidor anterior nunca trate uma falha de vídeo como login bem-sucedido.
+  // buf:lint:ignore RPC_REQUEST_STANDARD_NAME
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  rpc ReportDeviceVideoQuality(ReportDeviceConnectivityRequest) returns (ReportDeviceConnectivityResponse);
+  // Estado do armazenamento local, independente da conectividade e do vídeo ao vivo.
+  rpc ReportDeviceStorage(ReportDeviceStorageRequest) returns (ReportDeviceStorageResponse);
   // Retorna os ultimos snapshots tecnicos persistidos para um conjunto de recursos.
   rpc GetSystemDeviceHealthSnapshots(GetSystemDeviceHealthSnapshotsRequest) returns (GetSystemDeviceHealthSnapshotsResponse);
+  // Inventário do condomínio com alertas e snapshots em uma única leitura por lote.
+  rpc ListSystemFleetInventory(ListSystemFleetInventoryRequest) returns (ListSystemFleetInventoryResponse);
   // Atualiza os ultimos snapshots tecnicos conhecidos por dispositivo.
   rpc UpsertSystemDeviceHealthSnapshots(UpsertSystemDeviceHealthSnapshotsRequest) returns (UpsertSystemDeviceHealthSnapshotsResponse);
   // Lista endpoints de webhook gerenciados pelo produto.
@@ -83,6 +97,69 @@ enum SystemAlertSeverity {
   SYSTEM_ALERT_SEVERITY_MEDIUM = 2;
   SYSTEM_ALERT_SEVERITY_HIGH = 3;
   SYSTEM_ALERT_SEVERITY_CRITICAL = 4;
+}
+
+message StorageIncidentMember {
+  uint64 alert_id = 1;
+  uint64 camera_id = 2;
+  uint32 channel = 3;
+  string camera_name = 4;
+  google.protobuf.Timestamp ended_at = 5;
+  google.protobuf.Timestamp started_at = 6;
+}
+
+message StorageIncidentEvent {
+  uint64 id = 1;
+  uint64 actor_id = 2;
+  string action = 3;
+  string comment = 4;
+  google.protobuf.Timestamp created_at = 5;
+  bool notification = 6;
+}
+
+message StorageIncident {
+  uint64 id = 1;
+  uint64 dvr_id = 2;
+  uint64 condominium_id = 3;
+  string dvr_name = 4;
+  string condominium_name = 5;
+  google.protobuf.Timestamp opened_at = 6;
+  google.protobuf.Timestamp recovered_at = 7;
+  google.protobuf.Timestamp closed_at = 8;
+  uint64 owner_id = 9;
+  google.protobuf.Timestamp due_at = 10;
+  google.protobuf.Timestamp muted_until = 11;
+  uint64 revision = 12;
+  repeated StorageIncidentMember members = 13;
+  repeated StorageIncidentEvent events = 14;
+  string owner_name = 15;
+}
+
+message ListStorageIncidentsRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 limit = 2;
+  uint32 offset = 3;
+  uint64 incident_id = 4;
+  bool include_resolved = 5;
+}
+
+message ListStorageIncidentsResponse {
+  repeated StorageIncident items = 1;
+  bool has_more = 2;
+}
+
+message UpdateStorageIncidentRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 incident_id = 2;
+  uint64 revision = 3;
+  string action = 4;
+  string comment = 5;
+  google.protobuf.Timestamp due_at = 6;
+  google.protobuf.Timestamp muted_until = 7;
+}
+
+message UpdateStorageIncidentResponse {
+  StorageIncident item = 1;
 }
 
 message SystemAlert {
@@ -322,10 +399,105 @@ message ListSystemDeviceHealthEventsRequest {
   uint32 limit = 8;
   uint32 offset = 9;
   optional string event_type = 10;
+  bool include_availability = 11;
 }
 
 message ListSystemDeviceHealthEventsResponse {
   repeated SystemDeviceHealthEvent items = 1;
+  DeviceAvailability availability = 2;
+}
+
+// Indicadores de alertas de conectividade na janela, independentes da paginação.
+message DeviceAvailability {
+  uint64 incident_count = 1;
+  uint64 repeat_count = 2;
+  uint64 resolved_count = 3;
+  optional double mean_resolution_seconds = 4;
+  google.protobuf.Timestamp last_failure_at = 5;
+  google.protobuf.Timestamp last_resolution_at = 6;
+  uint64 sample_count = 7;
+  uint64 valid_sample_count = 8;
+  uint64 no_video_count = 9;
+  uint64 frozen_count = 10;
+  uint64 dropped_packets = 11;
+  optional double sampled_availability_percent = 12;
+  bool quality_partial = 13;
+}
+
+message VideoQuality {
+  string state = 1;
+  string profile = 2;
+  string mode = 3;
+  double fps = 4;
+  uint32 bitrate_kbps = 5;
+  uint64 dropped_packets = 6;
+  uint32 window_ms = 7;
+  google.protobuf.Timestamp observed_at = 8;
+}
+
+message ReconcileRecordingCoverageRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint32 limit = 2;
+  uint32 grace_seconds = 3;
+  // Zero disables automatic recovery. Active requests also count during conversion.
+  uint32 auto_recovery_limit = 4;
+  uint32 auto_recovery_max_seconds = 5;
+  // Optional camera allowlist, applied only to new automatic requests.
+  repeated uint64 auto_recovery_camera_ids = 6;
+}
+
+message ReconcileRecordingCoverageResponse {
+  uint32 checked = 1;
+  uint32 opened = 2;
+  uint32 resolved = 3;
+  uint32 deferred = 4;
+  uint32 recovery_requested = 5;
+  uint32 recovery_deferred = 6;
+}
+
+message ReportDeviceConnectivityRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  optional uint64 camera_id = 3;
+  optional uint32 channel = 4;
+  google.protobuf.Timestamp observed_at = 5;
+  VideoQuality quality = 6;
+}
+
+message ReportDeviceConnectivityResponse {
+  uint32 resolved_count = 1;
+}
+
+message StorageChannel {
+  uint32 channel = 1;
+  bool recording = 2;
+  // Só é verdadeiro quando o equipamento confirma uma agenda contínua ativa.
+  bool expected = 3;
+}
+
+message DeviceStorage {
+  // healthy, degraded, unavailable, missing ou unknown.
+  string state = 1;
+  uint32 disk_count = 2;
+  uint32 failed_disks = 3;
+  // Somente na ingestão. O inventário retorna o resumo do DVR.
+  repeated StorageChannel channels = 4;
+  google.protobuf.Timestamp observed_at = 5;
+  // Output only. Never trusted on ingestion.
+  string last_conclusive_state = 6;
+  google.protobuf.Timestamp last_conclusive_observed_at = 7;
+  optional bool recovery_blocked = 8;
+}
+
+message ReportDeviceStorageRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 dvr_id = 2;
+  google.protobuf.Timestamp observed_at = 3;
+  DeviceStorage storage = 4;
+}
+
+message ReportDeviceStorageResponse {
+  uint32 resolved_count = 1;
 }
 
 message SystemDeviceHealthSnapshot {
@@ -345,6 +517,47 @@ message SystemDeviceHealthSnapshot {
   optional bool streaming_enabled = 14;
   optional bool continuous_stream_enabled = 15;
   google.protobuf.Timestamp captured_at = 16;
+  // Independente da coleta de catálogo, que não prova conectividade.
+  google.protobuf.Timestamp last_signal_at = 17;
+  VideoQuality quality = 18;
+  // Independent of the latest alert, which may describe another incident.
+  optional bool video_degradation_open = 19;
+  // Falha aberta do próprio dispositivo, mesmo com outro alerta em primeiro plano.
+  optional bool connectivity_alert_open = 20;
+  DeviceStorage storage = 21;
+}
+
+message ListSystemFleetInventoryRequest {
+  vms.common.v1.RequestContext context = 1;
+  string device_type = 2;
+  string status = 3;
+  string query = 4;
+  bool attention_only = 5;
+  bool with_alert = 6;
+  string last_alert_severity = 7;
+  string last_alert_state = 8;
+  uint32 limit = 9;
+  uint64 offset = 10;
+  // A exportação continua pelo último dispositivo, sem recontar a frota.
+  uint64 after_id = 11;
+  string after_status = 12;
+  bool skip_total = 13;
+  // O resumo de atenção mostra offline antes de error. O inventário faz o inverso.
+  bool offline_first = 14;
+}
+
+message SystemFleetInventoryItem {
+  SystemDeviceHealthSnapshot catalog = 1;
+  google.protobuf.Timestamp updated_at = 2;
+  SystemAlert last_alert = 3;
+  SystemDeviceHealthSnapshot latest_snapshot = 4;
+}
+
+message ListSystemFleetInventoryResponse {
+  repeated SystemFleetInventoryItem items = 1;
+  uint64 total = 2;
+  // O lote atingiu o limite de bytes. Continue pelo último id e status retornados.
+  bool truncated = 3;
 }
 
 message SystemDeviceHealthSnapshotInput {

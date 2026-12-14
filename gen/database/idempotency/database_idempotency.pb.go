@@ -32,6 +32,7 @@ const (
 	AcquireStatus_ACQUIRE_STATUS_ALREADY_IN_PROGRESS AcquireStatus = 2 // já existe e não finalizou
 	AcquireStatus_ACQUIRE_STATUS_ALREADY_COMPLETED   AcquireStatus = 3 // já existe e finalizou
 	AcquireStatus_ACQUIRE_STATUS_HASH_MISMATCH       AcquireStatus = 4 // key reaproveitada com payload diferente
+	AcquireStatus_ACQUIRE_STATUS_OUTCOME_UNKNOWN     AcquireStatus = 5 // execução iniciada sem resultado após o prazo
 )
 
 // Enum value maps for AcquireStatus.
@@ -42,6 +43,7 @@ var (
 		2: "ACQUIRE_STATUS_ALREADY_IN_PROGRESS",
 		3: "ACQUIRE_STATUS_ALREADY_COMPLETED",
 		4: "ACQUIRE_STATUS_HASH_MISMATCH",
+		5: "ACQUIRE_STATUS_OUTCOME_UNKNOWN",
 	}
 	AcquireStatus_value = map[string]int32{
 		"ACQUIRE_STATUS_UNSPECIFIED":         0,
@@ -49,6 +51,7 @@ var (
 		"ACQUIRE_STATUS_ALREADY_IN_PROGRESS": 2,
 		"ACQUIRE_STATUS_ALREADY_COMPLETED":   3,
 		"ACQUIRE_STATUS_HASH_MISMATCH":       4,
+		"ACQUIRE_STATUS_OUTCOME_UNKNOWN":     5,
 	}
 )
 
@@ -299,19 +302,117 @@ func (x *AcquireIdempotencyKeyResponse) GetCachedResponse() *structpb.Struct {
 	return nil
 }
 
+type BeginIdempotencyExecutionRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Context        *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Scope          string                 `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	IdempotencyKey string                 `protobuf:"bytes,3,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *BeginIdempotencyExecutionRequest) Reset() {
+	*x = BeginIdempotencyExecutionRequest{}
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginIdempotencyExecutionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginIdempotencyExecutionRequest) ProtoMessage() {}
+
+func (x *BeginIdempotencyExecutionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginIdempotencyExecutionRequest.ProtoReflect.Descriptor instead.
+func (*BeginIdempotencyExecutionRequest) Descriptor() ([]byte, []int) {
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BeginIdempotencyExecutionRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *BeginIdempotencyExecutionRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *BeginIdempotencyExecutionRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+type BeginIdempotencyExecutionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginIdempotencyExecutionResponse) Reset() {
+	*x = BeginIdempotencyExecutionResponse{}
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginIdempotencyExecutionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginIdempotencyExecutionResponse) ProtoMessage() {}
+
+func (x *BeginIdempotencyExecutionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginIdempotencyExecutionResponse.ProtoReflect.Descriptor instead.
+func (*BeginIdempotencyExecutionResponse) Descriptor() ([]byte, []int) {
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{4}
+}
+
 type CompleteIdempotencyKeyRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Context        *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"` // obrigatório: enviar request_id ou correlation_id
 	Scope          string                 `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
 	IdempotencyKey string                 `protobuf:"bytes,3,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
 	ResponseJson   *structpb.Struct       `protobuf:"bytes,4,opt,name=response_json,json=responseJson,proto3" json:"response_json,omitempty"`
+	// Keep deduplication after TTL when a response does not establish the outcome.
+	OutcomeUnknown bool `protobuf:"varint,5,opt,name=outcome_unknown,json=outcomeUnknown,proto3" json:"outcome_unknown,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CompleteIdempotencyKeyRequest) Reset() {
 	*x = CompleteIdempotencyKeyRequest{}
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[3]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -323,7 +424,7 @@ func (x *CompleteIdempotencyKeyRequest) String() string {
 func (*CompleteIdempotencyKeyRequest) ProtoMessage() {}
 
 func (x *CompleteIdempotencyKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[3]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -336,7 +437,7 @@ func (x *CompleteIdempotencyKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteIdempotencyKeyRequest.ProtoReflect.Descriptor instead.
 func (*CompleteIdempotencyKeyRequest) Descriptor() ([]byte, []int) {
-	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{3}
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CompleteIdempotencyKeyRequest) GetContext() *common.RequestContext {
@@ -367,6 +468,13 @@ func (x *CompleteIdempotencyKeyRequest) GetResponseJson() *structpb.Struct {
 	return nil
 }
 
+func (x *CompleteIdempotencyKeyRequest) GetOutcomeUnknown() bool {
+	if x != nil {
+		return x.OutcomeUnknown
+	}
+	return false
+}
+
 type CompleteIdempotencyKeyResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Updated       bool                   `protobuf:"varint,1,opt,name=updated,proto3" json:"updated,omitempty"`
@@ -376,7 +484,7 @@ type CompleteIdempotencyKeyResponse struct {
 
 func (x *CompleteIdempotencyKeyResponse) Reset() {
 	*x = CompleteIdempotencyKeyResponse{}
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[4]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -388,7 +496,7 @@ func (x *CompleteIdempotencyKeyResponse) String() string {
 func (*CompleteIdempotencyKeyResponse) ProtoMessage() {}
 
 func (x *CompleteIdempotencyKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[4]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -401,7 +509,7 @@ func (x *CompleteIdempotencyKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteIdempotencyKeyResponse.ProtoReflect.Descriptor instead.
 func (*CompleteIdempotencyKeyResponse) Descriptor() ([]byte, []int) {
-	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{4}
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CompleteIdempotencyKeyResponse) GetUpdated() bool {
@@ -423,7 +531,7 @@ type FailIdempotencyKeyRequest struct {
 
 func (x *FailIdempotencyKeyRequest) Reset() {
 	*x = FailIdempotencyKeyRequest{}
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[5]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -435,7 +543,7 @@ func (x *FailIdempotencyKeyRequest) String() string {
 func (*FailIdempotencyKeyRequest) ProtoMessage() {}
 
 func (x *FailIdempotencyKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[5]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -448,7 +556,7 @@ func (x *FailIdempotencyKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailIdempotencyKeyRequest.ProtoReflect.Descriptor instead.
 func (*FailIdempotencyKeyRequest) Descriptor() ([]byte, []int) {
-	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{5}
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *FailIdempotencyKeyRequest) GetContext() *common.RequestContext {
@@ -488,7 +596,7 @@ type FailIdempotencyKeyResponse struct {
 
 func (x *FailIdempotencyKeyResponse) Reset() {
 	*x = FailIdempotencyKeyResponse{}
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[6]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -500,7 +608,7 @@ func (x *FailIdempotencyKeyResponse) String() string {
 func (*FailIdempotencyKeyResponse) ProtoMessage() {}
 
 func (x *FailIdempotencyKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[6]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -513,7 +621,7 @@ func (x *FailIdempotencyKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailIdempotencyKeyResponse.ProtoReflect.Descriptor instead.
 func (*FailIdempotencyKeyResponse) Descriptor() ([]byte, []int) {
-	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{6}
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *FailIdempotencyKeyResponse) GetUpdated() bool {
@@ -535,7 +643,7 @@ type ReleaseIdempotencyKeyRequest struct {
 
 func (x *ReleaseIdempotencyKeyRequest) Reset() {
 	*x = ReleaseIdempotencyKeyRequest{}
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[7]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -547,7 +655,7 @@ func (x *ReleaseIdempotencyKeyRequest) String() string {
 func (*ReleaseIdempotencyKeyRequest) ProtoMessage() {}
 
 func (x *ReleaseIdempotencyKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[7]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -560,7 +668,7 @@ func (x *ReleaseIdempotencyKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseIdempotencyKeyRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseIdempotencyKeyRequest) Descriptor() ([]byte, []int) {
-	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{7}
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ReleaseIdempotencyKeyRequest) GetContext() *common.RequestContext {
@@ -600,7 +708,7 @@ type ReleaseIdempotencyKeyResponse struct {
 
 func (x *ReleaseIdempotencyKeyResponse) Reset() {
 	*x = ReleaseIdempotencyKeyResponse{}
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[8]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -612,7 +720,7 @@ func (x *ReleaseIdempotencyKeyResponse) String() string {
 func (*ReleaseIdempotencyKeyResponse) ProtoMessage() {}
 
 func (x *ReleaseIdempotencyKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[8]
+	mi := &file_database_idempotency_database_idempotency_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -625,7 +733,7 @@ func (x *ReleaseIdempotencyKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseIdempotencyKeyResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseIdempotencyKeyResponse) Descriptor() ([]byte, []int) {
-	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{8}
+	return file_database_idempotency_database_idempotency_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ReleaseIdempotencyKeyResponse) GetUpdated() bool {
@@ -659,12 +767,18 @@ const file_database_idempotency_database_idempotency_proto_rawDesc = "" +
 	"\x1dAcquireIdempotencyKeyResponse\x12B\n" +
 	"\x06status\x18\x01 \x01(\x0e2*.vms.database.v1.idempotency.AcquireStatusR\x06status\x12I\n" +
 	"\x06record\x18\x02 \x01(\v21.vms.database.v1.idempotency.IdempotencyKeyRecordR\x06record\x12@\n" +
-	"\x0fcached_response\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x0ecachedResponse\"\xd5\x01\n" +
+	"\x0fcached_response\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x0ecachedResponse\"\x9a\x01\n" +
+	" BeginIdempotencyExecutionRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x14\n" +
+	"\x05scope\x18\x02 \x01(\tR\x05scope\x12'\n" +
+	"\x0fidempotency_key\x18\x03 \x01(\tR\x0eidempotencyKey\"#\n" +
+	"!BeginIdempotencyExecutionResponse\"\xfe\x01\n" +
 	"\x1dCompleteIdempotencyKeyRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x14\n" +
 	"\x05scope\x18\x02 \x01(\tR\x05scope\x12'\n" +
 	"\x0fidempotency_key\x18\x03 \x01(\tR\x0eidempotencyKey\x12<\n" +
-	"\rresponse_json\x18\x04 \x01(\v2\x17.google.protobuf.StructR\fresponseJson\":\n" +
+	"\rresponse_json\x18\x04 \x01(\v2\x17.google.protobuf.StructR\fresponseJson\x12'\n" +
+	"\x0foutcome_unknown\x18\x05 \x01(\bR\x0eoutcomeUnknown\":\n" +
 	"\x1eCompleteIdempotencyKeyResponse\x12\x18\n" +
 	"\aupdated\x18\x01 \x01(\bR\aupdated\"\xb8\x01\n" +
 	"\x19FailIdempotencyKeyRequest\x127\n" +
@@ -680,15 +794,17 @@ const file_database_idempotency_database_idempotency_proto_rawDesc = "" +
 	"\x0fidempotency_key\x18\x03 \x01(\tR\x0eidempotencyKey\x12#\n" +
 	"\rerror_message\x18\x04 \x01(\tR\ferrorMessage\"9\n" +
 	"\x1dReleaseIdempotencyKeyResponse\x12\x18\n" +
-	"\aupdated\x18\x01 \x01(\bR\aupdated*\xbc\x01\n" +
+	"\aupdated\x18\x01 \x01(\bR\aupdated*\xe0\x01\n" +
 	"\rAcquireStatus\x12\x1e\n" +
 	"\x1aACQUIRE_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17ACQUIRE_STATUS_ACQUIRED\x10\x01\x12&\n" +
 	"\"ACQUIRE_STATUS_ALREADY_IN_PROGRESS\x10\x02\x12$\n" +
 	" ACQUIRE_STATUS_ALREADY_COMPLETED\x10\x03\x12 \n" +
-	"\x1cACQUIRE_STATUS_HASH_MISMATCH\x10\x042\xdd\x04\n" +
+	"\x1cACQUIRE_STATUS_HASH_MISMATCH\x10\x04\x12\"\n" +
+	"\x1eACQUIRE_STATUS_OUTCOME_UNKNOWN\x10\x052\xfa\x05\n" +
 	"\x1dVmsDatabaseIdempotencyService\x12\x8e\x01\n" +
-	"\x15AcquireIdempotencyKey\x129.vms.database.v1.idempotency.AcquireIdempotencyKeyRequest\x1a:.vms.database.v1.idempotency.AcquireIdempotencyKeyResponse\x12\x91\x01\n" +
+	"\x15AcquireIdempotencyKey\x129.vms.database.v1.idempotency.AcquireIdempotencyKeyRequest\x1a:.vms.database.v1.idempotency.AcquireIdempotencyKeyResponse\x12\x9a\x01\n" +
+	"\x19BeginIdempotencyExecution\x12=.vms.database.v1.idempotency.BeginIdempotencyExecutionRequest\x1a>.vms.database.v1.idempotency.BeginIdempotencyExecutionResponse\x12\x91\x01\n" +
 	"\x16CompleteIdempotencyKey\x12:.vms.database.v1.idempotency.CompleteIdempotencyKeyRequest\x1a;.vms.database.v1.idempotency.CompleteIdempotencyKeyResponse\x12\x85\x01\n" +
 	"\x12FailIdempotencyKey\x126.vms.database.v1.idempotency.FailIdempotencyKeyRequest\x1a7.vms.database.v1.idempotency.FailIdempotencyKeyResponse\x12\x8e\x01\n" +
 	"\x15ReleaseIdempotencyKey\x129.vms.database.v1.idempotency.ReleaseIdempotencyKeyRequest\x1a:.vms.database.v1.idempotency.ReleaseIdempotencyKeyResponseBHZFgithub.com/macielcr7/vms-proto-go/gen/database/idempotency;idempotencyb\x06proto3"
@@ -706,46 +822,51 @@ func file_database_idempotency_database_idempotency_proto_rawDescGZIP() []byte {
 }
 
 var file_database_idempotency_database_idempotency_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_database_idempotency_database_idempotency_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_database_idempotency_database_idempotency_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_database_idempotency_database_idempotency_proto_goTypes = []any{
-	(AcquireStatus)(0),                     // 0: vms.database.v1.idempotency.AcquireStatus
-	(*IdempotencyKeyRecord)(nil),           // 1: vms.database.v1.idempotency.IdempotencyKeyRecord
-	(*AcquireIdempotencyKeyRequest)(nil),   // 2: vms.database.v1.idempotency.AcquireIdempotencyKeyRequest
-	(*AcquireIdempotencyKeyResponse)(nil),  // 3: vms.database.v1.idempotency.AcquireIdempotencyKeyResponse
-	(*CompleteIdempotencyKeyRequest)(nil),  // 4: vms.database.v1.idempotency.CompleteIdempotencyKeyRequest
-	(*CompleteIdempotencyKeyResponse)(nil), // 5: vms.database.v1.idempotency.CompleteIdempotencyKeyResponse
-	(*FailIdempotencyKeyRequest)(nil),      // 6: vms.database.v1.idempotency.FailIdempotencyKeyRequest
-	(*FailIdempotencyKeyResponse)(nil),     // 7: vms.database.v1.idempotency.FailIdempotencyKeyResponse
-	(*ReleaseIdempotencyKeyRequest)(nil),   // 8: vms.database.v1.idempotency.ReleaseIdempotencyKeyRequest
-	(*ReleaseIdempotencyKeyResponse)(nil),  // 9: vms.database.v1.idempotency.ReleaseIdempotencyKeyResponse
-	(*timestamppb.Timestamp)(nil),          // 10: google.protobuf.Timestamp
-	(*common.RequestContext)(nil),          // 11: vms.common.v1.RequestContext
-	(*structpb.Struct)(nil),                // 12: google.protobuf.Struct
+	(AcquireStatus)(0),                        // 0: vms.database.v1.idempotency.AcquireStatus
+	(*IdempotencyKeyRecord)(nil),              // 1: vms.database.v1.idempotency.IdempotencyKeyRecord
+	(*AcquireIdempotencyKeyRequest)(nil),      // 2: vms.database.v1.idempotency.AcquireIdempotencyKeyRequest
+	(*AcquireIdempotencyKeyResponse)(nil),     // 3: vms.database.v1.idempotency.AcquireIdempotencyKeyResponse
+	(*BeginIdempotencyExecutionRequest)(nil),  // 4: vms.database.v1.idempotency.BeginIdempotencyExecutionRequest
+	(*BeginIdempotencyExecutionResponse)(nil), // 5: vms.database.v1.idempotency.BeginIdempotencyExecutionResponse
+	(*CompleteIdempotencyKeyRequest)(nil),     // 6: vms.database.v1.idempotency.CompleteIdempotencyKeyRequest
+	(*CompleteIdempotencyKeyResponse)(nil),    // 7: vms.database.v1.idempotency.CompleteIdempotencyKeyResponse
+	(*FailIdempotencyKeyRequest)(nil),         // 8: vms.database.v1.idempotency.FailIdempotencyKeyRequest
+	(*FailIdempotencyKeyResponse)(nil),        // 9: vms.database.v1.idempotency.FailIdempotencyKeyResponse
+	(*ReleaseIdempotencyKeyRequest)(nil),      // 10: vms.database.v1.idempotency.ReleaseIdempotencyKeyRequest
+	(*ReleaseIdempotencyKeyResponse)(nil),     // 11: vms.database.v1.idempotency.ReleaseIdempotencyKeyResponse
+	(*timestamppb.Timestamp)(nil),             // 12: google.protobuf.Timestamp
+	(*common.RequestContext)(nil),             // 13: vms.common.v1.RequestContext
+	(*structpb.Struct)(nil),                   // 14: google.protobuf.Struct
 }
 var file_database_idempotency_database_idempotency_proto_depIdxs = []int32{
-	10, // 0: vms.database.v1.idempotency.IdempotencyKeyRecord.expires_at:type_name -> google.protobuf.Timestamp
-	10, // 1: vms.database.v1.idempotency.IdempotencyKeyRecord.created_at:type_name -> google.protobuf.Timestamp
-	11, // 2: vms.database.v1.idempotency.AcquireIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
+	12, // 0: vms.database.v1.idempotency.IdempotencyKeyRecord.expires_at:type_name -> google.protobuf.Timestamp
+	12, // 1: vms.database.v1.idempotency.IdempotencyKeyRecord.created_at:type_name -> google.protobuf.Timestamp
+	13, // 2: vms.database.v1.idempotency.AcquireIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
 	0,  // 3: vms.database.v1.idempotency.AcquireIdempotencyKeyResponse.status:type_name -> vms.database.v1.idempotency.AcquireStatus
 	1,  // 4: vms.database.v1.idempotency.AcquireIdempotencyKeyResponse.record:type_name -> vms.database.v1.idempotency.IdempotencyKeyRecord
-	12, // 5: vms.database.v1.idempotency.AcquireIdempotencyKeyResponse.cached_response:type_name -> google.protobuf.Struct
-	11, // 6: vms.database.v1.idempotency.CompleteIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
-	12, // 7: vms.database.v1.idempotency.CompleteIdempotencyKeyRequest.response_json:type_name -> google.protobuf.Struct
-	11, // 8: vms.database.v1.idempotency.FailIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
-	11, // 9: vms.database.v1.idempotency.ReleaseIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
-	2,  // 10: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.AcquireIdempotencyKey:input_type -> vms.database.v1.idempotency.AcquireIdempotencyKeyRequest
-	4,  // 11: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.CompleteIdempotencyKey:input_type -> vms.database.v1.idempotency.CompleteIdempotencyKeyRequest
-	6,  // 12: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.FailIdempotencyKey:input_type -> vms.database.v1.idempotency.FailIdempotencyKeyRequest
-	8,  // 13: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.ReleaseIdempotencyKey:input_type -> vms.database.v1.idempotency.ReleaseIdempotencyKeyRequest
-	3,  // 14: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.AcquireIdempotencyKey:output_type -> vms.database.v1.idempotency.AcquireIdempotencyKeyResponse
-	5,  // 15: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.CompleteIdempotencyKey:output_type -> vms.database.v1.idempotency.CompleteIdempotencyKeyResponse
-	7,  // 16: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.FailIdempotencyKey:output_type -> vms.database.v1.idempotency.FailIdempotencyKeyResponse
-	9,  // 17: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.ReleaseIdempotencyKey:output_type -> vms.database.v1.idempotency.ReleaseIdempotencyKeyResponse
-	14, // [14:18] is the sub-list for method output_type
-	10, // [10:14] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	14, // 5: vms.database.v1.idempotency.AcquireIdempotencyKeyResponse.cached_response:type_name -> google.protobuf.Struct
+	13, // 6: vms.database.v1.idempotency.BeginIdempotencyExecutionRequest.context:type_name -> vms.common.v1.RequestContext
+	13, // 7: vms.database.v1.idempotency.CompleteIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
+	14, // 8: vms.database.v1.idempotency.CompleteIdempotencyKeyRequest.response_json:type_name -> google.protobuf.Struct
+	13, // 9: vms.database.v1.idempotency.FailIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
+	13, // 10: vms.database.v1.idempotency.ReleaseIdempotencyKeyRequest.context:type_name -> vms.common.v1.RequestContext
+	2,  // 11: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.AcquireIdempotencyKey:input_type -> vms.database.v1.idempotency.AcquireIdempotencyKeyRequest
+	4,  // 12: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.BeginIdempotencyExecution:input_type -> vms.database.v1.idempotency.BeginIdempotencyExecutionRequest
+	6,  // 13: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.CompleteIdempotencyKey:input_type -> vms.database.v1.idempotency.CompleteIdempotencyKeyRequest
+	8,  // 14: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.FailIdempotencyKey:input_type -> vms.database.v1.idempotency.FailIdempotencyKeyRequest
+	10, // 15: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.ReleaseIdempotencyKey:input_type -> vms.database.v1.idempotency.ReleaseIdempotencyKeyRequest
+	3,  // 16: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.AcquireIdempotencyKey:output_type -> vms.database.v1.idempotency.AcquireIdempotencyKeyResponse
+	5,  // 17: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.BeginIdempotencyExecution:output_type -> vms.database.v1.idempotency.BeginIdempotencyExecutionResponse
+	7,  // 18: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.CompleteIdempotencyKey:output_type -> vms.database.v1.idempotency.CompleteIdempotencyKeyResponse
+	9,  // 19: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.FailIdempotencyKey:output_type -> vms.database.v1.idempotency.FailIdempotencyKeyResponse
+	11, // 20: vms.database.v1.idempotency.VmsDatabaseIdempotencyService.ReleaseIdempotencyKey:output_type -> vms.database.v1.idempotency.ReleaseIdempotencyKeyResponse
+	16, // [16:21] is the sub-list for method output_type
+	11, // [11:16] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_database_idempotency_database_idempotency_proto_init() }
@@ -759,7 +880,7 @@ func file_database_idempotency_database_idempotency_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_idempotency_database_idempotency_proto_rawDesc), len(file_database_idempotency_database_idempotency_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   9,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -307,8 +307,10 @@ type ClaimPeriodRunResponse struct {
 	ReplayStatus      string                 `protobuf:"bytes,12,opt,name=replay_status,json=replayStatus,proto3" json:"replay_status,omitempty"`
 	// Presence confirms support for the durable pre-dispatch protocol.
 	ReplayProvenUnstarted *bool `protobuf:"varint,13,opt,name=replay_proven_unstarted,json=replayProvenUnstarted,proto3,oneof" json:"replay_proven_unstarted,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// Automatic recovery is bound to the original channel, including channel zero.
+	AutoRecoveryChannel *uint32 `protobuf:"varint,14,opt,name=auto_recovery_channel,json=autoRecoveryChannel,proto3,oneof" json:"auto_recovery_channel,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *ClaimPeriodRunResponse) Reset() {
@@ -430,6 +432,13 @@ func (x *ClaimPeriodRunResponse) GetReplayProvenUnstarted() bool {
 		return *x.ReplayProvenUnstarted
 	}
 	return false
+}
+
+func (x *ClaimPeriodRunResponse) GetAutoRecoveryChannel() uint32 {
+	if x != nil && x.AutoRecoveryChannel != nil {
+		return *x.AutoRecoveryChannel
+	}
+	return 0
 }
 
 type FinishPeriodRunRequest struct {
@@ -590,7 +599,7 @@ const file_database_period_run_database_period_run_proto_rawDesc = "" +
 	"\vowner_token\x18\x03 \x01(\tR\n" +
 	"ownerToken\x12\x1f\n" +
 	"\vttl_seconds\x18\x04 \x01(\rR\n" +
-	"ttlSeconds\"\xd7\x04\n" +
+	"ttlSeconds\"\xaa\x05\n" +
 	"\x16ClaimPeriodRunResponse\x12\x1a\n" +
 	"\bacquired\x18\x01 \x01(\bR\bacquired\x12#\n" +
 	"\rperiod_status\x18\x02 \x01(\tR\fperiodStatus\x12.\n" +
@@ -607,8 +616,10 @@ const file_database_period_run_database_period_run_proto_rawDesc = "" +
 	" \x01(\x04R\x0freplaySessionId\x12(\n" +
 	"\x10replay_file_path\x18\v \x01(\tR\x0ereplayFilePath\x12#\n" +
 	"\rreplay_status\x18\f \x01(\tR\freplayStatus\x12;\n" +
-	"\x17replay_proven_unstarted\x18\r \x01(\bH\x00R\x15replayProvenUnstarted\x88\x01\x01B\x1a\n" +
-	"\x18_replay_proven_unstarted\"\xc1\x02\n" +
+	"\x17replay_proven_unstarted\x18\r \x01(\bH\x00R\x15replayProvenUnstarted\x88\x01\x01\x127\n" +
+	"\x15auto_recovery_channel\x18\x0e \x01(\rH\x01R\x13autoRecoveryChannel\x88\x01\x01B\x1a\n" +
+	"\x18_replay_proven_unstartedB\x18\n" +
+	"\x16_auto_recovery_channel\"\xc1\x02\n" +
 	"\x16FinishPeriodRunRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12.\n" +
 	"\x13period_recording_id\x18\x02 \x01(\x04R\x11periodRecordingId\x12\x1f\n" +

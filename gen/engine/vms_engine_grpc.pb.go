@@ -26,8 +26,10 @@ const (
 	VmsEngineService_StopLiveIfIdle_FullMethodName              = "/vms.engine.v1.VmsEngineService/StopLiveIfIdle"
 	VmsEngineService_DiscoverDvrCatalog_FullMethodName          = "/vms.engine.v1.VmsEngineService/DiscoverDvrCatalog"
 	VmsEngineService_StartRecord_FullMethodName                 = "/vms.engine.v1.VmsEngineService/StartRecord"
+	VmsEngineService_StartRecordContinuation_FullMethodName     = "/vms.engine.v1.VmsEngineService/StartRecordContinuation"
 	VmsEngineService_StopRecord_FullMethodName                  = "/vms.engine.v1.VmsEngineService/StopRecord"
 	VmsEngineService_DownloadReplay_FullMethodName              = "/vms.engine.v1.VmsEngineService/DownloadReplay"
+	VmsEngineService_DownloadReplayAttempt_FullMethodName       = "/vms.engine.v1.VmsEngineService/DownloadReplayAttempt"
 	VmsEngineService_UpdateMediaConversionConfig_FullMethodName = "/vms.engine.v1.VmsEngineService/UpdateMediaConversionConfig"
 )
 
@@ -52,10 +54,13 @@ type VmsEngineServiceClient interface {
 	DiscoverDvrCatalog(ctx context.Context, in *DiscoverDvrCatalogRequest, opts ...grpc.CallOption) (*DiscoverDvrCatalogResponse, error)
 	// Inicia a gravação de uma transmissão ao vivo de uma câmera DVR especificada.
 	StartRecord(ctx context.Context, in *StartRecordRequest, opts ...grpc.CallOption) (*StartRecordResponse, error)
+	StartRecordContinuation(ctx context.Context, in *StartRecordContinuationRequest, opts ...grpc.CallOption) (*StartRecordContinuationResponse, error)
 	// Encerra a gravação em andamento de uma transmissão ao vivo para uma câmera especificada.
 	StopRecord(ctx context.Context, in *StopRecordRequest, opts ...grpc.CallOption) (*StopRecordResponse, error)
 	// Inicia o download de uma sessão de replay para uma câmera especificada.
 	DownloadReplay(ctx context.Context, in *DownloadReplayRequest, opts ...grpc.CallOption) (*DownloadReplayResponse, error)
+	// Starts a versioned recovery attempt. Older Engines reject the method before capturing.
+	DownloadReplayAttempt(ctx context.Context, in *DownloadReplayAttemptRequest, opts ...grpc.CallOption) (*DownloadReplayAttemptResponse, error)
 	// Atualiza a configuração global de conversão automática de mídia recebida do gateway.
 	UpdateMediaConversionConfig(ctx context.Context, in *UpdateMediaConversionConfigRequest, opts ...grpc.CallOption) (*UpdateMediaConversionConfigResponse, error)
 }
@@ -138,6 +143,16 @@ func (c *vmsEngineServiceClient) StartRecord(ctx context.Context, in *StartRecor
 	return out, nil
 }
 
+func (c *vmsEngineServiceClient) StartRecordContinuation(ctx context.Context, in *StartRecordContinuationRequest, opts ...grpc.CallOption) (*StartRecordContinuationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StartRecordContinuationResponse)
+	err := c.cc.Invoke(ctx, VmsEngineService_StartRecordContinuation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsEngineServiceClient) StopRecord(ctx context.Context, in *StopRecordRequest, opts ...grpc.CallOption) (*StopRecordResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StopRecordResponse)
@@ -152,6 +167,16 @@ func (c *vmsEngineServiceClient) DownloadReplay(ctx context.Context, in *Downloa
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DownloadReplayResponse)
 	err := c.cc.Invoke(ctx, VmsEngineService_DownloadReplay_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsEngineServiceClient) DownloadReplayAttempt(ctx context.Context, in *DownloadReplayAttemptRequest, opts ...grpc.CallOption) (*DownloadReplayAttemptResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DownloadReplayAttemptResponse)
+	err := c.cc.Invoke(ctx, VmsEngineService_DownloadReplayAttempt_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -189,10 +214,13 @@ type VmsEngineServiceServer interface {
 	DiscoverDvrCatalog(context.Context, *DiscoverDvrCatalogRequest) (*DiscoverDvrCatalogResponse, error)
 	// Inicia a gravação de uma transmissão ao vivo de uma câmera DVR especificada.
 	StartRecord(context.Context, *StartRecordRequest) (*StartRecordResponse, error)
+	StartRecordContinuation(context.Context, *StartRecordContinuationRequest) (*StartRecordContinuationResponse, error)
 	// Encerra a gravação em andamento de uma transmissão ao vivo para uma câmera especificada.
 	StopRecord(context.Context, *StopRecordRequest) (*StopRecordResponse, error)
 	// Inicia o download de uma sessão de replay para uma câmera especificada.
 	DownloadReplay(context.Context, *DownloadReplayRequest) (*DownloadReplayResponse, error)
+	// Starts a versioned recovery attempt. Older Engines reject the method before capturing.
+	DownloadReplayAttempt(context.Context, *DownloadReplayAttemptRequest) (*DownloadReplayAttemptResponse, error)
 	// Atualiza a configuração global de conversão automática de mídia recebida do gateway.
 	UpdateMediaConversionConfig(context.Context, *UpdateMediaConversionConfigRequest) (*UpdateMediaConversionConfigResponse, error)
 	mustEmbedUnimplementedVmsEngineServiceServer()
@@ -226,11 +254,17 @@ func (UnimplementedVmsEngineServiceServer) DiscoverDvrCatalog(context.Context, *
 func (UnimplementedVmsEngineServiceServer) StartRecord(context.Context, *StartRecordRequest) (*StartRecordResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method StartRecord not implemented")
 }
+func (UnimplementedVmsEngineServiceServer) StartRecordContinuation(context.Context, *StartRecordContinuationRequest) (*StartRecordContinuationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method StartRecordContinuation not implemented")
+}
 func (UnimplementedVmsEngineServiceServer) StopRecord(context.Context, *StopRecordRequest) (*StopRecordResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method StopRecord not implemented")
 }
 func (UnimplementedVmsEngineServiceServer) DownloadReplay(context.Context, *DownloadReplayRequest) (*DownloadReplayResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DownloadReplay not implemented")
+}
+func (UnimplementedVmsEngineServiceServer) DownloadReplayAttempt(context.Context, *DownloadReplayAttemptRequest) (*DownloadReplayAttemptResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DownloadReplayAttempt not implemented")
 }
 func (UnimplementedVmsEngineServiceServer) UpdateMediaConversionConfig(context.Context, *UpdateMediaConversionConfigRequest) (*UpdateMediaConversionConfigResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateMediaConversionConfig not implemented")
@@ -382,6 +416,24 @@ func _VmsEngineService_StartRecord_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsEngineService_StartRecordContinuation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartRecordContinuationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsEngineServiceServer).StartRecordContinuation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsEngineService_StartRecordContinuation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsEngineServiceServer).StartRecordContinuation(ctx, req.(*StartRecordContinuationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsEngineService_StopRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(StopRecordRequest)
 	if err := dec(in); err != nil {
@@ -414,6 +466,24 @@ func _VmsEngineService_DownloadReplay_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsEngineServiceServer).DownloadReplay(ctx, req.(*DownloadReplayRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsEngineService_DownloadReplayAttempt_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DownloadReplayAttemptRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsEngineServiceServer).DownloadReplayAttempt(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsEngineService_DownloadReplayAttempt_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsEngineServiceServer).DownloadReplayAttempt(ctx, req.(*DownloadReplayAttemptRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -472,12 +542,20 @@ var VmsEngineService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsEngineService_StartRecord_Handler,
 		},
 		{
+			MethodName: "StartRecordContinuation",
+			Handler:    _VmsEngineService_StartRecordContinuation_Handler,
+		},
+		{
 			MethodName: "StopRecord",
 			Handler:    _VmsEngineService_StopRecord_Handler,
 		},
 		{
 			MethodName: "DownloadReplay",
 			Handler:    _VmsEngineService_DownloadReplay_Handler,
+		},
+		{
+			MethodName: "DownloadReplayAttempt",
+			Handler:    _VmsEngineService_DownloadReplayAttempt_Handler,
 		},
 		{
 			MethodName: "UpdateMediaConversionConfig",

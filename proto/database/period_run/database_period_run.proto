@@ -55,6 +55,8 @@ message ClaimPeriodRunResponse {
   string replay_status = 12;
   // Presence confirms support for the durable pre-dispatch protocol.
   optional bool replay_proven_unstarted = 13;
+  // Automatic recovery is bound to the original channel, including channel zero.
+  optional uint32 auto_recovery_channel = 14;
 }
 
 message FinishPeriodRunRequest {

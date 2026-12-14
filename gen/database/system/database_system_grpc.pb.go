@@ -22,6 +22,9 @@ const (
 	VmsDatabaseSystemService_GetSystemConfigValue_FullMethodName              = "/vms.database.v1.system.VmsDatabaseSystemService/GetSystemConfigValue"
 	VmsDatabaseSystemService_SetSystemConfigValue_FullMethodName              = "/vms.database.v1.system.VmsDatabaseSystemService/SetSystemConfigValue"
 	VmsDatabaseSystemService_UpsertSystemAlert_FullMethodName                 = "/vms.database.v1.system.VmsDatabaseSystemService/UpsertSystemAlert"
+	VmsDatabaseSystemService_ReconcileRecordingCoverage_FullMethodName        = "/vms.database.v1.system.VmsDatabaseSystemService/ReconcileRecordingCoverage"
+	VmsDatabaseSystemService_ListStorageIncidents_FullMethodName              = "/vms.database.v1.system.VmsDatabaseSystemService/ListStorageIncidents"
+	VmsDatabaseSystemService_UpdateStorageIncident_FullMethodName             = "/vms.database.v1.system.VmsDatabaseSystemService/UpdateStorageIncident"
 	VmsDatabaseSystemService_ListSystemAlerts_FullMethodName                  = "/vms.database.v1.system.VmsDatabaseSystemService/ListSystemAlerts"
 	VmsDatabaseSystemService_CountSystemAlerts_FullMethodName                 = "/vms.database.v1.system.VmsDatabaseSystemService/CountSystemAlerts"
 	VmsDatabaseSystemService_AcknowledgeSystemAlert_FullMethodName            = "/vms.database.v1.system.VmsDatabaseSystemService/AcknowledgeSystemAlert"
@@ -32,7 +35,11 @@ const (
 	VmsDatabaseSystemService_AcknowledgeSystemEvent_FullMethodName            = "/vms.database.v1.system.VmsDatabaseSystemService/AcknowledgeSystemEvent"
 	VmsDatabaseSystemService_ResolveSystemEvent_FullMethodName                = "/vms.database.v1.system.VmsDatabaseSystemService/ResolveSystemEvent"
 	VmsDatabaseSystemService_ListSystemDeviceHealthEvents_FullMethodName      = "/vms.database.v1.system.VmsDatabaseSystemService/ListSystemDeviceHealthEvents"
+	VmsDatabaseSystemService_ReportDeviceConnectivity_FullMethodName          = "/vms.database.v1.system.VmsDatabaseSystemService/ReportDeviceConnectivity"
+	VmsDatabaseSystemService_ReportDeviceVideoQuality_FullMethodName          = "/vms.database.v1.system.VmsDatabaseSystemService/ReportDeviceVideoQuality"
+	VmsDatabaseSystemService_ReportDeviceStorage_FullMethodName               = "/vms.database.v1.system.VmsDatabaseSystemService/ReportDeviceStorage"
 	VmsDatabaseSystemService_GetSystemDeviceHealthSnapshots_FullMethodName    = "/vms.database.v1.system.VmsDatabaseSystemService/GetSystemDeviceHealthSnapshots"
+	VmsDatabaseSystemService_ListSystemFleetInventory_FullMethodName          = "/vms.database.v1.system.VmsDatabaseSystemService/ListSystemFleetInventory"
 	VmsDatabaseSystemService_UpsertSystemDeviceHealthSnapshots_FullMethodName = "/vms.database.v1.system.VmsDatabaseSystemService/UpsertSystemDeviceHealthSnapshots"
 	VmsDatabaseSystemService_ListSystemWebhookEndpoints_FullMethodName        = "/vms.database.v1.system.VmsDatabaseSystemService/ListSystemWebhookEndpoints"
 	VmsDatabaseSystemService_CreateSystemWebhookEndpoint_FullMethodName       = "/vms.database.v1.system.VmsDatabaseSystemService/CreateSystemWebhookEndpoint"
@@ -56,6 +63,10 @@ type VmsDatabaseSystemServiceClient interface {
 	SetSystemConfigValue(ctx context.Context, in *SetSystemConfigValueRequest, opts ...grpc.CallOption) (*SetSystemConfigValueResponse, error)
 	// Cria ou atualiza (dedup) um alerta operacional aberto.
 	UpsertSystemAlert(ctx context.Context, in *UpsertSystemAlertRequest, opts ...grpc.CallOption) (*UpsertSystemAlertResponse, error)
+	// Reconciles due schedule occurrences without requesting media from the DVR.
+	ReconcileRecordingCoverage(ctx context.Context, in *ReconcileRecordingCoverageRequest, opts ...grpc.CallOption) (*ReconcileRecordingCoverageResponse, error)
+	ListStorageIncidents(ctx context.Context, in *ListStorageIncidentsRequest, opts ...grpc.CallOption) (*ListStorageIncidentsResponse, error)
+	UpdateStorageIncident(ctx context.Context, in *UpdateStorageIncidentRequest, opts ...grpc.CallOption) (*UpdateStorageIncidentResponse, error)
 	// Lista alertas operacionais.
 	ListSystemAlerts(ctx context.Context, in *ListSystemAlertsRequest, opts ...grpc.CallOption) (*ListSystemAlertsResponse, error)
 	// Conta alertas operacionais sem carregar a lista.
@@ -76,8 +87,18 @@ type VmsDatabaseSystemServiceClient interface {
 	ResolveSystemEvent(ctx context.Context, in *ResolveSystemEventRequest, opts ...grpc.CallOption) (*ResolveSystemEventResponse, error)
 	// Lista a timeline de health persistida por dispositivo.
 	ListSystemDeviceHealthEvents(ctx context.Context, in *ListSystemDeviceHealthEventsRequest, opts ...grpc.CallOption) (*ListSystemDeviceHealthEventsResponse, error)
+	// Confirma um login recente do SDK ou vídeo efetivo de uma câmera vinculada.
+	ReportDeviceConnectivity(ctx context.Context, in *ReportDeviceConnectivityRequest, opts ...grpc.CallOption) (*ReportDeviceConnectivityResponse, error)
+	// RPC separado para que um servidor anterior nunca trate uma falha de vídeo como login bem-sucedido.
+	// buf:lint:ignore RPC_REQUEST_STANDARD_NAME
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	ReportDeviceVideoQuality(ctx context.Context, in *ReportDeviceConnectivityRequest, opts ...grpc.CallOption) (*ReportDeviceConnectivityResponse, error)
+	// Estado do armazenamento local, independente da conectividade e do vídeo ao vivo.
+	ReportDeviceStorage(ctx context.Context, in *ReportDeviceStorageRequest, opts ...grpc.CallOption) (*ReportDeviceStorageResponse, error)
 	// Retorna os ultimos snapshots tecnicos persistidos para um conjunto de recursos.
 	GetSystemDeviceHealthSnapshots(ctx context.Context, in *GetSystemDeviceHealthSnapshotsRequest, opts ...grpc.CallOption) (*GetSystemDeviceHealthSnapshotsResponse, error)
+	// Inventário do condomínio com alertas e snapshots em uma única leitura por lote.
+	ListSystemFleetInventory(ctx context.Context, in *ListSystemFleetInventoryRequest, opts ...grpc.CallOption) (*ListSystemFleetInventoryResponse, error)
 	// Atualiza os ultimos snapshots tecnicos conhecidos por dispositivo.
 	UpsertSystemDeviceHealthSnapshots(ctx context.Context, in *UpsertSystemDeviceHealthSnapshotsRequest, opts ...grpc.CallOption) (*UpsertSystemDeviceHealthSnapshotsResponse, error)
 	// Lista endpoints de webhook gerenciados pelo produto.
@@ -128,6 +149,36 @@ func (c *vmsDatabaseSystemServiceClient) UpsertSystemAlert(ctx context.Context, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpsertSystemAlertResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_UpsertSystemAlert_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseSystemServiceClient) ReconcileRecordingCoverage(ctx context.Context, in *ReconcileRecordingCoverageRequest, opts ...grpc.CallOption) (*ReconcileRecordingCoverageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReconcileRecordingCoverageResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ReconcileRecordingCoverage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseSystemServiceClient) ListStorageIncidents(ctx context.Context, in *ListStorageIncidentsRequest, opts ...grpc.CallOption) (*ListStorageIncidentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListStorageIncidentsResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ListStorageIncidents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseSystemServiceClient) UpdateStorageIncident(ctx context.Context, in *UpdateStorageIncidentRequest, opts ...grpc.CallOption) (*UpdateStorageIncidentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateStorageIncidentResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_UpdateStorageIncident_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -234,10 +285,50 @@ func (c *vmsDatabaseSystemServiceClient) ListSystemDeviceHealthEvents(ctx contex
 	return out, nil
 }
 
+func (c *vmsDatabaseSystemServiceClient) ReportDeviceConnectivity(ctx context.Context, in *ReportDeviceConnectivityRequest, opts ...grpc.CallOption) (*ReportDeviceConnectivityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReportDeviceConnectivityResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ReportDeviceConnectivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseSystemServiceClient) ReportDeviceVideoQuality(ctx context.Context, in *ReportDeviceConnectivityRequest, opts ...grpc.CallOption) (*ReportDeviceConnectivityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReportDeviceConnectivityResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ReportDeviceVideoQuality_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseSystemServiceClient) ReportDeviceStorage(ctx context.Context, in *ReportDeviceStorageRequest, opts ...grpc.CallOption) (*ReportDeviceStorageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReportDeviceStorageResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ReportDeviceStorage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseSystemServiceClient) GetSystemDeviceHealthSnapshots(ctx context.Context, in *GetSystemDeviceHealthSnapshotsRequest, opts ...grpc.CallOption) (*GetSystemDeviceHealthSnapshotsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetSystemDeviceHealthSnapshotsResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_GetSystemDeviceHealthSnapshots_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseSystemServiceClient) ListSystemFleetInventory(ctx context.Context, in *ListSystemFleetInventoryRequest, opts ...grpc.CallOption) (*ListSystemFleetInventoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSystemFleetInventoryResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ListSystemFleetInventory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -337,6 +428,10 @@ type VmsDatabaseSystemServiceServer interface {
 	SetSystemConfigValue(context.Context, *SetSystemConfigValueRequest) (*SetSystemConfigValueResponse, error)
 	// Cria ou atualiza (dedup) um alerta operacional aberto.
 	UpsertSystemAlert(context.Context, *UpsertSystemAlertRequest) (*UpsertSystemAlertResponse, error)
+	// Reconciles due schedule occurrences without requesting media from the DVR.
+	ReconcileRecordingCoverage(context.Context, *ReconcileRecordingCoverageRequest) (*ReconcileRecordingCoverageResponse, error)
+	ListStorageIncidents(context.Context, *ListStorageIncidentsRequest) (*ListStorageIncidentsResponse, error)
+	UpdateStorageIncident(context.Context, *UpdateStorageIncidentRequest) (*UpdateStorageIncidentResponse, error)
 	// Lista alertas operacionais.
 	ListSystemAlerts(context.Context, *ListSystemAlertsRequest) (*ListSystemAlertsResponse, error)
 	// Conta alertas operacionais sem carregar a lista.
@@ -357,8 +452,18 @@ type VmsDatabaseSystemServiceServer interface {
 	ResolveSystemEvent(context.Context, *ResolveSystemEventRequest) (*ResolveSystemEventResponse, error)
 	// Lista a timeline de health persistida por dispositivo.
 	ListSystemDeviceHealthEvents(context.Context, *ListSystemDeviceHealthEventsRequest) (*ListSystemDeviceHealthEventsResponse, error)
+	// Confirma um login recente do SDK ou vídeo efetivo de uma câmera vinculada.
+	ReportDeviceConnectivity(context.Context, *ReportDeviceConnectivityRequest) (*ReportDeviceConnectivityResponse, error)
+	// RPC separado para que um servidor anterior nunca trate uma falha de vídeo como login bem-sucedido.
+	// buf:lint:ignore RPC_REQUEST_STANDARD_NAME
+	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+	ReportDeviceVideoQuality(context.Context, *ReportDeviceConnectivityRequest) (*ReportDeviceConnectivityResponse, error)
+	// Estado do armazenamento local, independente da conectividade e do vídeo ao vivo.
+	ReportDeviceStorage(context.Context, *ReportDeviceStorageRequest) (*ReportDeviceStorageResponse, error)
 	// Retorna os ultimos snapshots tecnicos persistidos para um conjunto de recursos.
 	GetSystemDeviceHealthSnapshots(context.Context, *GetSystemDeviceHealthSnapshotsRequest) (*GetSystemDeviceHealthSnapshotsResponse, error)
+	// Inventário do condomínio com alertas e snapshots em uma única leitura por lote.
+	ListSystemFleetInventory(context.Context, *ListSystemFleetInventoryRequest) (*ListSystemFleetInventoryResponse, error)
 	// Atualiza os ultimos snapshots tecnicos conhecidos por dispositivo.
 	UpsertSystemDeviceHealthSnapshots(context.Context, *UpsertSystemDeviceHealthSnapshotsRequest) (*UpsertSystemDeviceHealthSnapshotsResponse, error)
 	// Lista endpoints de webhook gerenciados pelo produto.
@@ -394,6 +499,15 @@ func (UnimplementedVmsDatabaseSystemServiceServer) SetSystemConfigValue(context.
 func (UnimplementedVmsDatabaseSystemServiceServer) UpsertSystemAlert(context.Context, *UpsertSystemAlertRequest) (*UpsertSystemAlertResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpsertSystemAlert not implemented")
 }
+func (UnimplementedVmsDatabaseSystemServiceServer) ReconcileRecordingCoverage(context.Context, *ReconcileRecordingCoverageRequest) (*ReconcileRecordingCoverageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReconcileRecordingCoverage not implemented")
+}
+func (UnimplementedVmsDatabaseSystemServiceServer) ListStorageIncidents(context.Context, *ListStorageIncidentsRequest) (*ListStorageIncidentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListStorageIncidents not implemented")
+}
+func (UnimplementedVmsDatabaseSystemServiceServer) UpdateStorageIncident(context.Context, *UpdateStorageIncidentRequest) (*UpdateStorageIncidentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateStorageIncident not implemented")
+}
 func (UnimplementedVmsDatabaseSystemServiceServer) ListSystemAlerts(context.Context, *ListSystemAlertsRequest) (*ListSystemAlertsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListSystemAlerts not implemented")
 }
@@ -424,8 +538,20 @@ func (UnimplementedVmsDatabaseSystemServiceServer) ResolveSystemEvent(context.Co
 func (UnimplementedVmsDatabaseSystemServiceServer) ListSystemDeviceHealthEvents(context.Context, *ListSystemDeviceHealthEventsRequest) (*ListSystemDeviceHealthEventsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListSystemDeviceHealthEvents not implemented")
 }
+func (UnimplementedVmsDatabaseSystemServiceServer) ReportDeviceConnectivity(context.Context, *ReportDeviceConnectivityRequest) (*ReportDeviceConnectivityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReportDeviceConnectivity not implemented")
+}
+func (UnimplementedVmsDatabaseSystemServiceServer) ReportDeviceVideoQuality(context.Context, *ReportDeviceConnectivityRequest) (*ReportDeviceConnectivityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReportDeviceVideoQuality not implemented")
+}
+func (UnimplementedVmsDatabaseSystemServiceServer) ReportDeviceStorage(context.Context, *ReportDeviceStorageRequest) (*ReportDeviceStorageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReportDeviceStorage not implemented")
+}
 func (UnimplementedVmsDatabaseSystemServiceServer) GetSystemDeviceHealthSnapshots(context.Context, *GetSystemDeviceHealthSnapshotsRequest) (*GetSystemDeviceHealthSnapshotsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSystemDeviceHealthSnapshots not implemented")
+}
+func (UnimplementedVmsDatabaseSystemServiceServer) ListSystemFleetInventory(context.Context, *ListSystemFleetInventoryRequest) (*ListSystemFleetInventoryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListSystemFleetInventory not implemented")
 }
 func (UnimplementedVmsDatabaseSystemServiceServer) UpsertSystemDeviceHealthSnapshots(context.Context, *UpsertSystemDeviceHealthSnapshotsRequest) (*UpsertSystemDeviceHealthSnapshotsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpsertSystemDeviceHealthSnapshots not implemented")
@@ -523,6 +649,60 @@ func _VmsDatabaseSystemService_UpsertSystemAlert_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsDatabaseSystemServiceServer).UpsertSystemAlert(ctx, req.(*UpsertSystemAlertRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseSystemService_ReconcileRecordingCoverage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReconcileRecordingCoverageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ReconcileRecordingCoverage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ReconcileRecordingCoverage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ReconcileRecordingCoverage(ctx, req.(*ReconcileRecordingCoverageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseSystemService_ListStorageIncidents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListStorageIncidentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ListStorageIncidents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ListStorageIncidents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ListStorageIncidents(ctx, req.(*ListStorageIncidentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseSystemService_UpdateStorageIncident_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateStorageIncidentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).UpdateStorageIncident(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_UpdateStorageIncident_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).UpdateStorageIncident(ctx, req.(*UpdateStorageIncidentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -707,6 +887,60 @@ func _VmsDatabaseSystemService_ListSystemDeviceHealthEvents_Handler(srv interfac
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseSystemService_ReportDeviceConnectivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReportDeviceConnectivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ReportDeviceConnectivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ReportDeviceConnectivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ReportDeviceConnectivity(ctx, req.(*ReportDeviceConnectivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseSystemService_ReportDeviceVideoQuality_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReportDeviceConnectivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ReportDeviceVideoQuality(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ReportDeviceVideoQuality_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ReportDeviceVideoQuality(ctx, req.(*ReportDeviceConnectivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseSystemService_ReportDeviceStorage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReportDeviceStorageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ReportDeviceStorage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ReportDeviceStorage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ReportDeviceStorage(ctx, req.(*ReportDeviceStorageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseSystemService_GetSystemDeviceHealthSnapshots_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetSystemDeviceHealthSnapshotsRequest)
 	if err := dec(in); err != nil {
@@ -721,6 +955,24 @@ func _VmsDatabaseSystemService_GetSystemDeviceHealthSnapshots_Handler(srv interf
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsDatabaseSystemServiceServer).GetSystemDeviceHealthSnapshots(ctx, req.(*GetSystemDeviceHealthSnapshotsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseSystemService_ListSystemFleetInventory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSystemFleetInventoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ListSystemFleetInventory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ListSystemFleetInventory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ListSystemFleetInventory(ctx, req.(*ListSystemFleetInventoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -889,6 +1141,18 @@ var VmsDatabaseSystemService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseSystemService_UpsertSystemAlert_Handler,
 		},
 		{
+			MethodName: "ReconcileRecordingCoverage",
+			Handler:    _VmsDatabaseSystemService_ReconcileRecordingCoverage_Handler,
+		},
+		{
+			MethodName: "ListStorageIncidents",
+			Handler:    _VmsDatabaseSystemService_ListStorageIncidents_Handler,
+		},
+		{
+			MethodName: "UpdateStorageIncident",
+			Handler:    _VmsDatabaseSystemService_UpdateStorageIncident_Handler,
+		},
+		{
 			MethodName: "ListSystemAlerts",
 			Handler:    _VmsDatabaseSystemService_ListSystemAlerts_Handler,
 		},
@@ -929,8 +1193,24 @@ var VmsDatabaseSystemService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseSystemService_ListSystemDeviceHealthEvents_Handler,
 		},
 		{
+			MethodName: "ReportDeviceConnectivity",
+			Handler:    _VmsDatabaseSystemService_ReportDeviceConnectivity_Handler,
+		},
+		{
+			MethodName: "ReportDeviceVideoQuality",
+			Handler:    _VmsDatabaseSystemService_ReportDeviceVideoQuality_Handler,
+		},
+		{
+			MethodName: "ReportDeviceStorage",
+			Handler:    _VmsDatabaseSystemService_ReportDeviceStorage_Handler,
+		},
+		{
 			MethodName: "GetSystemDeviceHealthSnapshots",
 			Handler:    _VmsDatabaseSystemService_GetSystemDeviceHealthSnapshots_Handler,
+		},
+		{
+			MethodName: "ListSystemFleetInventory",
+			Handler:    _VmsDatabaseSystemService_ListSystemFleetInventory_Handler,
 		},
 		{
 			MethodName: "UpsertSystemDeviceHealthSnapshots",

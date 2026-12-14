@@ -30,9 +30,11 @@ const (
 	VmsDatabaseIamService_UpdateServiceAccount_FullMethodName                 = "/vms.database.v1.iam.VmsDatabaseIamService/UpdateServiceAccount"
 	VmsDatabaseIamService_DeleteServiceAccount_FullMethodName                 = "/vms.database.v1.iam.VmsDatabaseIamService/DeleteServiceAccount"
 	VmsDatabaseIamService_RotateServiceAccountSecret_FullMethodName           = "/vms.database.v1.iam.VmsDatabaseIamService/RotateServiceAccountSecret"
+	VmsDatabaseIamService_IssueServiceAccountSecret_FullMethodName            = "/vms.database.v1.iam.VmsDatabaseIamService/IssueServiceAccountSecret"
 	VmsDatabaseIamService_GetIdentityProviderByProviderKey_FullMethodName     = "/vms.database.v1.iam.VmsDatabaseIamService/GetIdentityProviderByProviderKey"
 	VmsDatabaseIamService_ListIdentityProviders_FullMethodName                = "/vms.database.v1.iam.VmsDatabaseIamService/ListIdentityProviders"
 	VmsDatabaseIamService_UpsertIdentityProvider_FullMethodName               = "/vms.database.v1.iam.VmsDatabaseIamService/UpsertIdentityProvider"
+	VmsDatabaseIamService_RecordIdentityProviderConnectionTest_FullMethodName = "/vms.database.v1.iam.VmsDatabaseIamService/RecordIdentityProviderConnectionTest"
 	VmsDatabaseIamService_ListExternalIdentities_FullMethodName               = "/vms.database.v1.iam.VmsDatabaseIamService/ListExternalIdentities"
 	VmsDatabaseIamService_GetExternalIdentity_FullMethodName                  = "/vms.database.v1.iam.VmsDatabaseIamService/GetExternalIdentity"
 	VmsDatabaseIamService_GetExternalIdentityByProviderSubject_FullMethodName = "/vms.database.v1.iam.VmsDatabaseIamService/GetExternalIdentityByProviderSubject"
@@ -51,6 +53,7 @@ const (
 	VmsDatabaseIamService_UpdatePermission_FullMethodName                     = "/vms.database.v1.iam.VmsDatabaseIamService/UpdatePermission"
 	VmsDatabaseIamService_DeletePermission_FullMethodName                     = "/vms.database.v1.iam.VmsDatabaseIamService/DeletePermission"
 	VmsDatabaseIamService_ListRolePermissions_FullMethodName                  = "/vms.database.v1.iam.VmsDatabaseIamService/ListRolePermissions"
+	VmsDatabaseIamService_ListActiveRolePermissionKeys_FullMethodName         = "/vms.database.v1.iam.VmsDatabaseIamService/ListActiveRolePermissionKeys"
 	VmsDatabaseIamService_GetRolePermission_FullMethodName                    = "/vms.database.v1.iam.VmsDatabaseIamService/GetRolePermission"
 	VmsDatabaseIamService_CreateRolePermission_FullMethodName                 = "/vms.database.v1.iam.VmsDatabaseIamService/CreateRolePermission"
 	VmsDatabaseIamService_UpdateRolePermission_FullMethodName                 = "/vms.database.v1.iam.VmsDatabaseIamService/UpdateRolePermission"
@@ -74,11 +77,14 @@ type VmsDatabaseIamServiceClient interface {
 	UpdateServiceAccount(ctx context.Context, in *UpdateServiceAccountRequest, opts ...grpc.CallOption) (*UpdateServiceAccountResponse, error)
 	DeleteServiceAccount(ctx context.Context, in *DeleteServiceAccountRequest, opts ...grpc.CallOption) (*DeleteServiceAccountResponse, error)
 	RotateServiceAccountSecret(ctx context.Context, in *RotateServiceAccountSecretRequest, opts ...grpc.CallOption) (*RotateServiceAccountSecretResponse, error)
+	// Commits the secret hash and the receipt owned by a started execution together.
+	IssueServiceAccountSecret(ctx context.Context, in *IssueServiceAccountSecretRequest, opts ...grpc.CallOption) (*IssueServiceAccountSecretResponse, error)
 	// Preserve the response type published for existing identity provider clients.
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetIdentityProviderByProviderKey(ctx context.Context, in *GetIdentityProviderByProviderKeyRequest, opts ...grpc.CallOption) (*GetIdentityProviderResponse, error)
 	ListIdentityProviders(ctx context.Context, in *ListIdentityProvidersRequest, opts ...grpc.CallOption) (*ListIdentityProvidersResponse, error)
 	UpsertIdentityProvider(ctx context.Context, in *UpsertIdentityProviderRequest, opts ...grpc.CallOption) (*UpsertIdentityProviderResponse, error)
+	RecordIdentityProviderConnectionTest(ctx context.Context, in *RecordIdentityProviderConnectionTestRequest, opts ...grpc.CallOption) (*RecordIdentityProviderConnectionTestResponse, error)
 	ListExternalIdentities(ctx context.Context, in *ListExternalIdentitiesRequest, opts ...grpc.CallOption) (*ListExternalIdentitiesResponse, error)
 	GetExternalIdentity(ctx context.Context, in *GetExternalIdentityRequest, opts ...grpc.CallOption) (*GetExternalIdentityResponse, error)
 	// The published subject lookup shares its response with GetExternalIdentity.
@@ -101,6 +107,7 @@ type VmsDatabaseIamServiceClient interface {
 	UpdatePermission(ctx context.Context, in *UpdatePermissionRequest, opts ...grpc.CallOption) (*UpdatePermissionResponse, error)
 	DeletePermission(ctx context.Context, in *DeletePermissionRequest, opts ...grpc.CallOption) (*DeletePermissionResponse, error)
 	ListRolePermissions(ctx context.Context, in *ListRolePermissionsRequest, opts ...grpc.CallOption) (*ListRolePermissionsResponse, error)
+	ListActiveRolePermissionKeys(ctx context.Context, in *ListActiveRolePermissionKeysRequest, opts ...grpc.CallOption) (*ListActiveRolePermissionKeysResponse, error)
 	GetRolePermission(ctx context.Context, in *GetRolePermissionRequest, opts ...grpc.CallOption) (*GetRolePermissionResponse, error)
 	CreateRolePermission(ctx context.Context, in *CreateRolePermissionRequest, opts ...grpc.CallOption) (*CreateRolePermissionResponse, error)
 	UpdateRolePermission(ctx context.Context, in *UpdateRolePermissionRequest, opts ...grpc.CallOption) (*UpdateRolePermissionResponse, error)
@@ -225,6 +232,16 @@ func (c *vmsDatabaseIamServiceClient) RotateServiceAccountSecret(ctx context.Con
 	return out, nil
 }
 
+func (c *vmsDatabaseIamServiceClient) IssueServiceAccountSecret(ctx context.Context, in *IssueServiceAccountSecretRequest, opts ...grpc.CallOption) (*IssueServiceAccountSecretResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueServiceAccountSecretResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseIamService_IssueServiceAccountSecret_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseIamServiceClient) GetIdentityProviderByProviderKey(ctx context.Context, in *GetIdentityProviderByProviderKeyRequest, opts ...grpc.CallOption) (*GetIdentityProviderResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetIdentityProviderResponse)
@@ -249,6 +266,16 @@ func (c *vmsDatabaseIamServiceClient) UpsertIdentityProvider(ctx context.Context
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpsertIdentityProviderResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseIamService_UpsertIdentityProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseIamServiceClient) RecordIdentityProviderConnectionTest(ctx context.Context, in *RecordIdentityProviderConnectionTestRequest, opts ...grpc.CallOption) (*RecordIdentityProviderConnectionTestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordIdentityProviderConnectionTestResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseIamService_RecordIdentityProviderConnectionTest_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -435,6 +462,16 @@ func (c *vmsDatabaseIamServiceClient) ListRolePermissions(ctx context.Context, i
 	return out, nil
 }
 
+func (c *vmsDatabaseIamServiceClient) ListActiveRolePermissionKeys(ctx context.Context, in *ListActiveRolePermissionKeysRequest, opts ...grpc.CallOption) (*ListActiveRolePermissionKeysResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListActiveRolePermissionKeysResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseIamService_ListActiveRolePermissionKeys_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseIamServiceClient) GetRolePermission(ctx context.Context, in *GetRolePermissionRequest, opts ...grpc.CallOption) (*GetRolePermissionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetRolePermissionResponse)
@@ -492,11 +529,14 @@ type VmsDatabaseIamServiceServer interface {
 	UpdateServiceAccount(context.Context, *UpdateServiceAccountRequest) (*UpdateServiceAccountResponse, error)
 	DeleteServiceAccount(context.Context, *DeleteServiceAccountRequest) (*DeleteServiceAccountResponse, error)
 	RotateServiceAccountSecret(context.Context, *RotateServiceAccountSecretRequest) (*RotateServiceAccountSecretResponse, error)
+	// Commits the secret hash and the receipt owned by a started execution together.
+	IssueServiceAccountSecret(context.Context, *IssueServiceAccountSecretRequest) (*IssueServiceAccountSecretResponse, error)
 	// Preserve the response type published for existing identity provider clients.
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	GetIdentityProviderByProviderKey(context.Context, *GetIdentityProviderByProviderKeyRequest) (*GetIdentityProviderResponse, error)
 	ListIdentityProviders(context.Context, *ListIdentityProvidersRequest) (*ListIdentityProvidersResponse, error)
 	UpsertIdentityProvider(context.Context, *UpsertIdentityProviderRequest) (*UpsertIdentityProviderResponse, error)
+	RecordIdentityProviderConnectionTest(context.Context, *RecordIdentityProviderConnectionTestRequest) (*RecordIdentityProviderConnectionTestResponse, error)
 	ListExternalIdentities(context.Context, *ListExternalIdentitiesRequest) (*ListExternalIdentitiesResponse, error)
 	GetExternalIdentity(context.Context, *GetExternalIdentityRequest) (*GetExternalIdentityResponse, error)
 	// The published subject lookup shares its response with GetExternalIdentity.
@@ -519,6 +559,7 @@ type VmsDatabaseIamServiceServer interface {
 	UpdatePermission(context.Context, *UpdatePermissionRequest) (*UpdatePermissionResponse, error)
 	DeletePermission(context.Context, *DeletePermissionRequest) (*DeletePermissionResponse, error)
 	ListRolePermissions(context.Context, *ListRolePermissionsRequest) (*ListRolePermissionsResponse, error)
+	ListActiveRolePermissionKeys(context.Context, *ListActiveRolePermissionKeysRequest) (*ListActiveRolePermissionKeysResponse, error)
 	GetRolePermission(context.Context, *GetRolePermissionRequest) (*GetRolePermissionResponse, error)
 	CreateRolePermission(context.Context, *CreateRolePermissionRequest) (*CreateRolePermissionResponse, error)
 	UpdateRolePermission(context.Context, *UpdateRolePermissionRequest) (*UpdateRolePermissionResponse, error)
@@ -566,6 +607,9 @@ func (UnimplementedVmsDatabaseIamServiceServer) DeleteServiceAccount(context.Con
 func (UnimplementedVmsDatabaseIamServiceServer) RotateServiceAccountSecret(context.Context, *RotateServiceAccountSecretRequest) (*RotateServiceAccountSecretResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RotateServiceAccountSecret not implemented")
 }
+func (UnimplementedVmsDatabaseIamServiceServer) IssueServiceAccountSecret(context.Context, *IssueServiceAccountSecretRequest) (*IssueServiceAccountSecretResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method IssueServiceAccountSecret not implemented")
+}
 func (UnimplementedVmsDatabaseIamServiceServer) GetIdentityProviderByProviderKey(context.Context, *GetIdentityProviderByProviderKeyRequest) (*GetIdentityProviderResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetIdentityProviderByProviderKey not implemented")
 }
@@ -574,6 +618,9 @@ func (UnimplementedVmsDatabaseIamServiceServer) ListIdentityProviders(context.Co
 }
 func (UnimplementedVmsDatabaseIamServiceServer) UpsertIdentityProvider(context.Context, *UpsertIdentityProviderRequest) (*UpsertIdentityProviderResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpsertIdentityProvider not implemented")
+}
+func (UnimplementedVmsDatabaseIamServiceServer) RecordIdentityProviderConnectionTest(context.Context, *RecordIdentityProviderConnectionTestRequest) (*RecordIdentityProviderConnectionTestResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordIdentityProviderConnectionTest not implemented")
 }
 func (UnimplementedVmsDatabaseIamServiceServer) ListExternalIdentities(context.Context, *ListExternalIdentitiesRequest) (*ListExternalIdentitiesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListExternalIdentities not implemented")
@@ -628,6 +675,9 @@ func (UnimplementedVmsDatabaseIamServiceServer) DeletePermission(context.Context
 }
 func (UnimplementedVmsDatabaseIamServiceServer) ListRolePermissions(context.Context, *ListRolePermissionsRequest) (*ListRolePermissionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListRolePermissions not implemented")
+}
+func (UnimplementedVmsDatabaseIamServiceServer) ListActiveRolePermissionKeys(context.Context, *ListActiveRolePermissionKeysRequest) (*ListActiveRolePermissionKeysResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListActiveRolePermissionKeys not implemented")
 }
 func (UnimplementedVmsDatabaseIamServiceServer) GetRolePermission(context.Context, *GetRolePermissionRequest) (*GetRolePermissionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRolePermission not implemented")
@@ -860,6 +910,24 @@ func _VmsDatabaseIamService_RotateServiceAccountSecret_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseIamService_IssueServiceAccountSecret_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueServiceAccountSecretRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseIamServiceServer).IssueServiceAccountSecret(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseIamService_IssueServiceAccountSecret_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseIamServiceServer).IssueServiceAccountSecret(ctx, req.(*IssueServiceAccountSecretRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseIamService_GetIdentityProviderByProviderKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetIdentityProviderByProviderKeyRequest)
 	if err := dec(in); err != nil {
@@ -910,6 +978,24 @@ func _VmsDatabaseIamService_UpsertIdentityProvider_Handler(srv interface{}, ctx 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsDatabaseIamServiceServer).UpsertIdentityProvider(ctx, req.(*UpsertIdentityProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseIamService_RecordIdentityProviderConnectionTest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordIdentityProviderConnectionTestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseIamServiceServer).RecordIdentityProviderConnectionTest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseIamService_RecordIdentityProviderConnectionTest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseIamServiceServer).RecordIdentityProviderConnectionTest(ctx, req.(*RecordIdentityProviderConnectionTestRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1238,6 +1324,24 @@ func _VmsDatabaseIamService_ListRolePermissions_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseIamService_ListActiveRolePermissionKeys_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActiveRolePermissionKeysRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseIamServiceServer).ListActiveRolePermissionKeys(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseIamService_ListActiveRolePermissionKeys_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseIamServiceServer).ListActiveRolePermissionKeys(ctx, req.(*ListActiveRolePermissionKeysRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseIamService_GetRolePermission_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetRolePermissionRequest)
 	if err := dec(in); err != nil {
@@ -1362,6 +1466,10 @@ var VmsDatabaseIamService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseIamService_RotateServiceAccountSecret_Handler,
 		},
 		{
+			MethodName: "IssueServiceAccountSecret",
+			Handler:    _VmsDatabaseIamService_IssueServiceAccountSecret_Handler,
+		},
+		{
 			MethodName: "GetIdentityProviderByProviderKey",
 			Handler:    _VmsDatabaseIamService_GetIdentityProviderByProviderKey_Handler,
 		},
@@ -1372,6 +1480,10 @@ var VmsDatabaseIamService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertIdentityProvider",
 			Handler:    _VmsDatabaseIamService_UpsertIdentityProvider_Handler,
+		},
+		{
+			MethodName: "RecordIdentityProviderConnectionTest",
+			Handler:    _VmsDatabaseIamService_RecordIdentityProviderConnectionTest_Handler,
 		},
 		{
 			MethodName: "ListExternalIdentities",
@@ -1444,6 +1556,10 @@ var VmsDatabaseIamService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListRolePermissions",
 			Handler:    _VmsDatabaseIamService_ListRolePermissions_Handler,
+		},
+		{
+			MethodName: "ListActiveRolePermissionKeys",
+			Handler:    _VmsDatabaseIamService_ListActiveRolePermissionKeys_Handler,
 		},
 		{
 			MethodName: "GetRolePermission",

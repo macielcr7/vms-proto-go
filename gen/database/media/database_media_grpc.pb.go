@@ -20,16 +20,21 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	VmsDatabaseMediaService_CreateRecording_FullMethodName                       = "/vms.database.v1.media.VmsDatabaseMediaService/CreateRecording"
+	VmsDatabaseMediaService_ReserveRecordingContinuation_FullMethodName          = "/vms.database.v1.media.VmsDatabaseMediaService/ReserveRecordingContinuation"
+	VmsDatabaseMediaService_UpdateRecordingContinuation_FullMethodName           = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateRecordingContinuation"
 	VmsDatabaseMediaService_ListRecordings_FullMethodName                        = "/vms.database.v1.media.VmsDatabaseMediaService/ListRecordings"
 	VmsDatabaseMediaService_GetRecording_FullMethodName                          = "/vms.database.v1.media.VmsDatabaseMediaService/GetRecording"
 	VmsDatabaseMediaService_UpdateRecording_FullMethodName                       = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateRecording"
 	VmsDatabaseMediaService_DeleteRecording_FullMethodName                       = "/vms.database.v1.media.VmsDatabaseMediaService/DeleteRecording"
 	VmsDatabaseMediaService_CreateReplaySession_FullMethodName                   = "/vms.database.v1.media.VmsDatabaseMediaService/CreateReplaySession"
+	VmsDatabaseMediaService_ReserveReplayRecovery_FullMethodName                 = "/vms.database.v1.media.VmsDatabaseMediaService/ReserveReplayRecovery"
+	VmsDatabaseMediaService_UpdateReplayCapture_FullMethodName                   = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateReplayCapture"
 	VmsDatabaseMediaService_ListReplaySessions_FullMethodName                    = "/vms.database.v1.media.VmsDatabaseMediaService/ListReplaySessions"
 	VmsDatabaseMediaService_GetReplaySession_FullMethodName                      = "/vms.database.v1.media.VmsDatabaseMediaService/GetReplaySession"
 	VmsDatabaseMediaService_UpdateReplaySession_FullMethodName                   = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateReplaySession"
 	VmsDatabaseMediaService_DeleteReplaySession_FullMethodName                   = "/vms.database.v1.media.VmsDatabaseMediaService/DeleteReplaySession"
 	VmsDatabaseMediaService_CreatePeriodRecording_FullMethodName                 = "/vms.database.v1.media.VmsDatabaseMediaService/CreatePeriodRecording"
+	VmsDatabaseMediaService_CreateTimelineRecovery_FullMethodName                = "/vms.database.v1.media.VmsDatabaseMediaService/CreateTimelineRecovery"
 	VmsDatabaseMediaService_ListPeriodRecordings_FullMethodName                  = "/vms.database.v1.media.VmsDatabaseMediaService/ListPeriodRecordings"
 	VmsDatabaseMediaService_GetPeriodRecording_FullMethodName                    = "/vms.database.v1.media.VmsDatabaseMediaService/GetPeriodRecording"
 	VmsDatabaseMediaService_UpdatePeriodRecordingStatus_FullMethodName           = "/vms.database.v1.media.VmsDatabaseMediaService/UpdatePeriodRecordingStatus"
@@ -58,6 +63,9 @@ const (
 	VmsDatabaseMediaService_ListRecordingPolicyBindings_FullMethodName           = "/vms.database.v1.media.VmsDatabaseMediaService/ListRecordingPolicyBindings"
 	VmsDatabaseMediaService_UpsertRecordingPolicyBinding_FullMethodName          = "/vms.database.v1.media.VmsDatabaseMediaService/UpsertRecordingPolicyBinding"
 	VmsDatabaseMediaService_DeleteRecordingPolicyBinding_FullMethodName          = "/vms.database.v1.media.VmsDatabaseMediaService/DeleteRecordingPolicyBinding"
+	VmsDatabaseMediaService_GetRecordingRecovery_FullMethodName                  = "/vms.database.v1.media.VmsDatabaseMediaService/GetRecordingRecovery"
+	VmsDatabaseMediaService_SetRecordingRecovery_FullMethodName                  = "/vms.database.v1.media.VmsDatabaseMediaService/SetRecordingRecovery"
+	VmsDatabaseMediaService_ListRecordingCoverage_FullMethodName                 = "/vms.database.v1.media.VmsDatabaseMediaService/ListRecordingCoverage"
 	VmsDatabaseMediaService_ListRecordingSchedules_FullMethodName                = "/vms.database.v1.media.VmsDatabaseMediaService/ListRecordingSchedules"
 	VmsDatabaseMediaService_CreateRecordingSchedule_FullMethodName               = "/vms.database.v1.media.VmsDatabaseMediaService/CreateRecordingSchedule"
 	VmsDatabaseMediaService_UpdateRecordingSchedule_FullMethodName               = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateRecordingSchedule"
@@ -66,9 +74,11 @@ const (
 	VmsDatabaseMediaService_UpdateRecordingScheduleRun_FullMethodName            = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateRecordingScheduleRun"
 	VmsDatabaseMediaService_CreateBulkOperationJob_FullMethodName                = "/vms.database.v1.media.VmsDatabaseMediaService/CreateBulkOperationJob"
 	VmsDatabaseMediaService_GetBulkOperationJob_FullMethodName                   = "/vms.database.v1.media.VmsDatabaseMediaService/GetBulkOperationJob"
+	VmsDatabaseMediaService_ListBulkOperationJobItems_FullMethodName             = "/vms.database.v1.media.VmsDatabaseMediaService/ListBulkOperationJobItems"
 	VmsDatabaseMediaService_ListBulkOperationJobs_FullMethodName                 = "/vms.database.v1.media.VmsDatabaseMediaService/ListBulkOperationJobs"
 	VmsDatabaseMediaService_UpdateBulkOperationJob_FullMethodName                = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateBulkOperationJob"
 	VmsDatabaseMediaService_UpdateBulkOperationJobItem_FullMethodName            = "/vms.database.v1.media.VmsDatabaseMediaService/UpdateBulkOperationJobItem"
+	VmsDatabaseMediaService_RecordBulkOperationJobProgress_FullMethodName        = "/vms.database.v1.media.VmsDatabaseMediaService/RecordBulkOperationJobProgress"
 	VmsDatabaseMediaService_CreateEvidenceArtifact_FullMethodName                = "/vms.database.v1.media.VmsDatabaseMediaService/CreateEvidenceArtifact"
 	VmsDatabaseMediaService_GetEvidenceArtifact_FullMethodName                   = "/vms.database.v1.media.VmsDatabaseMediaService/GetEvidenceArtifact"
 	VmsDatabaseMediaService_ListEvidenceArtifacts_FullMethodName                 = "/vms.database.v1.media.VmsDatabaseMediaService/ListEvidenceArtifacts"
@@ -91,6 +101,10 @@ const (
 type VmsDatabaseMediaServiceClient interface {
 	// CreateRecording creates a new recording entry in the database.
 	CreateRecording(ctx context.Context, in *CreateRecordingRequest, opts ...grpc.CallOption) (*CreateRecordingResponse, error)
+	// Reserves one replacement and one start claim for an interrupted recording.
+	ReserveRecordingContinuation(ctx context.Context, in *ReserveRecordingContinuationRequest, opts ...grpc.CallOption) (*ReserveRecordingContinuationResponse, error)
+	// Commits the Engine's write-ahead start or applies a terminal callback from that start.
+	UpdateRecordingContinuation(ctx context.Context, in *UpdateRecordingContinuationRequest, opts ...grpc.CallOption) (*UpdateRecordingContinuationResponse, error)
 	// ListRecordings returns recordings using admin-facing pagination and filters.
 	ListRecordings(ctx context.Context, in *ListRecordingsRequest, opts ...grpc.CallOption) (*ListRecordingsResponse, error)
 	// GetRecording gets a recording entry by id.
@@ -101,6 +115,10 @@ type VmsDatabaseMediaServiceClient interface {
 	DeleteRecording(ctx context.Context, in *DeleteRecordingRequest, opts ...grpc.CallOption) (*DeleteRecordingResponse, error)
 	// CreateReplaySession creates a new replay session entry in the database.
 	CreateReplaySession(ctx context.Context, in *CreateReplaySessionRequest, opts ...grpc.CallOption) (*CreateReplaySessionResponse, error)
+	// Opens a new capture attempt if the observed replay is still eligible for recovery.
+	ReserveReplayRecovery(ctx context.Context, in *ReserveReplayRecoveryRequest, opts ...grpc.CallOption) (*ReserveReplayRecoveryResponse, error)
+	// Applies a capture transition and reports whether the current attempt accepted it.
+	UpdateReplayCapture(ctx context.Context, in *UpdateReplayCaptureRequest, opts ...grpc.CallOption) (*UpdateReplayCaptureResponse, error)
 	// ListReplaySessions returns replay sessions using admin-facing pagination and filters.
 	ListReplaySessions(ctx context.Context, in *ListReplaySessionsRequest, opts ...grpc.CallOption) (*ListReplaySessionsResponse, error)
 	// GetReplaySession gets a replay session entry by id.
@@ -111,6 +129,8 @@ type VmsDatabaseMediaServiceClient interface {
 	DeleteReplaySession(ctx context.Context, in *DeleteReplaySessionRequest, opts ...grpc.CallOption) (*DeleteReplaySessionResponse, error)
 	// CreatePeriodRecording creates a delayed period recording request entry in the database.
 	CreatePeriodRecording(ctx context.Context, in *CreatePeriodRecordingRequest, opts ...grpc.CallOption) (*CreatePeriodRecordingResponse, error)
+	// CreateTimelineRecovery reserves a past, uncovered interval or returns its existing request.
+	CreateTimelineRecovery(ctx context.Context, in *CreateTimelineRecoveryRequest, opts ...grpc.CallOption) (*CreateTimelineRecoveryResponse, error)
 	// ListPeriodRecordings returns delayed period recording requests using admin-facing pagination and filters.
 	ListPeriodRecordings(ctx context.Context, in *ListPeriodRecordingsRequest, opts ...grpc.CallOption) (*ListPeriodRecordingsResponse, error)
 	// GetPeriodRecording gets a delayed period recording request entry by id.
@@ -167,6 +187,12 @@ type VmsDatabaseMediaServiceClient interface {
 	UpsertRecordingPolicyBinding(ctx context.Context, in *UpsertRecordingPolicyBindingRequest, opts ...grpc.CallOption) (*UpsertRecordingPolicyBindingResponse, error)
 	// DeleteRecordingPolicyBinding removes an explicit policy binding for a scope.
 	DeleteRecordingPolicyBinding(ctx context.Context, in *DeleteRecordingPolicyBindingRequest, opts ...grpc.CallOption) (*DeleteRecordingPolicyBindingResponse, error)
+	// Reports the selected policy and automatic recovery activity.
+	GetRecordingRecovery(ctx context.Context, in *GetRecordingRecoveryRequest, opts ...grpc.CallOption) (*GetRecordingRecoveryResponse, error)
+	// Replaces an override if the target ancestry and revision still match.
+	SetRecordingRecovery(ctx context.Context, in *SetRecordingRecoveryRequest, opts ...grpc.CallOption) (*SetRecordingRecoveryResponse, error)
+	// ListRecordingCoverage returns observations for scheduled occurrences.
+	ListRecordingCoverage(ctx context.Context, in *ListRecordingCoverageRequest, opts ...grpc.CallOption) (*ListRecordingCoverageResponse, error)
 	// ListRecordingSchedules returns admin-facing recording schedules.
 	ListRecordingSchedules(ctx context.Context, in *ListRecordingSchedulesRequest, opts ...grpc.CallOption) (*ListRecordingSchedulesResponse, error)
 	// CreateRecordingSchedule creates a weekly recording schedule.
@@ -181,14 +207,18 @@ type VmsDatabaseMediaServiceClient interface {
 	UpdateRecordingScheduleRun(ctx context.Context, in *UpdateRecordingScheduleRunRequest, opts ...grpc.CallOption) (*UpdateRecordingScheduleRunResponse, error)
 	// CreateBulkOperationJob persists a bulk operation job with its initial item set.
 	CreateBulkOperationJob(ctx context.Context, in *CreateBulkOperationJobRequest, opts ...grpc.CallOption) (*CreateBulkOperationJobResponse, error)
-	// GetBulkOperationJob returns a persisted bulk operation job with item details.
+	// GetBulkOperationJob returns a persisted job. Set summary_only to read its items separately.
 	GetBulkOperationJob(ctx context.Context, in *GetBulkOperationJobRequest, opts ...grpc.CallOption) (*GetBulkOperationJobResponse, error)
+	// ListBulkOperationJobItems returns item details in ascending item ID order.
+	ListBulkOperationJobItems(ctx context.Context, in *ListBulkOperationJobItemsRequest, opts ...grpc.CallOption) (*ListBulkOperationJobItemsResponse, error)
 	// ListBulkOperationJobs returns persisted bulk operation jobs using admin-facing pagination and filters.
 	ListBulkOperationJobs(ctx context.Context, in *ListBulkOperationJobsRequest, opts ...grpc.CallOption) (*ListBulkOperationJobsResponse, error)
 	// UpdateBulkOperationJob updates aggregate job status and counters.
 	UpdateBulkOperationJob(ctx context.Context, in *UpdateBulkOperationJobRequest, opts ...grpc.CallOption) (*UpdateBulkOperationJobResponse, error)
 	// UpdateBulkOperationJobItem updates the execution result of a single job item.
 	UpdateBulkOperationJobItem(ctx context.Context, in *UpdateBulkOperationJobItemRequest, opts ...grpc.CallOption) (*UpdateBulkOperationJobItemResponse, error)
+	// RecordBulkOperationJobProgress atomically records terminal item results and job counters.
+	RecordBulkOperationJobProgress(ctx context.Context, in *RecordBulkOperationJobProgressRequest, opts ...grpc.CallOption) (*RecordBulkOperationJobProgressResponse, error)
 	// CreateEvidenceArtifact persists a generated evidence artifact metadata record.
 	CreateEvidenceArtifact(ctx context.Context, in *CreateEvidenceArtifactRequest, opts ...grpc.CallOption) (*CreateEvidenceArtifactResponse, error)
 	// GetEvidenceArtifact returns a single persisted evidence artifact by kind and id.
@@ -227,6 +257,26 @@ func (c *vmsDatabaseMediaServiceClient) CreateRecording(ctx context.Context, in 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateRecordingResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_CreateRecording_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) ReserveRecordingContinuation(ctx context.Context, in *ReserveRecordingContinuationRequest, opts ...grpc.CallOption) (*ReserveRecordingContinuationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReserveRecordingContinuationResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_ReserveRecordingContinuation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) UpdateRecordingContinuation(ctx context.Context, in *UpdateRecordingContinuationRequest, opts ...grpc.CallOption) (*UpdateRecordingContinuationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateRecordingContinuationResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_UpdateRecordingContinuation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -283,6 +333,26 @@ func (c *vmsDatabaseMediaServiceClient) CreateReplaySession(ctx context.Context,
 	return out, nil
 }
 
+func (c *vmsDatabaseMediaServiceClient) ReserveReplayRecovery(ctx context.Context, in *ReserveReplayRecoveryRequest, opts ...grpc.CallOption) (*ReserveReplayRecoveryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReserveReplayRecoveryResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_ReserveReplayRecovery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) UpdateReplayCapture(ctx context.Context, in *UpdateReplayCaptureRequest, opts ...grpc.CallOption) (*UpdateReplayCaptureResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateReplayCaptureResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_UpdateReplayCapture_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseMediaServiceClient) ListReplaySessions(ctx context.Context, in *ListReplaySessionsRequest, opts ...grpc.CallOption) (*ListReplaySessionsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListReplaySessionsResponse)
@@ -327,6 +397,16 @@ func (c *vmsDatabaseMediaServiceClient) CreatePeriodRecording(ctx context.Contex
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreatePeriodRecordingResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_CreatePeriodRecording_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) CreateTimelineRecovery(ctx context.Context, in *CreateTimelineRecoveryRequest, opts ...grpc.CallOption) (*CreateTimelineRecoveryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateTimelineRecoveryResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_CreateTimelineRecovery_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -613,6 +693,36 @@ func (c *vmsDatabaseMediaServiceClient) DeleteRecordingPolicyBinding(ctx context
 	return out, nil
 }
 
+func (c *vmsDatabaseMediaServiceClient) GetRecordingRecovery(ctx context.Context, in *GetRecordingRecoveryRequest, opts ...grpc.CallOption) (*GetRecordingRecoveryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetRecordingRecoveryResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_GetRecordingRecovery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) SetRecordingRecovery(ctx context.Context, in *SetRecordingRecoveryRequest, opts ...grpc.CallOption) (*SetRecordingRecoveryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetRecordingRecoveryResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_SetRecordingRecovery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) ListRecordingCoverage(ctx context.Context, in *ListRecordingCoverageRequest, opts ...grpc.CallOption) (*ListRecordingCoverageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRecordingCoverageResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_ListRecordingCoverage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseMediaServiceClient) ListRecordingSchedules(ctx context.Context, in *ListRecordingSchedulesRequest, opts ...grpc.CallOption) (*ListRecordingSchedulesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListRecordingSchedulesResponse)
@@ -693,6 +803,16 @@ func (c *vmsDatabaseMediaServiceClient) GetBulkOperationJob(ctx context.Context,
 	return out, nil
 }
 
+func (c *vmsDatabaseMediaServiceClient) ListBulkOperationJobItems(ctx context.Context, in *ListBulkOperationJobItemsRequest, opts ...grpc.CallOption) (*ListBulkOperationJobItemsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBulkOperationJobItemsResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_ListBulkOperationJobItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseMediaServiceClient) ListBulkOperationJobs(ctx context.Context, in *ListBulkOperationJobsRequest, opts ...grpc.CallOption) (*ListBulkOperationJobsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListBulkOperationJobsResponse)
@@ -717,6 +837,16 @@ func (c *vmsDatabaseMediaServiceClient) UpdateBulkOperationJobItem(ctx context.C
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateBulkOperationJobItemResponse)
 	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_UpdateBulkOperationJobItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseMediaServiceClient) RecordBulkOperationJobProgress(ctx context.Context, in *RecordBulkOperationJobProgressRequest, opts ...grpc.CallOption) (*RecordBulkOperationJobProgressResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordBulkOperationJobProgressResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseMediaService_RecordBulkOperationJobProgress_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -851,6 +981,10 @@ func (c *vmsDatabaseMediaServiceClient) FinishRetention(ctx context.Context, in 
 type VmsDatabaseMediaServiceServer interface {
 	// CreateRecording creates a new recording entry in the database.
 	CreateRecording(context.Context, *CreateRecordingRequest) (*CreateRecordingResponse, error)
+	// Reserves one replacement and one start claim for an interrupted recording.
+	ReserveRecordingContinuation(context.Context, *ReserveRecordingContinuationRequest) (*ReserveRecordingContinuationResponse, error)
+	// Commits the Engine's write-ahead start or applies a terminal callback from that start.
+	UpdateRecordingContinuation(context.Context, *UpdateRecordingContinuationRequest) (*UpdateRecordingContinuationResponse, error)
 	// ListRecordings returns recordings using admin-facing pagination and filters.
 	ListRecordings(context.Context, *ListRecordingsRequest) (*ListRecordingsResponse, error)
 	// GetRecording gets a recording entry by id.
@@ -861,6 +995,10 @@ type VmsDatabaseMediaServiceServer interface {
 	DeleteRecording(context.Context, *DeleteRecordingRequest) (*DeleteRecordingResponse, error)
 	// CreateReplaySession creates a new replay session entry in the database.
 	CreateReplaySession(context.Context, *CreateReplaySessionRequest) (*CreateReplaySessionResponse, error)
+	// Opens a new capture attempt if the observed replay is still eligible for recovery.
+	ReserveReplayRecovery(context.Context, *ReserveReplayRecoveryRequest) (*ReserveReplayRecoveryResponse, error)
+	// Applies a capture transition and reports whether the current attempt accepted it.
+	UpdateReplayCapture(context.Context, *UpdateReplayCaptureRequest) (*UpdateReplayCaptureResponse, error)
 	// ListReplaySessions returns replay sessions using admin-facing pagination and filters.
 	ListReplaySessions(context.Context, *ListReplaySessionsRequest) (*ListReplaySessionsResponse, error)
 	// GetReplaySession gets a replay session entry by id.
@@ -871,6 +1009,8 @@ type VmsDatabaseMediaServiceServer interface {
 	DeleteReplaySession(context.Context, *DeleteReplaySessionRequest) (*DeleteReplaySessionResponse, error)
 	// CreatePeriodRecording creates a delayed period recording request entry in the database.
 	CreatePeriodRecording(context.Context, *CreatePeriodRecordingRequest) (*CreatePeriodRecordingResponse, error)
+	// CreateTimelineRecovery reserves a past, uncovered interval or returns its existing request.
+	CreateTimelineRecovery(context.Context, *CreateTimelineRecoveryRequest) (*CreateTimelineRecoveryResponse, error)
 	// ListPeriodRecordings returns delayed period recording requests using admin-facing pagination and filters.
 	ListPeriodRecordings(context.Context, *ListPeriodRecordingsRequest) (*ListPeriodRecordingsResponse, error)
 	// GetPeriodRecording gets a delayed period recording request entry by id.
@@ -927,6 +1067,12 @@ type VmsDatabaseMediaServiceServer interface {
 	UpsertRecordingPolicyBinding(context.Context, *UpsertRecordingPolicyBindingRequest) (*UpsertRecordingPolicyBindingResponse, error)
 	// DeleteRecordingPolicyBinding removes an explicit policy binding for a scope.
 	DeleteRecordingPolicyBinding(context.Context, *DeleteRecordingPolicyBindingRequest) (*DeleteRecordingPolicyBindingResponse, error)
+	// Reports the selected policy and automatic recovery activity.
+	GetRecordingRecovery(context.Context, *GetRecordingRecoveryRequest) (*GetRecordingRecoveryResponse, error)
+	// Replaces an override if the target ancestry and revision still match.
+	SetRecordingRecovery(context.Context, *SetRecordingRecoveryRequest) (*SetRecordingRecoveryResponse, error)
+	// ListRecordingCoverage returns observations for scheduled occurrences.
+	ListRecordingCoverage(context.Context, *ListRecordingCoverageRequest) (*ListRecordingCoverageResponse, error)
 	// ListRecordingSchedules returns admin-facing recording schedules.
 	ListRecordingSchedules(context.Context, *ListRecordingSchedulesRequest) (*ListRecordingSchedulesResponse, error)
 	// CreateRecordingSchedule creates a weekly recording schedule.
@@ -941,14 +1087,18 @@ type VmsDatabaseMediaServiceServer interface {
 	UpdateRecordingScheduleRun(context.Context, *UpdateRecordingScheduleRunRequest) (*UpdateRecordingScheduleRunResponse, error)
 	// CreateBulkOperationJob persists a bulk operation job with its initial item set.
 	CreateBulkOperationJob(context.Context, *CreateBulkOperationJobRequest) (*CreateBulkOperationJobResponse, error)
-	// GetBulkOperationJob returns a persisted bulk operation job with item details.
+	// GetBulkOperationJob returns a persisted job. Set summary_only to read its items separately.
 	GetBulkOperationJob(context.Context, *GetBulkOperationJobRequest) (*GetBulkOperationJobResponse, error)
+	// ListBulkOperationJobItems returns item details in ascending item ID order.
+	ListBulkOperationJobItems(context.Context, *ListBulkOperationJobItemsRequest) (*ListBulkOperationJobItemsResponse, error)
 	// ListBulkOperationJobs returns persisted bulk operation jobs using admin-facing pagination and filters.
 	ListBulkOperationJobs(context.Context, *ListBulkOperationJobsRequest) (*ListBulkOperationJobsResponse, error)
 	// UpdateBulkOperationJob updates aggregate job status and counters.
 	UpdateBulkOperationJob(context.Context, *UpdateBulkOperationJobRequest) (*UpdateBulkOperationJobResponse, error)
 	// UpdateBulkOperationJobItem updates the execution result of a single job item.
 	UpdateBulkOperationJobItem(context.Context, *UpdateBulkOperationJobItemRequest) (*UpdateBulkOperationJobItemResponse, error)
+	// RecordBulkOperationJobProgress atomically records terminal item results and job counters.
+	RecordBulkOperationJobProgress(context.Context, *RecordBulkOperationJobProgressRequest) (*RecordBulkOperationJobProgressResponse, error)
 	// CreateEvidenceArtifact persists a generated evidence artifact metadata record.
 	CreateEvidenceArtifact(context.Context, *CreateEvidenceArtifactRequest) (*CreateEvidenceArtifactResponse, error)
 	// GetEvidenceArtifact returns a single persisted evidence artifact by kind and id.
@@ -986,6 +1136,12 @@ type UnimplementedVmsDatabaseMediaServiceServer struct{}
 func (UnimplementedVmsDatabaseMediaServiceServer) CreateRecording(context.Context, *CreateRecordingRequest) (*CreateRecordingResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateRecording not implemented")
 }
+func (UnimplementedVmsDatabaseMediaServiceServer) ReserveRecordingContinuation(context.Context, *ReserveRecordingContinuationRequest) (*ReserveRecordingContinuationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReserveRecordingContinuation not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) UpdateRecordingContinuation(context.Context, *UpdateRecordingContinuationRequest) (*UpdateRecordingContinuationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateRecordingContinuation not implemented")
+}
 func (UnimplementedVmsDatabaseMediaServiceServer) ListRecordings(context.Context, *ListRecordingsRequest) (*ListRecordingsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListRecordings not implemented")
 }
@@ -1001,6 +1157,12 @@ func (UnimplementedVmsDatabaseMediaServiceServer) DeleteRecording(context.Contex
 func (UnimplementedVmsDatabaseMediaServiceServer) CreateReplaySession(context.Context, *CreateReplaySessionRequest) (*CreateReplaySessionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateReplaySession not implemented")
 }
+func (UnimplementedVmsDatabaseMediaServiceServer) ReserveReplayRecovery(context.Context, *ReserveReplayRecoveryRequest) (*ReserveReplayRecoveryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReserveReplayRecovery not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) UpdateReplayCapture(context.Context, *UpdateReplayCaptureRequest) (*UpdateReplayCaptureResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateReplayCapture not implemented")
+}
 func (UnimplementedVmsDatabaseMediaServiceServer) ListReplaySessions(context.Context, *ListReplaySessionsRequest) (*ListReplaySessionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListReplaySessions not implemented")
 }
@@ -1015,6 +1177,9 @@ func (UnimplementedVmsDatabaseMediaServiceServer) DeleteReplaySession(context.Co
 }
 func (UnimplementedVmsDatabaseMediaServiceServer) CreatePeriodRecording(context.Context, *CreatePeriodRecordingRequest) (*CreatePeriodRecordingResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreatePeriodRecording not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) CreateTimelineRecovery(context.Context, *CreateTimelineRecoveryRequest) (*CreateTimelineRecoveryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateTimelineRecovery not implemented")
 }
 func (UnimplementedVmsDatabaseMediaServiceServer) ListPeriodRecordings(context.Context, *ListPeriodRecordingsRequest) (*ListPeriodRecordingsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListPeriodRecordings not implemented")
@@ -1100,6 +1265,15 @@ func (UnimplementedVmsDatabaseMediaServiceServer) UpsertRecordingPolicyBinding(c
 func (UnimplementedVmsDatabaseMediaServiceServer) DeleteRecordingPolicyBinding(context.Context, *DeleteRecordingPolicyBindingRequest) (*DeleteRecordingPolicyBindingResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteRecordingPolicyBinding not implemented")
 }
+func (UnimplementedVmsDatabaseMediaServiceServer) GetRecordingRecovery(context.Context, *GetRecordingRecoveryRequest) (*GetRecordingRecoveryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRecordingRecovery not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) SetRecordingRecovery(context.Context, *SetRecordingRecoveryRequest) (*SetRecordingRecoveryResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetRecordingRecovery not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) ListRecordingCoverage(context.Context, *ListRecordingCoverageRequest) (*ListRecordingCoverageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListRecordingCoverage not implemented")
+}
 func (UnimplementedVmsDatabaseMediaServiceServer) ListRecordingSchedules(context.Context, *ListRecordingSchedulesRequest) (*ListRecordingSchedulesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListRecordingSchedules not implemented")
 }
@@ -1124,6 +1298,9 @@ func (UnimplementedVmsDatabaseMediaServiceServer) CreateBulkOperationJob(context
 func (UnimplementedVmsDatabaseMediaServiceServer) GetBulkOperationJob(context.Context, *GetBulkOperationJobRequest) (*GetBulkOperationJobResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBulkOperationJob not implemented")
 }
+func (UnimplementedVmsDatabaseMediaServiceServer) ListBulkOperationJobItems(context.Context, *ListBulkOperationJobItemsRequest) (*ListBulkOperationJobItemsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListBulkOperationJobItems not implemented")
+}
 func (UnimplementedVmsDatabaseMediaServiceServer) ListBulkOperationJobs(context.Context, *ListBulkOperationJobsRequest) (*ListBulkOperationJobsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListBulkOperationJobs not implemented")
 }
@@ -1132,6 +1309,9 @@ func (UnimplementedVmsDatabaseMediaServiceServer) UpdateBulkOperationJob(context
 }
 func (UnimplementedVmsDatabaseMediaServiceServer) UpdateBulkOperationJobItem(context.Context, *UpdateBulkOperationJobItemRequest) (*UpdateBulkOperationJobItemResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateBulkOperationJobItem not implemented")
+}
+func (UnimplementedVmsDatabaseMediaServiceServer) RecordBulkOperationJobProgress(context.Context, *RecordBulkOperationJobProgressRequest) (*RecordBulkOperationJobProgressResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordBulkOperationJobProgress not implemented")
 }
 func (UnimplementedVmsDatabaseMediaServiceServer) CreateEvidenceArtifact(context.Context, *CreateEvidenceArtifactRequest) (*CreateEvidenceArtifactResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateEvidenceArtifact not implemented")
@@ -1205,6 +1385,42 @@ func _VmsDatabaseMediaService_CreateRecording_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsDatabaseMediaServiceServer).CreateRecording(ctx, req.(*CreateRecordingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_ReserveRecordingContinuation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveRecordingContinuationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).ReserveRecordingContinuation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_ReserveRecordingContinuation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).ReserveRecordingContinuation(ctx, req.(*ReserveRecordingContinuationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_UpdateRecordingContinuation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateRecordingContinuationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).UpdateRecordingContinuation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_UpdateRecordingContinuation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).UpdateRecordingContinuation(ctx, req.(*UpdateRecordingContinuationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1299,6 +1515,42 @@ func _VmsDatabaseMediaService_CreateReplaySession_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseMediaService_ReserveReplayRecovery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReserveReplayRecoveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).ReserveReplayRecovery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_ReserveReplayRecovery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).ReserveReplayRecovery(ctx, req.(*ReserveReplayRecoveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_UpdateReplayCapture_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateReplayCaptureRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).UpdateReplayCapture(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_UpdateReplayCapture_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).UpdateReplayCapture(ctx, req.(*UpdateReplayCaptureRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseMediaService_ListReplaySessions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListReplaySessionsRequest)
 	if err := dec(in); err != nil {
@@ -1385,6 +1637,24 @@ func _VmsDatabaseMediaService_CreatePeriodRecording_Handler(srv interface{}, ctx
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsDatabaseMediaServiceServer).CreatePeriodRecording(ctx, req.(*CreatePeriodRecordingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_CreateTimelineRecovery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateTimelineRecoveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).CreateTimelineRecovery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_CreateTimelineRecovery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).CreateTimelineRecovery(ctx, req.(*CreateTimelineRecoveryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1893,6 +2163,60 @@ func _VmsDatabaseMediaService_DeleteRecordingPolicyBinding_Handler(srv interface
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseMediaService_GetRecordingRecovery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRecordingRecoveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).GetRecordingRecovery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_GetRecordingRecovery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).GetRecordingRecovery(ctx, req.(*GetRecordingRecoveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_SetRecordingRecovery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetRecordingRecoveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).SetRecordingRecovery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_SetRecordingRecovery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).SetRecordingRecovery(ctx, req.(*SetRecordingRecoveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_ListRecordingCoverage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRecordingCoverageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).ListRecordingCoverage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_ListRecordingCoverage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).ListRecordingCoverage(ctx, req.(*ListRecordingCoverageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseMediaService_ListRecordingSchedules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListRecordingSchedulesRequest)
 	if err := dec(in); err != nil {
@@ -2037,6 +2361,24 @@ func _VmsDatabaseMediaService_GetBulkOperationJob_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseMediaService_ListBulkOperationJobItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBulkOperationJobItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).ListBulkOperationJobItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_ListBulkOperationJobItems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).ListBulkOperationJobItems(ctx, req.(*ListBulkOperationJobItemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseMediaService_ListBulkOperationJobs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListBulkOperationJobsRequest)
 	if err := dec(in); err != nil {
@@ -2087,6 +2429,24 @@ func _VmsDatabaseMediaService_UpdateBulkOperationJobItem_Handler(srv interface{}
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VmsDatabaseMediaServiceServer).UpdateBulkOperationJobItem(ctx, req.(*UpdateBulkOperationJobItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseMediaService_RecordBulkOperationJobProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordBulkOperationJobProgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseMediaServiceServer).RecordBulkOperationJobProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseMediaService_RecordBulkOperationJobProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseMediaServiceServer).RecordBulkOperationJobProgress(ctx, req.(*RecordBulkOperationJobProgressRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2319,6 +2679,14 @@ var VmsDatabaseMediaService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseMediaService_CreateRecording_Handler,
 		},
 		{
+			MethodName: "ReserveRecordingContinuation",
+			Handler:    _VmsDatabaseMediaService_ReserveRecordingContinuation_Handler,
+		},
+		{
+			MethodName: "UpdateRecordingContinuation",
+			Handler:    _VmsDatabaseMediaService_UpdateRecordingContinuation_Handler,
+		},
+		{
 			MethodName: "ListRecordings",
 			Handler:    _VmsDatabaseMediaService_ListRecordings_Handler,
 		},
@@ -2339,6 +2707,14 @@ var VmsDatabaseMediaService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseMediaService_CreateReplaySession_Handler,
 		},
 		{
+			MethodName: "ReserveReplayRecovery",
+			Handler:    _VmsDatabaseMediaService_ReserveReplayRecovery_Handler,
+		},
+		{
+			MethodName: "UpdateReplayCapture",
+			Handler:    _VmsDatabaseMediaService_UpdateReplayCapture_Handler,
+		},
+		{
 			MethodName: "ListReplaySessions",
 			Handler:    _VmsDatabaseMediaService_ListReplaySessions_Handler,
 		},
@@ -2357,6 +2733,10 @@ var VmsDatabaseMediaService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreatePeriodRecording",
 			Handler:    _VmsDatabaseMediaService_CreatePeriodRecording_Handler,
+		},
+		{
+			MethodName: "CreateTimelineRecovery",
+			Handler:    _VmsDatabaseMediaService_CreateTimelineRecovery_Handler,
 		},
 		{
 			MethodName: "ListPeriodRecordings",
@@ -2471,6 +2851,18 @@ var VmsDatabaseMediaService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseMediaService_DeleteRecordingPolicyBinding_Handler,
 		},
 		{
+			MethodName: "GetRecordingRecovery",
+			Handler:    _VmsDatabaseMediaService_GetRecordingRecovery_Handler,
+		},
+		{
+			MethodName: "SetRecordingRecovery",
+			Handler:    _VmsDatabaseMediaService_SetRecordingRecovery_Handler,
+		},
+		{
+			MethodName: "ListRecordingCoverage",
+			Handler:    _VmsDatabaseMediaService_ListRecordingCoverage_Handler,
+		},
+		{
 			MethodName: "ListRecordingSchedules",
 			Handler:    _VmsDatabaseMediaService_ListRecordingSchedules_Handler,
 		},
@@ -2503,6 +2895,10 @@ var VmsDatabaseMediaService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _VmsDatabaseMediaService_GetBulkOperationJob_Handler,
 		},
 		{
+			MethodName: "ListBulkOperationJobItems",
+			Handler:    _VmsDatabaseMediaService_ListBulkOperationJobItems_Handler,
+		},
+		{
 			MethodName: "ListBulkOperationJobs",
 			Handler:    _VmsDatabaseMediaService_ListBulkOperationJobs_Handler,
 		},
@@ -2513,6 +2909,10 @@ var VmsDatabaseMediaService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateBulkOperationJobItem",
 			Handler:    _VmsDatabaseMediaService_UpdateBulkOperationJobItem_Handler,
+		},
+		{
+			MethodName: "RecordBulkOperationJobProgress",
+			Handler:    _VmsDatabaseMediaService_RecordBulkOperationJobProgress_Handler,
 		},
 		{
 			MethodName: "CreateEvidenceArtifact",

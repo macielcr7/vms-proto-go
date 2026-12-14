@@ -1362,9 +1362,10 @@ type StartRecordRequest struct {
 	Dvr             *DvrRuntime       `protobuf:"bytes,8,opt,name=dvr,proto3" json:"dvr,omitempty"`
 	RecordingId     uint64            `protobuf:"varint,9,opt,name=recording_id,json=recordingId,proto3" json:"recording_id,omitempty"`
 	// Absolute end of a scheduled capture. Unset for ad hoc recordings.
-	ScheduledEnd  *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=scheduled_end,json=scheduledEnd,proto3" json:"scheduled_end,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ScheduledEnd           *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=scheduled_end,json=scheduledEnd,proto3" json:"scheduled_end,omitempty"`
+	ContinuationGeneration uint64                 `protobuf:"varint,11,opt,name=continuation_generation,json=continuationGeneration,proto3" json:"continuation_generation,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *StartRecordRequest) Reset() {
@@ -1468,6 +1469,13 @@ func (x *StartRecordRequest) GetScheduledEnd() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *StartRecordRequest) GetContinuationGeneration() uint64 {
+	if x != nil {
+		return x.ContinuationGeneration
+	}
+	return 0
+}
+
 type StartRecordResponse struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Accepted          bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
@@ -1536,6 +1544,94 @@ func (x *StartRecordResponse) GetOwnershipConflict() *OwnershipConflict {
 	return nil
 }
 
+type StartRecordContinuationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Start         *StartRecordRequest    `protobuf:"bytes,1,opt,name=start,proto3" json:"start,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartRecordContinuationRequest) Reset() {
+	*x = StartRecordContinuationRequest{}
+	mi := &file_engine_vms_engine_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartRecordContinuationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartRecordContinuationRequest) ProtoMessage() {}
+
+func (x *StartRecordContinuationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_engine_vms_engine_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartRecordContinuationRequest.ProtoReflect.Descriptor instead.
+func (*StartRecordContinuationRequest) Descriptor() ([]byte, []int) {
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *StartRecordContinuationRequest) GetStart() *StartRecordRequest {
+	if x != nil {
+		return x.Start
+	}
+	return nil
+}
+
+type StartRecordContinuationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Result        *StartRecordResponse   `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartRecordContinuationResponse) Reset() {
+	*x = StartRecordContinuationResponse{}
+	mi := &file_engine_vms_engine_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartRecordContinuationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartRecordContinuationResponse) ProtoMessage() {}
+
+func (x *StartRecordContinuationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_engine_vms_engine_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartRecordContinuationResponse.ProtoReflect.Descriptor instead.
+func (*StartRecordContinuationResponse) Descriptor() ([]byte, []int) {
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *StartRecordContinuationResponse) GetResult() *StartRecordResponse {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
 type StopRecordRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -1546,7 +1642,7 @@ type StopRecordRequest struct {
 
 func (x *StopRecordRequest) Reset() {
 	*x = StopRecordRequest{}
-	mi := &file_engine_vms_engine_proto_msgTypes[23]
+	mi := &file_engine_vms_engine_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1558,7 +1654,7 @@ func (x *StopRecordRequest) String() string {
 func (*StopRecordRequest) ProtoMessage() {}
 
 func (x *StopRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_engine_vms_engine_proto_msgTypes[23]
+	mi := &file_engine_vms_engine_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1571,7 +1667,7 @@ func (x *StopRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopRecordRequest.ProtoReflect.Descriptor instead.
 func (*StopRecordRequest) Descriptor() ([]byte, []int) {
-	return file_engine_vms_engine_proto_rawDescGZIP(), []int{23}
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *StopRecordRequest) GetContext() *common.RequestContext {
@@ -1599,7 +1695,7 @@ type StopRecordResponse struct {
 
 func (x *StopRecordResponse) Reset() {
 	*x = StopRecordResponse{}
-	mi := &file_engine_vms_engine_proto_msgTypes[24]
+	mi := &file_engine_vms_engine_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1611,7 +1707,7 @@ func (x *StopRecordResponse) String() string {
 func (*StopRecordResponse) ProtoMessage() {}
 
 func (x *StopRecordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_engine_vms_engine_proto_msgTypes[24]
+	mi := &file_engine_vms_engine_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1624,7 +1720,7 @@ func (x *StopRecordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopRecordResponse.ProtoReflect.Descriptor instead.
 func (*StopRecordResponse) Descriptor() ([]byte, []int) {
-	return file_engine_vms_engine_proto_rawDescGZIP(), []int{24}
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *StopRecordResponse) GetStopped() bool {
@@ -1652,22 +1748,23 @@ type DownloadReplayRequest struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Context *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
 	// Deprecated: Marked as deprecated in engine/vms_engine.proto.
-	DvrIp           string                 `protobuf:"bytes,2,opt,name=dvr_ip,json=dvrIp,proto3" json:"dvr_ip,omitempty"`
-	CameraId        uint64                 `protobuf:"varint,3,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
-	Channel         uint32                 `protobuf:"varint,4,opt,name=channel,proto3" json:"channel,omitempty"`
-	StreamType      common.StreamType      `protobuf:"varint,5,opt,name=stream_type,json=streamType,proto3,enum=vms.common.v1.StreamType" json:"stream_type,omitempty"`
-	StartTime       *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
-	EndTime         *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
-	FilePath        string                 `protobuf:"bytes,8,opt,name=file_path,json=filePath,proto3" json:"file_path,omitempty"`
-	Dvr             *DvrRuntime            `protobuf:"bytes,9,opt,name=dvr,proto3" json:"dvr,omitempty"`
-	ReplaySessionId uint64                 `protobuf:"varint,10,opt,name=replay_session_id,json=replaySessionId,proto3" json:"replay_session_id,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	DvrIp             string                 `protobuf:"bytes,2,opt,name=dvr_ip,json=dvrIp,proto3" json:"dvr_ip,omitempty"`
+	CameraId          uint64                 `protobuf:"varint,3,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	Channel           uint32                 `protobuf:"varint,4,opt,name=channel,proto3" json:"channel,omitempty"`
+	StreamType        common.StreamType      `protobuf:"varint,5,opt,name=stream_type,json=streamType,proto3,enum=vms.common.v1.StreamType" json:"stream_type,omitempty"`
+	StartTime         *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	EndTime           *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	FilePath          string                 `protobuf:"bytes,8,opt,name=file_path,json=filePath,proto3" json:"file_path,omitempty"`
+	Dvr               *DvrRuntime            `protobuf:"bytes,9,opt,name=dvr,proto3" json:"dvr,omitempty"`
+	ReplaySessionId   uint64                 `protobuf:"varint,10,opt,name=replay_session_id,json=replaySessionId,proto3" json:"replay_session_id,omitempty"`
+	CaptureGeneration uint64                 `protobuf:"varint,11,opt,name=capture_generation,json=captureGeneration,proto3" json:"capture_generation,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *DownloadReplayRequest) Reset() {
 	*x = DownloadReplayRequest{}
-	mi := &file_engine_vms_engine_proto_msgTypes[25]
+	mi := &file_engine_vms_engine_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1679,7 +1776,7 @@ func (x *DownloadReplayRequest) String() string {
 func (*DownloadReplayRequest) ProtoMessage() {}
 
 func (x *DownloadReplayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_engine_vms_engine_proto_msgTypes[25]
+	mi := &file_engine_vms_engine_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1692,7 +1789,7 @@ func (x *DownloadReplayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadReplayRequest.ProtoReflect.Descriptor instead.
 func (*DownloadReplayRequest) Descriptor() ([]byte, []int) {
-	return file_engine_vms_engine_proto_rawDescGZIP(), []int{25}
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *DownloadReplayRequest) GetContext() *common.RequestContext {
@@ -1766,6 +1863,13 @@ func (x *DownloadReplayRequest) GetReplaySessionId() uint64 {
 	return 0
 }
 
+func (x *DownloadReplayRequest) GetCaptureGeneration() uint64 {
+	if x != nil {
+		return x.CaptureGeneration
+	}
+	return 0
+}
+
 type DownloadReplayResponse struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Accepted          bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
@@ -1778,7 +1882,7 @@ type DownloadReplayResponse struct {
 
 func (x *DownloadReplayResponse) Reset() {
 	*x = DownloadReplayResponse{}
-	mi := &file_engine_vms_engine_proto_msgTypes[26]
+	mi := &file_engine_vms_engine_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1790,7 +1894,7 @@ func (x *DownloadReplayResponse) String() string {
 func (*DownloadReplayResponse) ProtoMessage() {}
 
 func (x *DownloadReplayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_engine_vms_engine_proto_msgTypes[26]
+	mi := &file_engine_vms_engine_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1803,7 +1907,7 @@ func (x *DownloadReplayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadReplayResponse.ProtoReflect.Descriptor instead.
 func (*DownloadReplayResponse) Descriptor() ([]byte, []int) {
-	return file_engine_vms_engine_proto_rawDescGZIP(), []int{26}
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *DownloadReplayResponse) GetAccepted() bool {
@@ -1834,6 +1938,94 @@ func (x *DownloadReplayResponse) GetOwnershipConflict() *OwnershipConflict {
 	return nil
 }
 
+type DownloadReplayAttemptRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Download      *DownloadReplayRequest `protobuf:"bytes,1,opt,name=download,proto3" json:"download,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadReplayAttemptRequest) Reset() {
+	*x = DownloadReplayAttemptRequest{}
+	mi := &file_engine_vms_engine_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadReplayAttemptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadReplayAttemptRequest) ProtoMessage() {}
+
+func (x *DownloadReplayAttemptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_engine_vms_engine_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadReplayAttemptRequest.ProtoReflect.Descriptor instead.
+func (*DownloadReplayAttemptRequest) Descriptor() ([]byte, []int) {
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *DownloadReplayAttemptRequest) GetDownload() *DownloadReplayRequest {
+	if x != nil {
+		return x.Download
+	}
+	return nil
+}
+
+type DownloadReplayAttemptResponse struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Result        *DownloadReplayResponse `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadReplayAttemptResponse) Reset() {
+	*x = DownloadReplayAttemptResponse{}
+	mi := &file_engine_vms_engine_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadReplayAttemptResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadReplayAttemptResponse) ProtoMessage() {}
+
+func (x *DownloadReplayAttemptResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_engine_vms_engine_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadReplayAttemptResponse.ProtoReflect.Descriptor instead.
+func (*DownloadReplayAttemptResponse) Descriptor() ([]byte, []int) {
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *DownloadReplayAttemptResponse) GetResult() *DownloadReplayResponse {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
 type OwnershipConflict struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	DvrId         uint64                 `protobuf:"varint,1,opt,name=dvr_id,json=dvrId,proto3" json:"dvr_id,omitempty"`
@@ -1846,7 +2038,7 @@ type OwnershipConflict struct {
 
 func (x *OwnershipConflict) Reset() {
 	*x = OwnershipConflict{}
-	mi := &file_engine_vms_engine_proto_msgTypes[27]
+	mi := &file_engine_vms_engine_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1858,7 +2050,7 @@ func (x *OwnershipConflict) String() string {
 func (*OwnershipConflict) ProtoMessage() {}
 
 func (x *OwnershipConflict) ProtoReflect() protoreflect.Message {
-	mi := &file_engine_vms_engine_proto_msgTypes[27]
+	mi := &file_engine_vms_engine_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1871,7 +2063,7 @@ func (x *OwnershipConflict) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OwnershipConflict.ProtoReflect.Descriptor instead.
 func (*OwnershipConflict) Descriptor() ([]byte, []int) {
-	return file_engine_vms_engine_proto_rawDescGZIP(), []int{27}
+	return file_engine_vms_engine_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *OwnershipConflict) GetDvrId() uint64 {
@@ -2003,7 +2195,7 @@ const file_engine_vms_engine_proto_rawDesc = "" +
 	"\achannel\x18\x01 \x01(\rR\achannel\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
 	"\aread_ok\x18\x03 \x01(\bR\x06readOk\x12\x1b\n" +
-	"\tsdk_error\x18\x04 \x01(\rR\bsdkError\"\xb4\x03\n" +
+	"\tsdk_error\x18\x04 \x01(\rR\bsdkError\"\xed\x03\n" +
 	"\x12StartRecordRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x19\n" +
 	"\x06dvr_ip\x18\x02 \x01(\tB\x02\x18\x01R\x05dvrIp\x12\x1b\n" +
@@ -2016,19 +2208,24 @@ const file_engine_vms_engine_proto_rawDesc = "" +
 	"\x03dvr\x18\b \x01(\v2\x19.vms.engine.v1.DvrRuntimeR\x03dvr\x12!\n" +
 	"\frecording_id\x18\t \x01(\x04R\vrecordingId\x12?\n" +
 	"\rscheduled_end\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\fscheduledEnd\"\xbf\x01\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\fscheduledEnd\x127\n" +
+	"\x17continuation_generation\x18\v \x01(\x04R\x16continuationGeneration\"\xbf\x01\n" +
 	"\x13StartRecordResponse\x12\x1a\n" +
 	"\baccepted\x18\x01 \x01(\bR\baccepted\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12!\n" +
 	"\frecording_id\x18\x03 \x01(\x04R\vrecordingId\x12O\n" +
-	"\x12ownership_conflict\x18\x04 \x01(\v2 .vms.engine.v1.OwnershipConflictR\x11ownershipConflict\"o\n" +
+	"\x12ownership_conflict\x18\x04 \x01(\v2 .vms.engine.v1.OwnershipConflictR\x11ownershipConflict\"Y\n" +
+	"\x1eStartRecordContinuationRequest\x127\n" +
+	"\x05start\x18\x01 \x01(\v2!.vms.engine.v1.StartRecordRequestR\x05start\"]\n" +
+	"\x1fStartRecordContinuationResponse\x12:\n" +
+	"\x06result\x18\x01 \x01(\v2\".vms.engine.v1.StartRecordResponseR\x06result\"o\n" +
 	"\x11StopRecordRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12!\n" +
 	"\frecording_id\x18\x02 \x01(\x04R\vrecordingId\"k\n" +
 	"\x12StopRecordResponse\x12\x18\n" +
 	"\astopped\x18\x01 \x01(\bR\astopped\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12!\n" +
-	"\frecording_id\x18\x03 \x01(\x04R\vrecordingId\"\xc6\x03\n" +
+	"\frecording_id\x18\x03 \x01(\x04R\vrecordingId\"\xf5\x03\n" +
 	"\x15DownloadReplayRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x19\n" +
 	"\x06dvr_ip\x18\x02 \x01(\tB\x02\x18\x01R\x05dvrIp\x12\x1b\n" +
@@ -2042,18 +2239,23 @@ const file_engine_vms_engine_proto_rawDesc = "" +
 	"\tfile_path\x18\b \x01(\tR\bfilePath\x12+\n" +
 	"\x03dvr\x18\t \x01(\v2\x19.vms.engine.v1.DvrRuntimeR\x03dvr\x12*\n" +
 	"\x11replay_session_id\x18\n" +
-	" \x01(\x04R\x0freplaySessionId\"\xcb\x01\n" +
+	" \x01(\x04R\x0freplaySessionId\x12-\n" +
+	"\x12capture_generation\x18\v \x01(\x04R\x11captureGeneration\"\xcb\x01\n" +
 	"\x16DownloadReplayResponse\x12\x1a\n" +
 	"\baccepted\x18\x01 \x01(\bR\baccepted\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12*\n" +
 	"\x11replay_session_id\x18\x03 \x01(\x04R\x0freplaySessionId\x12O\n" +
-	"\x12ownership_conflict\x18\x04 \x01(\v2 .vms.engine.v1.OwnershipConflictR\x11ownershipConflict\"\x96\x01\n" +
+	"\x12ownership_conflict\x18\x04 \x01(\v2 .vms.engine.v1.OwnershipConflictR\x11ownershipConflict\"`\n" +
+	"\x1cDownloadReplayAttemptRequest\x12@\n" +
+	"\bdownload\x18\x01 \x01(\v2$.vms.engine.v1.DownloadReplayRequestR\bdownload\"^\n" +
+	"\x1dDownloadReplayAttemptResponse\x12=\n" +
+	"\x06result\x18\x01 \x01(\v2%.vms.engine.v1.DownloadReplayResponseR\x06result\"\x96\x01\n" +
 	"\x11OwnershipConflict\x12\x15\n" +
 	"\x06dvr_id\x18\x01 \x01(\x04R\x05dvrId\x12&\n" +
 	"\x0fowner_engine_id\x18\x02 \x01(\tR\rownerEngineId\x12\x1d\n" +
 	"\n" +
 	"owner_addr\x18\x03 \x01(\tR\townerAddr\x12#\n" +
-	"\rfencing_token\x18\x04 \x01(\x04R\ffencingToken2\xdb\a\n" +
+	"\rfencing_token\x18\x04 \x01(\x04R\ffencingToken2\xc9\t\n" +
 	"\x10VmsEngineService\x12c\n" +
 	"\x10EnsureDvrSession\x12&.vms.engine.v1.EnsureDvrSessionRequest\x1a'.vms.engine.v1.EnsureDvrSessionResponse\x12N\n" +
 	"\tStartLive\x12\x1f.vms.engine.v1.StartLiveRequest\x1a .vms.engine.v1.StartLiveResponse\x12l\n" +
@@ -2061,10 +2263,12 @@ const file_engine_vms_engine_proto_rawDesc = "" +
 	"\bStopLive\x12\x1e.vms.engine.v1.StopLiveRequest\x1a\x1f.vms.engine.v1.StopLiveResponse\x12]\n" +
 	"\x0eStopLiveIfIdle\x12$.vms.engine.v1.StopLiveIfIdleRequest\x1a%.vms.engine.v1.StopLiveIfIdleResponse\x12i\n" +
 	"\x12DiscoverDvrCatalog\x12(.vms.engine.v1.DiscoverDvrCatalogRequest\x1a).vms.engine.v1.DiscoverDvrCatalogResponse\x12T\n" +
-	"\vStartRecord\x12!.vms.engine.v1.StartRecordRequest\x1a\".vms.engine.v1.StartRecordResponse\x12Q\n" +
+	"\vStartRecord\x12!.vms.engine.v1.StartRecordRequest\x1a\".vms.engine.v1.StartRecordResponse\x12x\n" +
+	"\x17StartRecordContinuation\x12-.vms.engine.v1.StartRecordContinuationRequest\x1a..vms.engine.v1.StartRecordContinuationResponse\x12Q\n" +
 	"\n" +
 	"StopRecord\x12 .vms.engine.v1.StopRecordRequest\x1a!.vms.engine.v1.StopRecordResponse\x12]\n" +
-	"\x0eDownloadReplay\x12$.vms.engine.v1.DownloadReplayRequest\x1a%.vms.engine.v1.DownloadReplayResponse\x12\x84\x01\n" +
+	"\x0eDownloadReplay\x12$.vms.engine.v1.DownloadReplayRequest\x1a%.vms.engine.v1.DownloadReplayResponse\x12r\n" +
+	"\x15DownloadReplayAttempt\x12+.vms.engine.v1.DownloadReplayAttemptRequest\x1a,.vms.engine.v1.DownloadReplayAttemptResponse\x12\x84\x01\n" +
 	"\x1bUpdateMediaConversionConfig\x121.vms.engine.v1.UpdateMediaConversionConfigRequest\x1a2.vms.engine.v1.UpdateMediaConversionConfigResponseB5Z3github.com/macielcr7/vms-proto-go/gen/engine;engineb\x06proto3"
 
 var (
@@ -2079,7 +2283,7 @@ func file_engine_vms_engine_proto_rawDescGZIP() []byte {
 	return file_engine_vms_engine_proto_rawDescData
 }
 
-var file_engine_vms_engine_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_engine_vms_engine_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_engine_vms_engine_proto_goTypes = []any{
 	(*DvrRuntime)(nil),                          // 0: vms.engine.v1.DvrRuntime
 	(*DesiredLiveCamera)(nil),                   // 1: vms.engine.v1.DesiredLiveCamera
@@ -2104,73 +2308,85 @@ var file_engine_vms_engine_proto_goTypes = []any{
 	(*DiscoveredCamera)(nil),                    // 20: vms.engine.v1.DiscoveredCamera
 	(*StartRecordRequest)(nil),                  // 21: vms.engine.v1.StartRecordRequest
 	(*StartRecordResponse)(nil),                 // 22: vms.engine.v1.StartRecordResponse
-	(*StopRecordRequest)(nil),                   // 23: vms.engine.v1.StopRecordRequest
-	(*StopRecordResponse)(nil),                  // 24: vms.engine.v1.StopRecordResponse
-	(*DownloadReplayRequest)(nil),               // 25: vms.engine.v1.DownloadReplayRequest
-	(*DownloadReplayResponse)(nil),              // 26: vms.engine.v1.DownloadReplayResponse
-	(*OwnershipConflict)(nil),                   // 27: vms.engine.v1.OwnershipConflict
-	(*common.RequestContext)(nil),               // 28: vms.common.v1.RequestContext
-	(common.StreamType)(0),                      // 29: vms.common.v1.StreamType
-	(*timestamppb.Timestamp)(nil),               // 30: google.protobuf.Timestamp
+	(*StartRecordContinuationRequest)(nil),      // 23: vms.engine.v1.StartRecordContinuationRequest
+	(*StartRecordContinuationResponse)(nil),     // 24: vms.engine.v1.StartRecordContinuationResponse
+	(*StopRecordRequest)(nil),                   // 25: vms.engine.v1.StopRecordRequest
+	(*StopRecordResponse)(nil),                  // 26: vms.engine.v1.StopRecordResponse
+	(*DownloadReplayRequest)(nil),               // 27: vms.engine.v1.DownloadReplayRequest
+	(*DownloadReplayResponse)(nil),              // 28: vms.engine.v1.DownloadReplayResponse
+	(*DownloadReplayAttemptRequest)(nil),        // 29: vms.engine.v1.DownloadReplayAttemptRequest
+	(*DownloadReplayAttemptResponse)(nil),       // 30: vms.engine.v1.DownloadReplayAttemptResponse
+	(*OwnershipConflict)(nil),                   // 31: vms.engine.v1.OwnershipConflict
+	(*common.RequestContext)(nil),               // 32: vms.common.v1.RequestContext
+	(common.StreamType)(0),                      // 33: vms.common.v1.StreamType
+	(*timestamppb.Timestamp)(nil),               // 34: google.protobuf.Timestamp
 }
 var file_engine_vms_engine_proto_depIdxs = []int32{
 	0,  // 0: vms.engine.v1.DesiredLiveDvr.dvr:type_name -> vms.engine.v1.DvrRuntime
 	1,  // 1: vms.engine.v1.DesiredLiveDvr.cameras:type_name -> vms.engine.v1.DesiredLiveCamera
 	2,  // 2: vms.engine.v1.ListDesiredLiveDvrsResponse.dvrs:type_name -> vms.engine.v1.DesiredLiveDvr
-	28, // 3: vms.engine.v1.UpdateMediaConversionConfigRequest.context:type_name -> vms.common.v1.RequestContext
-	28, // 4: vms.engine.v1.StartLiveRequest.context:type_name -> vms.common.v1.RequestContext
-	29, // 5: vms.engine.v1.StartLiveRequest.stream_type:type_name -> vms.common.v1.StreamType
+	32, // 3: vms.engine.v1.UpdateMediaConversionConfigRequest.context:type_name -> vms.common.v1.RequestContext
+	32, // 4: vms.engine.v1.StartLiveRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 5: vms.engine.v1.StartLiveRequest.stream_type:type_name -> vms.common.v1.StreamType
 	0,  // 6: vms.engine.v1.StartLiveRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
-	28, // 7: vms.engine.v1.EnsureDvrSessionRequest.context:type_name -> vms.common.v1.RequestContext
+	32, // 7: vms.engine.v1.EnsureDvrSessionRequest.context:type_name -> vms.common.v1.RequestContext
 	0,  // 8: vms.engine.v1.EnsureDvrSessionRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
-	27, // 9: vms.engine.v1.EnsureDvrSessionResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
-	27, // 10: vms.engine.v1.StartLiveResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	31, // 9: vms.engine.v1.EnsureDvrSessionResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	31, // 10: vms.engine.v1.StartLiveResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
 	7,  // 11: vms.engine.v1.StartLiveForSessionRequest.start:type_name -> vms.engine.v1.StartLiveRequest
-	27, // 12: vms.engine.v1.StartLiveForSessionResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
-	28, // 13: vms.engine.v1.StopLiveRequest.context:type_name -> vms.common.v1.RequestContext
-	28, // 14: vms.engine.v1.StopLiveIfIdleRequest.context:type_name -> vms.common.v1.RequestContext
-	28, // 15: vms.engine.v1.DiscoverDvrCatalogRequest.context:type_name -> vms.common.v1.RequestContext
+	31, // 12: vms.engine.v1.StartLiveForSessionResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	32, // 13: vms.engine.v1.StopLiveRequest.context:type_name -> vms.common.v1.RequestContext
+	32, // 14: vms.engine.v1.StopLiveIfIdleRequest.context:type_name -> vms.common.v1.RequestContext
+	32, // 15: vms.engine.v1.DiscoverDvrCatalogRequest.context:type_name -> vms.common.v1.RequestContext
 	0,  // 16: vms.engine.v1.DiscoverDvrCatalogRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
 	19, // 17: vms.engine.v1.DiscoverDvrCatalogResponse.snapshot:type_name -> vms.engine.v1.DvrCatalogSnapshot
-	27, // 18: vms.engine.v1.DiscoverDvrCatalogResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	31, // 18: vms.engine.v1.DiscoverDvrCatalogResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
 	20, // 19: vms.engine.v1.DvrCatalogSnapshot.cameras:type_name -> vms.engine.v1.DiscoveredCamera
-	28, // 20: vms.engine.v1.StartRecordRequest.context:type_name -> vms.common.v1.RequestContext
-	29, // 21: vms.engine.v1.StartRecordRequest.stream_type:type_name -> vms.common.v1.StreamType
+	32, // 20: vms.engine.v1.StartRecordRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 21: vms.engine.v1.StartRecordRequest.stream_type:type_name -> vms.common.v1.StreamType
 	0,  // 22: vms.engine.v1.StartRecordRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
-	30, // 23: vms.engine.v1.StartRecordRequest.scheduled_end:type_name -> google.protobuf.Timestamp
-	27, // 24: vms.engine.v1.StartRecordResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
-	28, // 25: vms.engine.v1.StopRecordRequest.context:type_name -> vms.common.v1.RequestContext
-	28, // 26: vms.engine.v1.DownloadReplayRequest.context:type_name -> vms.common.v1.RequestContext
-	29, // 27: vms.engine.v1.DownloadReplayRequest.stream_type:type_name -> vms.common.v1.StreamType
-	30, // 28: vms.engine.v1.DownloadReplayRequest.start_time:type_name -> google.protobuf.Timestamp
-	30, // 29: vms.engine.v1.DownloadReplayRequest.end_time:type_name -> google.protobuf.Timestamp
-	0,  // 30: vms.engine.v1.DownloadReplayRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
-	27, // 31: vms.engine.v1.DownloadReplayResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
-	8,  // 32: vms.engine.v1.VmsEngineService.EnsureDvrSession:input_type -> vms.engine.v1.EnsureDvrSessionRequest
-	7,  // 33: vms.engine.v1.VmsEngineService.StartLive:input_type -> vms.engine.v1.StartLiveRequest
-	11, // 34: vms.engine.v1.VmsEngineService.StartLiveForSession:input_type -> vms.engine.v1.StartLiveForSessionRequest
-	13, // 35: vms.engine.v1.VmsEngineService.StopLive:input_type -> vms.engine.v1.StopLiveRequest
-	15, // 36: vms.engine.v1.VmsEngineService.StopLiveIfIdle:input_type -> vms.engine.v1.StopLiveIfIdleRequest
-	17, // 37: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:input_type -> vms.engine.v1.DiscoverDvrCatalogRequest
-	21, // 38: vms.engine.v1.VmsEngineService.StartRecord:input_type -> vms.engine.v1.StartRecordRequest
-	23, // 39: vms.engine.v1.VmsEngineService.StopRecord:input_type -> vms.engine.v1.StopRecordRequest
-	25, // 40: vms.engine.v1.VmsEngineService.DownloadReplay:input_type -> vms.engine.v1.DownloadReplayRequest
-	5,  // 41: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:input_type -> vms.engine.v1.UpdateMediaConversionConfigRequest
-	9,  // 42: vms.engine.v1.VmsEngineService.EnsureDvrSession:output_type -> vms.engine.v1.EnsureDvrSessionResponse
-	10, // 43: vms.engine.v1.VmsEngineService.StartLive:output_type -> vms.engine.v1.StartLiveResponse
-	12, // 44: vms.engine.v1.VmsEngineService.StartLiveForSession:output_type -> vms.engine.v1.StartLiveForSessionResponse
-	14, // 45: vms.engine.v1.VmsEngineService.StopLive:output_type -> vms.engine.v1.StopLiveResponse
-	16, // 46: vms.engine.v1.VmsEngineService.StopLiveIfIdle:output_type -> vms.engine.v1.StopLiveIfIdleResponse
-	18, // 47: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:output_type -> vms.engine.v1.DiscoverDvrCatalogResponse
-	22, // 48: vms.engine.v1.VmsEngineService.StartRecord:output_type -> vms.engine.v1.StartRecordResponse
-	24, // 49: vms.engine.v1.VmsEngineService.StopRecord:output_type -> vms.engine.v1.StopRecordResponse
-	26, // 50: vms.engine.v1.VmsEngineService.DownloadReplay:output_type -> vms.engine.v1.DownloadReplayResponse
-	6,  // 51: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:output_type -> vms.engine.v1.UpdateMediaConversionConfigResponse
-	42, // [42:52] is the sub-list for method output_type
-	32, // [32:42] is the sub-list for method input_type
-	32, // [32:32] is the sub-list for extension type_name
-	32, // [32:32] is the sub-list for extension extendee
-	0,  // [0:32] is the sub-list for field type_name
+	34, // 23: vms.engine.v1.StartRecordRequest.scheduled_end:type_name -> google.protobuf.Timestamp
+	31, // 24: vms.engine.v1.StartRecordResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	21, // 25: vms.engine.v1.StartRecordContinuationRequest.start:type_name -> vms.engine.v1.StartRecordRequest
+	22, // 26: vms.engine.v1.StartRecordContinuationResponse.result:type_name -> vms.engine.v1.StartRecordResponse
+	32, // 27: vms.engine.v1.StopRecordRequest.context:type_name -> vms.common.v1.RequestContext
+	32, // 28: vms.engine.v1.DownloadReplayRequest.context:type_name -> vms.common.v1.RequestContext
+	33, // 29: vms.engine.v1.DownloadReplayRequest.stream_type:type_name -> vms.common.v1.StreamType
+	34, // 30: vms.engine.v1.DownloadReplayRequest.start_time:type_name -> google.protobuf.Timestamp
+	34, // 31: vms.engine.v1.DownloadReplayRequest.end_time:type_name -> google.protobuf.Timestamp
+	0,  // 32: vms.engine.v1.DownloadReplayRequest.dvr:type_name -> vms.engine.v1.DvrRuntime
+	31, // 33: vms.engine.v1.DownloadReplayResponse.ownership_conflict:type_name -> vms.engine.v1.OwnershipConflict
+	27, // 34: vms.engine.v1.DownloadReplayAttemptRequest.download:type_name -> vms.engine.v1.DownloadReplayRequest
+	28, // 35: vms.engine.v1.DownloadReplayAttemptResponse.result:type_name -> vms.engine.v1.DownloadReplayResponse
+	8,  // 36: vms.engine.v1.VmsEngineService.EnsureDvrSession:input_type -> vms.engine.v1.EnsureDvrSessionRequest
+	7,  // 37: vms.engine.v1.VmsEngineService.StartLive:input_type -> vms.engine.v1.StartLiveRequest
+	11, // 38: vms.engine.v1.VmsEngineService.StartLiveForSession:input_type -> vms.engine.v1.StartLiveForSessionRequest
+	13, // 39: vms.engine.v1.VmsEngineService.StopLive:input_type -> vms.engine.v1.StopLiveRequest
+	15, // 40: vms.engine.v1.VmsEngineService.StopLiveIfIdle:input_type -> vms.engine.v1.StopLiveIfIdleRequest
+	17, // 41: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:input_type -> vms.engine.v1.DiscoverDvrCatalogRequest
+	21, // 42: vms.engine.v1.VmsEngineService.StartRecord:input_type -> vms.engine.v1.StartRecordRequest
+	23, // 43: vms.engine.v1.VmsEngineService.StartRecordContinuation:input_type -> vms.engine.v1.StartRecordContinuationRequest
+	25, // 44: vms.engine.v1.VmsEngineService.StopRecord:input_type -> vms.engine.v1.StopRecordRequest
+	27, // 45: vms.engine.v1.VmsEngineService.DownloadReplay:input_type -> vms.engine.v1.DownloadReplayRequest
+	29, // 46: vms.engine.v1.VmsEngineService.DownloadReplayAttempt:input_type -> vms.engine.v1.DownloadReplayAttemptRequest
+	5,  // 47: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:input_type -> vms.engine.v1.UpdateMediaConversionConfigRequest
+	9,  // 48: vms.engine.v1.VmsEngineService.EnsureDvrSession:output_type -> vms.engine.v1.EnsureDvrSessionResponse
+	10, // 49: vms.engine.v1.VmsEngineService.StartLive:output_type -> vms.engine.v1.StartLiveResponse
+	12, // 50: vms.engine.v1.VmsEngineService.StartLiveForSession:output_type -> vms.engine.v1.StartLiveForSessionResponse
+	14, // 51: vms.engine.v1.VmsEngineService.StopLive:output_type -> vms.engine.v1.StopLiveResponse
+	16, // 52: vms.engine.v1.VmsEngineService.StopLiveIfIdle:output_type -> vms.engine.v1.StopLiveIfIdleResponse
+	18, // 53: vms.engine.v1.VmsEngineService.DiscoverDvrCatalog:output_type -> vms.engine.v1.DiscoverDvrCatalogResponse
+	22, // 54: vms.engine.v1.VmsEngineService.StartRecord:output_type -> vms.engine.v1.StartRecordResponse
+	24, // 55: vms.engine.v1.VmsEngineService.StartRecordContinuation:output_type -> vms.engine.v1.StartRecordContinuationResponse
+	26, // 56: vms.engine.v1.VmsEngineService.StopRecord:output_type -> vms.engine.v1.StopRecordResponse
+	28, // 57: vms.engine.v1.VmsEngineService.DownloadReplay:output_type -> vms.engine.v1.DownloadReplayResponse
+	30, // 58: vms.engine.v1.VmsEngineService.DownloadReplayAttempt:output_type -> vms.engine.v1.DownloadReplayAttemptResponse
+	6,  // 59: vms.engine.v1.VmsEngineService.UpdateMediaConversionConfig:output_type -> vms.engine.v1.UpdateMediaConversionConfigResponse
+	48, // [48:60] is the sub-list for method output_type
+	36, // [36:48] is the sub-list for method input_type
+	36, // [36:36] is the sub-list for extension type_name
+	36, // [36:36] is the sub-list for extension extendee
+	0,  // [0:36] is the sub-list for field type_name
 }
 
 func init() { file_engine_vms_engine_proto_init() }
@@ -2184,7 +2400,7 @@ func file_engine_vms_engine_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_engine_vms_engine_proto_rawDesc), len(file_engine_vms_engine_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   28,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

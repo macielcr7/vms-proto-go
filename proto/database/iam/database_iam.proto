@@ -21,12 +21,15 @@ service VmsDatabaseIamService {
   rpc UpdateServiceAccount(UpdateServiceAccountRequest) returns (UpdateServiceAccountResponse);
   rpc DeleteServiceAccount(DeleteServiceAccountRequest) returns (DeleteServiceAccountResponse);
   rpc RotateServiceAccountSecret(RotateServiceAccountSecretRequest) returns (RotateServiceAccountSecretResponse);
+  // Commits the secret hash and the receipt owned by a started execution together.
+  rpc IssueServiceAccountSecret(IssueServiceAccountSecretRequest) returns (IssueServiceAccountSecretResponse);
 
   // Preserve the response type published for existing identity provider clients.
   // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc GetIdentityProviderByProviderKey(GetIdentityProviderByProviderKeyRequest) returns (GetIdentityProviderResponse);
   rpc ListIdentityProviders(ListIdentityProvidersRequest) returns (ListIdentityProvidersResponse);
   rpc UpsertIdentityProvider(UpsertIdentityProviderRequest) returns (UpsertIdentityProviderResponse);
+  rpc RecordIdentityProviderConnectionTest(RecordIdentityProviderConnectionTestRequest) returns (RecordIdentityProviderConnectionTestResponse);
   rpc ListExternalIdentities(ListExternalIdentitiesRequest) returns (ListExternalIdentitiesResponse);
   rpc GetExternalIdentity(GetExternalIdentityRequest) returns (GetExternalIdentityResponse);
   // The published subject lookup shares its response with GetExternalIdentity.
@@ -52,6 +55,7 @@ service VmsDatabaseIamService {
   rpc DeletePermission(DeletePermissionRequest) returns (DeletePermissionResponse);
 
   rpc ListRolePermissions(ListRolePermissionsRequest) returns (ListRolePermissionsResponse);
+  rpc ListActiveRolePermissionKeys(ListActiveRolePermissionKeysRequest) returns (ListActiveRolePermissionKeysResponse);
   rpc GetRolePermission(GetRolePermissionRequest) returns (GetRolePermissionResponse);
   rpc CreateRolePermission(CreateRolePermissionRequest) returns (CreateRolePermissionResponse);
   rpc UpdateRolePermission(UpdateRolePermissionRequest) returns (UpdateRolePermissionResponse);
@@ -94,6 +98,7 @@ message User {
   google.protobuf.Timestamp created_at = 13;
   google.protobuf.Timestamp updated_at = 14;
   uint64 condominium_id = 15;
+  uint64 auth_generation = 16;
 }
 
 message IdentityProvider {
@@ -120,6 +125,11 @@ message IdentityProvider {
   bool sync_full_name = 21;
   bool sync_role = 22;
   string department_claim_key = 23;
+  bool metadata_only = 24;
+  google.protobuf.Timestamp last_test_at = 25;
+  bool last_test_success = 26;
+  string last_test_message = 27;
+  bool credential_unavailable = 28;
 }
 
 message IdentityProviderRoleMapping {
@@ -243,6 +253,8 @@ message UpdateUserRequest {
   optional EntityStatus status = 11;
   optional bool force_password_change = 12;
   optional uint64 condominium_id = 13;
+  // For self-service password changes, require this session to still be active.
+  uint64 password_session_id = 14;
 }
 
 message UpdateUserResponse {
@@ -327,6 +339,20 @@ message RotateServiceAccountSecretResponse {
   ServiceAccount service_account = 1;
 }
 
+message IssueServiceAccountSecretRequest {
+  string scope = 1;
+  string idempotency_key = 2;
+  string owner_token = 3;
+  oneof mutation {
+    CreateServiceAccountRequest create = 4;
+    RotateServiceAccountSecretRequest rotate = 5;
+  }
+}
+
+message IssueServiceAccountSecretResponse {
+  ServiceAccount service_account = 1;
+}
+
 message GetIdentityProviderByProviderKeyRequest {
   vms.common.v1.RequestContext context = 1;
   string provider_key = 2;
@@ -371,11 +397,24 @@ message UpsertIdentityProviderRequest {
   bool sync_role = 23;
   string department_claim_key = 24;
   bool apply_profile_sync_policy = 25;
+  // With both modes unset, register discovery metadata without altering a saved provider.
+  bool create_only = 26;
+  bool update_only = 27;
 }
 
 message UpsertIdentityProviderResponse {
   IdentityProvider identity_provider = 1;
 }
+
+message RecordIdentityProviderConnectionTestRequest {
+  vms.common.v1.RequestContext context = 1;
+  string provider_key = 2;
+  google.protobuf.Timestamp tested_at = 3;
+  bool success = 4;
+  string message = 5;
+}
+
+message RecordIdentityProviderConnectionTestResponse {}
 
 message ListExternalIdentitiesRequest {
   vms.common.v1.RequestContext context = 1;
@@ -387,6 +426,7 @@ message ListExternalIdentitiesRequest {
 message ListExternalIdentitiesResponse {
   repeated ExternalIdentity items = 1;
   PaginationMeta meta = 2;
+  uint64 unique_users = 3;
 }
 
 message GetExternalIdentityRequest {
@@ -414,6 +454,8 @@ message RebindExternalIdentityRequest {
   vms.common.v1.RequestContext context = 1;
   uint64 external_identity_id = 2;
   uint64 user_id = 3;
+  // When set, the binding must still belong to the authorized user.
+  uint64 expected_user_id = 4;
 }
 
 message RebindExternalIdentityResponse {
@@ -423,6 +465,8 @@ message RebindExternalIdentityResponse {
 message DeleteExternalIdentityRequest {
   vms.common.v1.RequestContext context = 1;
   uint64 external_identity_id = 2;
+  // When set, the binding must still belong to the authorized user.
+  uint64 expected_user_id = 3;
 }
 
 message DeleteExternalIdentityResponse {
@@ -437,6 +481,10 @@ message UpsertExternalIdentityRequest {
   string external_email = 5;
   string external_name = 6;
   google.protobuf.Timestamp last_login_at = 7;
+  bool create_only = 8;
+  string expected_issuer = 9;
+  // When set, only this existing binding may record a login.
+  uint64 expected_external_identity_id = 10;
 }
 
 message UpsertExternalIdentityResponse {
@@ -569,6 +617,19 @@ message GetRolePermissionResponse {
 message ListRolePermissionsResponse {
   repeated RolePermission items = 1;
   PaginationMeta meta = 2;
+}
+
+message ListActiveRolePermissionKeysRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 role_id = 2;
+  // Zero starts the scan. For later pages, use the cursor returned for this role.
+  uint64 after_permission_id = 3;
+}
+
+message ListActiveRolePermissionKeysResponse {
+  repeated string permission_keys = 1;
+  // Zero means this is the last page.
+  uint64 next_after_permission_id = 2;
 }
 
 message CreateRolePermissionRequest {

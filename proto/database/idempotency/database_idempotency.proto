@@ -9,11 +9,12 @@ import "google/protobuf/timestamp.proto";
 option go_package = "github.com/macielcr7/vms-proto-go/gen/database/idempotency;idempotency";
 
 // API de idempotência para gateway/scheduler (dedup por scope + idempotency_key).
-// O fencing de ownership do Acquire/Complete/Fail/Release é derivado de
+// O fencing de ownership do Acquire/Begin/Complete/Fail/Release é derivado de
 // RequestContext.request_id com fallback para RequestContext.correlation_id.
 // Cada RPC deste service exige pelo menos um desses IDs preenchido.
 service VmsDatabaseIdempotencyService {
   rpc AcquireIdempotencyKey(AcquireIdempotencyKeyRequest) returns (AcquireIdempotencyKeyResponse);
+  rpc BeginIdempotencyExecution(BeginIdempotencyExecutionRequest) returns (BeginIdempotencyExecutionResponse);
   rpc CompleteIdempotencyKey(CompleteIdempotencyKeyRequest) returns (CompleteIdempotencyKeyResponse);
   rpc FailIdempotencyKey(FailIdempotencyKeyRequest) returns (FailIdempotencyKeyResponse);
   rpc ReleaseIdempotencyKey(ReleaseIdempotencyKeyRequest) returns (ReleaseIdempotencyKeyResponse);
@@ -25,6 +26,7 @@ enum AcquireStatus {
   ACQUIRE_STATUS_ALREADY_IN_PROGRESS = 2; // já existe e não finalizou
   ACQUIRE_STATUS_ALREADY_COMPLETED = 3;   // já existe e finalizou
   ACQUIRE_STATUS_HASH_MISMATCH = 4;       // key reaproveitada com payload diferente
+  ACQUIRE_STATUS_OUTCOME_UNKNOWN = 5;    // execução iniciada sem resultado após o prazo
 }
 
 message IdempotencyKeyRecord {
@@ -50,11 +52,21 @@ message AcquireIdempotencyKeyResponse {
   google.protobuf.Struct cached_response = 3; // quando status=ALREADY_COMPLETED e response_json foi armazenado
 }
 
+message BeginIdempotencyExecutionRequest {
+  vms.common.v1.RequestContext context = 1;
+  string scope = 2;
+  string idempotency_key = 3;
+}
+
+message BeginIdempotencyExecutionResponse {}
+
 message CompleteIdempotencyKeyRequest {
   vms.common.v1.RequestContext context = 1; // obrigatório: enviar request_id ou correlation_id
   string scope = 2;
   string idempotency_key = 3;
   google.protobuf.Struct response_json = 4;
+  // Keep deduplication after TTL when a response does not establish the outcome.
+  bool outcome_unknown = 5;
 }
 
 message CompleteIdempotencyKeyResponse {
