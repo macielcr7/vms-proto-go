@@ -46,6 +46,10 @@ service VmsDatabaseSystemService {
   // buf:lint:ignore RPC_REQUEST_STANDARD_NAME
   // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc ReportDeviceVideoQuality(ReportDeviceConnectivityRequest) returns (ReportDeviceConnectivityResponse);
+  // Recepção WebRTC informada pelo dono da sessão, separada da telemetria do Engine.
+  rpc ReportVideoReception(ReportVideoReceptionRequest) returns (ReportVideoReceptionResponse);
+  // Totais de pacotes recebidos e perdidos por hora UTC, câmera e perfil.
+  rpc ListVideoReception(ListVideoReceptionRequest) returns (ListVideoReceptionResponse);
   // Estado do armazenamento local, independente da conectividade e do vídeo ao vivo.
   rpc ReportDeviceStorage(ReportDeviceStorageRequest) returns (ReportDeviceStorageResponse);
   // Retorna os ultimos snapshots tecnicos persistidos para um conjunto de recursos.
@@ -386,6 +390,46 @@ message SystemDeviceHealthEvent {
   bool alert_acknowledged = 13;
   bool alert_resolved = 14;
   google.protobuf.Timestamp occurred_at = 15;
+}
+
+message VideoReceptionSample {
+  uint64 session_id = 1;
+  uint64 camera_id = 2;
+  string profile = 3;
+  uint32 received = 4;
+  uint32 lost = 5;
+  uint32 duration_ms = 6;
+  google.protobuf.Timestamp observed_at = 7;
+}
+
+message ReportVideoReceptionRequest {
+  vms.common.v1.RequestContext context = 1;
+  repeated VideoReceptionSample items = 2;
+}
+
+message ReportVideoReceptionResponse {
+  uint32 accepted = 1;
+}
+
+message ListVideoReceptionRequest {
+  vms.common.v1.RequestContext context = 1;
+  uint64 camera_id = 2;
+  uint32 days = 3;
+}
+
+message VideoReceptionHour {
+  google.protobuf.Timestamp hour_start = 1;
+  string profile = 2;
+  uint64 windows = 3;
+  uint64 received = 4;
+  uint64 lost = 5;
+  uint64 loss_windows = 6;
+  google.protobuf.Timestamp last_observed_at = 7;
+}
+
+message ListVideoReceptionResponse {
+  repeated VideoReceptionHour items = 1;
+  bool alert_open = 2;
 }
 
 message ListSystemDeviceHealthEventsRequest {
