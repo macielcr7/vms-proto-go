@@ -1398,8 +1398,10 @@ type UpdateDvrRequest struct {
 	Status          *common.DvrStatus      `protobuf:"varint,13,opt,name=status,proto3,enum=vms.common.v1.DvrStatus,oneof" json:"status,omitempty"`
 	MaxChannels     *uint32                `protobuf:"varint,14,opt,name=max_channels,json=maxChannels,proto3,oneof" json:"max_channels,omitempty"`
 	CondominiumId   *uint64                `protobuf:"varint,15,opt,name=condominium_id,json=condominiumId,proto3,oneof" json:"condominium_id,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Explicit removal. Mutually exclusive with condominium_id.
+	ClearCondominium bool `protobuf:"varint,16,opt,name=clear_condominium,json=clearCondominium,proto3" json:"clear_condominium,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *UpdateDvrRequest) Reset() {
@@ -1535,6 +1537,13 @@ func (x *UpdateDvrRequest) GetCondominiumId() uint64 {
 		return *x.CondominiumId
 	}
 	return 0
+}
+
+func (x *UpdateDvrRequest) GetClearCondominium() bool {
+	if x != nil {
+		return x.ClearCondominium
+	}
+	return false
 }
 
 type UpdateDvrResponse struct {
@@ -2487,7 +2496,7 @@ const file_database_catalog_database_catalog_proto_rawDesc = "" +
 	"\fmax_channels\x18\r \x01(\rR\vmaxChannels\x12%\n" +
 	"\x0econdominium_id\x18\x0e \x01(\x04R\rcondominiumId\"@\n" +
 	"\x11CreateDvrResponse\x12+\n" +
-	"\x03dvr\x18\x01 \x01(\v2\x19.vms.database.v1.core.DvrR\x03dvr\"\x86\x06\n" +
+	"\x03dvr\x18\x01 \x01(\v2\x19.vms.database.v1.core.DvrR\x03dvr\"\xb3\x06\n" +
 	"\x10UpdateDvrRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x15\n" +
 	"\x06dvr_id\x18\x02 \x01(\x04R\x05dvrId\x12\x17\n" +
@@ -2506,7 +2515,8 @@ const file_database_catalog_database_catalog_proto_rawDesc = "" +
 	"\x06status\x18\r \x01(\x0e2\x18.vms.common.v1.DvrStatusH\n" +
 	"R\x06status\x88\x01\x01\x12&\n" +
 	"\fmax_channels\x18\x0e \x01(\rH\vR\vmaxChannels\x88\x01\x01\x12*\n" +
-	"\x0econdominium_id\x18\x0f \x01(\x04H\fR\rcondominiumId\x88\x01\x01B\a\n" +
+	"\x0econdominium_id\x18\x0f \x01(\x04H\fR\rcondominiumId\x88\x01\x01\x12+\n" +
+	"\x11clear_condominium\x18\x10 \x01(\bR\x10clearCondominiumB\a\n" +
 	"\x05_nameB\x0e\n" +
 	"\f_descriptionB\r\n" +
 	"\v_ip_addressB\a\n" +

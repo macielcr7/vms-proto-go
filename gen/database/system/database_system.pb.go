@@ -3182,6 +3182,398 @@ func (x *SystemDeviceHealthEvent) GetOccurredAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type VideoReceptionSample struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     uint64                 `protobuf:"varint,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	CameraId      uint64                 `protobuf:"varint,2,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	Profile       string                 `protobuf:"bytes,3,opt,name=profile,proto3" json:"profile,omitempty"`
+	Received      uint32                 `protobuf:"varint,4,opt,name=received,proto3" json:"received,omitempty"`
+	Lost          uint32                 `protobuf:"varint,5,opt,name=lost,proto3" json:"lost,omitempty"`
+	DurationMs    uint32                 `protobuf:"varint,6,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
+	ObservedAt    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VideoReceptionSample) Reset() {
+	*x = VideoReceptionSample{}
+	mi := &file_database_system_database_system_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VideoReceptionSample) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VideoReceptionSample) ProtoMessage() {}
+
+func (x *VideoReceptionSample) ProtoReflect() protoreflect.Message {
+	mi := &file_database_system_database_system_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VideoReceptionSample.ProtoReflect.Descriptor instead.
+func (*VideoReceptionSample) Descriptor() ([]byte, []int) {
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *VideoReceptionSample) GetSessionId() uint64 {
+	if x != nil {
+		return x.SessionId
+	}
+	return 0
+}
+
+func (x *VideoReceptionSample) GetCameraId() uint64 {
+	if x != nil {
+		return x.CameraId
+	}
+	return 0
+}
+
+func (x *VideoReceptionSample) GetProfile() string {
+	if x != nil {
+		return x.Profile
+	}
+	return ""
+}
+
+func (x *VideoReceptionSample) GetReceived() uint32 {
+	if x != nil {
+		return x.Received
+	}
+	return 0
+}
+
+func (x *VideoReceptionSample) GetLost() uint32 {
+	if x != nil {
+		return x.Lost
+	}
+	return 0
+}
+
+func (x *VideoReceptionSample) GetDurationMs() uint32 {
+	if x != nil {
+		return x.DurationMs
+	}
+	return 0
+}
+
+func (x *VideoReceptionSample) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+type ReportVideoReceptionRequest struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Context       *common.RequestContext  `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Items         []*VideoReceptionSample `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportVideoReceptionRequest) Reset() {
+	*x = ReportVideoReceptionRequest{}
+	mi := &file_database_system_database_system_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportVideoReceptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportVideoReceptionRequest) ProtoMessage() {}
+
+func (x *ReportVideoReceptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_system_database_system_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportVideoReceptionRequest.ProtoReflect.Descriptor instead.
+func (*ReportVideoReceptionRequest) Descriptor() ([]byte, []int) {
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ReportVideoReceptionRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ReportVideoReceptionRequest) GetItems() []*VideoReceptionSample {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type ReportVideoReceptionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Accepted      uint32                 `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportVideoReceptionResponse) Reset() {
+	*x = ReportVideoReceptionResponse{}
+	mi := &file_database_system_database_system_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportVideoReceptionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportVideoReceptionResponse) ProtoMessage() {}
+
+func (x *ReportVideoReceptionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_system_database_system_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportVideoReceptionResponse.ProtoReflect.Descriptor instead.
+func (*ReportVideoReceptionResponse) Descriptor() ([]byte, []int) {
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *ReportVideoReceptionResponse) GetAccepted() uint32 {
+	if x != nil {
+		return x.Accepted
+	}
+	return 0
+}
+
+type ListVideoReceptionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Context       *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	CameraId      uint64                 `protobuf:"varint,2,opt,name=camera_id,json=cameraId,proto3" json:"camera_id,omitempty"`
+	Days          uint32                 `protobuf:"varint,3,opt,name=days,proto3" json:"days,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListVideoReceptionRequest) Reset() {
+	*x = ListVideoReceptionRequest{}
+	mi := &file_database_system_database_system_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListVideoReceptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListVideoReceptionRequest) ProtoMessage() {}
+
+func (x *ListVideoReceptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_database_system_database_system_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListVideoReceptionRequest.ProtoReflect.Descriptor instead.
+func (*ListVideoReceptionRequest) Descriptor() ([]byte, []int) {
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ListVideoReceptionRequest) GetContext() *common.RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
+func (x *ListVideoReceptionRequest) GetCameraId() uint64 {
+	if x != nil {
+		return x.CameraId
+	}
+	return 0
+}
+
+func (x *ListVideoReceptionRequest) GetDays() uint32 {
+	if x != nil {
+		return x.Days
+	}
+	return 0
+}
+
+type VideoReceptionHour struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	HourStart      *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=hour_start,json=hourStart,proto3" json:"hour_start,omitempty"`
+	Profile        string                 `protobuf:"bytes,2,opt,name=profile,proto3" json:"profile,omitempty"`
+	Windows        uint64                 `protobuf:"varint,3,opt,name=windows,proto3" json:"windows,omitempty"`
+	Received       uint64                 `protobuf:"varint,4,opt,name=received,proto3" json:"received,omitempty"`
+	Lost           uint64                 `protobuf:"varint,5,opt,name=lost,proto3" json:"lost,omitempty"`
+	LossWindows    uint64                 `protobuf:"varint,6,opt,name=loss_windows,json=lossWindows,proto3" json:"loss_windows,omitempty"`
+	LastObservedAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=last_observed_at,json=lastObservedAt,proto3" json:"last_observed_at,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *VideoReceptionHour) Reset() {
+	*x = VideoReceptionHour{}
+	mi := &file_database_system_database_system_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VideoReceptionHour) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VideoReceptionHour) ProtoMessage() {}
+
+func (x *VideoReceptionHour) ProtoReflect() protoreflect.Message {
+	mi := &file_database_system_database_system_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VideoReceptionHour.ProtoReflect.Descriptor instead.
+func (*VideoReceptionHour) Descriptor() ([]byte, []int) {
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *VideoReceptionHour) GetHourStart() *timestamppb.Timestamp {
+	if x != nil {
+		return x.HourStart
+	}
+	return nil
+}
+
+func (x *VideoReceptionHour) GetProfile() string {
+	if x != nil {
+		return x.Profile
+	}
+	return ""
+}
+
+func (x *VideoReceptionHour) GetWindows() uint64 {
+	if x != nil {
+		return x.Windows
+	}
+	return 0
+}
+
+func (x *VideoReceptionHour) GetReceived() uint64 {
+	if x != nil {
+		return x.Received
+	}
+	return 0
+}
+
+func (x *VideoReceptionHour) GetLost() uint64 {
+	if x != nil {
+		return x.Lost
+	}
+	return 0
+}
+
+func (x *VideoReceptionHour) GetLossWindows() uint64 {
+	if x != nil {
+		return x.LossWindows
+	}
+	return 0
+}
+
+func (x *VideoReceptionHour) GetLastObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastObservedAt
+	}
+	return nil
+}
+
+type ListVideoReceptionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*VideoReceptionHour  `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	AlertOpen     bool                   `protobuf:"varint,2,opt,name=alert_open,json=alertOpen,proto3" json:"alert_open,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListVideoReceptionResponse) Reset() {
+	*x = ListVideoReceptionResponse{}
+	mi := &file_database_system_database_system_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListVideoReceptionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListVideoReceptionResponse) ProtoMessage() {}
+
+func (x *ListVideoReceptionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_database_system_database_system_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListVideoReceptionResponse.ProtoReflect.Descriptor instead.
+func (*ListVideoReceptionResponse) Descriptor() ([]byte, []int) {
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *ListVideoReceptionResponse) GetItems() []*VideoReceptionHour {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListVideoReceptionResponse) GetAlertOpen() bool {
+	if x != nil {
+		return x.AlertOpen
+	}
+	return false
+}
+
 type ListSystemDeviceHealthEventsRequest struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Context             *common.RequestContext `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
@@ -3201,7 +3593,7 @@ type ListSystemDeviceHealthEventsRequest struct {
 
 func (x *ListSystemDeviceHealthEventsRequest) Reset() {
 	*x = ListSystemDeviceHealthEventsRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[36]
+	mi := &file_database_system_database_system_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3213,7 +3605,7 @@ func (x *ListSystemDeviceHealthEventsRequest) String() string {
 func (*ListSystemDeviceHealthEventsRequest) ProtoMessage() {}
 
 func (x *ListSystemDeviceHealthEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[36]
+	mi := &file_database_system_database_system_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3226,7 +3618,7 @@ func (x *ListSystemDeviceHealthEventsRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListSystemDeviceHealthEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListSystemDeviceHealthEventsRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{36}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListSystemDeviceHealthEventsRequest) GetContext() *common.RequestContext {
@@ -3316,7 +3708,7 @@ type ListSystemDeviceHealthEventsResponse struct {
 
 func (x *ListSystemDeviceHealthEventsResponse) Reset() {
 	*x = ListSystemDeviceHealthEventsResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[37]
+	mi := &file_database_system_database_system_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3328,7 +3720,7 @@ func (x *ListSystemDeviceHealthEventsResponse) String() string {
 func (*ListSystemDeviceHealthEventsResponse) ProtoMessage() {}
 
 func (x *ListSystemDeviceHealthEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[37]
+	mi := &file_database_system_database_system_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3341,7 +3733,7 @@ func (x *ListSystemDeviceHealthEventsResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListSystemDeviceHealthEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListSystemDeviceHealthEventsResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{37}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ListSystemDeviceHealthEventsResponse) GetItems() []*SystemDeviceHealthEvent {
@@ -3380,7 +3772,7 @@ type DeviceAvailability struct {
 
 func (x *DeviceAvailability) Reset() {
 	*x = DeviceAvailability{}
-	mi := &file_database_system_database_system_proto_msgTypes[38]
+	mi := &file_database_system_database_system_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3392,7 +3784,7 @@ func (x *DeviceAvailability) String() string {
 func (*DeviceAvailability) ProtoMessage() {}
 
 func (x *DeviceAvailability) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[38]
+	mi := &file_database_system_database_system_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3405,7 +3797,7 @@ func (x *DeviceAvailability) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceAvailability.ProtoReflect.Descriptor instead.
 func (*DeviceAvailability) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{38}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *DeviceAvailability) GetIncidentCount() uint64 {
@@ -3515,7 +3907,7 @@ type VideoQuality struct {
 
 func (x *VideoQuality) Reset() {
 	*x = VideoQuality{}
-	mi := &file_database_system_database_system_proto_msgTypes[39]
+	mi := &file_database_system_database_system_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3527,7 +3919,7 @@ func (x *VideoQuality) String() string {
 func (*VideoQuality) ProtoMessage() {}
 
 func (x *VideoQuality) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[39]
+	mi := &file_database_system_database_system_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3540,7 +3932,7 @@ func (x *VideoQuality) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoQuality.ProtoReflect.Descriptor instead.
 func (*VideoQuality) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{39}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *VideoQuality) GetState() string {
@@ -3615,7 +4007,7 @@ type ReconcileRecordingCoverageRequest struct {
 
 func (x *ReconcileRecordingCoverageRequest) Reset() {
 	*x = ReconcileRecordingCoverageRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[40]
+	mi := &file_database_system_database_system_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3627,7 +4019,7 @@ func (x *ReconcileRecordingCoverageRequest) String() string {
 func (*ReconcileRecordingCoverageRequest) ProtoMessage() {}
 
 func (x *ReconcileRecordingCoverageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[40]
+	mi := &file_database_system_database_system_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3640,7 +4032,7 @@ func (x *ReconcileRecordingCoverageRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ReconcileRecordingCoverageRequest.ProtoReflect.Descriptor instead.
 func (*ReconcileRecordingCoverageRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{40}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ReconcileRecordingCoverageRequest) GetContext() *common.RequestContext {
@@ -3699,7 +4091,7 @@ type ReconcileRecordingCoverageResponse struct {
 
 func (x *ReconcileRecordingCoverageResponse) Reset() {
 	*x = ReconcileRecordingCoverageResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[41]
+	mi := &file_database_system_database_system_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3711,7 +4103,7 @@ func (x *ReconcileRecordingCoverageResponse) String() string {
 func (*ReconcileRecordingCoverageResponse) ProtoMessage() {}
 
 func (x *ReconcileRecordingCoverageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[41]
+	mi := &file_database_system_database_system_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3724,7 +4116,7 @@ func (x *ReconcileRecordingCoverageResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ReconcileRecordingCoverageResponse.ProtoReflect.Descriptor instead.
 func (*ReconcileRecordingCoverageResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{41}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ReconcileRecordingCoverageResponse) GetChecked() uint32 {
@@ -3783,7 +4175,7 @@ type ReportDeviceConnectivityRequest struct {
 
 func (x *ReportDeviceConnectivityRequest) Reset() {
 	*x = ReportDeviceConnectivityRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[42]
+	mi := &file_database_system_database_system_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3795,7 +4187,7 @@ func (x *ReportDeviceConnectivityRequest) String() string {
 func (*ReportDeviceConnectivityRequest) ProtoMessage() {}
 
 func (x *ReportDeviceConnectivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[42]
+	mi := &file_database_system_database_system_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3808,7 +4200,7 @@ func (x *ReportDeviceConnectivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDeviceConnectivityRequest.ProtoReflect.Descriptor instead.
 func (*ReportDeviceConnectivityRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{42}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ReportDeviceConnectivityRequest) GetContext() *common.RequestContext {
@@ -3862,7 +4254,7 @@ type ReportDeviceConnectivityResponse struct {
 
 func (x *ReportDeviceConnectivityResponse) Reset() {
 	*x = ReportDeviceConnectivityResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[43]
+	mi := &file_database_system_database_system_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3874,7 +4266,7 @@ func (x *ReportDeviceConnectivityResponse) String() string {
 func (*ReportDeviceConnectivityResponse) ProtoMessage() {}
 
 func (x *ReportDeviceConnectivityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[43]
+	mi := &file_database_system_database_system_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3887,7 +4279,7 @@ func (x *ReportDeviceConnectivityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDeviceConnectivityResponse.ProtoReflect.Descriptor instead.
 func (*ReportDeviceConnectivityResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{43}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ReportDeviceConnectivityResponse) GetResolvedCount() uint32 {
@@ -3909,7 +4301,7 @@ type StorageChannel struct {
 
 func (x *StorageChannel) Reset() {
 	*x = StorageChannel{}
-	mi := &file_database_system_database_system_proto_msgTypes[44]
+	mi := &file_database_system_database_system_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3921,7 +4313,7 @@ func (x *StorageChannel) String() string {
 func (*StorageChannel) ProtoMessage() {}
 
 func (x *StorageChannel) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[44]
+	mi := &file_database_system_database_system_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3934,7 +4326,7 @@ func (x *StorageChannel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageChannel.ProtoReflect.Descriptor instead.
 func (*StorageChannel) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{44}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *StorageChannel) GetChannel() uint32 {
@@ -3977,7 +4369,7 @@ type DeviceStorage struct {
 
 func (x *DeviceStorage) Reset() {
 	*x = DeviceStorage{}
-	mi := &file_database_system_database_system_proto_msgTypes[45]
+	mi := &file_database_system_database_system_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3989,7 +4381,7 @@ func (x *DeviceStorage) String() string {
 func (*DeviceStorage) ProtoMessage() {}
 
 func (x *DeviceStorage) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[45]
+	mi := &file_database_system_database_system_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4002,7 +4394,7 @@ func (x *DeviceStorage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceStorage.ProtoReflect.Descriptor instead.
 func (*DeviceStorage) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{45}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *DeviceStorage) GetState() string {
@@ -4073,7 +4465,7 @@ type ReportDeviceStorageRequest struct {
 
 func (x *ReportDeviceStorageRequest) Reset() {
 	*x = ReportDeviceStorageRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[46]
+	mi := &file_database_system_database_system_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4085,7 +4477,7 @@ func (x *ReportDeviceStorageRequest) String() string {
 func (*ReportDeviceStorageRequest) ProtoMessage() {}
 
 func (x *ReportDeviceStorageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[46]
+	mi := &file_database_system_database_system_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4098,7 +4490,7 @@ func (x *ReportDeviceStorageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDeviceStorageRequest.ProtoReflect.Descriptor instead.
 func (*ReportDeviceStorageRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{46}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ReportDeviceStorageRequest) GetContext() *common.RequestContext {
@@ -4138,7 +4530,7 @@ type ReportDeviceStorageResponse struct {
 
 func (x *ReportDeviceStorageResponse) Reset() {
 	*x = ReportDeviceStorageResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[47]
+	mi := &file_database_system_database_system_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4150,7 +4542,7 @@ func (x *ReportDeviceStorageResponse) String() string {
 func (*ReportDeviceStorageResponse) ProtoMessage() {}
 
 func (x *ReportDeviceStorageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[47]
+	mi := &file_database_system_database_system_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4163,7 +4555,7 @@ func (x *ReportDeviceStorageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportDeviceStorageResponse.ProtoReflect.Descriptor instead.
 func (*ReportDeviceStorageResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{47}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ReportDeviceStorageResponse) GetResolvedCount() uint32 {
@@ -4205,7 +4597,7 @@ type SystemDeviceHealthSnapshot struct {
 
 func (x *SystemDeviceHealthSnapshot) Reset() {
 	*x = SystemDeviceHealthSnapshot{}
-	mi := &file_database_system_database_system_proto_msgTypes[48]
+	mi := &file_database_system_database_system_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4217,7 +4609,7 @@ func (x *SystemDeviceHealthSnapshot) String() string {
 func (*SystemDeviceHealthSnapshot) ProtoMessage() {}
 
 func (x *SystemDeviceHealthSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[48]
+	mi := &file_database_system_database_system_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4230,7 +4622,7 @@ func (x *SystemDeviceHealthSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemDeviceHealthSnapshot.ProtoReflect.Descriptor instead.
 func (*SystemDeviceHealthSnapshot) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{48}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *SystemDeviceHealthSnapshot) GetId() uint64 {
@@ -4404,7 +4796,7 @@ type ListSystemFleetInventoryRequest struct {
 
 func (x *ListSystemFleetInventoryRequest) Reset() {
 	*x = ListSystemFleetInventoryRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[49]
+	mi := &file_database_system_database_system_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4416,7 +4808,7 @@ func (x *ListSystemFleetInventoryRequest) String() string {
 func (*ListSystemFleetInventoryRequest) ProtoMessage() {}
 
 func (x *ListSystemFleetInventoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[49]
+	mi := &file_database_system_database_system_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4429,7 +4821,7 @@ func (x *ListSystemFleetInventoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSystemFleetInventoryRequest.ProtoReflect.Descriptor instead.
 func (*ListSystemFleetInventoryRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{49}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListSystemFleetInventoryRequest) GetContext() *common.RequestContext {
@@ -4542,7 +4934,7 @@ type SystemFleetInventoryItem struct {
 
 func (x *SystemFleetInventoryItem) Reset() {
 	*x = SystemFleetInventoryItem{}
-	mi := &file_database_system_database_system_proto_msgTypes[50]
+	mi := &file_database_system_database_system_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4554,7 +4946,7 @@ func (x *SystemFleetInventoryItem) String() string {
 func (*SystemFleetInventoryItem) ProtoMessage() {}
 
 func (x *SystemFleetInventoryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[50]
+	mi := &file_database_system_database_system_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4567,7 +4959,7 @@ func (x *SystemFleetInventoryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemFleetInventoryItem.ProtoReflect.Descriptor instead.
 func (*SystemFleetInventoryItem) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{50}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *SystemFleetInventoryItem) GetCatalog() *SystemDeviceHealthSnapshot {
@@ -4610,7 +5002,7 @@ type ListSystemFleetInventoryResponse struct {
 
 func (x *ListSystemFleetInventoryResponse) Reset() {
 	*x = ListSystemFleetInventoryResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[51]
+	mi := &file_database_system_database_system_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4622,7 +5014,7 @@ func (x *ListSystemFleetInventoryResponse) String() string {
 func (*ListSystemFleetInventoryResponse) ProtoMessage() {}
 
 func (x *ListSystemFleetInventoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[51]
+	mi := &file_database_system_database_system_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4635,7 +5027,7 @@ func (x *ListSystemFleetInventoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSystemFleetInventoryResponse.ProtoReflect.Descriptor instead.
 func (*ListSystemFleetInventoryResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{51}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ListSystemFleetInventoryResponse) GetItems() []*SystemFleetInventoryItem {
@@ -4681,7 +5073,7 @@ type SystemDeviceHealthSnapshotInput struct {
 
 func (x *SystemDeviceHealthSnapshotInput) Reset() {
 	*x = SystemDeviceHealthSnapshotInput{}
-	mi := &file_database_system_database_system_proto_msgTypes[52]
+	mi := &file_database_system_database_system_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4693,7 +5085,7 @@ func (x *SystemDeviceHealthSnapshotInput) String() string {
 func (*SystemDeviceHealthSnapshotInput) ProtoMessage() {}
 
 func (x *SystemDeviceHealthSnapshotInput) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[52]
+	mi := &file_database_system_database_system_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4706,7 +5098,7 @@ func (x *SystemDeviceHealthSnapshotInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemDeviceHealthSnapshotInput.ProtoReflect.Descriptor instead.
 func (*SystemDeviceHealthSnapshotInput) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{52}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *SystemDeviceHealthSnapshotInput) GetResourceType() string {
@@ -4817,7 +5209,7 @@ type SystemDeviceHealthSnapshotRef struct {
 
 func (x *SystemDeviceHealthSnapshotRef) Reset() {
 	*x = SystemDeviceHealthSnapshotRef{}
-	mi := &file_database_system_database_system_proto_msgTypes[53]
+	mi := &file_database_system_database_system_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4829,7 +5221,7 @@ func (x *SystemDeviceHealthSnapshotRef) String() string {
 func (*SystemDeviceHealthSnapshotRef) ProtoMessage() {}
 
 func (x *SystemDeviceHealthSnapshotRef) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[53]
+	mi := &file_database_system_database_system_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4842,7 +5234,7 @@ func (x *SystemDeviceHealthSnapshotRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemDeviceHealthSnapshotRef.ProtoReflect.Descriptor instead.
 func (*SystemDeviceHealthSnapshotRef) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{53}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *SystemDeviceHealthSnapshotRef) GetResourceType() string {
@@ -4869,7 +5261,7 @@ type GetSystemDeviceHealthSnapshotsRequest struct {
 
 func (x *GetSystemDeviceHealthSnapshotsRequest) Reset() {
 	*x = GetSystemDeviceHealthSnapshotsRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[54]
+	mi := &file_database_system_database_system_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4881,7 +5273,7 @@ func (x *GetSystemDeviceHealthSnapshotsRequest) String() string {
 func (*GetSystemDeviceHealthSnapshotsRequest) ProtoMessage() {}
 
 func (x *GetSystemDeviceHealthSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[54]
+	mi := &file_database_system_database_system_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4894,7 +5286,7 @@ func (x *GetSystemDeviceHealthSnapshotsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetSystemDeviceHealthSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*GetSystemDeviceHealthSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{54}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *GetSystemDeviceHealthSnapshotsRequest) GetContext() *common.RequestContext {
@@ -4920,7 +5312,7 @@ type GetSystemDeviceHealthSnapshotsResponse struct {
 
 func (x *GetSystemDeviceHealthSnapshotsResponse) Reset() {
 	*x = GetSystemDeviceHealthSnapshotsResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[55]
+	mi := &file_database_system_database_system_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4932,7 +5324,7 @@ func (x *GetSystemDeviceHealthSnapshotsResponse) String() string {
 func (*GetSystemDeviceHealthSnapshotsResponse) ProtoMessage() {}
 
 func (x *GetSystemDeviceHealthSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[55]
+	mi := &file_database_system_database_system_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4945,7 +5337,7 @@ func (x *GetSystemDeviceHealthSnapshotsResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetSystemDeviceHealthSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*GetSystemDeviceHealthSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{55}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *GetSystemDeviceHealthSnapshotsResponse) GetItems() []*SystemDeviceHealthSnapshot {
@@ -4967,7 +5359,7 @@ type UpsertSystemDeviceHealthSnapshotsRequest struct {
 
 func (x *UpsertSystemDeviceHealthSnapshotsRequest) Reset() {
 	*x = UpsertSystemDeviceHealthSnapshotsRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[56]
+	mi := &file_database_system_database_system_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4979,7 +5371,7 @@ func (x *UpsertSystemDeviceHealthSnapshotsRequest) String() string {
 func (*UpsertSystemDeviceHealthSnapshotsRequest) ProtoMessage() {}
 
 func (x *UpsertSystemDeviceHealthSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[56]
+	mi := &file_database_system_database_system_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4992,7 +5384,7 @@ func (x *UpsertSystemDeviceHealthSnapshotsRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use UpsertSystemDeviceHealthSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*UpsertSystemDeviceHealthSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{56}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *UpsertSystemDeviceHealthSnapshotsRequest) GetContext() *common.RequestContext {
@@ -5026,7 +5418,7 @@ type UpsertSystemDeviceHealthSnapshotsResponse struct {
 
 func (x *UpsertSystemDeviceHealthSnapshotsResponse) Reset() {
 	*x = UpsertSystemDeviceHealthSnapshotsResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[57]
+	mi := &file_database_system_database_system_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5038,7 +5430,7 @@ func (x *UpsertSystemDeviceHealthSnapshotsResponse) String() string {
 func (*UpsertSystemDeviceHealthSnapshotsResponse) ProtoMessage() {}
 
 func (x *UpsertSystemDeviceHealthSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[57]
+	mi := &file_database_system_database_system_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5051,7 +5443,7 @@ func (x *UpsertSystemDeviceHealthSnapshotsResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpsertSystemDeviceHealthSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*UpsertSystemDeviceHealthSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{57}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *UpsertSystemDeviceHealthSnapshotsResponse) GetItems() []*SystemDeviceHealthSnapshot {
@@ -5094,7 +5486,7 @@ type SystemWebhookEndpoint struct {
 
 func (x *SystemWebhookEndpoint) Reset() {
 	*x = SystemWebhookEndpoint{}
-	mi := &file_database_system_database_system_proto_msgTypes[58]
+	mi := &file_database_system_database_system_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5106,7 +5498,7 @@ func (x *SystemWebhookEndpoint) String() string {
 func (*SystemWebhookEndpoint) ProtoMessage() {}
 
 func (x *SystemWebhookEndpoint) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[58]
+	mi := &file_database_system_database_system_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5119,7 +5511,7 @@ func (x *SystemWebhookEndpoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemWebhookEndpoint.ProtoReflect.Descriptor instead.
 func (*SystemWebhookEndpoint) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{58}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *SystemWebhookEndpoint) GetId() uint64 {
@@ -5258,7 +5650,7 @@ type ListSystemWebhookEndpointsRequest struct {
 
 func (x *ListSystemWebhookEndpointsRequest) Reset() {
 	*x = ListSystemWebhookEndpointsRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[59]
+	mi := &file_database_system_database_system_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5270,7 +5662,7 @@ func (x *ListSystemWebhookEndpointsRequest) String() string {
 func (*ListSystemWebhookEndpointsRequest) ProtoMessage() {}
 
 func (x *ListSystemWebhookEndpointsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[59]
+	mi := &file_database_system_database_system_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5283,7 +5675,7 @@ func (x *ListSystemWebhookEndpointsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListSystemWebhookEndpointsRequest.ProtoReflect.Descriptor instead.
 func (*ListSystemWebhookEndpointsRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{59}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListSystemWebhookEndpointsRequest) GetContext() *common.RequestContext {
@@ -5309,7 +5701,7 @@ type ListSystemWebhookEndpointsResponse struct {
 
 func (x *ListSystemWebhookEndpointsResponse) Reset() {
 	*x = ListSystemWebhookEndpointsResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[60]
+	mi := &file_database_system_database_system_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5321,7 +5713,7 @@ func (x *ListSystemWebhookEndpointsResponse) String() string {
 func (*ListSystemWebhookEndpointsResponse) ProtoMessage() {}
 
 func (x *ListSystemWebhookEndpointsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[60]
+	mi := &file_database_system_database_system_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5334,7 +5726,7 @@ func (x *ListSystemWebhookEndpointsResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListSystemWebhookEndpointsResponse.ProtoReflect.Descriptor instead.
 func (*ListSystemWebhookEndpointsResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{60}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListSystemWebhookEndpointsResponse) GetItems() []*SystemWebhookEndpoint {
@@ -5363,7 +5755,7 @@ type CreateSystemWebhookEndpointRequest struct {
 
 func (x *CreateSystemWebhookEndpointRequest) Reset() {
 	*x = CreateSystemWebhookEndpointRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[61]
+	mi := &file_database_system_database_system_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5375,7 +5767,7 @@ func (x *CreateSystemWebhookEndpointRequest) String() string {
 func (*CreateSystemWebhookEndpointRequest) ProtoMessage() {}
 
 func (x *CreateSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[61]
+	mi := &file_database_system_database_system_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5388,7 +5780,7 @@ func (x *CreateSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CreateSystemWebhookEndpointRequest.ProtoReflect.Descriptor instead.
 func (*CreateSystemWebhookEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{61}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *CreateSystemWebhookEndpointRequest) GetContext() *common.RequestContext {
@@ -5477,7 +5869,7 @@ type CreateSystemWebhookEndpointResponse struct {
 
 func (x *CreateSystemWebhookEndpointResponse) Reset() {
 	*x = CreateSystemWebhookEndpointResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[62]
+	mi := &file_database_system_database_system_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5489,7 +5881,7 @@ func (x *CreateSystemWebhookEndpointResponse) String() string {
 func (*CreateSystemWebhookEndpointResponse) ProtoMessage() {}
 
 func (x *CreateSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[62]
+	mi := &file_database_system_database_system_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5502,7 +5894,7 @@ func (x *CreateSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CreateSystemWebhookEndpointResponse.ProtoReflect.Descriptor instead.
 func (*CreateSystemWebhookEndpointResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{62}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *CreateSystemWebhookEndpointResponse) GetEndpoint() *SystemWebhookEndpoint {
@@ -5534,7 +5926,7 @@ type UpdateSystemWebhookEndpointRequest struct {
 
 func (x *UpdateSystemWebhookEndpointRequest) Reset() {
 	*x = UpdateSystemWebhookEndpointRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[63]
+	mi := &file_database_system_database_system_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5546,7 +5938,7 @@ func (x *UpdateSystemWebhookEndpointRequest) String() string {
 func (*UpdateSystemWebhookEndpointRequest) ProtoMessage() {}
 
 func (x *UpdateSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[63]
+	mi := &file_database_system_database_system_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5559,7 +5951,7 @@ func (x *UpdateSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateSystemWebhookEndpointRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSystemWebhookEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{63}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *UpdateSystemWebhookEndpointRequest) GetContext() *common.RequestContext {
@@ -5669,7 +6061,7 @@ type UpdateSystemWebhookEndpointResponse struct {
 
 func (x *UpdateSystemWebhookEndpointResponse) Reset() {
 	*x = UpdateSystemWebhookEndpointResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[64]
+	mi := &file_database_system_database_system_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5681,7 +6073,7 @@ func (x *UpdateSystemWebhookEndpointResponse) String() string {
 func (*UpdateSystemWebhookEndpointResponse) ProtoMessage() {}
 
 func (x *UpdateSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[64]
+	mi := &file_database_system_database_system_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5694,7 +6086,7 @@ func (x *UpdateSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpdateSystemWebhookEndpointResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSystemWebhookEndpointResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{64}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *UpdateSystemWebhookEndpointResponse) GetEndpoint() *SystemWebhookEndpoint {
@@ -5714,7 +6106,7 @@ type DeleteSystemWebhookEndpointRequest struct {
 
 func (x *DeleteSystemWebhookEndpointRequest) Reset() {
 	*x = DeleteSystemWebhookEndpointRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[65]
+	mi := &file_database_system_database_system_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5726,7 +6118,7 @@ func (x *DeleteSystemWebhookEndpointRequest) String() string {
 func (*DeleteSystemWebhookEndpointRequest) ProtoMessage() {}
 
 func (x *DeleteSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[65]
+	mi := &file_database_system_database_system_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5739,7 +6131,7 @@ func (x *DeleteSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DeleteSystemWebhookEndpointRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSystemWebhookEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{65}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *DeleteSystemWebhookEndpointRequest) GetContext() *common.RequestContext {
@@ -5765,7 +6157,7 @@ type DeleteSystemWebhookEndpointResponse struct {
 
 func (x *DeleteSystemWebhookEndpointResponse) Reset() {
 	*x = DeleteSystemWebhookEndpointResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[66]
+	mi := &file_database_system_database_system_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5777,7 +6169,7 @@ func (x *DeleteSystemWebhookEndpointResponse) String() string {
 func (*DeleteSystemWebhookEndpointResponse) ProtoMessage() {}
 
 func (x *DeleteSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[66]
+	mi := &file_database_system_database_system_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5790,7 +6182,7 @@ func (x *DeleteSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DeleteSystemWebhookEndpointResponse.ProtoReflect.Descriptor instead.
 func (*DeleteSystemWebhookEndpointResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{66}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *DeleteSystemWebhookEndpointResponse) GetDeleted() bool {
@@ -5826,7 +6218,7 @@ type SystemWebhookDelivery struct {
 
 func (x *SystemWebhookDelivery) Reset() {
 	*x = SystemWebhookDelivery{}
-	mi := &file_database_system_database_system_proto_msgTypes[67]
+	mi := &file_database_system_database_system_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5838,7 +6230,7 @@ func (x *SystemWebhookDelivery) String() string {
 func (*SystemWebhookDelivery) ProtoMessage() {}
 
 func (x *SystemWebhookDelivery) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[67]
+	mi := &file_database_system_database_system_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5851,7 +6243,7 @@ func (x *SystemWebhookDelivery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SystemWebhookDelivery.ProtoReflect.Descriptor instead.
 func (*SystemWebhookDelivery) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{67}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *SystemWebhookDelivery) GetId() uint64 {
@@ -5994,7 +6386,7 @@ type ListSystemWebhookDeliveriesRequest struct {
 
 func (x *ListSystemWebhookDeliveriesRequest) Reset() {
 	*x = ListSystemWebhookDeliveriesRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[68]
+	mi := &file_database_system_database_system_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6006,7 +6398,7 @@ func (x *ListSystemWebhookDeliveriesRequest) String() string {
 func (*ListSystemWebhookDeliveriesRequest) ProtoMessage() {}
 
 func (x *ListSystemWebhookDeliveriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[68]
+	mi := &file_database_system_database_system_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6019,7 +6411,7 @@ func (x *ListSystemWebhookDeliveriesRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListSystemWebhookDeliveriesRequest.ProtoReflect.Descriptor instead.
 func (*ListSystemWebhookDeliveriesRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{68}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListSystemWebhookDeliveriesRequest) GetContext() *common.RequestContext {
@@ -6073,7 +6465,7 @@ type ListSystemWebhookDeliveriesResponse struct {
 
 func (x *ListSystemWebhookDeliveriesResponse) Reset() {
 	*x = ListSystemWebhookDeliveriesResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[69]
+	mi := &file_database_system_database_system_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6085,7 +6477,7 @@ func (x *ListSystemWebhookDeliveriesResponse) String() string {
 func (*ListSystemWebhookDeliveriesResponse) ProtoMessage() {}
 
 func (x *ListSystemWebhookDeliveriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[69]
+	mi := &file_database_system_database_system_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6098,7 +6490,7 @@ func (x *ListSystemWebhookDeliveriesResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListSystemWebhookDeliveriesResponse.ProtoReflect.Descriptor instead.
 func (*ListSystemWebhookDeliveriesResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{69}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ListSystemWebhookDeliveriesResponse) GetItems() []*SystemWebhookDelivery {
@@ -6123,7 +6515,7 @@ type TestSystemWebhookEndpointRequest struct {
 
 func (x *TestSystemWebhookEndpointRequest) Reset() {
 	*x = TestSystemWebhookEndpointRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[70]
+	mi := &file_database_system_database_system_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6135,7 +6527,7 @@ func (x *TestSystemWebhookEndpointRequest) String() string {
 func (*TestSystemWebhookEndpointRequest) ProtoMessage() {}
 
 func (x *TestSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[70]
+	mi := &file_database_system_database_system_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6148,7 +6540,7 @@ func (x *TestSystemWebhookEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestSystemWebhookEndpointRequest.ProtoReflect.Descriptor instead.
 func (*TestSystemWebhookEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{70}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *TestSystemWebhookEndpointRequest) GetContext() *common.RequestContext {
@@ -6209,7 +6601,7 @@ type TestSystemWebhookEndpointResponse struct {
 
 func (x *TestSystemWebhookEndpointResponse) Reset() {
 	*x = TestSystemWebhookEndpointResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[71]
+	mi := &file_database_system_database_system_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6221,7 +6613,7 @@ func (x *TestSystemWebhookEndpointResponse) String() string {
 func (*TestSystemWebhookEndpointResponse) ProtoMessage() {}
 
 func (x *TestSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[71]
+	mi := &file_database_system_database_system_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6234,7 +6626,7 @@ func (x *TestSystemWebhookEndpointResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TestSystemWebhookEndpointResponse.ProtoReflect.Descriptor instead.
 func (*TestSystemWebhookEndpointResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{71}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *TestSystemWebhookEndpointResponse) GetDelivery() *SystemWebhookDelivery {
@@ -6254,7 +6646,7 @@ type RetrySystemWebhookDeliveryRequest struct {
 
 func (x *RetrySystemWebhookDeliveryRequest) Reset() {
 	*x = RetrySystemWebhookDeliveryRequest{}
-	mi := &file_database_system_database_system_proto_msgTypes[72]
+	mi := &file_database_system_database_system_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6266,7 +6658,7 @@ func (x *RetrySystemWebhookDeliveryRequest) String() string {
 func (*RetrySystemWebhookDeliveryRequest) ProtoMessage() {}
 
 func (x *RetrySystemWebhookDeliveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[72]
+	mi := &file_database_system_database_system_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6279,7 +6671,7 @@ func (x *RetrySystemWebhookDeliveryRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RetrySystemWebhookDeliveryRequest.ProtoReflect.Descriptor instead.
 func (*RetrySystemWebhookDeliveryRequest) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{72}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *RetrySystemWebhookDeliveryRequest) GetContext() *common.RequestContext {
@@ -6305,7 +6697,7 @@ type RetrySystemWebhookDeliveryResponse struct {
 
 func (x *RetrySystemWebhookDeliveryResponse) Reset() {
 	*x = RetrySystemWebhookDeliveryResponse{}
-	mi := &file_database_system_database_system_proto_msgTypes[73]
+	mi := &file_database_system_database_system_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6317,7 +6709,7 @@ func (x *RetrySystemWebhookDeliveryResponse) String() string {
 func (*RetrySystemWebhookDeliveryResponse) ProtoMessage() {}
 
 func (x *RetrySystemWebhookDeliveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_database_system_database_system_proto_msgTypes[73]
+	mi := &file_database_system_database_system_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6330,7 +6722,7 @@ func (x *RetrySystemWebhookDeliveryResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use RetrySystemWebhookDeliveryResponse.ProtoReflect.Descriptor instead.
 func (*RetrySystemWebhookDeliveryResponse) Descriptor() ([]byte, []int) {
-	return file_database_system_database_system_proto_rawDescGZIP(), []int{73}
+	return file_database_system_database_system_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *RetrySystemWebhookDeliveryResponse) GetDelivery() *SystemWebhookDelivery {
@@ -6664,7 +7056,40 @@ const file_database_system_database_system_proto_rawDesc = "" +
 	"\x0ealert_resolved\x18\x0e \x01(\bR\ralertResolved\x12;\n" +
 	"\voccurred_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"occurredAtB\x12\n" +
-	"\x10_acknowledged_by\"\xa2\x04\n" +
+	"\x10_acknowledged_by\"\xfa\x01\n" +
+	"\x14VideoReceptionSample\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\x04R\tsessionId\x12\x1b\n" +
+	"\tcamera_id\x18\x02 \x01(\x04R\bcameraId\x12\x18\n" +
+	"\aprofile\x18\x03 \x01(\tR\aprofile\x12\x1a\n" +
+	"\breceived\x18\x04 \x01(\rR\breceived\x12\x12\n" +
+	"\x04lost\x18\x05 \x01(\rR\x04lost\x12\x1f\n" +
+	"\vduration_ms\x18\x06 \x01(\rR\n" +
+	"durationMs\x12;\n" +
+	"\vobserved_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\"\x9a\x01\n" +
+	"\x1bReportVideoReceptionRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12B\n" +
+	"\x05items\x18\x02 \x03(\v2,.vms.database.v1.system.VideoReceptionSampleR\x05items\":\n" +
+	"\x1cReportVideoReceptionResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\rR\baccepted\"\x85\x01\n" +
+	"\x19ListVideoReceptionRequest\x127\n" +
+	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12\x1b\n" +
+	"\tcamera_id\x18\x02 \x01(\x04R\bcameraId\x12\x12\n" +
+	"\x04days\x18\x03 \x01(\rR\x04days\"\x9c\x02\n" +
+	"\x12VideoReceptionHour\x129\n" +
+	"\n" +
+	"hour_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\thourStart\x12\x18\n" +
+	"\aprofile\x18\x02 \x01(\tR\aprofile\x12\x18\n" +
+	"\awindows\x18\x03 \x01(\x04R\awindows\x12\x1a\n" +
+	"\breceived\x18\x04 \x01(\x04R\breceived\x12\x12\n" +
+	"\x04lost\x18\x05 \x01(\x04R\x04lost\x12!\n" +
+	"\floss_windows\x18\x06 \x01(\x04R\vlossWindows\x12D\n" +
+	"\x10last_observed_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x0elastObservedAt\"}\n" +
+	"\x1aListVideoReceptionResponse\x12@\n" +
+	"\x05items\x18\x01 \x03(\v2*.vms.database.v1.system.VideoReceptionHourR\x05items\x12\x1d\n" +
+	"\n" +
+	"alert_open\x18\x02 \x01(\bR\talertOpen\"\xa2\x04\n" +
 	"#ListSystemDeviceHealthEventsRequest\x127\n" +
 	"\acontext\x18\x01 \x01(\v2\x1d.vms.common.v1.RequestContextR\acontext\x12#\n" +
 	"\rresource_type\x18\x02 \x01(\tR\fresourceType\x12\x1f\n" +
@@ -7038,7 +7463,7 @@ const file_database_system_database_system_proto_rawDesc = "" +
 	"\x15SystemWebhookTestMode\x12(\n" +
 	"$SYSTEM_WEBHOOK_TEST_MODE_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fSYSTEM_WEBHOOK_TEST_MODE_MANUAL\x10\x01\x12)\n" +
-	"%SYSTEM_WEBHOOK_TEST_MODE_ALERT_OPENED\x10\x022\xa7 \n" +
+	"%SYSTEM_WEBHOOK_TEST_MODE_ALERT_OPENED\x10\x022\xa8\"\n" +
 	"\x18VmsDatabaseSystemService\x12\x81\x01\n" +
 	"\x14GetSystemConfigValue\x123.vms.database.v1.system.GetSystemConfigValueRequest\x1a4.vms.database.v1.system.GetSystemConfigValueResponse\x12\x81\x01\n" +
 	"\x14SetSystemConfigValue\x123.vms.database.v1.system.SetSystemConfigValueRequest\x1a4.vms.database.v1.system.SetSystemConfigValueResponse\x12x\n" +
@@ -7057,7 +7482,9 @@ const file_database_system_database_system_proto_rawDesc = "" +
 	"\x12ResolveSystemEvent\x121.vms.database.v1.system.ResolveSystemEventRequest\x1a2.vms.database.v1.system.ResolveSystemEventResponse\x12\x99\x01\n" +
 	"\x1cListSystemDeviceHealthEvents\x12;.vms.database.v1.system.ListSystemDeviceHealthEventsRequest\x1a<.vms.database.v1.system.ListSystemDeviceHealthEventsResponse\x12\x8d\x01\n" +
 	"\x18ReportDeviceConnectivity\x127.vms.database.v1.system.ReportDeviceConnectivityRequest\x1a8.vms.database.v1.system.ReportDeviceConnectivityResponse\x12\x8d\x01\n" +
-	"\x18ReportDeviceVideoQuality\x127.vms.database.v1.system.ReportDeviceConnectivityRequest\x1a8.vms.database.v1.system.ReportDeviceConnectivityResponse\x12~\n" +
+	"\x18ReportDeviceVideoQuality\x127.vms.database.v1.system.ReportDeviceConnectivityRequest\x1a8.vms.database.v1.system.ReportDeviceConnectivityResponse\x12\x81\x01\n" +
+	"\x14ReportVideoReception\x123.vms.database.v1.system.ReportVideoReceptionRequest\x1a4.vms.database.v1.system.ReportVideoReceptionResponse\x12{\n" +
+	"\x12ListVideoReception\x121.vms.database.v1.system.ListVideoReceptionRequest\x1a2.vms.database.v1.system.ListVideoReceptionResponse\x12~\n" +
 	"\x13ReportDeviceStorage\x122.vms.database.v1.system.ReportDeviceStorageRequest\x1a3.vms.database.v1.system.ReportDeviceStorageResponse\x12\x9f\x01\n" +
 	"\x1eGetSystemDeviceHealthSnapshots\x12=.vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest\x1a>.vms.database.v1.system.GetSystemDeviceHealthSnapshotsResponse\x12\x8d\x01\n" +
 	"\x18ListSystemFleetInventory\x127.vms.database.v1.system.ListSystemFleetInventoryRequest\x1a8.vms.database.v1.system.ListSystemFleetInventoryResponse\x12\xa8\x01\n" +
@@ -7083,7 +7510,7 @@ func file_database_system_database_system_proto_rawDescGZIP() []byte {
 }
 
 var file_database_system_database_system_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_database_system_database_system_proto_msgTypes = make([]protoimpl.MessageInfo, 74)
+var file_database_system_database_system_proto_msgTypes = make([]protoimpl.MessageInfo, 80)
 var file_database_system_database_system_proto_goTypes = []any{
 	(SystemAlertSeverity)(0),                          // 0: vms.database.v1.system.SystemAlertSeverity
 	(SystemEventState)(0),                             // 1: vms.database.v1.system.SystemEventState
@@ -7127,238 +7554,255 @@ var file_database_system_database_system_proto_goTypes = []any{
 	(*ResolveSystemEventRequest)(nil),                 // 39: vms.database.v1.system.ResolveSystemEventRequest
 	(*ResolveSystemEventResponse)(nil),                // 40: vms.database.v1.system.ResolveSystemEventResponse
 	(*SystemDeviceHealthEvent)(nil),                   // 41: vms.database.v1.system.SystemDeviceHealthEvent
-	(*ListSystemDeviceHealthEventsRequest)(nil),       // 42: vms.database.v1.system.ListSystemDeviceHealthEventsRequest
-	(*ListSystemDeviceHealthEventsResponse)(nil),      // 43: vms.database.v1.system.ListSystemDeviceHealthEventsResponse
-	(*DeviceAvailability)(nil),                        // 44: vms.database.v1.system.DeviceAvailability
-	(*VideoQuality)(nil),                              // 45: vms.database.v1.system.VideoQuality
-	(*ReconcileRecordingCoverageRequest)(nil),         // 46: vms.database.v1.system.ReconcileRecordingCoverageRequest
-	(*ReconcileRecordingCoverageResponse)(nil),        // 47: vms.database.v1.system.ReconcileRecordingCoverageResponse
-	(*ReportDeviceConnectivityRequest)(nil),           // 48: vms.database.v1.system.ReportDeviceConnectivityRequest
-	(*ReportDeviceConnectivityResponse)(nil),          // 49: vms.database.v1.system.ReportDeviceConnectivityResponse
-	(*StorageChannel)(nil),                            // 50: vms.database.v1.system.StorageChannel
-	(*DeviceStorage)(nil),                             // 51: vms.database.v1.system.DeviceStorage
-	(*ReportDeviceStorageRequest)(nil),                // 52: vms.database.v1.system.ReportDeviceStorageRequest
-	(*ReportDeviceStorageResponse)(nil),               // 53: vms.database.v1.system.ReportDeviceStorageResponse
-	(*SystemDeviceHealthSnapshot)(nil),                // 54: vms.database.v1.system.SystemDeviceHealthSnapshot
-	(*ListSystemFleetInventoryRequest)(nil),           // 55: vms.database.v1.system.ListSystemFleetInventoryRequest
-	(*SystemFleetInventoryItem)(nil),                  // 56: vms.database.v1.system.SystemFleetInventoryItem
-	(*ListSystemFleetInventoryResponse)(nil),          // 57: vms.database.v1.system.ListSystemFleetInventoryResponse
-	(*SystemDeviceHealthSnapshotInput)(nil),           // 58: vms.database.v1.system.SystemDeviceHealthSnapshotInput
-	(*SystemDeviceHealthSnapshotRef)(nil),             // 59: vms.database.v1.system.SystemDeviceHealthSnapshotRef
-	(*GetSystemDeviceHealthSnapshotsRequest)(nil),     // 60: vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest
-	(*GetSystemDeviceHealthSnapshotsResponse)(nil),    // 61: vms.database.v1.system.GetSystemDeviceHealthSnapshotsResponse
-	(*UpsertSystemDeviceHealthSnapshotsRequest)(nil),  // 62: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest
-	(*UpsertSystemDeviceHealthSnapshotsResponse)(nil), // 63: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsResponse
-	(*SystemWebhookEndpoint)(nil),                     // 64: vms.database.v1.system.SystemWebhookEndpoint
-	(*ListSystemWebhookEndpointsRequest)(nil),         // 65: vms.database.v1.system.ListSystemWebhookEndpointsRequest
-	(*ListSystemWebhookEndpointsResponse)(nil),        // 66: vms.database.v1.system.ListSystemWebhookEndpointsResponse
-	(*CreateSystemWebhookEndpointRequest)(nil),        // 67: vms.database.v1.system.CreateSystemWebhookEndpointRequest
-	(*CreateSystemWebhookEndpointResponse)(nil),       // 68: vms.database.v1.system.CreateSystemWebhookEndpointResponse
-	(*UpdateSystemWebhookEndpointRequest)(nil),        // 69: vms.database.v1.system.UpdateSystemWebhookEndpointRequest
-	(*UpdateSystemWebhookEndpointResponse)(nil),       // 70: vms.database.v1.system.UpdateSystemWebhookEndpointResponse
-	(*DeleteSystemWebhookEndpointRequest)(nil),        // 71: vms.database.v1.system.DeleteSystemWebhookEndpointRequest
-	(*DeleteSystemWebhookEndpointResponse)(nil),       // 72: vms.database.v1.system.DeleteSystemWebhookEndpointResponse
-	(*SystemWebhookDelivery)(nil),                     // 73: vms.database.v1.system.SystemWebhookDelivery
-	(*ListSystemWebhookDeliveriesRequest)(nil),        // 74: vms.database.v1.system.ListSystemWebhookDeliveriesRequest
-	(*ListSystemWebhookDeliveriesResponse)(nil),       // 75: vms.database.v1.system.ListSystemWebhookDeliveriesResponse
-	(*TestSystemWebhookEndpointRequest)(nil),          // 76: vms.database.v1.system.TestSystemWebhookEndpointRequest
-	(*TestSystemWebhookEndpointResponse)(nil),         // 77: vms.database.v1.system.TestSystemWebhookEndpointResponse
-	(*RetrySystemWebhookDeliveryRequest)(nil),         // 78: vms.database.v1.system.RetrySystemWebhookDeliveryRequest
-	(*RetrySystemWebhookDeliveryResponse)(nil),        // 79: vms.database.v1.system.RetrySystemWebhookDeliveryResponse
-	(*common.RequestContext)(nil),                     // 80: vms.common.v1.RequestContext
-	(*timestamppb.Timestamp)(nil),                     // 81: google.protobuf.Timestamp
+	(*VideoReceptionSample)(nil),                      // 42: vms.database.v1.system.VideoReceptionSample
+	(*ReportVideoReceptionRequest)(nil),               // 43: vms.database.v1.system.ReportVideoReceptionRequest
+	(*ReportVideoReceptionResponse)(nil),              // 44: vms.database.v1.system.ReportVideoReceptionResponse
+	(*ListVideoReceptionRequest)(nil),                 // 45: vms.database.v1.system.ListVideoReceptionRequest
+	(*VideoReceptionHour)(nil),                        // 46: vms.database.v1.system.VideoReceptionHour
+	(*ListVideoReceptionResponse)(nil),                // 47: vms.database.v1.system.ListVideoReceptionResponse
+	(*ListSystemDeviceHealthEventsRequest)(nil),       // 48: vms.database.v1.system.ListSystemDeviceHealthEventsRequest
+	(*ListSystemDeviceHealthEventsResponse)(nil),      // 49: vms.database.v1.system.ListSystemDeviceHealthEventsResponse
+	(*DeviceAvailability)(nil),                        // 50: vms.database.v1.system.DeviceAvailability
+	(*VideoQuality)(nil),                              // 51: vms.database.v1.system.VideoQuality
+	(*ReconcileRecordingCoverageRequest)(nil),         // 52: vms.database.v1.system.ReconcileRecordingCoverageRequest
+	(*ReconcileRecordingCoverageResponse)(nil),        // 53: vms.database.v1.system.ReconcileRecordingCoverageResponse
+	(*ReportDeviceConnectivityRequest)(nil),           // 54: vms.database.v1.system.ReportDeviceConnectivityRequest
+	(*ReportDeviceConnectivityResponse)(nil),          // 55: vms.database.v1.system.ReportDeviceConnectivityResponse
+	(*StorageChannel)(nil),                            // 56: vms.database.v1.system.StorageChannel
+	(*DeviceStorage)(nil),                             // 57: vms.database.v1.system.DeviceStorage
+	(*ReportDeviceStorageRequest)(nil),                // 58: vms.database.v1.system.ReportDeviceStorageRequest
+	(*ReportDeviceStorageResponse)(nil),               // 59: vms.database.v1.system.ReportDeviceStorageResponse
+	(*SystemDeviceHealthSnapshot)(nil),                // 60: vms.database.v1.system.SystemDeviceHealthSnapshot
+	(*ListSystemFleetInventoryRequest)(nil),           // 61: vms.database.v1.system.ListSystemFleetInventoryRequest
+	(*SystemFleetInventoryItem)(nil),                  // 62: vms.database.v1.system.SystemFleetInventoryItem
+	(*ListSystemFleetInventoryResponse)(nil),          // 63: vms.database.v1.system.ListSystemFleetInventoryResponse
+	(*SystemDeviceHealthSnapshotInput)(nil),           // 64: vms.database.v1.system.SystemDeviceHealthSnapshotInput
+	(*SystemDeviceHealthSnapshotRef)(nil),             // 65: vms.database.v1.system.SystemDeviceHealthSnapshotRef
+	(*GetSystemDeviceHealthSnapshotsRequest)(nil),     // 66: vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest
+	(*GetSystemDeviceHealthSnapshotsResponse)(nil),    // 67: vms.database.v1.system.GetSystemDeviceHealthSnapshotsResponse
+	(*UpsertSystemDeviceHealthSnapshotsRequest)(nil),  // 68: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest
+	(*UpsertSystemDeviceHealthSnapshotsResponse)(nil), // 69: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsResponse
+	(*SystemWebhookEndpoint)(nil),                     // 70: vms.database.v1.system.SystemWebhookEndpoint
+	(*ListSystemWebhookEndpointsRequest)(nil),         // 71: vms.database.v1.system.ListSystemWebhookEndpointsRequest
+	(*ListSystemWebhookEndpointsResponse)(nil),        // 72: vms.database.v1.system.ListSystemWebhookEndpointsResponse
+	(*CreateSystemWebhookEndpointRequest)(nil),        // 73: vms.database.v1.system.CreateSystemWebhookEndpointRequest
+	(*CreateSystemWebhookEndpointResponse)(nil),       // 74: vms.database.v1.system.CreateSystemWebhookEndpointResponse
+	(*UpdateSystemWebhookEndpointRequest)(nil),        // 75: vms.database.v1.system.UpdateSystemWebhookEndpointRequest
+	(*UpdateSystemWebhookEndpointResponse)(nil),       // 76: vms.database.v1.system.UpdateSystemWebhookEndpointResponse
+	(*DeleteSystemWebhookEndpointRequest)(nil),        // 77: vms.database.v1.system.DeleteSystemWebhookEndpointRequest
+	(*DeleteSystemWebhookEndpointResponse)(nil),       // 78: vms.database.v1.system.DeleteSystemWebhookEndpointResponse
+	(*SystemWebhookDelivery)(nil),                     // 79: vms.database.v1.system.SystemWebhookDelivery
+	(*ListSystemWebhookDeliveriesRequest)(nil),        // 80: vms.database.v1.system.ListSystemWebhookDeliveriesRequest
+	(*ListSystemWebhookDeliveriesResponse)(nil),       // 81: vms.database.v1.system.ListSystemWebhookDeliveriesResponse
+	(*TestSystemWebhookEndpointRequest)(nil),          // 82: vms.database.v1.system.TestSystemWebhookEndpointRequest
+	(*TestSystemWebhookEndpointResponse)(nil),         // 83: vms.database.v1.system.TestSystemWebhookEndpointResponse
+	(*RetrySystemWebhookDeliveryRequest)(nil),         // 84: vms.database.v1.system.RetrySystemWebhookDeliveryRequest
+	(*RetrySystemWebhookDeliveryResponse)(nil),        // 85: vms.database.v1.system.RetrySystemWebhookDeliveryResponse
+	(*common.RequestContext)(nil),                     // 86: vms.common.v1.RequestContext
+	(*timestamppb.Timestamp)(nil),                     // 87: google.protobuf.Timestamp
 }
 var file_database_system_database_system_proto_depIdxs = []int32{
-	80,  // 0: vms.database.v1.system.GetSystemConfigValueRequest.context:type_name -> vms.common.v1.RequestContext
-	80,  // 1: vms.database.v1.system.SetSystemConfigValueRequest.context:type_name -> vms.common.v1.RequestContext
-	81,  // 2: vms.database.v1.system.StorageIncidentMember.ended_at:type_name -> google.protobuf.Timestamp
-	81,  // 3: vms.database.v1.system.StorageIncidentMember.started_at:type_name -> google.protobuf.Timestamp
-	81,  // 4: vms.database.v1.system.StorageIncidentEvent.created_at:type_name -> google.protobuf.Timestamp
-	81,  // 5: vms.database.v1.system.StorageIncident.opened_at:type_name -> google.protobuf.Timestamp
-	81,  // 6: vms.database.v1.system.StorageIncident.recovered_at:type_name -> google.protobuf.Timestamp
-	81,  // 7: vms.database.v1.system.StorageIncident.closed_at:type_name -> google.protobuf.Timestamp
-	81,  // 8: vms.database.v1.system.StorageIncident.due_at:type_name -> google.protobuf.Timestamp
-	81,  // 9: vms.database.v1.system.StorageIncident.muted_until:type_name -> google.protobuf.Timestamp
+	86,  // 0: vms.database.v1.system.GetSystemConfigValueRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 1: vms.database.v1.system.SetSystemConfigValueRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 2: vms.database.v1.system.StorageIncidentMember.ended_at:type_name -> google.protobuf.Timestamp
+	87,  // 3: vms.database.v1.system.StorageIncidentMember.started_at:type_name -> google.protobuf.Timestamp
+	87,  // 4: vms.database.v1.system.StorageIncidentEvent.created_at:type_name -> google.protobuf.Timestamp
+	87,  // 5: vms.database.v1.system.StorageIncident.opened_at:type_name -> google.protobuf.Timestamp
+	87,  // 6: vms.database.v1.system.StorageIncident.recovered_at:type_name -> google.protobuf.Timestamp
+	87,  // 7: vms.database.v1.system.StorageIncident.closed_at:type_name -> google.protobuf.Timestamp
+	87,  // 8: vms.database.v1.system.StorageIncident.due_at:type_name -> google.protobuf.Timestamp
+	87,  // 9: vms.database.v1.system.StorageIncident.muted_until:type_name -> google.protobuf.Timestamp
 	10,  // 10: vms.database.v1.system.StorageIncident.members:type_name -> vms.database.v1.system.StorageIncidentMember
 	11,  // 11: vms.database.v1.system.StorageIncident.events:type_name -> vms.database.v1.system.StorageIncidentEvent
-	80,  // 12: vms.database.v1.system.ListStorageIncidentsRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 12: vms.database.v1.system.ListStorageIncidentsRequest.context:type_name -> vms.common.v1.RequestContext
 	12,  // 13: vms.database.v1.system.ListStorageIncidentsResponse.items:type_name -> vms.database.v1.system.StorageIncident
-	80,  // 14: vms.database.v1.system.UpdateStorageIncidentRequest.context:type_name -> vms.common.v1.RequestContext
-	81,  // 15: vms.database.v1.system.UpdateStorageIncidentRequest.due_at:type_name -> google.protobuf.Timestamp
-	81,  // 16: vms.database.v1.system.UpdateStorageIncidentRequest.muted_until:type_name -> google.protobuf.Timestamp
+	86,  // 14: vms.database.v1.system.UpdateStorageIncidentRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 15: vms.database.v1.system.UpdateStorageIncidentRequest.due_at:type_name -> google.protobuf.Timestamp
+	87,  // 16: vms.database.v1.system.UpdateStorageIncidentRequest.muted_until:type_name -> google.protobuf.Timestamp
 	12,  // 17: vms.database.v1.system.UpdateStorageIncidentResponse.item:type_name -> vms.database.v1.system.StorageIncident
 	0,   // 18: vms.database.v1.system.SystemAlert.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	81,  // 19: vms.database.v1.system.SystemAlert.acknowledged_at:type_name -> google.protobuf.Timestamp
-	81,  // 20: vms.database.v1.system.SystemAlert.resolved_at:type_name -> google.protobuf.Timestamp
-	81,  // 21: vms.database.v1.system.SystemAlert.created_at:type_name -> google.protobuf.Timestamp
-	81,  // 22: vms.database.v1.system.SystemAlert.updated_at:type_name -> google.protobuf.Timestamp
-	80,  // 23: vms.database.v1.system.UpsertSystemAlertRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 19: vms.database.v1.system.SystemAlert.acknowledged_at:type_name -> google.protobuf.Timestamp
+	87,  // 20: vms.database.v1.system.SystemAlert.resolved_at:type_name -> google.protobuf.Timestamp
+	87,  // 21: vms.database.v1.system.SystemAlert.created_at:type_name -> google.protobuf.Timestamp
+	87,  // 22: vms.database.v1.system.SystemAlert.updated_at:type_name -> google.protobuf.Timestamp
+	86,  // 23: vms.database.v1.system.UpsertSystemAlertRequest.context:type_name -> vms.common.v1.RequestContext
 	0,   // 24: vms.database.v1.system.UpsertSystemAlertRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
 	17,  // 25: vms.database.v1.system.UpsertSystemAlertResponse.alert:type_name -> vms.database.v1.system.SystemAlert
-	80,  // 26: vms.database.v1.system.ListSystemAlertsRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 26: vms.database.v1.system.ListSystemAlertsRequest.context:type_name -> vms.common.v1.RequestContext
 	0,   // 27: vms.database.v1.system.ListSystemAlertsRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
 	17,  // 28: vms.database.v1.system.ListSystemAlertsResponse.items:type_name -> vms.database.v1.system.SystemAlert
-	80,  // 29: vms.database.v1.system.CountSystemAlertsRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 29: vms.database.v1.system.CountSystemAlertsRequest.context:type_name -> vms.common.v1.RequestContext
 	0,   // 30: vms.database.v1.system.CountSystemAlertsRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	80,  // 31: vms.database.v1.system.AcknowledgeSystemAlertRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 31: vms.database.v1.system.AcknowledgeSystemAlertRequest.context:type_name -> vms.common.v1.RequestContext
 	17,  // 32: vms.database.v1.system.AcknowledgeSystemAlertResponse.alert:type_name -> vms.database.v1.system.SystemAlert
-	80,  // 33: vms.database.v1.system.ResolveSystemAlertRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 33: vms.database.v1.system.ResolveSystemAlertRequest.context:type_name -> vms.common.v1.RequestContext
 	17,  // 34: vms.database.v1.system.ResolveSystemAlertResponse.alert:type_name -> vms.database.v1.system.SystemAlert
 	0,   // 35: vms.database.v1.system.SystemExternalEvent.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	81,  // 36: vms.database.v1.system.SystemExternalEvent.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 37: vms.database.v1.system.RecordSystemExternalEventRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 36: vms.database.v1.system.SystemExternalEvent.created_at:type_name -> google.protobuf.Timestamp
+	86,  // 37: vms.database.v1.system.RecordSystemExternalEventRequest.context:type_name -> vms.common.v1.RequestContext
 	0,   // 38: vms.database.v1.system.RecordSystemExternalEventRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
 	28,  // 39: vms.database.v1.system.RecordSystemExternalEventResponse.event:type_name -> vms.database.v1.system.SystemExternalEvent
 	0,   // 40: vms.database.v1.system.SystemEvent.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
 	1,   // 41: vms.database.v1.system.SystemEvent.state:type_name -> vms.database.v1.system.SystemEventState
-	81,  // 42: vms.database.v1.system.SystemEvent.acknowledged_at:type_name -> google.protobuf.Timestamp
-	81,  // 43: vms.database.v1.system.SystemEvent.resolved_at:type_name -> google.protobuf.Timestamp
-	81,  // 44: vms.database.v1.system.SystemEvent.created_at:type_name -> google.protobuf.Timestamp
-	81,  // 45: vms.database.v1.system.SystemEvent.updated_at:type_name -> google.protobuf.Timestamp
-	80,  // 46: vms.database.v1.system.ListSystemEventsRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 42: vms.database.v1.system.SystemEvent.acknowledged_at:type_name -> google.protobuf.Timestamp
+	87,  // 43: vms.database.v1.system.SystemEvent.resolved_at:type_name -> google.protobuf.Timestamp
+	87,  // 44: vms.database.v1.system.SystemEvent.created_at:type_name -> google.protobuf.Timestamp
+	87,  // 45: vms.database.v1.system.SystemEvent.updated_at:type_name -> google.protobuf.Timestamp
+	86,  // 46: vms.database.v1.system.ListSystemEventsRequest.context:type_name -> vms.common.v1.RequestContext
 	1,   // 47: vms.database.v1.system.ListSystemEventsRequest.state:type_name -> vms.database.v1.system.SystemEventState
 	0,   // 48: vms.database.v1.system.ListSystemEventsRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
 	31,  // 49: vms.database.v1.system.ListSystemEventsResponse.items:type_name -> vms.database.v1.system.SystemEvent
-	81,  // 50: vms.database.v1.system.SystemEventAcknowledgement.acknowledged_at:type_name -> google.protobuf.Timestamp
-	81,  // 51: vms.database.v1.system.SystemEventAcknowledgement.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 52: vms.database.v1.system.ListSystemEventAcknowledgementsRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 50: vms.database.v1.system.SystemEventAcknowledgement.acknowledged_at:type_name -> google.protobuf.Timestamp
+	87,  // 51: vms.database.v1.system.SystemEventAcknowledgement.created_at:type_name -> google.protobuf.Timestamp
+	86,  // 52: vms.database.v1.system.ListSystemEventAcknowledgementsRequest.context:type_name -> vms.common.v1.RequestContext
 	34,  // 53: vms.database.v1.system.ListSystemEventAcknowledgementsResponse.items:type_name -> vms.database.v1.system.SystemEventAcknowledgement
-	80,  // 54: vms.database.v1.system.AcknowledgeSystemEventRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 54: vms.database.v1.system.AcknowledgeSystemEventRequest.context:type_name -> vms.common.v1.RequestContext
 	31,  // 55: vms.database.v1.system.AcknowledgeSystemEventResponse.event:type_name -> vms.database.v1.system.SystemEvent
-	80,  // 56: vms.database.v1.system.ResolveSystemEventRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 56: vms.database.v1.system.ResolveSystemEventRequest.context:type_name -> vms.common.v1.RequestContext
 	31,  // 57: vms.database.v1.system.ResolveSystemEventResponse.event:type_name -> vms.database.v1.system.SystemEvent
 	0,   // 58: vms.database.v1.system.SystemDeviceHealthEvent.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	81,  // 59: vms.database.v1.system.SystemDeviceHealthEvent.occurred_at:type_name -> google.protobuf.Timestamp
-	80,  // 60: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.context:type_name -> vms.common.v1.RequestContext
-	0,   // 61: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	81,  // 62: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.start_at:type_name -> google.protobuf.Timestamp
-	81,  // 63: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.end_at:type_name -> google.protobuf.Timestamp
-	41,  // 64: vms.database.v1.system.ListSystemDeviceHealthEventsResponse.items:type_name -> vms.database.v1.system.SystemDeviceHealthEvent
-	44,  // 65: vms.database.v1.system.ListSystemDeviceHealthEventsResponse.availability:type_name -> vms.database.v1.system.DeviceAvailability
-	81,  // 66: vms.database.v1.system.DeviceAvailability.last_failure_at:type_name -> google.protobuf.Timestamp
-	81,  // 67: vms.database.v1.system.DeviceAvailability.last_resolution_at:type_name -> google.protobuf.Timestamp
-	81,  // 68: vms.database.v1.system.VideoQuality.observed_at:type_name -> google.protobuf.Timestamp
-	80,  // 69: vms.database.v1.system.ReconcileRecordingCoverageRequest.context:type_name -> vms.common.v1.RequestContext
-	80,  // 70: vms.database.v1.system.ReportDeviceConnectivityRequest.context:type_name -> vms.common.v1.RequestContext
-	81,  // 71: vms.database.v1.system.ReportDeviceConnectivityRequest.observed_at:type_name -> google.protobuf.Timestamp
-	45,  // 72: vms.database.v1.system.ReportDeviceConnectivityRequest.quality:type_name -> vms.database.v1.system.VideoQuality
-	50,  // 73: vms.database.v1.system.DeviceStorage.channels:type_name -> vms.database.v1.system.StorageChannel
-	81,  // 74: vms.database.v1.system.DeviceStorage.observed_at:type_name -> google.protobuf.Timestamp
-	81,  // 75: vms.database.v1.system.DeviceStorage.last_conclusive_observed_at:type_name -> google.protobuf.Timestamp
-	80,  // 76: vms.database.v1.system.ReportDeviceStorageRequest.context:type_name -> vms.common.v1.RequestContext
-	81,  // 77: vms.database.v1.system.ReportDeviceStorageRequest.observed_at:type_name -> google.protobuf.Timestamp
-	51,  // 78: vms.database.v1.system.ReportDeviceStorageRequest.storage:type_name -> vms.database.v1.system.DeviceStorage
-	81,  // 79: vms.database.v1.system.SystemDeviceHealthSnapshot.captured_at:type_name -> google.protobuf.Timestamp
-	81,  // 80: vms.database.v1.system.SystemDeviceHealthSnapshot.last_signal_at:type_name -> google.protobuf.Timestamp
-	45,  // 81: vms.database.v1.system.SystemDeviceHealthSnapshot.quality:type_name -> vms.database.v1.system.VideoQuality
-	51,  // 82: vms.database.v1.system.SystemDeviceHealthSnapshot.storage:type_name -> vms.database.v1.system.DeviceStorage
-	80,  // 83: vms.database.v1.system.ListSystemFleetInventoryRequest.context:type_name -> vms.common.v1.RequestContext
-	54,  // 84: vms.database.v1.system.SystemFleetInventoryItem.catalog:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
-	81,  // 85: vms.database.v1.system.SystemFleetInventoryItem.updated_at:type_name -> google.protobuf.Timestamp
-	17,  // 86: vms.database.v1.system.SystemFleetInventoryItem.last_alert:type_name -> vms.database.v1.system.SystemAlert
-	54,  // 87: vms.database.v1.system.SystemFleetInventoryItem.latest_snapshot:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
-	56,  // 88: vms.database.v1.system.ListSystemFleetInventoryResponse.items:type_name -> vms.database.v1.system.SystemFleetInventoryItem
-	80,  // 89: vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest.context:type_name -> vms.common.v1.RequestContext
-	59,  // 90: vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest.refs:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshotRef
-	54,  // 91: vms.database.v1.system.GetSystemDeviceHealthSnapshotsResponse.items:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
-	80,  // 92: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest.context:type_name -> vms.common.v1.RequestContext
-	58,  // 93: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest.items:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshotInput
-	54,  // 94: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsResponse.items:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
-	2,   // 95: vms.database.v1.system.SystemWebhookEndpoint.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
-	0,   // 96: vms.database.v1.system.SystemWebhookEndpoint.min_severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	4,   // 97: vms.database.v1.system.SystemWebhookEndpoint.last_delivery_status:type_name -> vms.database.v1.system.SystemWebhookDeliveryStatus
-	81,  // 98: vms.database.v1.system.SystemWebhookEndpoint.last_delivery_attempted_at:type_name -> google.protobuf.Timestamp
-	81,  // 99: vms.database.v1.system.SystemWebhookEndpoint.created_at:type_name -> google.protobuf.Timestamp
-	81,  // 100: vms.database.v1.system.SystemWebhookEndpoint.updated_at:type_name -> google.protobuf.Timestamp
-	80,  // 101: vms.database.v1.system.ListSystemWebhookEndpointsRequest.context:type_name -> vms.common.v1.RequestContext
-	2,   // 102: vms.database.v1.system.ListSystemWebhookEndpointsRequest.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
-	64,  // 103: vms.database.v1.system.ListSystemWebhookEndpointsResponse.items:type_name -> vms.database.v1.system.SystemWebhookEndpoint
-	80,  // 104: vms.database.v1.system.CreateSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
-	2,   // 105: vms.database.v1.system.CreateSystemWebhookEndpointRequest.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
-	0,   // 106: vms.database.v1.system.CreateSystemWebhookEndpointRequest.min_severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	64,  // 107: vms.database.v1.system.CreateSystemWebhookEndpointResponse.endpoint:type_name -> vms.database.v1.system.SystemWebhookEndpoint
-	80,  // 108: vms.database.v1.system.UpdateSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
-	2,   // 109: vms.database.v1.system.UpdateSystemWebhookEndpointRequest.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
-	0,   // 110: vms.database.v1.system.UpdateSystemWebhookEndpointRequest.min_severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	64,  // 111: vms.database.v1.system.UpdateSystemWebhookEndpointResponse.endpoint:type_name -> vms.database.v1.system.SystemWebhookEndpoint
-	80,  // 112: vms.database.v1.system.DeleteSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
-	3,   // 113: vms.database.v1.system.SystemWebhookDelivery.endpoint_scope:type_name -> vms.database.v1.system.SystemWebhookDeliveryScope
-	4,   // 114: vms.database.v1.system.SystemWebhookDelivery.status:type_name -> vms.database.v1.system.SystemWebhookDeliveryStatus
-	81,  // 115: vms.database.v1.system.SystemWebhookDelivery.attempted_at:type_name -> google.protobuf.Timestamp
-	81,  // 116: vms.database.v1.system.SystemWebhookDelivery.created_at:type_name -> google.protobuf.Timestamp
-	81,  // 117: vms.database.v1.system.SystemWebhookDelivery.next_attempt_at:type_name -> google.protobuf.Timestamp
-	80,  // 118: vms.database.v1.system.ListSystemWebhookDeliveriesRequest.context:type_name -> vms.common.v1.RequestContext
-	4,   // 119: vms.database.v1.system.ListSystemWebhookDeliveriesRequest.status:type_name -> vms.database.v1.system.SystemWebhookDeliveryStatus
-	73,  // 120: vms.database.v1.system.ListSystemWebhookDeliveriesResponse.items:type_name -> vms.database.v1.system.SystemWebhookDelivery
-	80,  // 121: vms.database.v1.system.TestSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
-	5,   // 122: vms.database.v1.system.TestSystemWebhookEndpointRequest.mode:type_name -> vms.database.v1.system.SystemWebhookTestMode
-	0,   // 123: vms.database.v1.system.TestSystemWebhookEndpointRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
-	73,  // 124: vms.database.v1.system.TestSystemWebhookEndpointResponse.delivery:type_name -> vms.database.v1.system.SystemWebhookDelivery
-	80,  // 125: vms.database.v1.system.RetrySystemWebhookDeliveryRequest.context:type_name -> vms.common.v1.RequestContext
-	73,  // 126: vms.database.v1.system.RetrySystemWebhookDeliveryResponse.delivery:type_name -> vms.database.v1.system.SystemWebhookDelivery
-	6,   // 127: vms.database.v1.system.VmsDatabaseSystemService.GetSystemConfigValue:input_type -> vms.database.v1.system.GetSystemConfigValueRequest
-	8,   // 128: vms.database.v1.system.VmsDatabaseSystemService.SetSystemConfigValue:input_type -> vms.database.v1.system.SetSystemConfigValueRequest
-	18,  // 129: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemAlert:input_type -> vms.database.v1.system.UpsertSystemAlertRequest
-	46,  // 130: vms.database.v1.system.VmsDatabaseSystemService.ReconcileRecordingCoverage:input_type -> vms.database.v1.system.ReconcileRecordingCoverageRequest
-	13,  // 131: vms.database.v1.system.VmsDatabaseSystemService.ListStorageIncidents:input_type -> vms.database.v1.system.ListStorageIncidentsRequest
-	15,  // 132: vms.database.v1.system.VmsDatabaseSystemService.UpdateStorageIncident:input_type -> vms.database.v1.system.UpdateStorageIncidentRequest
-	20,  // 133: vms.database.v1.system.VmsDatabaseSystemService.ListSystemAlerts:input_type -> vms.database.v1.system.ListSystemAlertsRequest
-	22,  // 134: vms.database.v1.system.VmsDatabaseSystemService.CountSystemAlerts:input_type -> vms.database.v1.system.CountSystemAlertsRequest
-	24,  // 135: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemAlert:input_type -> vms.database.v1.system.AcknowledgeSystemAlertRequest
-	26,  // 136: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemAlert:input_type -> vms.database.v1.system.ResolveSystemAlertRequest
-	29,  // 137: vms.database.v1.system.VmsDatabaseSystemService.RecordSystemExternalEvent:input_type -> vms.database.v1.system.RecordSystemExternalEventRequest
-	32,  // 138: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEvents:input_type -> vms.database.v1.system.ListSystemEventsRequest
-	35,  // 139: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEventAcknowledgements:input_type -> vms.database.v1.system.ListSystemEventAcknowledgementsRequest
-	37,  // 140: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemEvent:input_type -> vms.database.v1.system.AcknowledgeSystemEventRequest
-	39,  // 141: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemEvent:input_type -> vms.database.v1.system.ResolveSystemEventRequest
-	42,  // 142: vms.database.v1.system.VmsDatabaseSystemService.ListSystemDeviceHealthEvents:input_type -> vms.database.v1.system.ListSystemDeviceHealthEventsRequest
-	48,  // 143: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceConnectivity:input_type -> vms.database.v1.system.ReportDeviceConnectivityRequest
-	48,  // 144: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceVideoQuality:input_type -> vms.database.v1.system.ReportDeviceConnectivityRequest
-	52,  // 145: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceStorage:input_type -> vms.database.v1.system.ReportDeviceStorageRequest
-	60,  // 146: vms.database.v1.system.VmsDatabaseSystemService.GetSystemDeviceHealthSnapshots:input_type -> vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest
-	55,  // 147: vms.database.v1.system.VmsDatabaseSystemService.ListSystemFleetInventory:input_type -> vms.database.v1.system.ListSystemFleetInventoryRequest
-	62,  // 148: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemDeviceHealthSnapshots:input_type -> vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest
-	65,  // 149: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookEndpoints:input_type -> vms.database.v1.system.ListSystemWebhookEndpointsRequest
-	67,  // 150: vms.database.v1.system.VmsDatabaseSystemService.CreateSystemWebhookEndpoint:input_type -> vms.database.v1.system.CreateSystemWebhookEndpointRequest
-	69,  // 151: vms.database.v1.system.VmsDatabaseSystemService.UpdateSystemWebhookEndpoint:input_type -> vms.database.v1.system.UpdateSystemWebhookEndpointRequest
-	71,  // 152: vms.database.v1.system.VmsDatabaseSystemService.DeleteSystemWebhookEndpoint:input_type -> vms.database.v1.system.DeleteSystemWebhookEndpointRequest
-	74,  // 153: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookDeliveries:input_type -> vms.database.v1.system.ListSystemWebhookDeliveriesRequest
-	76,  // 154: vms.database.v1.system.VmsDatabaseSystemService.TestSystemWebhookEndpoint:input_type -> vms.database.v1.system.TestSystemWebhookEndpointRequest
-	78,  // 155: vms.database.v1.system.VmsDatabaseSystemService.RetrySystemWebhookDelivery:input_type -> vms.database.v1.system.RetrySystemWebhookDeliveryRequest
-	7,   // 156: vms.database.v1.system.VmsDatabaseSystemService.GetSystemConfigValue:output_type -> vms.database.v1.system.GetSystemConfigValueResponse
-	9,   // 157: vms.database.v1.system.VmsDatabaseSystemService.SetSystemConfigValue:output_type -> vms.database.v1.system.SetSystemConfigValueResponse
-	19,  // 158: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemAlert:output_type -> vms.database.v1.system.UpsertSystemAlertResponse
-	47,  // 159: vms.database.v1.system.VmsDatabaseSystemService.ReconcileRecordingCoverage:output_type -> vms.database.v1.system.ReconcileRecordingCoverageResponse
-	14,  // 160: vms.database.v1.system.VmsDatabaseSystemService.ListStorageIncidents:output_type -> vms.database.v1.system.ListStorageIncidentsResponse
-	16,  // 161: vms.database.v1.system.VmsDatabaseSystemService.UpdateStorageIncident:output_type -> vms.database.v1.system.UpdateStorageIncidentResponse
-	21,  // 162: vms.database.v1.system.VmsDatabaseSystemService.ListSystemAlerts:output_type -> vms.database.v1.system.ListSystemAlertsResponse
-	23,  // 163: vms.database.v1.system.VmsDatabaseSystemService.CountSystemAlerts:output_type -> vms.database.v1.system.CountSystemAlertsResponse
-	25,  // 164: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemAlert:output_type -> vms.database.v1.system.AcknowledgeSystemAlertResponse
-	27,  // 165: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemAlert:output_type -> vms.database.v1.system.ResolveSystemAlertResponse
-	30,  // 166: vms.database.v1.system.VmsDatabaseSystemService.RecordSystemExternalEvent:output_type -> vms.database.v1.system.RecordSystemExternalEventResponse
-	33,  // 167: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEvents:output_type -> vms.database.v1.system.ListSystemEventsResponse
-	36,  // 168: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEventAcknowledgements:output_type -> vms.database.v1.system.ListSystemEventAcknowledgementsResponse
-	38,  // 169: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemEvent:output_type -> vms.database.v1.system.AcknowledgeSystemEventResponse
-	40,  // 170: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemEvent:output_type -> vms.database.v1.system.ResolveSystemEventResponse
-	43,  // 171: vms.database.v1.system.VmsDatabaseSystemService.ListSystemDeviceHealthEvents:output_type -> vms.database.v1.system.ListSystemDeviceHealthEventsResponse
-	49,  // 172: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceConnectivity:output_type -> vms.database.v1.system.ReportDeviceConnectivityResponse
-	49,  // 173: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceVideoQuality:output_type -> vms.database.v1.system.ReportDeviceConnectivityResponse
-	53,  // 174: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceStorage:output_type -> vms.database.v1.system.ReportDeviceStorageResponse
-	61,  // 175: vms.database.v1.system.VmsDatabaseSystemService.GetSystemDeviceHealthSnapshots:output_type -> vms.database.v1.system.GetSystemDeviceHealthSnapshotsResponse
-	57,  // 176: vms.database.v1.system.VmsDatabaseSystemService.ListSystemFleetInventory:output_type -> vms.database.v1.system.ListSystemFleetInventoryResponse
-	63,  // 177: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemDeviceHealthSnapshots:output_type -> vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsResponse
-	66,  // 178: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookEndpoints:output_type -> vms.database.v1.system.ListSystemWebhookEndpointsResponse
-	68,  // 179: vms.database.v1.system.VmsDatabaseSystemService.CreateSystemWebhookEndpoint:output_type -> vms.database.v1.system.CreateSystemWebhookEndpointResponse
-	70,  // 180: vms.database.v1.system.VmsDatabaseSystemService.UpdateSystemWebhookEndpoint:output_type -> vms.database.v1.system.UpdateSystemWebhookEndpointResponse
-	72,  // 181: vms.database.v1.system.VmsDatabaseSystemService.DeleteSystemWebhookEndpoint:output_type -> vms.database.v1.system.DeleteSystemWebhookEndpointResponse
-	75,  // 182: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookDeliveries:output_type -> vms.database.v1.system.ListSystemWebhookDeliveriesResponse
-	77,  // 183: vms.database.v1.system.VmsDatabaseSystemService.TestSystemWebhookEndpoint:output_type -> vms.database.v1.system.TestSystemWebhookEndpointResponse
-	79,  // 184: vms.database.v1.system.VmsDatabaseSystemService.RetrySystemWebhookDelivery:output_type -> vms.database.v1.system.RetrySystemWebhookDeliveryResponse
-	156, // [156:185] is the sub-list for method output_type
-	127, // [127:156] is the sub-list for method input_type
-	127, // [127:127] is the sub-list for extension type_name
-	127, // [127:127] is the sub-list for extension extendee
-	0,   // [0:127] is the sub-list for field type_name
+	87,  // 59: vms.database.v1.system.SystemDeviceHealthEvent.occurred_at:type_name -> google.protobuf.Timestamp
+	87,  // 60: vms.database.v1.system.VideoReceptionSample.observed_at:type_name -> google.protobuf.Timestamp
+	86,  // 61: vms.database.v1.system.ReportVideoReceptionRequest.context:type_name -> vms.common.v1.RequestContext
+	42,  // 62: vms.database.v1.system.ReportVideoReceptionRequest.items:type_name -> vms.database.v1.system.VideoReceptionSample
+	86,  // 63: vms.database.v1.system.ListVideoReceptionRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 64: vms.database.v1.system.VideoReceptionHour.hour_start:type_name -> google.protobuf.Timestamp
+	87,  // 65: vms.database.v1.system.VideoReceptionHour.last_observed_at:type_name -> google.protobuf.Timestamp
+	46,  // 66: vms.database.v1.system.ListVideoReceptionResponse.items:type_name -> vms.database.v1.system.VideoReceptionHour
+	86,  // 67: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.context:type_name -> vms.common.v1.RequestContext
+	0,   // 68: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
+	87,  // 69: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.start_at:type_name -> google.protobuf.Timestamp
+	87,  // 70: vms.database.v1.system.ListSystemDeviceHealthEventsRequest.end_at:type_name -> google.protobuf.Timestamp
+	41,  // 71: vms.database.v1.system.ListSystemDeviceHealthEventsResponse.items:type_name -> vms.database.v1.system.SystemDeviceHealthEvent
+	50,  // 72: vms.database.v1.system.ListSystemDeviceHealthEventsResponse.availability:type_name -> vms.database.v1.system.DeviceAvailability
+	87,  // 73: vms.database.v1.system.DeviceAvailability.last_failure_at:type_name -> google.protobuf.Timestamp
+	87,  // 74: vms.database.v1.system.DeviceAvailability.last_resolution_at:type_name -> google.protobuf.Timestamp
+	87,  // 75: vms.database.v1.system.VideoQuality.observed_at:type_name -> google.protobuf.Timestamp
+	86,  // 76: vms.database.v1.system.ReconcileRecordingCoverageRequest.context:type_name -> vms.common.v1.RequestContext
+	86,  // 77: vms.database.v1.system.ReportDeviceConnectivityRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 78: vms.database.v1.system.ReportDeviceConnectivityRequest.observed_at:type_name -> google.protobuf.Timestamp
+	51,  // 79: vms.database.v1.system.ReportDeviceConnectivityRequest.quality:type_name -> vms.database.v1.system.VideoQuality
+	56,  // 80: vms.database.v1.system.DeviceStorage.channels:type_name -> vms.database.v1.system.StorageChannel
+	87,  // 81: vms.database.v1.system.DeviceStorage.observed_at:type_name -> google.protobuf.Timestamp
+	87,  // 82: vms.database.v1.system.DeviceStorage.last_conclusive_observed_at:type_name -> google.protobuf.Timestamp
+	86,  // 83: vms.database.v1.system.ReportDeviceStorageRequest.context:type_name -> vms.common.v1.RequestContext
+	87,  // 84: vms.database.v1.system.ReportDeviceStorageRequest.observed_at:type_name -> google.protobuf.Timestamp
+	57,  // 85: vms.database.v1.system.ReportDeviceStorageRequest.storage:type_name -> vms.database.v1.system.DeviceStorage
+	87,  // 86: vms.database.v1.system.SystemDeviceHealthSnapshot.captured_at:type_name -> google.protobuf.Timestamp
+	87,  // 87: vms.database.v1.system.SystemDeviceHealthSnapshot.last_signal_at:type_name -> google.protobuf.Timestamp
+	51,  // 88: vms.database.v1.system.SystemDeviceHealthSnapshot.quality:type_name -> vms.database.v1.system.VideoQuality
+	57,  // 89: vms.database.v1.system.SystemDeviceHealthSnapshot.storage:type_name -> vms.database.v1.system.DeviceStorage
+	86,  // 90: vms.database.v1.system.ListSystemFleetInventoryRequest.context:type_name -> vms.common.v1.RequestContext
+	60,  // 91: vms.database.v1.system.SystemFleetInventoryItem.catalog:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
+	87,  // 92: vms.database.v1.system.SystemFleetInventoryItem.updated_at:type_name -> google.protobuf.Timestamp
+	17,  // 93: vms.database.v1.system.SystemFleetInventoryItem.last_alert:type_name -> vms.database.v1.system.SystemAlert
+	60,  // 94: vms.database.v1.system.SystemFleetInventoryItem.latest_snapshot:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
+	62,  // 95: vms.database.v1.system.ListSystemFleetInventoryResponse.items:type_name -> vms.database.v1.system.SystemFleetInventoryItem
+	86,  // 96: vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest.context:type_name -> vms.common.v1.RequestContext
+	65,  // 97: vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest.refs:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshotRef
+	60,  // 98: vms.database.v1.system.GetSystemDeviceHealthSnapshotsResponse.items:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
+	86,  // 99: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest.context:type_name -> vms.common.v1.RequestContext
+	64,  // 100: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest.items:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshotInput
+	60,  // 101: vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsResponse.items:type_name -> vms.database.v1.system.SystemDeviceHealthSnapshot
+	2,   // 102: vms.database.v1.system.SystemWebhookEndpoint.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
+	0,   // 103: vms.database.v1.system.SystemWebhookEndpoint.min_severity:type_name -> vms.database.v1.system.SystemAlertSeverity
+	4,   // 104: vms.database.v1.system.SystemWebhookEndpoint.last_delivery_status:type_name -> vms.database.v1.system.SystemWebhookDeliveryStatus
+	87,  // 105: vms.database.v1.system.SystemWebhookEndpoint.last_delivery_attempted_at:type_name -> google.protobuf.Timestamp
+	87,  // 106: vms.database.v1.system.SystemWebhookEndpoint.created_at:type_name -> google.protobuf.Timestamp
+	87,  // 107: vms.database.v1.system.SystemWebhookEndpoint.updated_at:type_name -> google.protobuf.Timestamp
+	86,  // 108: vms.database.v1.system.ListSystemWebhookEndpointsRequest.context:type_name -> vms.common.v1.RequestContext
+	2,   // 109: vms.database.v1.system.ListSystemWebhookEndpointsRequest.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
+	70,  // 110: vms.database.v1.system.ListSystemWebhookEndpointsResponse.items:type_name -> vms.database.v1.system.SystemWebhookEndpoint
+	86,  // 111: vms.database.v1.system.CreateSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
+	2,   // 112: vms.database.v1.system.CreateSystemWebhookEndpointRequest.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
+	0,   // 113: vms.database.v1.system.CreateSystemWebhookEndpointRequest.min_severity:type_name -> vms.database.v1.system.SystemAlertSeverity
+	70,  // 114: vms.database.v1.system.CreateSystemWebhookEndpointResponse.endpoint:type_name -> vms.database.v1.system.SystemWebhookEndpoint
+	86,  // 115: vms.database.v1.system.UpdateSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
+	2,   // 116: vms.database.v1.system.UpdateSystemWebhookEndpointRequest.status:type_name -> vms.database.v1.system.SystemWebhookEndpointStatus
+	0,   // 117: vms.database.v1.system.UpdateSystemWebhookEndpointRequest.min_severity:type_name -> vms.database.v1.system.SystemAlertSeverity
+	70,  // 118: vms.database.v1.system.UpdateSystemWebhookEndpointResponse.endpoint:type_name -> vms.database.v1.system.SystemWebhookEndpoint
+	86,  // 119: vms.database.v1.system.DeleteSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
+	3,   // 120: vms.database.v1.system.SystemWebhookDelivery.endpoint_scope:type_name -> vms.database.v1.system.SystemWebhookDeliveryScope
+	4,   // 121: vms.database.v1.system.SystemWebhookDelivery.status:type_name -> vms.database.v1.system.SystemWebhookDeliveryStatus
+	87,  // 122: vms.database.v1.system.SystemWebhookDelivery.attempted_at:type_name -> google.protobuf.Timestamp
+	87,  // 123: vms.database.v1.system.SystemWebhookDelivery.created_at:type_name -> google.protobuf.Timestamp
+	87,  // 124: vms.database.v1.system.SystemWebhookDelivery.next_attempt_at:type_name -> google.protobuf.Timestamp
+	86,  // 125: vms.database.v1.system.ListSystemWebhookDeliveriesRequest.context:type_name -> vms.common.v1.RequestContext
+	4,   // 126: vms.database.v1.system.ListSystemWebhookDeliveriesRequest.status:type_name -> vms.database.v1.system.SystemWebhookDeliveryStatus
+	79,  // 127: vms.database.v1.system.ListSystemWebhookDeliveriesResponse.items:type_name -> vms.database.v1.system.SystemWebhookDelivery
+	86,  // 128: vms.database.v1.system.TestSystemWebhookEndpointRequest.context:type_name -> vms.common.v1.RequestContext
+	5,   // 129: vms.database.v1.system.TestSystemWebhookEndpointRequest.mode:type_name -> vms.database.v1.system.SystemWebhookTestMode
+	0,   // 130: vms.database.v1.system.TestSystemWebhookEndpointRequest.severity:type_name -> vms.database.v1.system.SystemAlertSeverity
+	79,  // 131: vms.database.v1.system.TestSystemWebhookEndpointResponse.delivery:type_name -> vms.database.v1.system.SystemWebhookDelivery
+	86,  // 132: vms.database.v1.system.RetrySystemWebhookDeliveryRequest.context:type_name -> vms.common.v1.RequestContext
+	79,  // 133: vms.database.v1.system.RetrySystemWebhookDeliveryResponse.delivery:type_name -> vms.database.v1.system.SystemWebhookDelivery
+	6,   // 134: vms.database.v1.system.VmsDatabaseSystemService.GetSystemConfigValue:input_type -> vms.database.v1.system.GetSystemConfigValueRequest
+	8,   // 135: vms.database.v1.system.VmsDatabaseSystemService.SetSystemConfigValue:input_type -> vms.database.v1.system.SetSystemConfigValueRequest
+	18,  // 136: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemAlert:input_type -> vms.database.v1.system.UpsertSystemAlertRequest
+	52,  // 137: vms.database.v1.system.VmsDatabaseSystemService.ReconcileRecordingCoverage:input_type -> vms.database.v1.system.ReconcileRecordingCoverageRequest
+	13,  // 138: vms.database.v1.system.VmsDatabaseSystemService.ListStorageIncidents:input_type -> vms.database.v1.system.ListStorageIncidentsRequest
+	15,  // 139: vms.database.v1.system.VmsDatabaseSystemService.UpdateStorageIncident:input_type -> vms.database.v1.system.UpdateStorageIncidentRequest
+	20,  // 140: vms.database.v1.system.VmsDatabaseSystemService.ListSystemAlerts:input_type -> vms.database.v1.system.ListSystemAlertsRequest
+	22,  // 141: vms.database.v1.system.VmsDatabaseSystemService.CountSystemAlerts:input_type -> vms.database.v1.system.CountSystemAlertsRequest
+	24,  // 142: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemAlert:input_type -> vms.database.v1.system.AcknowledgeSystemAlertRequest
+	26,  // 143: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemAlert:input_type -> vms.database.v1.system.ResolveSystemAlertRequest
+	29,  // 144: vms.database.v1.system.VmsDatabaseSystemService.RecordSystemExternalEvent:input_type -> vms.database.v1.system.RecordSystemExternalEventRequest
+	32,  // 145: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEvents:input_type -> vms.database.v1.system.ListSystemEventsRequest
+	35,  // 146: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEventAcknowledgements:input_type -> vms.database.v1.system.ListSystemEventAcknowledgementsRequest
+	37,  // 147: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemEvent:input_type -> vms.database.v1.system.AcknowledgeSystemEventRequest
+	39,  // 148: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemEvent:input_type -> vms.database.v1.system.ResolveSystemEventRequest
+	48,  // 149: vms.database.v1.system.VmsDatabaseSystemService.ListSystemDeviceHealthEvents:input_type -> vms.database.v1.system.ListSystemDeviceHealthEventsRequest
+	54,  // 150: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceConnectivity:input_type -> vms.database.v1.system.ReportDeviceConnectivityRequest
+	54,  // 151: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceVideoQuality:input_type -> vms.database.v1.system.ReportDeviceConnectivityRequest
+	43,  // 152: vms.database.v1.system.VmsDatabaseSystemService.ReportVideoReception:input_type -> vms.database.v1.system.ReportVideoReceptionRequest
+	45,  // 153: vms.database.v1.system.VmsDatabaseSystemService.ListVideoReception:input_type -> vms.database.v1.system.ListVideoReceptionRequest
+	58,  // 154: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceStorage:input_type -> vms.database.v1.system.ReportDeviceStorageRequest
+	66,  // 155: vms.database.v1.system.VmsDatabaseSystemService.GetSystemDeviceHealthSnapshots:input_type -> vms.database.v1.system.GetSystemDeviceHealthSnapshotsRequest
+	61,  // 156: vms.database.v1.system.VmsDatabaseSystemService.ListSystemFleetInventory:input_type -> vms.database.v1.system.ListSystemFleetInventoryRequest
+	68,  // 157: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemDeviceHealthSnapshots:input_type -> vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsRequest
+	71,  // 158: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookEndpoints:input_type -> vms.database.v1.system.ListSystemWebhookEndpointsRequest
+	73,  // 159: vms.database.v1.system.VmsDatabaseSystemService.CreateSystemWebhookEndpoint:input_type -> vms.database.v1.system.CreateSystemWebhookEndpointRequest
+	75,  // 160: vms.database.v1.system.VmsDatabaseSystemService.UpdateSystemWebhookEndpoint:input_type -> vms.database.v1.system.UpdateSystemWebhookEndpointRequest
+	77,  // 161: vms.database.v1.system.VmsDatabaseSystemService.DeleteSystemWebhookEndpoint:input_type -> vms.database.v1.system.DeleteSystemWebhookEndpointRequest
+	80,  // 162: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookDeliveries:input_type -> vms.database.v1.system.ListSystemWebhookDeliveriesRequest
+	82,  // 163: vms.database.v1.system.VmsDatabaseSystemService.TestSystemWebhookEndpoint:input_type -> vms.database.v1.system.TestSystemWebhookEndpointRequest
+	84,  // 164: vms.database.v1.system.VmsDatabaseSystemService.RetrySystemWebhookDelivery:input_type -> vms.database.v1.system.RetrySystemWebhookDeliveryRequest
+	7,   // 165: vms.database.v1.system.VmsDatabaseSystemService.GetSystemConfigValue:output_type -> vms.database.v1.system.GetSystemConfigValueResponse
+	9,   // 166: vms.database.v1.system.VmsDatabaseSystemService.SetSystemConfigValue:output_type -> vms.database.v1.system.SetSystemConfigValueResponse
+	19,  // 167: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemAlert:output_type -> vms.database.v1.system.UpsertSystemAlertResponse
+	53,  // 168: vms.database.v1.system.VmsDatabaseSystemService.ReconcileRecordingCoverage:output_type -> vms.database.v1.system.ReconcileRecordingCoverageResponse
+	14,  // 169: vms.database.v1.system.VmsDatabaseSystemService.ListStorageIncidents:output_type -> vms.database.v1.system.ListStorageIncidentsResponse
+	16,  // 170: vms.database.v1.system.VmsDatabaseSystemService.UpdateStorageIncident:output_type -> vms.database.v1.system.UpdateStorageIncidentResponse
+	21,  // 171: vms.database.v1.system.VmsDatabaseSystemService.ListSystemAlerts:output_type -> vms.database.v1.system.ListSystemAlertsResponse
+	23,  // 172: vms.database.v1.system.VmsDatabaseSystemService.CountSystemAlerts:output_type -> vms.database.v1.system.CountSystemAlertsResponse
+	25,  // 173: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemAlert:output_type -> vms.database.v1.system.AcknowledgeSystemAlertResponse
+	27,  // 174: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemAlert:output_type -> vms.database.v1.system.ResolveSystemAlertResponse
+	30,  // 175: vms.database.v1.system.VmsDatabaseSystemService.RecordSystemExternalEvent:output_type -> vms.database.v1.system.RecordSystemExternalEventResponse
+	33,  // 176: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEvents:output_type -> vms.database.v1.system.ListSystemEventsResponse
+	36,  // 177: vms.database.v1.system.VmsDatabaseSystemService.ListSystemEventAcknowledgements:output_type -> vms.database.v1.system.ListSystemEventAcknowledgementsResponse
+	38,  // 178: vms.database.v1.system.VmsDatabaseSystemService.AcknowledgeSystemEvent:output_type -> vms.database.v1.system.AcknowledgeSystemEventResponse
+	40,  // 179: vms.database.v1.system.VmsDatabaseSystemService.ResolveSystemEvent:output_type -> vms.database.v1.system.ResolveSystemEventResponse
+	49,  // 180: vms.database.v1.system.VmsDatabaseSystemService.ListSystemDeviceHealthEvents:output_type -> vms.database.v1.system.ListSystemDeviceHealthEventsResponse
+	55,  // 181: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceConnectivity:output_type -> vms.database.v1.system.ReportDeviceConnectivityResponse
+	55,  // 182: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceVideoQuality:output_type -> vms.database.v1.system.ReportDeviceConnectivityResponse
+	44,  // 183: vms.database.v1.system.VmsDatabaseSystemService.ReportVideoReception:output_type -> vms.database.v1.system.ReportVideoReceptionResponse
+	47,  // 184: vms.database.v1.system.VmsDatabaseSystemService.ListVideoReception:output_type -> vms.database.v1.system.ListVideoReceptionResponse
+	59,  // 185: vms.database.v1.system.VmsDatabaseSystemService.ReportDeviceStorage:output_type -> vms.database.v1.system.ReportDeviceStorageResponse
+	67,  // 186: vms.database.v1.system.VmsDatabaseSystemService.GetSystemDeviceHealthSnapshots:output_type -> vms.database.v1.system.GetSystemDeviceHealthSnapshotsResponse
+	63,  // 187: vms.database.v1.system.VmsDatabaseSystemService.ListSystemFleetInventory:output_type -> vms.database.v1.system.ListSystemFleetInventoryResponse
+	69,  // 188: vms.database.v1.system.VmsDatabaseSystemService.UpsertSystemDeviceHealthSnapshots:output_type -> vms.database.v1.system.UpsertSystemDeviceHealthSnapshotsResponse
+	72,  // 189: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookEndpoints:output_type -> vms.database.v1.system.ListSystemWebhookEndpointsResponse
+	74,  // 190: vms.database.v1.system.VmsDatabaseSystemService.CreateSystemWebhookEndpoint:output_type -> vms.database.v1.system.CreateSystemWebhookEndpointResponse
+	76,  // 191: vms.database.v1.system.VmsDatabaseSystemService.UpdateSystemWebhookEndpoint:output_type -> vms.database.v1.system.UpdateSystemWebhookEndpointResponse
+	78,  // 192: vms.database.v1.system.VmsDatabaseSystemService.DeleteSystemWebhookEndpoint:output_type -> vms.database.v1.system.DeleteSystemWebhookEndpointResponse
+	81,  // 193: vms.database.v1.system.VmsDatabaseSystemService.ListSystemWebhookDeliveries:output_type -> vms.database.v1.system.ListSystemWebhookDeliveriesResponse
+	83,  // 194: vms.database.v1.system.VmsDatabaseSystemService.TestSystemWebhookEndpoint:output_type -> vms.database.v1.system.TestSystemWebhookEndpointResponse
+	85,  // 195: vms.database.v1.system.VmsDatabaseSystemService.RetrySystemWebhookDelivery:output_type -> vms.database.v1.system.RetrySystemWebhookDeliveryResponse
+	165, // [165:196] is the sub-list for method output_type
+	134, // [134:165] is the sub-list for method input_type
+	134, // [134:134] is the sub-list for extension type_name
+	134, // [134:134] is the sub-list for extension extendee
+	0,   // [0:134] is the sub-list for field type_name
 }
 
 func init() { file_database_system_database_system_proto_init() }
@@ -7378,25 +7822,25 @@ func file_database_system_database_system_proto_init() {
 	file_database_system_database_system_proto_msgTypes[28].OneofWrappers = []any{}
 	file_database_system_database_system_proto_msgTypes[31].OneofWrappers = []any{}
 	file_database_system_database_system_proto_msgTypes[35].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[36].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[38].OneofWrappers = []any{}
 	file_database_system_database_system_proto_msgTypes[42].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[45].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[44].OneofWrappers = []any{}
 	file_database_system_database_system_proto_msgTypes[48].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[52].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[51].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[54].OneofWrappers = []any{}
 	file_database_system_database_system_proto_msgTypes[58].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[59].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[61].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[63].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[64].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[65].OneofWrappers = []any{}
 	file_database_system_database_system_proto_msgTypes[67].OneofWrappers = []any{}
-	file_database_system_database_system_proto_msgTypes[68].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[69].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[73].OneofWrappers = []any{}
+	file_database_system_database_system_proto_msgTypes[74].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_database_system_database_system_proto_rawDesc), len(file_database_system_database_system_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   74,
+			NumMessages:   80,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

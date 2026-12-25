@@ -190,6 +190,8 @@ message UpdateDvrRequest {
   optional vms.common.v1.DvrStatus status = 13;
   optional uint32 max_channels = 14;
   optional uint64 condominium_id = 15;
+  // Explicit removal. Mutually exclusive with condominium_id.
+  bool clear_condominium = 16;
 }
 
 message UpdateDvrResponse {

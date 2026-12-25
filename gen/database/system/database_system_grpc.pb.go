@@ -37,6 +37,8 @@ const (
 	VmsDatabaseSystemService_ListSystemDeviceHealthEvents_FullMethodName      = "/vms.database.v1.system.VmsDatabaseSystemService/ListSystemDeviceHealthEvents"
 	VmsDatabaseSystemService_ReportDeviceConnectivity_FullMethodName          = "/vms.database.v1.system.VmsDatabaseSystemService/ReportDeviceConnectivity"
 	VmsDatabaseSystemService_ReportDeviceVideoQuality_FullMethodName          = "/vms.database.v1.system.VmsDatabaseSystemService/ReportDeviceVideoQuality"
+	VmsDatabaseSystemService_ReportVideoReception_FullMethodName              = "/vms.database.v1.system.VmsDatabaseSystemService/ReportVideoReception"
+	VmsDatabaseSystemService_ListVideoReception_FullMethodName                = "/vms.database.v1.system.VmsDatabaseSystemService/ListVideoReception"
 	VmsDatabaseSystemService_ReportDeviceStorage_FullMethodName               = "/vms.database.v1.system.VmsDatabaseSystemService/ReportDeviceStorage"
 	VmsDatabaseSystemService_GetSystemDeviceHealthSnapshots_FullMethodName    = "/vms.database.v1.system.VmsDatabaseSystemService/GetSystemDeviceHealthSnapshots"
 	VmsDatabaseSystemService_ListSystemFleetInventory_FullMethodName          = "/vms.database.v1.system.VmsDatabaseSystemService/ListSystemFleetInventory"
@@ -93,6 +95,10 @@ type VmsDatabaseSystemServiceClient interface {
 	// buf:lint:ignore RPC_REQUEST_STANDARD_NAME
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	ReportDeviceVideoQuality(ctx context.Context, in *ReportDeviceConnectivityRequest, opts ...grpc.CallOption) (*ReportDeviceConnectivityResponse, error)
+	// Recepção WebRTC informada pelo dono da sessão, separada da telemetria do Engine.
+	ReportVideoReception(ctx context.Context, in *ReportVideoReceptionRequest, opts ...grpc.CallOption) (*ReportVideoReceptionResponse, error)
+	// Totais de pacotes recebidos e perdidos por hora UTC, câmera e perfil.
+	ListVideoReception(ctx context.Context, in *ListVideoReceptionRequest, opts ...grpc.CallOption) (*ListVideoReceptionResponse, error)
 	// Estado do armazenamento local, independente da conectividade e do vídeo ao vivo.
 	ReportDeviceStorage(ctx context.Context, in *ReportDeviceStorageRequest, opts ...grpc.CallOption) (*ReportDeviceStorageResponse, error)
 	// Retorna os ultimos snapshots tecnicos persistidos para um conjunto de recursos.
@@ -305,6 +311,26 @@ func (c *vmsDatabaseSystemServiceClient) ReportDeviceVideoQuality(ctx context.Co
 	return out, nil
 }
 
+func (c *vmsDatabaseSystemServiceClient) ReportVideoReception(ctx context.Context, in *ReportVideoReceptionRequest, opts ...grpc.CallOption) (*ReportVideoReceptionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReportVideoReceptionResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ReportVideoReception_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *vmsDatabaseSystemServiceClient) ListVideoReception(ctx context.Context, in *ListVideoReceptionRequest, opts ...grpc.CallOption) (*ListVideoReceptionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListVideoReceptionResponse)
+	err := c.cc.Invoke(ctx, VmsDatabaseSystemService_ListVideoReception_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *vmsDatabaseSystemServiceClient) ReportDeviceStorage(ctx context.Context, in *ReportDeviceStorageRequest, opts ...grpc.CallOption) (*ReportDeviceStorageResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ReportDeviceStorageResponse)
@@ -458,6 +484,10 @@ type VmsDatabaseSystemServiceServer interface {
 	// buf:lint:ignore RPC_REQUEST_STANDARD_NAME
 	// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
 	ReportDeviceVideoQuality(context.Context, *ReportDeviceConnectivityRequest) (*ReportDeviceConnectivityResponse, error)
+	// Recepção WebRTC informada pelo dono da sessão, separada da telemetria do Engine.
+	ReportVideoReception(context.Context, *ReportVideoReceptionRequest) (*ReportVideoReceptionResponse, error)
+	// Totais de pacotes recebidos e perdidos por hora UTC, câmera e perfil.
+	ListVideoReception(context.Context, *ListVideoReceptionRequest) (*ListVideoReceptionResponse, error)
 	// Estado do armazenamento local, independente da conectividade e do vídeo ao vivo.
 	ReportDeviceStorage(context.Context, *ReportDeviceStorageRequest) (*ReportDeviceStorageResponse, error)
 	// Retorna os ultimos snapshots tecnicos persistidos para um conjunto de recursos.
@@ -543,6 +573,12 @@ func (UnimplementedVmsDatabaseSystemServiceServer) ReportDeviceConnectivity(cont
 }
 func (UnimplementedVmsDatabaseSystemServiceServer) ReportDeviceVideoQuality(context.Context, *ReportDeviceConnectivityRequest) (*ReportDeviceConnectivityResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReportDeviceVideoQuality not implemented")
+}
+func (UnimplementedVmsDatabaseSystemServiceServer) ReportVideoReception(context.Context, *ReportVideoReceptionRequest) (*ReportVideoReceptionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReportVideoReception not implemented")
+}
+func (UnimplementedVmsDatabaseSystemServiceServer) ListVideoReception(context.Context, *ListVideoReceptionRequest) (*ListVideoReceptionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListVideoReception not implemented")
 }
 func (UnimplementedVmsDatabaseSystemServiceServer) ReportDeviceStorage(context.Context, *ReportDeviceStorageRequest) (*ReportDeviceStorageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReportDeviceStorage not implemented")
@@ -923,6 +959,42 @@ func _VmsDatabaseSystemService_ReportDeviceVideoQuality_Handler(srv interface{},
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VmsDatabaseSystemService_ReportVideoReception_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReportVideoReceptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ReportVideoReception(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ReportVideoReception_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ReportVideoReception(ctx, req.(*ReportVideoReceptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VmsDatabaseSystemService_ListVideoReception_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListVideoReceptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VmsDatabaseSystemServiceServer).ListVideoReception(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VmsDatabaseSystemService_ListVideoReception_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VmsDatabaseSystemServiceServer).ListVideoReception(ctx, req.(*ListVideoReceptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _VmsDatabaseSystemService_ReportDeviceStorage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ReportDeviceStorageRequest)
 	if err := dec(in); err != nil {
@@ -1199,6 +1271,14 @@ var VmsDatabaseSystemService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReportDeviceVideoQuality",
 			Handler:    _VmsDatabaseSystemService_ReportDeviceVideoQuality_Handler,
+		},
+		{
+			MethodName: "ReportVideoReception",
+			Handler:    _VmsDatabaseSystemService_ReportVideoReception_Handler,
+		},
+		{
+			MethodName: "ListVideoReception",
+			Handler:    _VmsDatabaseSystemService_ListVideoReception_Handler,
 		},
 		{
 			MethodName: "ReportDeviceStorage",
